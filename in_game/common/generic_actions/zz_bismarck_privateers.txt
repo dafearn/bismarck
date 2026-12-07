@@ -1,4 +1,4 @@
-﻿# Vanilla EU5 1.4.7 hire_privateer, copied unchanged as the baseline for Bismarck's anti-raiding pact edits.
+﻿# Vanilla EU5 1.4.7 hire_privateer, with Bismarck's anti-raiding pact checks (see docs/AGENT_ANTI_RAIDING.md).
 REPLACE:hire_privateer = {
 	type = owncountry
 	
@@ -28,6 +28,8 @@ REPLACE:hire_privateer = {
 				not = {
 					has_privateers_from = scope:actor
 				}
+				# bismarck: no privateers in the waters of a country we promised not to raid
+				NOT = { bismarck_area_is_shielded_from_raider = { RAIDER = scope:actor } }
 			}
 		}
 	}
@@ -57,6 +59,8 @@ REPLACE:hire_privateer = {
 			not = {
 				has_privateers_from = scope:actor
 			}
+			# bismarck: hide areas next to the ports of a country we promised not to raid
+			NOT = { bismarck_area_is_shielded_from_raider = { RAIDER = scope:actor } }
 			any_adjacent_ports_to_area = {
 				or = {
 					has_owner = no
