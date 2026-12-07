@@ -10,11 +10,14 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Campaign setup and nation removal](AGENT_NATION_REMOVAL.md): behavior, implementation, historical test evidence, and limitations.
 - [Player alliances](AGENT_PLAYER_ALLIANCES.md): two-human opinion exception, vanilla trigger replacement, synthetic coverage, and production checks.
 - [HRE antagonism](AGENT_HRE_ANTAGONISM.md): imperial land-taking surcharge, early cabinet access, and test provenance.
-- [Vision alliance](AGENT_VISION_ALLIANCE.md): consensual spectator pact, proxy coverage, and final production checks.
+- [Vision alliance](AGENT_VISION_ALLIANCE.md): consensual spectator pact, proxy coverage, final production checks, and the unverified any-distance offer (issue #9).
 - [Tea in the Columbian Exchange](AGENT_TEA_EXCHANGE.md): goods injection, planting rules, and historical validation.
+- [Anti-raiding pacts](AGENT_ANTI_RAIDING.md): player pact and peace term that keep privateers and coastal raids out of a country's waters; unverified in game.
 - [Fort spacing](AGENT_FORT_SPACING.md): builder and subject rules, gameplay tests, final checksums, and limits.
 - [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md) documents the targeted replacements and game checks.
+- [War history](AGENT_WAR_HISTORY.md): save-stored chronicle of human wars, hooks, viewer decision, limits, and unverified test plan.
 - [Debug console](AGENT_DEBUG_CONSOLE.md): integrated debug shortcut, source attribution, scan-code input workflow, production checksums, and runtime evidence.
+- [Player diplomatic alerts](AGENT_PLAYER_DIPLO_ALERTS.md): blinking banner and sound for offers from human players, whole-file `alertmanager.gui` override, alternatives ruled out; unverified in game.
 
 Document each future mod change here, including what changed and why, affected files, runtime test setup and evidence, and anything not verified. Historical tests describe what was actually done; they are not precedents overriding the current testing requirements.
 

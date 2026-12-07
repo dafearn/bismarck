@@ -1,0 +1,21 @@
+﻿# War history viewer (issue #10). Repeatable, human-only, changes no game state except view variables.
+bismarck_war_history_view = {
+	decision_category = other_decisions
+	hide_repeatable_tag = yes
+	potential = {
+		is_ai = no
+	}
+	allow = {
+		is_ai = no
+	}
+	ai_will_do = { value = 0 }
+	option = {
+		name = bismarck_war_history_view.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = bismarck_war_history_view_tt
+			hidden_effect = { bismarck_wh_open_latest_page = yes }
+			trigger_event_non_silently = { id = bismarck_war_history.1 }
+		}
+	}
+}
