@@ -15,6 +15,7 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Anti-raiding pacts](AGENT_ANTI_RAIDING.md): player pact and peace term that keep privateers and coastal raids out of a country's waters; unverified in game.
 - [Fort spacing](AGENT_FORT_SPACING.md): builder and subject rules, gameplay tests, final checksums, and limits.
 - [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md) documents the targeted replacements and game checks.
+- [War history](AGENT_WAR_HISTORY.md): save-stored chronicle of human wars, hooks, viewer decision, limits, and unverified test plan.
 - [Debug console](AGENT_DEBUG_CONSOLE.md): integrated debug shortcut, source attribution, scan-code input workflow, production checksums, and runtime evidence.
 - [Player diplomatic alerts](AGENT_PLAYER_DIPLO_ALERTS.md): blinking banner and sound for offers from human players, whole-file `alertmanager.gui` override, alternatives ruled out; unverified in game.
 
