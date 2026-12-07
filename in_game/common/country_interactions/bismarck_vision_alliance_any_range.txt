@@ -1,0 +1,151 @@
+﻿# Issue #9: range-independent path to the Vision Alliance. See docs/AGENT_VISION_ALLIANCE.md.
+# The scripted relation's own Offer/End actions stay untouched; these interactions only
+# create/remove the same relation by effect so no diplomat has to reach the other capital.
+bismarck_offer_vision_alliance_any_range = {
+    type = diplomacy
+    category = CATEGORY_FRIENDLY_ACTIONS
+
+    block_when_at_war = no
+    use_enroute = no
+    ai_tick = never
+
+    potential = {
+        scope:actor = { is_ai = no }
+    }
+
+    allow = {
+        bismarck_vision_alliance_can_exist = {
+            first = scope:actor
+            second = scope:recipient
+        }
+        NOT = {
+            scope:actor = {
+                has_mutual_scripted_relation = {
+                    type = relation_type:bismarck_vision_alliance
+                    target = scope:recipient
+                }
+            }
+        }
+    }
+
+    select_trigger = {
+        looking_for_a = country
+        target_flag = recipient
+        name = "choose_country"
+        column = {
+            data = name
+        }
+        visible = {
+            is_ai = no
+            NOT = { this = scope:actor }
+            NOT = {
+                has_mutual_scripted_relation = {
+                    type = relation_type:bismarck_vision_alliance
+                    target = scope:actor
+                }
+            }
+        }
+        enabled = {
+            # The shared trigger nests scopes, so it needs a named scope rather than "this".
+            save_temporary_scope_as = bismarck_vision_candidate
+            bismarck_vision_alliance_can_exist = {
+                first = scope:actor
+                second = scope:bismarck_vision_candidate
+            }
+        }
+    }
+
+    # Human recipients answer the incoming offer themselves. The value only matters for an AI,
+    # and an AI can never be a recipient: it is hidden above and rejected again in the effect.
+    accept = {
+        value = 100000
+    }
+
+    effect = {
+        if = {
+            limit = {
+                bismarck_vision_alliance_can_exist = {
+                    first = scope:actor
+                    second = scope:recipient
+                }
+                NOT = {
+                    scope:actor = {
+                        has_mutual_scripted_relation = {
+                            type = relation_type:bismarck_vision_alliance
+                            target = scope:recipient
+                        }
+                    }
+                }
+            }
+            create_relation = {
+                type = relation_type:bismarck_vision_alliance
+                first = scope:actor
+                second = scope:recipient
+            }
+        }
+    }
+}
+
+bismarck_end_vision_alliance_any_range = {
+    type = diplomacy
+    category = CATEGORY_FRIENDLY_ACTIONS
+
+    block_when_at_war = no
+    use_enroute = no
+    ai_tick = never
+
+    potential = {
+        scope:actor = { is_ai = no }
+    }
+
+    allow = {
+        scope:actor = {
+            has_mutual_scripted_relation = {
+                type = relation_type:bismarck_vision_alliance
+                target = scope:recipient
+            }
+        }
+    }
+
+    select_trigger = {
+        looking_for_a = country
+        target_flag = recipient
+        name = "choose_country"
+        column = {
+            data = name
+        }
+        visible = {
+            has_mutual_scripted_relation = {
+                type = relation_type:bismarck_vision_alliance
+                target = scope:actor
+            }
+        }
+        enabled = {
+        }
+    }
+
+    # No accept block: ending the pact is unilateral, like the relation's own cancel action.
+    effect = {
+        remove_relation = {
+            type = relation_type:bismarck_vision_alliance
+            first = scope:actor
+            second = scope:recipient
+        }
+        # The pact is mutual, but the stored order is whoever offered it.
+        if = {
+            limit = {
+                scope:actor = {
+                    has_mutual_scripted_relation = {
+                        type = relation_type:bismarck_vision_alliance
+                        target = scope:recipient
+                    }
+                }
+            }
+            remove_relation = {
+                type = relation_type:bismarck_vision_alliance
+                first = scope:recipient
+                second = scope:actor
+            }
+        }
+    }
+}
