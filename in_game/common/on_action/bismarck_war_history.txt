@@ -1,0 +1,168 @@
+﻿# War history (issue #10): record wars involving human countries in global variables.
+# See docs/AGENT_WAR_HISTORY.md. Each hook appends to the vanilla on_action's on_actions list
+# (same additive pattern as vanilla religious_order_conquest.txt / DLC d009_golden_century.txt).
+
+on_war_declared = { on_actions = { bismarck_wh_on_war_started } }
+on_civil_war_start = { on_actions = { bismarck_wh_on_war_started } }
+on_join_war = { on_actions = { bismarck_wh_on_join_war } }
+on_enforce_peace_accepted = { on_actions = { bismarck_wh_on_enforce_peace } }
+on_pre_ending_war = { on_actions = { bismarck_wh_on_pre_ending_war } }
+on_took_location_in_peace_treaty = { on_actions = { bismarck_wh_on_took_location } }
+on_ending_war = { on_actions = { bismarck_wh_on_ending_war } }
+on_battle_won = { on_actions = { bismarck_wh_on_battle_won } }
+monthly_country_pulse = { on_actions = { bismarck_wh_monthly_reconcile } }
+
+# scope:war = the new war (on_war_declared, on_civil_war_start).
+bismarck_wh_on_war_started = {
+	trigger = {
+		exists = scope:war
+		scope:war = {
+			NOT = { has_variable = bismarck_wh_slot }
+			any_war_participant = { is_human = yes }
+		}
+	}
+	effect = {
+		scope:war = { save_scope_as = bismarck_wh_war }
+		remove_global_variable = bismarck_wh_late_flag
+		bismarck_wh_track_war = yes
+	}
+}
+
+# root = joining country, scope:war.
+bismarck_wh_on_join_war = {
+	trigger = { exists = scope:war }
+	effect = {
+		scope:war = { save_scope_as = bismarck_wh_war }
+		if = {
+			limit = { scope:war = { has_variable = bismarck_wh_slot } }
+			set_global_variable = { name = bismarck_wh_target value = scope:war.var:bismarck_wh_slot }
+			bismarck_wh_dispatch = { EFFECT = bismarck_wh_snapshot_participants L = 0 }
+			remove_global_variable = bismarck_wh_target
+		}
+		else_if = {
+			limit = { is_human = yes }
+			# A human joined a war we were not tracking: record it from now on.
+			set_global_variable = bismarck_wh_late_flag
+			bismarck_wh_track_war = yes
+		}
+	}
+}
+
+# scope:actor = enforcing country, scope:war; fires before the war ends.
+bismarck_wh_on_enforce_peace = {
+	trigger = {
+		exists = scope:war
+		exists = scope:actor
+		scope:war = { has_variable = bismarck_wh_slot }
+	}
+	effect = {
+		set_global_variable = { name = bismarck_wh_target value = scope:war.var:bismarck_wh_slot }
+		bismarck_wh_dispatch = { EFFECT = bismarck_wh_record_enforcer L = 0 }
+		remove_global_variable = bismarck_wh_target
+	}
+}
+
+# root = winner, then loser; scope:winner, scope:loser, scope:war; before peace terms execute.
+bismarck_wh_on_pre_ending_war = {
+	trigger = { exists = scope:war }
+	effect = {
+		remove_global_variable = bismarck_wh_peace_slot
+		scope:war = { save_scope_as = bismarck_wh_war }
+		if = {
+			limit = {
+				scope:war = {
+					NOT = { has_variable = bismarck_wh_slot }
+					any_war_participant = { is_human = yes }
+				}
+			}
+			set_global_variable = bismarck_wh_late_flag
+			bismarck_wh_track_war = yes
+		}
+		if = {
+			limit = { scope:war = { has_variable = bismarck_wh_slot } }
+			set_global_variable = { name = bismarck_wh_target value = scope:war.var:bismarck_wh_slot }
+			set_global_variable = { name = bismarck_wh_peace_slot value = scope:war.var:bismarck_wh_slot days = 1 }
+			if = {
+				limit = {
+					scope:war = { NOT = { has_variable = bismarck_wh_closed } }
+					bismarck_wh_is_final_peace = yes
+				}
+				scope:war = { set_variable = bismarck_wh_closed }
+				bismarck_wh_dispatch = { EFFECT = bismarck_wh_close_slot L = 0 }
+			}
+			else = {
+				# Separate peace (or the second firing for the loser): keep the participant list complete.
+				bismarck_wh_dispatch = { EFFECT = bismarck_wh_snapshot_participants L = 0 }
+			}
+			remove_global_variable = bismarck_wh_target
+		}
+	}
+}
+
+# root = winner, scope:location, scope:winner = new owner, scope:loser = old owner.
+bismarck_wh_on_took_location = {
+	trigger = { has_global_variable = bismarck_wh_peace_slot }
+	effect = {
+		set_global_variable = { name = bismarck_wh_target value = global_var:bismarck_wh_peace_slot }
+		bismarck_wh_dispatch = { EFFECT = bismarck_wh_add_location L = 0 }
+		remove_global_variable = bismarck_wh_target
+	}
+}
+
+bismarck_wh_on_ending_war = {
+	effect = { remove_global_variable = bismarck_wh_peace_slot }
+}
+
+# scope:actor = winning unit, scope:target = losing unit, float scopes killed/lost_land_units.
+bismarck_wh_on_battle_won = {
+	trigger = {
+		exists = scope:actor.owner
+		exists = scope:target.owner
+		scope:actor.owner = {
+			any_current_war = {
+				has_variable = bismarck_wh_slot
+				NOT = { has_variable = bismarck_wh_closed }
+				is_in_war = scope:target.owner
+			}
+		}
+	}
+	effect = {
+		save_scope_value_as = { name = bismarck_wh_bsize value = bismarck_wh_battle_size }
+		scope:actor.owner = {
+			every_current_war = {
+				limit = {
+					has_variable = bismarck_wh_slot
+					NOT = { has_variable = bismarck_wh_closed }
+					is_in_war = scope:target.owner
+					is_on_opposite_sides = { country = scope:actor.owner target = scope:target.owner }
+				}
+				save_scope_as = bismarck_wh_war
+				set_global_variable = { name = bismarck_wh_target value = var:bismarck_wh_slot }
+				bismarck_wh_dispatch = { EFFECT = bismarck_wh_record_battle L = 0 }
+				remove_global_variable = bismarck_wh_target
+			}
+		}
+	}
+}
+
+# Safety net, at most once per ~month (runs from the first human country's monthly pulse):
+# start records for human wars that no hook caught, close records whose war vanished.
+bismarck_wh_monthly_reconcile = {
+	trigger = {
+		is_human = yes
+		NOT = { has_global_variable = bismarck_wh_reconcile_lock }
+	}
+	effect = {
+		set_global_variable = { name = bismarck_wh_reconcile_lock value = yes days = 20 }
+		every_war = {
+			limit = {
+				NOT = { has_variable = bismarck_wh_slot }
+				any_war_participant = { is_human = yes }
+			}
+			save_scope_as = bismarck_wh_war
+			set_global_variable = bismarck_wh_late_flag
+			bismarck_wh_track_war = yes
+		}
+		bismarck_wh_reconcile_slots = yes
+	}
+}
