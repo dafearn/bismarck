@@ -1,3 +1,4 @@
+﻿# Bismarck: whole-file override of vanilla alertmanager.gui for the human-sender diplomatic alert highlight; see docs/AGENT_PLAYER_DIPLO_ALERTS.md.
 ###########################################################################
 ###########################################################################
 # TYPES AND TEMPLATES
@@ -17,6 +18,114 @@ template green_diplo_icon {
 	spriteborder_bottom = 16
 	texture_density = 4
 	using = snd_UI_hover_alert
+}
+
+# Bismarck (issue #8): blinking red overlay, pulsing halo and popup sound for
+# diplomatic alerts whose counterpart country is controlled by a human.
+# Used by "diplo_alert" and "call_ally_alert" below. Everything is click-through
+# (alwaystransparent) so the vanilla banner keeps its click actions and tooltip.
+template bismarck_player_diplo_highlight {
+	widget = {
+		name = "bismarck_player_diplo_highlight"
+		block "bismarck_player_diplo_highlight_visible" {
+			visible = no
+		}
+		size = { 100% 100% }
+		parentanchor = center
+		alwaystransparent = yes
+		allow_outside = yes
+
+		# Plays once each time the highlight becomes visible.
+		state = {
+			name = _show
+			start_sound = { soundeffect = "UI_popup_show" }
+			start_sound = { soundeffect = "UI_popup_country_message" }
+		}
+
+		# Red banner fading in and out over the green one.
+		icon = {
+			name = "bismarck_player_diplo_blink"
+			size = { 100% 100% }
+			parentanchor = center
+			alwaystransparent = yes
+			texture = "gfx/interface/alerts/alert_red.dds"
+			spriteType = Corneredstretched
+			spriteborder_top = 47
+			spriteborder_bottom = 25
+			texture_density = 4
+			alpha = 0
+
+			state = {
+				name = bismarck_blink_start
+				next = bismarck_blink_on
+				trigger_on_create = yes
+
+				alpha = 0
+			}
+
+			state = {
+				name = bismarck_blink_on
+				next = bismarck_blink_off
+
+				duration = 0.45
+				alpha = 1
+				using = Animation_Curve_Default
+			}
+
+			state = {
+				name = bismarck_blink_off
+				next = bismarck_blink_on
+
+				duration = 0.45
+				alpha = 0
+				using = Animation_Curve_Default
+			}
+		}
+
+		# Halo around the banner.
+		widget = {
+			name = "bismarck_player_diplo_halo"
+			size = { 100% 100% }
+			parentanchor = center
+			alwaystransparent = yes
+			allow_outside = yes
+
+			# Same values as vanilla template tutorial_highlight_widget_bg (tutorial_highlight.gui),
+			# inlined so this file does not depend on the load order of that template.
+			background = {
+				texture = "gfx/interface/component_effects/effect_tutorial_highlight.dds"
+				spriteType = Corneredtiled
+				spriteborder = { 30 30 }
+				margin = { 10 10 }
+			}
+
+			state = {
+				name = bismarck_halo_start
+				next = bismarck_halo_on
+				trigger_on_create = yes
+
+				alpha = 0
+			}
+
+			state = {
+				name = bismarck_halo_on
+				next = bismarck_halo_off
+
+				duration = 0.45
+				alpha = 1
+				using = Animation_Curve_Default
+			}
+
+			state = {
+				name = bismarck_halo_off
+				next = bismarck_halo_on
+
+				duration = 0.45
+				alpha = 0.2
+				using = Animation_Curve_Default
+			}
+		}
+	}
 }
 
 template blue_alert {
@@ -7358,6 +7467,12 @@ alert_action = {
 	using = snd_UI_alert_hide
 	using = call_ally_alert_action_provider
 
+	# Bismarck: highlight calls to arms sent by a human-controlled country.
+	using = bismarck_player_diplo_highlight
+	blockoverride "bismarck_player_diplo_highlight_visible" {
+		visible = "[CallAllyAlert.GetCountry.HasHumanController]"
+	}
+
 	vbox = {
 		set_parent_size_to_minimum = yes
 
@@ -7445,6 +7560,12 @@ button = {
 		conditions = "[DiploAlert.GetToolTip('OptionB')]"
 		clicksound = "UI_alert_discard"
 		on_action = "[DiploAlert.OnCtrlRightClick]"
+	}
+
+	# Bismarck: highlight offers and requests sent by a human-controlled country.
+	using = bismarck_player_diplo_highlight
+	blockoverride "bismarck_player_diplo_highlight_visible" {
+		visible = "[DiploAlert.GetCountry.HasHumanController]"
 	}
 
 	vbox = {
