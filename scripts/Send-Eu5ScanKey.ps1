@@ -7,10 +7,12 @@ param(
     [string]$Text,
     [Parameter(ParameterSetName = 'Text')]
     [switch]$Submit,
-    [string]$GameExecutable = 'D:\SteamLibrary\steamapps\common\Europa Universalis V\binaries\eu5.exe'
+    [string]$GameExecutable
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'Eu5Lab.Common.ps1')
+if (-not $GameExecutable) { $GameExecutable = $script:Eu5DefaultExecutable }
 $expectedPath = [IO.Path]::GetFullPath($GameExecutable)
 $gameProcesses = @(Get-Process eu5 -ErrorAction SilentlyContinue | Where-Object {
     $_.Path -eq $expectedPath -and $_.MainWindowHandle -ne 0

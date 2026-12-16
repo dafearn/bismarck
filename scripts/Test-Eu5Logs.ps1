@@ -39,7 +39,17 @@ if (-not $FromStart -and (Test-Path -LiteralPath $markPath)) {
     $start = [int](Get-Content -LiteralPath $markPath -Raw).Trim()
     if ($start -gt $lines.Count) { $start = 0 }  # log was rewritten by a new launch
 }
-$new = if ($start -lt $lines.Count) { $lines[$start..($lines.Count - 1)] } else { @() }
+$raw = if ($start -lt $lines.Count) { $lines[$start..($lines.Count - 1)] } else { @() }
+# Some entries span several lines (GUI expressions); continuation lines do not
+# start with a [hh:mm:ss] stamp. Join them so each entry is classified once.
+$new = New-Object Collections.Generic.List[string]
+foreach ($line in $raw) {
+    if ($new.Count -gt 0 -and $line -notmatch '^\[\d\d:\d\d:\d\d\]') {
+        $new[$new.Count - 1] = $new[$new.Count - 1] + ' ' + $line.Trim()
+    } else {
+        $new.Add($line)
+    }
+}
 
 $known = @()
 if (Test-Path -LiteralPath $KnownList) {

@@ -2,7 +2,7 @@
 # Dot-source this file; it defines functions only and changes nothing.
 # See docs/AGENT_TEST_LAB.md.
 
-$script:Eu5DefaultExecutable = 'D:\SteamLibrary\steamapps\common\Europa Universalis V\binaries\eu5.exe'
+$script:Eu5DefaultExecutable = 'C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V\binaries\eu5.exe'
 
 function Get-Eu5UserDirectory {
     param([string]$Override)
