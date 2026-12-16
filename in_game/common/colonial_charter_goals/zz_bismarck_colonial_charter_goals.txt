@@ -14,6 +14,16 @@ REPLACE:form_colonial_nation = {
 				would_be_overseas_for = scope:owner
 			}
 		}
+		# Bismarck: one colonial nation per colonizer per region; later charters
+		# in the region use expand_subject (which already accepts the same region).
+		scope:owner = {
+			NOT = {
+				any_subject = {
+					is_subject_type = colonial_nation
+					capital ?= { region = scope:target.region }
+				}
+			}
+		}
 	}
 
 	default_priority = {

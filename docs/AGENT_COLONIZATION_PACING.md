@@ -1,4 +1,4 @@
-# Colonization and exploration pacing (phase 1)
+# Colonization and exploration pacing (phases 1 to 3)
 
 ## Goal
 
@@ -36,9 +36,25 @@ Ship-based exploration and manually steering an exploring fleet are not possible
 | `loading_screen/common/defines/bismarck_colonization_defines.txt` | Partial `NCountry` and `NColony` blocks, same pattern as `ghostowl_defines.txt` |
 | `in_game/common/on_action/bismarck_exploration.txt` | Appends `bismarck_exploration_hazard` to `on_exploration_monthly_pulse` |
 | `in_game/events/bismarck_exploration.txt` | `bismarck_exploration.1` Lost at Sea (`exploration_event`) |
-| `main_menu/localization/english/bismarck_exploration_l_english.yml` | Event text |
+| `main_menu/localization/english/bismarck_colonization_l_english.yml` | Event text |
 
 The vanilla baseline commit `Vanilla EU5 v1.4.x: colonization pacing baseline` copies the entries from the HLJSXK/eu5-modding-base mirror at `b62f249` (1.4.5+ era, exact patch unknown). Diff each entry against the installed 1.4.7 files before merging.
+
+## Phase 2: coast-first sub-Saharan Africa
+
+Outsiders (countries whose capital is not in Africa) cannot keep a colonial charter in an inland province of sub-Saharan Africa until they research the vanilla Age 5 advance **Jesuit's Bark** (`jesuits_bark`, 1637+, +10% malaria resistance). "Inland" means a province on `continent:africa`, outside `sub_continent:north_africa`, with no coastal location. Any province with a coastal location stays open, so feitorias and coastal forts behave as in vanilla.
+
+Because the charter button is engine code, the rule runs on the vanilla `colonial_charter_monthly_pulse`: a matching charter is destroyed and the country receives `bismarck_colonization.1` ("Fever in the Interior") explaining why. Conquering interior land in war is not affected.
+
+Treaty ports: vanilla already has the feitoria function as foreign buildings (`overseas_trading_post` in unowned rural locations off your continent, `colonial_administration` in friendly towns), so no new building was added. An owned-enclave "lease a port" interaction is left for later.
+
+Malaria itself is unchanged. Whether arriving colonists inherit the natives' malaria resistance is unverified, so a settler-targeted malaria `REPLACE` was deferred.
+
+## Phase 3: one colonial nation per region
+
+`REPLACE:form_colonial_nation` adds one condition to `is_available`: the owner has no colonial-nation subject whose capital is in the charter's vanilla `region`. Later charters in that region fold into the existing colony through vanilla `expand_subject` (which already accepts the same region) or stay as territory. The vanilla American regions (canada, east_coast, caribbean, mesoamerica, central_america, aridoamerica, great_plains, west_coast, alaska, colombia, brazil, andes, chaco, la_plata) are close to EU4's colonial regions; custom EU4-style regions (for example a separate Florida or Louisiana) would need `scripted_geography` and are not done.
+
+Phase 2 and 3 files: `in_game/common/on_action/bismarck_colonization.txt`, `in_game/common/scripted_triggers/bismarck_colonization_triggers.txt`, `in_game/events/bismarck_colonization.txt`, `in_game/common/colonial_charter_goals/zz_bismarck_colonial_charter_goals.txt` (baseline commit `Vanilla EU5 v1.4.x: form_colonial_nation baseline`), and the shared `main_menu/localization/english/bismarck_colonization_l_english.yml`.
 
 ## Validation
 
@@ -50,11 +66,14 @@ Needed before merge, on the real playset (Bismarck, CMF, Faster Universalis, Dai
 2. Confirm `REPLACE:` works for advances, climates and vegetation (only buildings, reforms, generic actions and static modifiers have been proven in this repo).
 3. AI observer campaign from 1437 (or 1337) to at least 1500, unpaused. Record the first charter year in the Caribbean, Brazil, Colombia, Florida/east coast and West Africa, and the same on the unmodded stack for comparison. Targets (historical): Hispaniola about 1493, Brazil 1500 to 1530s, Cuba 1511, Colombian coast 1520s, Florida 1565.
 4. Start a sea exploration as a player and use the console to fire `bismarck_exploration.1` on it; check both options, then continue unpaused for three or more months.
-5. Record checksums with debug on and off.
+5. Africa: as Portugal, research or grant `jesuits_bark` off, create a charter in an inland West African province and confirm it is destroyed at the next monthly tick with the event; a coastal province charter survives; with `jesuits_bark` granted the inland charter survives. Watch whether the AI keeps re-creating rejected charters.
+6. Regions: as Castile, form a colonial nation in the Caribbean, then start a second Caribbean charter and confirm the Form Colonial Nation goal is unavailable while Expand Subject is offered.
+7. Record checksums with debug on and off.
 
 ## Limitations and open items
 
 - All numbers are first guesses. How far a unit of colonial range reaches, and whether range is measured from the capital or any owned port, is unverified; the observer run is the calibration step.
 - Tropical and jungle friction also slows non-European colonizers and natives.
 - Faster Universalis halves `colonise_build_time`, which may offset part of this.
-- Later phases (Africa malaria and interior guard, treaty ports, EU4-style colonial regions with one colonial nation per region) are described in the research document and not implemented.
+- The AI cannot see the interior rule and may repeatedly pay for charters that are then destroyed; whether `destroy_colonial_charter` refunds anything is unverified.
+- Not implemented: settler-targeted malaria, lease-a-port interaction, custom EU4-style region map.

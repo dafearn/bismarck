@@ -1,5 +1,0 @@
-﻿l_english:
- bismarck_exploration.1.title: "Lost at Sea"
- bismarck_exploration.1.desc: "Weeks have passed without word from [target_explorer.GetName]'s ships in [target_area.GetName]. The last sighting spoke of a gathering storm and failing provisions. The harbor masters have begun to fear the worst."
- bismarck_exploration.1.a: "The sea has claimed them."
- bismarck_exploration.1.b: "A skilled captain brings what is left of the fleet back to port."
