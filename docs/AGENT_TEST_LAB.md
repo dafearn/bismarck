@@ -1,6 +1,6 @@
 # EU5 playtest lab
 
-Status: scripts written 2026-12-16 and syntax-checked only. Nothing here has run on the test PC yet; the first lab session must work through [First lab run](#first-lab-run) before relying on it. Proposal and reasoning: [Faster EU5 playtesting for Bismarck](https://claude.ai/artifact/3nNn33M2H8AzZmaqrBxJKJ). David approved the approach on 2026-12-16.
+Status: first lab run done on the test PC on 2026-12-16 (EU5 1.4.10); results in [First lab run](#first-lab-run). Proposal and reasoning: [Faster EU5 playtesting for Bismarck](https://claude.ai/artifact/3nNn33M2H8AzZmaqrBxJKJ). David approved the approach on 2026-12-16.
 
 ## Why
 
@@ -52,7 +52,7 @@ git worktree add ..\bismarck-test-batch origin/main       # once; later just che
 
 ## Input without computer-use approvals
 
-`scripts/Send-Eu5ScanKey.ps1` sends scan-code keys to the single visible EU5 window from a shell. David authorized it as an exception to API-only computer use, and on 2026-12-16 approved extending it: besides Grave, Enter, Escape and ShiftF10 it now has `-Key Space` (pause/unpause) and `-Text '<console command>' [-Submit]`, which types US-layout characters and stops if EU5 loses focus. Screenshots still need computer use or another capture method. The `-Space` and `-Text` additions are unverified in game.
+`scripts/Send-Eu5ScanKey.ps1` sends scan-code keys to the single visible EU5 window from a shell. David authorized it as an exception to API-only computer use, and on 2026-12-16 approved extending it: besides Grave, Enter, Escape and ShiftF10 it now has `-Key Space` (pause/unpause) and `-Text '<console command>' [-Submit]`, which types US-layout characters and stops if EU5 loses focus. `scripts/Save-Eu5Screenshot.ps1` captures the EU5 window (only that window) to a PNG that an agent can read, so a whole batch can run without computer-use approvals. Both were verified on 2026-12-16; see below. Clicks (New Game, Decisions screen, Mods and DLCs) still need computer use.
 
 ## Scripts
 
@@ -65,21 +65,77 @@ git worktree add ..\bismarck-test-batch origin/main       # once; later just che
 | `Test-Eu5Logs.ps1` | Splits new error.log lines into ours, unknown, and known patterns from `tests/known_vanilla_errors.txt` |
 | `Get-Eu5SaveDate.ps1` | Reads the date from text (debug) saves |
 | `Send-Eu5ScanKey.ps1` | Scan-code keys and console text for the EU5 window |
+| `Save-Eu5Screenshot.ps1` | PNG of the EU5 window (default `<EU5 user dir>\bismarck_lab\screens\`) |
 
 All lab scripts take `-UserDirectory` (default `Documents\Paradox Interactive\Europa Universalis V`) and the launcher takes `-GameExecutable`.
 
 ## First lab run
 
-Unverified items to check, and record here, before the first batch:
+Done 2026-12-16 by the lab session on the test PC, EU5 1.4.10 (Río Salado), lab branch `claude/project-thread-0mlc6m`, test slot synced from `origin/main` 346f8d1 (unchanged Bismarck, no PR merged).
 
-- `helplog` output: save the command list to this document's folder.
-- `help run` and `help reload`: syntax, and whether the run folder is `<EU5 user dir>\run`.
-- Which changes reload live on 1.4.10: localization, a `.gui` file, a decision, an event, a scripted trigger, an on_action.
-- That a slot with its own `.metadata` loads and shows in the playset as "Bismarck TEST SLOT".
-- `-continuelastsave` in EU5 (works in CK3 and Victoria 3).
-- `Send-Eu5ScanKey.ps1 -Key Space` and `-Text ... -Submit` behave as intended.
-- `Test-Eu5Logs.ps1` output against a real error.log; tune `tests/known_vanilla_errors.txt`.
-- Whether a direct `eu5.exe` launch reports the same checksum as a Steam launch with the same playset.
+### Setup
+
+- EU5 executable: `C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis V\binaries\eu5.exe` (now the scripts' default; the old `D:\SteamLibrary` default was wrong). User dir: `C:\Users\fearn\Documents\Paradox Interactive\Europa Universalis V`.
+- `playsets.json` backed up to `playsets.json.bak-20261216-lab` (same hash as the known-good `-claude` backup). Do not use the `-foundhouse` backup.
+- Playset "Bismarck Test" = Community Mod Framework (3692202776), Faster Universalis (3662193478), Faster Universalis: Daily Tick Submod (3662933683), Bismarck TEST SLOT, in that order, manual sort. Added to `playsets.json` with EU5 closed (no mouse access at the time) by copying the DLC list of the "area" entry; the diff against the backup was only the new entry and the moved `isActive`. EU5 loaded it ("Switching to playset index 4, Name: Bismarck Test"), mounted `mod/bismarck_test`, and rewrote the file in its own format on exit; a copy of that state is `bismarck_lab\playsets.json.lab-testplayset-20261216`.
+- The slot's own `.metadata` works: the log names it "Bismarck TEST SLOT (bismarck_test)" and it matches 1.4.10. Faster Universalis and Daily Tick log "version 1.3.* does not match game version 1.4.10" but load.
+- Stale `mod\bismarck_colonization_test` and `mod\bismarck_settlement_test` (no playset referenced them) were moved to `bismarck_lab\stale-mods-20261216`, not deleted.
+
+### Checksums (main menu, Bismarck Test playset, slot = main 346f8d1)
+
+| Launch | Debug | Checksum |
+| --- | --- | --- |
+| `Start-Eu5Test.ps1` (direct exe) | on | 254c (twice, before and after the live-reload edits were reverted) |
+| `Start-Eu5Test.ps1 -NoDebug` (direct exe) | off | a149 |
+| Direct exe, slot with temporary live-reload test files | on | acc8 (temporary test build, not Bismarck) |
+| Direct exe, previous "area" playset | on | d7ea |
+
+A Steam-launcher launch with the same playset was not tried, so direct-vs-Steam equality is still unverified.
+
+### Console (1.4.10)
+
+- `helplog` writes the command list to `<EU5 user dir>\console.txt` (not game.log). Copy: [eu5_console_commands_1.4.10.txt](eu5_console_commands_1.4.10.txt).
+- `help run`: `run [{effect file}]`, "execute effect file in /run". The run folder is `<EU5 user dir>\run`, the `Copy-Eu5RunFiles.ps1` default. `help reload`: `reload [file name]`, "Reloads assets". `help tick_day`: `tick_day [number of days]`. Also useful: `run_months`, `run_until`, `tag`, `save [file name]`, `load [file name]`.
+- The console opens at the main menu too, and every command and its result is logged in `logs\debug.log` as `Running console command: ...` and `console_success:` / `console_failure:` lines, so results can be read without a screenshot.
+- `run bismarck_lab_check.txt` in a France 1337 game: the console showed "We gain +1.00", `trigger has_variable = bismarck_lab_run_check` returned TRUE, and the treasury in debug saves taken just before and after went from 1125.11708 to 1126.11708.
+
+### Getting into a game without the mouse
+
+- `load "save games/<name>.eu5"` (quoted, relative to the user dir) works from the main-menu console and reports "loaded!", but the game stays behind the main menu; Continue still needs a click, and Enter does not press it.
+- `Start-Eu5Test.ps1 -ExtraArguments -continuelastsave` loads straight into the save named in `<EU5 user dir>\continue_game.json` (its `title` is the save name without `.eu5`; the game updates it on every save). The lab points it at the save it wants, launches, and restores the backup at the end (`bismarck_lab\continue_game.json.bak-20261216` holds David's original, which points at his 1649 France campaign autosave). Never `-continuelastsave` into a real campaign: autosaves would rotate that campaign's files.
+- After loading: Escape closes the Agenda, `tag <TAG>` switches country, `save <name>` writes `save games\<name>.eu5`.
+- Space toggles pause both ways (`Send-Eu5ScanKey.ps1 -Key Space`): it ran 1 to 18 April 1337 and stopped on 19 April. Grave opens and closes the console, and `-Text '...' -Submit` typed every command correctly, including quotes, `=` and `-`.
+
+### Checkpoint save
+
+`save games\bismarck_ckpt_1337_FRA.eu5` (SAV0300 text, 187 MB; `Get-Eu5SaveDate.ps1` reads 1337.4.1). It was not a fresh New Game: it is David's earlier test start `SP_MAM_1337_04_01_c73a0bc5-...` (made 2025-11-13 under another playset), loaded with the Bismarck Test playset via `-continuelastsave`, switched with `tag FRA` and saved at once on 1 April 1337 before anything ran. Replace it with a New Game start as France once a session has mouse access; it is fine for console-driven checks meanwhile.
+
+### Live reload (debug mode, 1.4.10)
+
+Changes in the slot were picked up about 5 s after saving the file, with no message in the logs. On-actions and decisions were not tested.
+
+| Change | Live? | How checked |
+| --- | --- | --- |
+| Edit a string in an existing loc file | yes | `effect custom_tooltip = <key>` printed the new text |
+| New loc file (in an existing loc folder) | yes | the new keys resolved in an event |
+| Edit an existing `.gui` file (`in_game/gui/ingame_topbar.gui`) | yes | a widget label appeared on the HUD |
+| Add a trigger to an existing `scripted_triggers` file, then change it | yes | `trigger <name> = yes`: TRUE, then FALSE after the edit |
+| New file in an existing `scripted_triggers` folder | no | "Unknown trigger type" until restart |
+| New `events` folder or event file | no | "does not have a valid namespace" / "not a valid ID" until restart |
+| Edit an existing event (desc key) after restart | yes | `event <id>` showed the new desc |
+| Decision text or cost | not tested | needs the Decisions screen (mouse). Decision text is loc, which reloads |
+
+So: edit existing files freely; restart after adding a file or folder (or put a test definition into an existing file). The slot was reverted with `Sync-Eu5TestSlot.ps1` (robocopy /MIR removed the added files), which gave back checksum 254c.
+
+### Logs
+
+`Test-Eu5Logs.ps1 -FromStart` now joins multi-line entries (GUI expressions span lines). On a fresh launch it reports 129 entries: 128 known (store backend, CMF and Faster Universalis files, a few vanilla GUI lines, Bismarck's share-maps message types, database size notices; see `tests/known_vanilla_errors.txt`) and one unknown that is ours: `loading_screen/common/defines/ghostowl_defines.txt` should be saved as UTF-8 with BOM.
+
+### Still open
+
+- A fresh New Game checkpoint (and a mid-game one), the Decisions screen, and creating playsets through the UI need computer use. Requests for `eu5.exe` timed out twice while David was away.
+- Direct exe vs Steam launcher checksum.
+- Whether on_actions reload live.
 
 ## Limitations
 
