@@ -5,7 +5,7 @@ REPLACE:open_sea_exploration = {
 	icon = maritime_advance_age_4
 	requires = explorer_commisions_advance
 	allow_open_sea_exploration = yes
-	colonial_range = 1500
+	colonial_range = 500 # Bismarck: vanilla 1500; the Atlantic now opens in steps
 
 	ai_preference_tags = {
 		exploration
@@ -29,6 +29,7 @@ REPLACE:colonial_charters = {
 	colonial_migration_size_modifier = 0.25
 	create_colonial_charter_cost_modifier = -0.2
 	colonial_maintenance_efficiency = 0.40
+	colonial_range = 400 # Bismarck: added, second discovery step
 
 	ai_preference_tags = {
 		exploration
@@ -47,6 +48,7 @@ REPLACE:cas_new_world = {
 
 	colonial_migration_size_modifier = 0.25
 	colonial_range_modifier = 0.2
+	colonial_range = 800 # Bismarck: added, Iberian head start
 
 	ai_weight = { add = 5 }
 
@@ -66,6 +68,7 @@ REPLACE:por_carreira_da_india = {
 
 	global_sailors_modifier = 0.1
 	naval_range_modifier = 0.1
+	colonial_range = 800 # Bismarck: added, Iberian head start
 
 	requires = crown_power_advance_discovery
 }

@@ -19,7 +19,7 @@ REPLACE:tropical = {
 
 
 	
-	colonial_migration_size_modifier = -0.33
+	colonial_migration_size_modifier = -0.5 # Bismarck: vanilla -0.33
 	
 	audio_tags = {
 		masDataClimateZone = 1.0

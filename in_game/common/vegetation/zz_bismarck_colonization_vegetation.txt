@@ -16,7 +16,7 @@ REPLACE:jungle = {
 		blocks_vision_from_sea = yes
 	}
 	
-	colonial_migration_size_modifier = -0.3
+	colonial_migration_size_modifier = -0.45 # Bismarck: vanilla -0.3
 	
 	audio_tags = {
 		masDataVegetationDensity = 1.0

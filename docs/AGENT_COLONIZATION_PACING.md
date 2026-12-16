@@ -1,0 +1,60 @@
+# Colonization and exploration pacing (phase 1)
+
+## Goal
+
+David's MP campaigns see Florida, Cuba, Hispaniola, Colombia, Brazil, Louisiana and African coasts being chartered by about 1485. Direction from David (2026-12-16): keep it roughly historical, with the big colonial powers getting special boosts (for example Iberian range), and make exploration take longer and able to fail. The research and the full phased design are in [AGENT_COLONIZATION_RESEARCH.md](AGENT_COLONIZATION_RESEARCH.md). This document covers phase 1 only.
+
+No date locks are used. Since EU5 1.4.5 charter creation is engine code (1.4.6 rejects `INJECT:create_colonial_charter`, see [AGENT_NATION_REMOVAL.md](AGENT_NATION_REMOVAL.md)), so phase 1 works only through range, cost, migration speed and exploration.
+
+## Behavior
+
+| Lever | Vanilla | Bismarck | Intent |
+|---|---|---|---|
+| `open_sea_exploration` colonial range | +1500 | +500 | The Atlantic no longer opens in one step |
+| `colonial_charters` colonial range | none | +400 | Second generic step |
+| `cas_new_world` (Castile, Age 3, after open sea) | +20% range | +20% range and +800 | Iberian head start |
+| `por_carreira_da_india` (Portugal, Age 3) | no range | +800 | Iberian head start; Portugal also keeps vanilla `por_pursuing_waves` +20% |
+| `chartered_companies` (Age 4, 1537+) | +1000 | unchanged | Where England, France and the Dutch catch up |
+| Tropical climate `colonial_migration_size_modifier` | -0.33 | -0.5 | Caribbean, Brazil, Guinea coast fill slower |
+| Jungle vegetation `colonial_migration_size_modifier` | -0.3 | -0.45 | Same |
+| `NCountry.COLONIAL_MIGRATION_DISTANCE_FACTOR` | 0.0001 | 0.0002 | Distant colonies fill slower |
+| `NColony.DISTANCE_COST_FACTOR` | 0.0005 | 0.0008 | Distant charters cost more |
+| `NColony.EXPLORATION_BASE_TIME` / `EXPLORATION_DISTANCE_TIME` | 3 / 9 | 5 / 14 | Exploration takes about 60% longer |
+| Exploration hazard (new) | none | 1% a month per sea exploration | "Lost at Sea" event: the exploration is cancelled and the explorer dies, or an explorer with more than 60 military skill brings the fleet back at the cost of 4 months of progress and 3 months of funding |
+
+Generic Age 3 range is therefore 1000 + 600 + 500 + 400 = 2500 (vanilla 3100, both before the Age 2 +250). Castile and Portugal reach about 3300 flat plus their +20%.
+
+Ship-based exploration and manually steering an exploring fleet are not possible from script: an exploration is an abstract per-area object with a leader but no unit (`event_targets.log`: exploration links only to `leader` and `area`).
+
+## Files
+
+| File | Content |
+|---|---|
+| `in_game/common/advances/zz_bismarck_colonization_advances.txt` | `REPLACE:` of the four advances above |
+| `in_game/common/climates/zz_bismarck_colonization_climates.txt` | `REPLACE:tropical` |
+| `in_game/common/vegetation/zz_bismarck_colonization_vegetation.txt` | `REPLACE:jungle` |
+| `loading_screen/common/defines/bismarck_colonization_defines.txt` | Partial `NCountry` and `NColony` blocks, same pattern as `ghostowl_defines.txt` |
+| `in_game/common/on_action/bismarck_exploration.txt` | Appends `bismarck_exploration_hazard` to `on_exploration_monthly_pulse` |
+| `in_game/events/bismarck_exploration.txt` | `bismarck_exploration.1` Lost at Sea (`exploration_event`) |
+| `main_menu/localization/english/bismarck_exploration_l_english.yml` | Event text |
+
+The vanilla baseline commit `Vanilla EU5 v1.4.x: colonization pacing baseline` copies the entries from the HLJSXK/eu5-modding-base mirror at `b62f249` (1.4.5+ era, exact patch unknown). Diff each entry against the installed 1.4.7 files before merging.
+
+## Validation
+
+Not yet run in game. Game checksum: unknown (debug on and off). Static checks only: UTF-8 BOM on new files, balanced braces, keys and scopes copied from vanilla usage (`exploration_monthly.27` for the event pattern, `explorers.txt` for `cancel_area_exploration`).
+
+Needed before merge, on the real playset (Bismarck, CMF, Faster Universalis, Daily Tick):
+
+1. Startup with debug on: no errors at the new files; Europedia/advance tooltips show the new range values; tropical/jungle tooltips show the new migration values.
+2. Confirm `REPLACE:` works for advances, climates and vegetation (only buildings, reforms, generic actions and static modifiers have been proven in this repo).
+3. AI observer campaign from 1437 (or 1337) to at least 1500, unpaused. Record the first charter year in the Caribbean, Brazil, Colombia, Florida/east coast and West Africa, and the same on the unmodded stack for comparison. Targets (historical): Hispaniola about 1493, Brazil 1500 to 1530s, Cuba 1511, Colombian coast 1520s, Florida 1565.
+4. Start a sea exploration as a player and use the console to fire `bismarck_exploration.1` on it; check both options, then continue unpaused for three or more months.
+5. Record checksums with debug on and off.
+
+## Limitations and open items
+
+- All numbers are first guesses. How far a unit of colonial range reaches, and whether range is measured from the capital or any owned port, is unverified; the observer run is the calibration step.
+- Tropical and jungle friction also slows non-European colonizers and natives.
+- Faster Universalis halves `colonise_build_time`, which may offset part of this.
+- Later phases (Africa malaria and interior guard, treaty ports, EU4-style colonial regions with one colonial nation per region) are described in the research document and not implemented.
