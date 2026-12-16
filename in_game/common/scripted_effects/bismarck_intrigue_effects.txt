@@ -1,0 +1,32 @@
+﻿# Bismarck intrigue effects. Expect scope:bismarck_art_thief, scope:bismarck_art_victim
+# and scope:bismarck_stolen_art to be saved by the caller.
+
+bismarck_art_theft_traced_effect = {
+	scope:bismarck_art_victim = {
+		add_opinion = {
+			modifier = opinion_bismarck_stole_our_art
+			target = scope:bismarck_art_thief
+		}
+		add_trust_equilibrium = {
+			modifier = trust_bismarck_stole_our_art
+			target = scope:bismarck_art_thief
+		}
+		add_casus_belli = {
+			target = scope:bismarck_art_thief
+			type = casus_belli:cb_bismarck_stolen_treasure
+		}
+		trigger_event_non_silently = { id = bismarck_intrigue.1 }
+	}
+	scope:bismarck_art_thief = {
+		trigger_event_non_silently = { id = bismarck_intrigue.3 }
+	}
+}
+
+bismarck_art_theft_untraced_effect = {
+	scope:bismarck_art_victim = {
+		trigger_event_non_silently = { id = bismarck_intrigue.2 }
+	}
+	scope:bismarck_art_thief = {
+		trigger_event_non_silently = { id = bismarck_intrigue.4 }
+	}
+}

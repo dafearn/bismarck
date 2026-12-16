@@ -1,0 +1,174 @@
+﻿# Bismarck intrigue: steal a work of art from another country with the spy network.
+# Modelled on vanilla request_work_of_art_purchase (target selection) and
+# assassinate_character (spy network spending, including foreign subjects).
+bismarck_steal_work_of_art = {
+	type = diplomacy
+	category = CATEGORY_COVERT_ACTIONS
+
+	ai_tick = never
+	block_when_at_war = no
+	show_message_to_target = no
+
+	potential = {
+	}
+
+	allow = {
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		default_sort = will
+		column = {
+			data = country_diplomacy_info_covert
+		}
+		visible = {
+			NOT = { this = scope:actor }
+			any_work_of_art = {
+				is_art_destroyed = no
+			}
+		}
+		enabled = {
+			custom_tooltip = {
+				text = bismarck_steal_art_not_at_war_tt
+				NOT = { is_at_war_with = scope:actor }
+			}
+			custom_tooltip = {
+				text = bismarck_steal_art_not_own_subject_tt
+				NOT = { is_subject_of = scope:actor }
+			}
+			custom_tooltip = {
+				text = bismarck_steal_art_cooldown_tt
+				NOT = {
+					scope:actor = {
+						is_target_in_variable_list = {
+							name = bismarck_art_theft_targets
+							target = prev
+						}
+					}
+				}
+			}
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = work_of_art
+		source = recipient
+		target_flag = target
+		name = "bismarck_steal_art_select_art"
+		none_available_msg_key = "bismarck_steal_art_no_art"
+		column = {
+			data = name
+		}
+		visible = {
+			is_art_destroyed = no
+		}
+		enabled = {
+			custom_tooltip = {
+				text = bismarck_steal_art_unstealable_tt
+				NOT = { bismarck_art_is_unstealable = yes }
+			}
+			custom_tooltip = {
+				text = bismarck_steal_art_recently_stolen_tt
+				NOT = { bismarck_art_recently_stolen = yes }
+			}
+			scope:actor = {
+				custom_tooltip = {
+					text = bismarck_steal_art_spy_network_tt
+					bismarck_has_art_theft_spy_network = yes
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:actor = { save_scope_as = bismarck_art_thief }
+			scope:recipient = { save_scope_as = bismarck_art_victim }
+			scope:target = { save_scope_as = bismarck_stolen_art }
+
+			# Spend the spy network.
+			scope:actor = {
+				if = {
+					limit = {
+						scope:recipient = {
+							is_subject = yes
+							NOT = { is_subject_of = scope:actor }
+						}
+					}
+					add_spy_network = {
+						target = scope:recipient.overlord
+						value = {
+							value = scope:target.bismarck_art_theft_spy_cost
+							multiply = -1
+						}
+					}
+				}
+				else = {
+					add_spy_network = {
+						target = scope:recipient
+						value = {
+							value = scope:target.bismarck_art_theft_spy_cost
+							multiply = -1
+						}
+					}
+				}
+			}
+
+			# Take the work of art.
+			custom_tooltip = bismarck_steal_art_move_art_tt
+			hidden_effect = {
+				scope:target = {
+					move_art = scope:actor.capital
+					set_art_owner = scope:actor
+				}
+				add_to_global_variable_list = {
+					name = bismarck_recently_stolen_art
+					target = scope:target
+					years = 10
+				}
+				scope:actor = {
+					add_to_variable_list = {
+						name = bismarck_art_theft_targets
+						target = scope:recipient
+						years = 5
+					}
+				}
+			}
+
+			# Was the theft traced?
+			custom_tooltip = bismarck_steal_art_trace_chance_tt
+			hidden_effect = {
+				if = {
+					limit = { scope:target = { bismarck_art_theft_trace_chance >= 60 } }
+					random_list = {
+						60 = { bismarck_art_theft_traced_effect = yes }
+						40 = { bismarck_art_theft_untraced_effect = yes }
+					}
+				}
+				else_if = {
+					limit = { scope:target = { bismarck_art_theft_trace_chance >= 40 } }
+					random_list = {
+						40 = { bismarck_art_theft_traced_effect = yes }
+						60 = { bismarck_art_theft_untraced_effect = yes }
+					}
+				}
+				else = {
+					random_list = {
+						25 = { bismarck_art_theft_traced_effect = yes }
+						75 = { bismarck_art_theft_untraced_effect = yes }
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = bismarck_steal_art_generic_tt
+		}
+	}
+
+	ai_will_do = {
+		add = -100
+	}
+}

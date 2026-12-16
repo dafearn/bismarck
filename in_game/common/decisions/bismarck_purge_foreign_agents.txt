@@ -1,0 +1,56 @@
+﻿# Bismarck intrigue: counter-espionage. Cuts every foreign spy network built in us.
+bismarck_purge_foreign_agents = {
+	decision_category = government_decisions
+
+	potential = {
+		is_ai = no
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = bismarck_purge_foreign_agents_has_spies_tt
+			any_spy_network_built_in_us = {
+				spy_network = {
+					target = root
+					value > 0
+				}
+			}
+		}
+		custom_tooltip = {
+			text = bismarck_purge_foreign_agents_cooldown_tt
+			NOT = { has_variable = bismarck_purge_foreign_agents_cooldown }
+		}
+		gold >= bismarck_purge_foreign_agents_cost
+	}
+
+	ai_will_do = { value = 0 }
+
+	option = {
+		name = bismarck_purge_foreign_agents.a
+		ai_chance = { value = 0 }
+		effect = {
+			add_gold = {
+				value = bismarck_purge_foreign_agents_cost
+				multiply = -1
+			}
+			add_stability = stability_mild_penalty
+			custom_tooltip = bismarck_purge_foreign_agents_effect_tt
+			hidden_effect = {
+				every_spy_network_built_in_us = {
+					add_spy_network = {
+						target = root
+						value = {
+							value = bismarck_purge_foreign_agents_network_loss
+							multiply = -1
+						}
+					}
+				}
+				set_variable = {
+					name = bismarck_purge_foreign_agents_cooldown
+					value = yes
+					years = 5
+				}
+			}
+		}
+	}
+}

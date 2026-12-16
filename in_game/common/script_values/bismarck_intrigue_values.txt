@@ -1,0 +1,46 @@
+﻿# Bismarck intrigue: spy network costs and odds for art theft and agent purges.
+
+# Root is a work of art.
+bismarck_art_theft_spy_cost = {
+	value = 40
+	if = {
+		limit = {
+			OR = {
+				art_is_priceless = yes
+				art_quality >= 70
+			}
+		}
+		value = 100
+	}
+	else_if = {
+		limit = { art_quality >= 40 }
+		value = 70
+	}
+}
+
+# Chance (percent) that a theft is traced back to the thief. Root is a work of art.
+bismarck_art_theft_trace_chance = {
+	value = 25
+	if = {
+		limit = {
+			OR = {
+				art_is_priceless = yes
+				art_quality >= 70
+			}
+		}
+		value = 60
+	}
+	else_if = {
+		limit = { art_quality >= 40 }
+		value = 40
+	}
+}
+
+# Root is the country purging foreign agents.
+bismarck_purge_foreign_agents_cost = {
+	value = monthly_income_total
+	multiply = 6
+	min = 50
+}
+
+bismarck_purge_foreign_agents_network_loss = 30

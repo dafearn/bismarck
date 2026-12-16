@@ -1,0 +1,91 @@
+﻿# Bismarck intrigue events. Triggered by bismarck_steal_work_of_art.
+
+namespace = bismarck_intrigue
+
+# Victim: the theft was traced to the thief.
+bismarck_intrigue.1 = {
+	type = country_event
+	title = bismarck_intrigue.1.title
+	desc = bismarck_intrigue.1.desc
+	outcome = negative
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_art_thief
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.1.a
+		custom_tooltip = bismarck_intrigue.1.a.tt
+	}
+}
+
+# Victim: the thief got away unseen.
+bismarck_intrigue.2 = {
+	type = country_event
+	title = bismarck_intrigue.2.title
+	desc = bismarck_intrigue.2.desc
+	outcome = negative
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.2.a
+	}
+}
+
+# Thief: our agents were traced.
+bismarck_intrigue.3 = {
+	type = country_event
+	title = bismarck_intrigue.3.title
+	desc = bismarck_intrigue.3.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_art_victim
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.3.a
+	}
+}
+
+# Thief: clean getaway.
+bismarck_intrigue.4 = {
+	type = country_event
+	title = bismarck_intrigue.4.title
+	desc = bismarck_intrigue.4.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_art_victim
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.4.a
+	}
+}
