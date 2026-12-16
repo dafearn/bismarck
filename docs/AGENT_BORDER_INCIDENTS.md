@@ -69,7 +69,27 @@ Run by the project's playtest lab in batch build `test/batch-20261216` at
 
 Fixed after batch 1: the rival is saved with `save_temporary_scope_as =
 bismarck_incident_candidate` and compared against that scope; opinion
-modifier localization was added. The fix is untested and awaits the next batch.
+modifier localization was added. The batch 1 fixture checksum 3419 was debug
+**on**.
+
+### Lab batch 2 (2026-12-16), commit 8bba9b7: eligibility passes
+
+Build `test/batch-20261216b` at 3f861db (main + PR 5 c38ee66 + PR 8 + PR 6
+21d719f), EU5 1.4.10.
+
+- Checksums: batch build **d86c** debug on; fixture build **5bfd** debug on.
+  Debug-off checksums were not captured and are **unknown**.
+- With the fixture, 1 to 5 countries had a border incident within 3 monthly
+  pulses (zero in batch 1). No script errors. The event's eligibility tooltip
+  names a real rival ("Is a neighbor of Castile").
+- The opinion-modifier localization errors are gone.
+- Forcing `bismarck_border_incident.1` from the console on a country with no
+  valid rival logs unset-scope errors, because the console skips the event
+  trigger. The monthly pulse checks the trigger first, so this is a test
+  artifact, not a production path.
+- Not yet verified: clicking each of the three options of `.1` and the
+  rival-side events `.2` to `.6` (gold transfer, prestige, opinion, Border
+  Feud casus belli). Production debug-off checksum. Real two-human behavior.
 
 The two-human path needs either the fixture or a real multiplayer session.
 
