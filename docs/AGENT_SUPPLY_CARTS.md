@@ -32,11 +32,23 @@ The unchanged vanilla copies are in separate baseline commits before the feature
 
 ## Validation
 
-**Unverified.** The change was written in a cloud session with no EU5 install. Checked statically only: the INJECT targets and the replaced category match the vanilla mirror, the files are UTF-8 with BOM, and no other file in the mod touches these definitions. Game checksum (debug on and off): unknown, not yet run.
+**Partly verified: loads cleanly, gameplay values not yet checked in the UI.**
 
-Still to test in game with the production playset:
+Static: the INJECT targets and replaced definitions match the vanilla mirror, the files are UTF-8 with BOM, and no other file in the mod touches these definitions. On December 16, 2026 every target was also confirmed to exist in David's installed game files.
 
-- Startup log has no errors at the three new files, and `REPLACE:army_auxiliary` is accepted by the unit category database.
+### Batch load and stability run (December 16, 2026)
+
+Run by the project's batch playtest on David's PC, not as a dedicated PR 4 run.
+
+- Build: batch branch `test/batch-20261216` at `311e6be`, which is main plus PRs 4, 5, 6, 7, 8 and 9 (PR 4 at `dca7ed0`; merge conflicts were documentation only). This is a combined test build, not the PR 4 build on its own.
+- Game: EU5 **1.4.10**. Playset **Bismarck Test**: Community Mod Framework, Faster Universalis, Daily Tick, and Bismarck as the test slot.
+- Checksums of the combined build: **67a9 with debug on**, **6218 with debug off**. The PR 4 build on its own has no observed checksum.
+- Stability: unpaused from **April 1 to October 1, 1337** (6 monthly updates), playing France until June 1 and then as observer. No console date jumps.
+- Logs: `error.log` has no entries at any of the four PR 4 files, and the replaced definitions loaded.
+- Not checked: none of the gameplay checks below were made, because computer use on the PC was not approved, so no tooltips or clicks were possible. The run also stayed in 1337 (Age of Traditions), so no logistics advance was researched, and no siege, blockade or retreat was observed.
+
+Still to test in game with the production playset (UI checks need computer use approved on the PC):
+
 - An army with a cart shows the larger food capacity, and the Military > Advances tooltips for the four supply depot advances list the food consumption bonus.
 - After researching a supply depot advance (console `research_advance` or normal research), the army food consumption tooltip falls by 5%.
 - A lost battle leaves about three quarters of the army's food.
