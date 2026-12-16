@@ -1,0 +1,33 @@
+﻿# Moves the ruler and every child still in the old house into scope:bismarck_new_house.
+# Children who already left the house (married out, founded their own) keep theirs.
+bismarck_join_new_house = {
+ if = {
+  limit = {
+   exists = scope:bismarck_new_house
+   has_ruler_in_country = yes
+  }
+  ruler = {
+   save_scope_as = bismarck_house_founder
+   dynasty = { save_scope_as = bismarck_old_house }
+  }
+  scope:bismarck_house_founder = {
+   every_child = {
+    limit = {
+     has_dynasty = yes
+     dynasty = { this = scope:bismarck_old_house }
+    }
+    change_dynasty = scope:bismarck_new_house
+   }
+   change_dynasty = scope:bismarck_new_house
+   set_variable = bismarck_founded_house
+  }
+  add_prestige = prestige_mild_penalty
+ }
+}
+
+# create_dynasty_from_location = random gives the place a culture-appropriate house
+# name, the same way vanilla ennoblement does; last_dynasty_in_location reads it back.
+bismarck_found_house_at_location = {
+ create_dynasty_from_location = random
+ last_dynasty_in_location ?= { save_scope_as = bismarck_new_house }
+}
