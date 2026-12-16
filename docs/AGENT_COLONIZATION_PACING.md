@@ -58,7 +58,7 @@ Phase 2 and 3 files: `in_game/common/on_action/bismarck_colonization.txt`, `in_g
 
 ## Validation
 
-Not yet run in game. Game checksum: unknown (debug on and off). Static checks only: UTF-8 BOM on new files, balanced braces, keys and scopes copied from vanilla usage (`exploration_monthly.27` for the event pattern, `explorers.txt` for `cancel_area_exploration`).
+Partially run in game (see the lab batch below). Before that run, only static checks were done: UTF-8 BOM on new files, balanced braces, keys and scopes copied from vanilla usage (`exploration_monthly.27` for the event pattern, `explorers.txt` for `cancel_area_exploration`).
 
 Needed before merge, on the real playset (Bismarck, CMF, Faster Universalis, Daily Tick):
 
@@ -69,6 +69,17 @@ Needed before merge, on the real playset (Bismarck, CMF, Faster Universalis, Dai
 5. Africa: as Portugal, research or grant `jesuits_bark` off, create a charter in an inland West African province and confirm it is destroyed at the next monthly tick with the event; a coastal province charter survives; with `jesuits_bark` granted the inland charter survives. Watch whether the AI keeps re-creating rejected charters.
 6. Regions: as Castile, form a colonial nation in the Caribbean, then start a second Caribbean charter and confirm the Form Colonial Nation goal is unavailable while Expand Subject is offered.
 7. Record checksums with debug on and off.
+
+### Lab batch, December 16, 2026
+
+Run by the project's playtest lab on batch branch `test/batch-20261216` at `311e6be` (main + PRs 4 to 9, including this PR at `cb83873`). EU5 **1.4.10**, playset Bismarck Test (Bismarck batch build, CMF, Faster Universalis, Daily Tick). Checksums: **67a9 debug on**, **6218 debug off**. These are batch-build checksums, not this PR alone.
+
+- Stability: 1337-04-01 to 1337-10-01 unpaused (6 months), no errors at this PR's files in error.log.
+- Colonial range: France 1000, then 1500 and 1900 after the two generic steps. Castile 3240 with its boost, Portugal 1800 (before `por_carreira_da_india`).
+- Inland/coastal classification of African provinces was correct.
+- Inland charter rule: inconclusive. Console-created test charters were removed by the game at the next month tick before the rule ran, probably because they were out of colonial range.
+- After the run, `scope:target.province_definition = {` was changed to `?= {` (as vanilla does), so a charter with no province can't cause a script error. This change has not been run in game.
+- Not yet covered: Lost at Sea options, charter UI, the one-colonial-nation-per-region check, and the 1337 to 1500 observer runs.
 
 ## Limitations and open items
 

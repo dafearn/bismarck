@@ -6,7 +6,7 @@ colonial_charter_monthly_pulse = { on_actions = { bismarck_reject_african_interi
 bismarck_reject_african_interior_charter = {
 	trigger = {
 		bismarck_african_interior_closed_to_country = yes
-		scope:target.province_definition = { bismarck_is_african_interior_province = yes }
+		scope:target.province_definition ?= { bismarck_is_african_interior_province = yes }
 	}
 	effect = {
 		destroy_colonial_charter = scope:target
