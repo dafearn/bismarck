@@ -1,0 +1,25 @@
+﻿# Player wars stalled for decades: the 1687 jihad in Kyiv Mendle Crash #8 still ran in
+# 1704 with 89 participants, and Ukraine's war exhaustion was only 2.2, so the server's
+# 19 war exhaustion peace rule could never apply. After 5 years, every country in a war
+# with humans on both sides gains war exhaustion each month. Called-in allies gain it
+# faster, so they leave first and alliance chains break up.
+monthly_country_pulse = { on_actions = { bismarck_player_war_exhaustion } }
+
+bismarck_player_war_exhaustion = {
+ trigger = {
+  at_war = yes
+  any_current_war = { bismarck_long_player_war = yes }
+ }
+ effect = {
+  every_current_war = {
+   limit = { bismarck_long_player_war = yes }
+   if = {
+    limit = { root = { is_war_leader_of = prev } }
+    root = { add_war_exhaustion = 0.15 }
+   }
+   else = {
+    root = { add_war_exhaustion = 0.25 }
+   }
+  }
+ }
+}
