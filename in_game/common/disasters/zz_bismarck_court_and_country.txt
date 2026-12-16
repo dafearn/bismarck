@@ -1,4 +1,6 @@
-﻿# Vanilla EU5 court_and_country disaster, unchanged (baseline for the Bismarck edit).
+﻿# Vanilla EU5 court_and_country disaster. Bismarck change: can_start also needs
+# bismarck_cac_unlocked, which a yearly roll sets (see on_action/bismarck_campaign_setup.txt),
+# so player crises spread over decades instead of all opening as Age 5 begins.
 REPLACE:court_and_country = {
 
 	image = "gfx/interface/illustrations/disaster/court_and_country.dds"
@@ -20,6 +22,10 @@ REPLACE:court_and_country = {
 		custom_tooltip = {
 			text = had_csd_disaster_variable_tt
 			NOT = { has_variable = had_court_and_country_disaster_variable }
+		}
+		custom_tooltip = {
+			text = bismarck_cac_unlocked_tt
+			has_variable = bismarck_cac_unlocked
 		}
 	}
 	

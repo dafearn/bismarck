@@ -1,0 +1,37 @@
+# Staggered Court and Country
+
+## Why
+
+Vanilla Court and Country can only start for human countries in Age 5 or later, with a low monthly chance. Every player enters Age 5 at the same time, so they all get the crisis together: in the Kyiv Mendle Crash #8 save from 1649, it was active in 13 of 17 living player nations. A crisis one player suffers while others react to it makes a better story than the same crisis everywhere at once.
+
+## Behavior
+
+- Each year from Age 5 on, every human country that isn't unlocked yet has a 10% chance to set `bismarck_cac_unlocked`. On average that takes 10 years, about 65% of players unlock within 10 years and about 95% within 28.
+- `court_and_country.can_start` now also needs `bismarck_cac_unlocked`, shown as a tooltip line in the disaster's requirements. Everything else is vanilla, including the low monthly spawn chance after unlocking.
+- AI countries are unaffected. Vanilla already excludes them.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `in_game/common/disasters/zz_bismarck_court_and_country.txt` | `REPLACE:court_and_country`: vanilla body plus one `can_start` condition |
+| `in_game/common/on_action/bismarck_campaign_setup.txt` | `bismarck_court_and_country_window` added to the existing `yearly_country_pulse` list |
+| `main_menu/localization/english/bismarck_campaign_setup_l_english.yml` | `bismarck_cac_unlocked_tt` |
+
+The baseline commit holds the vanilla definition taken from the HLJSXK/eu5-modding-base mirror (commit `b62f249`, game 1.4.x). The mirror doesn't record the exact patch, so diff the baseline against the installed game's `in_game/common/disasters/court_and_country.txt` before release.
+
+## Validation
+
+**Unverified. Not yet run in EU5.** Checksums are unknown.
+
+Points to check in game:
+
+1. No load errors for the disaster file or the on_action. The disaster still appears in the Europedia.
+2. As a player in Age 5, the disaster's requirements show the new line until the roll succeeds. Use the console to set the age if needed, then watch yearly ticks.
+3. After `bismarck_cac_unlocked` is set, the disaster can start as in vanilla.
+4. Run at least three unpaused months as the rules require, and check `error.log`.
+
+## Limits
+
+- The roll is per year, so the earliest unlock comes at the first yearly pulse after Age 5 begins.
+- Other crises that share the same timing are unchanged.
