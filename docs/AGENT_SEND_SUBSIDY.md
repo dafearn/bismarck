@@ -17,12 +17,15 @@ Player treasuries in Kyiv Mendle Crash #8 piled up with nothing to buy. The Papa
 |---|---|
 | `in_game/common/country_interactions/bismarck_send_subsidy.txt` | The interaction, with the amount slider modeled on vanilla `incite_desertion` |
 | `main_menu/localization/english/bismarck_send_subsidy_l_english.yml` | Name, slider and message text |
+| `main_menu/gui/messagetypes/bismarck_messagetypes.txt` | Message types for the action's log and popup (shared by Send a Subsidy and Announce Intent) |
 
 These are new files, so there is no baseline commit.
 
 ## Validation
 
 **Unverified. Not yet run in EU5.** Checksums are unknown.
+
+**Startup check only, December 16, 2026.** No campaign was played, so no point below has been checked in game. On this PC, EU5 **1.4.10** loaded the branch at `1fdea37` from a local copy (`mod\bismarck_foundhouse_test`, id `bismarck_pr6_test`), launched through Steam with `-debug_mode`. debug.log shows the game switching to that playset and mounting the mod's `loading_screen`, `main_menu` and `in_game` folders. The checksum was not read, because the agent could not control the game window: the computer-use grant covered the Steam launch entry and not `eu5.exe`, and the approval request for `eu5.exe` timed out. EU5 was then closed, still uncontrolled. Checksums are still unknown. error.log at startup logged `Failed to find message type` for `WE_PERFORM_bismarck_send_subsidy_ACTION` and `ACTION_bismarck_send_subsidy_PERFORMED_ON_US`. The same error appears for the mod's existing map-sharing actions. `main_menu/gui/messagetypes/bismarck_messagetypes.txt` now defines both, with the fields vanilla uses for `request_loan`. This fix is not yet verified in game.
 
 Points to check in game:
 

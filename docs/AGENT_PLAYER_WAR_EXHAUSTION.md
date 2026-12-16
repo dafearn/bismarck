@@ -24,6 +24,8 @@ These are new files, so there is no baseline commit.
 
 **Unverified. Not yet run in EU5.** Checksums are unknown.
 
+**Startup check only, December 16, 2026.** No campaign was played, so no point below has been checked in game. On this PC, EU5 **1.4.10** loaded the branch at `1fdea37` from a local copy (`mod\bismarck_foundhouse_test`, id `bismarck_pr6_test`), launched through Steam with `-debug_mode`. debug.log shows the game switching to that playset and mounting the mod's `loading_screen`, `main_menu` and `in_game` folders. The checksum was not read, because the agent could not control the game window: the computer-use grant covered the Steam launch entry and not `eu5.exe`, and the approval request for `eu5.exe` timed out. EU5 was then closed, still uncontrolled. Checksums are still unknown. error.log at startup had no entries for the monthly on_action or `bismarck_long_player_war`.
+
 Points to check in game:
 
 1. No load errors. Merging `monthly_country_pulse` with vanilla's list works the same way the existing `yearly_country_pulse` addition does.

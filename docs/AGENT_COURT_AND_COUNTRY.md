@@ -24,6 +24,8 @@ The baseline commit holds the vanilla definition taken from the HLJSXK/eu5-moddi
 
 **Unverified. Not yet run in EU5.** Checksums are unknown.
 
+**Startup check only, December 16, 2026.** No campaign was played, so no point below has been checked in game. On this PC, EU5 **1.4.10** loaded the branch at `1fdea37` from a local copy (`mod\bismarck_foundhouse_test`, id `bismarck_pr6_test`), launched through Steam with `-debug_mode`. debug.log shows the game switching to that playset and mounting the mod's `loading_screen`, `main_menu` and `in_game` folders. The checksum was not read, because the agent could not control the game window: the computer-use grant covered the Steam launch entry and not `eu5.exe`, and the approval request for `eu5.exe` timed out. EU5 was then closed, still uncontrolled. Checksums are still unknown. error.log at startup had no entries for `REPLACE:court_and_country` or the yearly on_action. The baseline commit matches the installed 1.4.10 `in_game/common/disasters/court_and_country.txt` exactly, apart from its header comment.
+
 Points to check in game:
 
 1. No load errors for the disaster file or the on_action. The disaster still appears in the Europedia.

@@ -34,6 +34,8 @@ All four are new files. No vanilla code is overridden, so there is no baseline c
 
 **Unverified. Not yet run in EU5.** The script was written in a cloud sandbox without the game, using the 1.4 effect, trigger and event-target lists (Europa-Universalis-5-Modding-Co-op/modding-digests `current_docs`) and vanilla usages of `create_dynasty_from_location`, `last_dynasty_in_location` and `change_dynasty` in `common/character_interactions/ennoble.txt` and `common/scripted_effects/country_effects.txt` (HLJSXK/eu5-modding-base mirror). Braces balance in every file. Checksums: unknown, because no build has been loaded.
 
+**Startup check only, December 16, 2026.** No campaign was played, so no point below has been checked in game. On this PC, EU5 **1.4.10** loaded the branch at `1fdea37` from a local copy (`mod\bismarck_foundhouse_test`, id `bismarck_pr6_test`), launched through Steam with `-debug_mode`. debug.log shows the game switching to that playset and mounting the mod's `loading_screen`, `main_menu` and `in_game` folders. The checksum was not read, because the agent could not control the game window: the computer-use grant covered the Steam launch entry and not `eu5.exe`, and the approval request for `eu5.exe` timed out. EU5 was then closed, still uncontrolled. Checksums are still unknown. error.log at startup had no entries for the decision, event, scripted effects or localization.
+
 Points to check in game:
 
 1. The decision appears for a human with a dynastic ruler, is hidden for AI, and greys out under 10 prestige.
