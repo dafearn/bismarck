@@ -1,7 +1,8 @@
 ﻿# Bismarck intrigue effects. Expect scope:bismarck_art_thief, scope:bismarck_art_victim
 # and scope:bismarck_stolen_art to be saved by the caller.
 
-bismarck_art_theft_traced_effect = {
+# Shared consequences whenever the thief is exposed (failed or traced theft).
+bismarck_art_theft_exposed_effect = {
 	scope:bismarck_art_victim = {
 		add_opinion = {
 			modifier = opinion_bismarck_stole_our_art
@@ -11,10 +12,30 @@ bismarck_art_theft_traced_effect = {
 			modifier = trust_bismarck_stole_our_art
 			target = scope:bismarck_art_thief
 		}
+		add_antagonism = {
+			modifier = antagonism_bismarck_art_theft
+			target = scope:bismarck_art_thief
+		}
 		add_casus_belli = {
 			target = scope:bismarck_art_thief
 			type = casus_belli:cb_bismarck_stolen_treasure
 		}
+	}
+	scope:bismarck_art_thief = {
+		add_prestige = prestige_severe_penalty
+		every_neighbor_country = {
+			limit = { NOT = { this = scope:bismarck_art_victim } }
+			add_antagonism = {
+				modifier = antagonism_bismarck_art_theft_neighbor
+				target = scope:bismarck_art_thief
+			}
+		}
+	}
+}
+
+bismarck_art_theft_traced_effect = {
+	bismarck_art_theft_exposed_effect = yes
+	scope:bismarck_art_victim = {
 		trigger_event_non_silently = { id = bismarck_intrigue.1 }
 	}
 	scope:bismarck_art_thief = {
@@ -28,5 +49,15 @@ bismarck_art_theft_untraced_effect = {
 	}
 	scope:bismarck_art_thief = {
 		trigger_event_non_silently = { id = bismarck_intrigue.4 }
+	}
+}
+
+bismarck_art_theft_failed_effect = {
+	bismarck_art_theft_exposed_effect = yes
+	scope:bismarck_art_victim = {
+		trigger_event_non_silently = { id = bismarck_intrigue.5 }
+	}
+	scope:bismarck_art_thief = {
+		trigger_event_non_silently = { id = bismarck_intrigue.6 }
 	}
 }

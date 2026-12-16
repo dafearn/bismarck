@@ -13,6 +13,12 @@ bismarck_steal_work_of_art = {
 	}
 
 	allow = {
+		custom_tooltip = {
+			text = bismarck_steal_art_cooldown_tt
+			scope:actor = {
+				NOT = { has_variable = bismarck_art_theft_cooldown }
+			}
+		}
 	}
 
 	select_trigger = {
@@ -25,7 +31,7 @@ bismarck_steal_work_of_art = {
 		}
 		visible = {
 			NOT = { this = scope:actor }
-			any_work_of_art = {
+			any_work_of_art_in_country = {
 				is_art_destroyed = no
 			}
 		}
@@ -37,17 +43,6 @@ bismarck_steal_work_of_art = {
 			custom_tooltip = {
 				text = bismarck_steal_art_not_own_subject_tt
 				NOT = { is_subject_of = scope:actor }
-			}
-			custom_tooltip = {
-				text = bismarck_steal_art_cooldown_tt
-				NOT = {
-					scope:actor = {
-						is_target_in_variable_list = {
-							name = bismarck_art_theft_targets
-							target = prev
-						}
-					}
-				}
 			}
 		}
 	}
@@ -77,6 +72,10 @@ bismarck_steal_work_of_art = {
 				custom_tooltip = {
 					text = bismarck_steal_art_spy_network_tt
 					bismarck_has_art_theft_spy_network = yes
+				}
+				custom_tooltip = {
+					text = bismarck_steal_art_bribe_tt
+					gold >= ROOT.bismarck_art_theft_bribe_cost
 				}
 			}
 		}
@@ -117,49 +116,54 @@ bismarck_steal_work_of_art = {
 				}
 			}
 
-			# Take the work of art.
-			custom_tooltip = bismarck_steal_art_move_art_tt
-			hidden_effect = {
-				scope:target = {
-					move_art = scope:actor.capital
-					set_art_owner = scope:actor
+			# Pay the bribes and start the country-wide cooldown, win or lose.
+			scope:actor = {
+				add_gold = {
+					value = scope:target.bismarck_art_theft_bribe_cost
+					multiply = -1
 				}
-				add_to_global_variable_list = {
-					name = bismarck_recently_stolen_art
-					target = scope:target
+				set_variable = {
+					name = bismarck_art_theft_cooldown
+					value = yes
 					years = 10
-				}
-				scope:actor = {
-					add_to_variable_list = {
-						name = bismarck_art_theft_targets
-						target = scope:recipient
-						years = 5
-					}
 				}
 			}
 
-			# Was the theft traced?
-			custom_tooltip = bismarck_steal_art_trace_chance_tt
+			custom_tooltip = bismarck_steal_art_odds_tt
 			hidden_effect = {
-				if = {
-					limit = { scope:target = { bismarck_art_theft_trace_chance >= 60 } }
-					random_list = {
-						60 = { bismarck_art_theft_traced_effect = yes }
-						40 = { bismarck_art_theft_untraced_effect = yes }
+				scope:target = {
+					random = {
+						chance = bismarck_art_theft_success_chance
+						save_scope_as = bismarck_art_theft_succeeded
 					}
 				}
-				else_if = {
-					limit = { scope:target = { bismarck_art_theft_trace_chance >= 40 } }
-					random_list = {
-						40 = { bismarck_art_theft_traced_effect = yes }
-						60 = { bismarck_art_theft_untraced_effect = yes }
+				if = {
+					limit = { exists = scope:bismarck_art_theft_succeeded }
+					scope:target = {
+						move_art = scope:actor.capital
+						set_art_owner = scope:actor
+					}
+					add_to_global_variable_list = {
+						name = bismarck_recently_stolen_art
+						target = scope:target
+						years = 10
+					}
+					scope:target = {
+						random = {
+							chance = bismarck_art_theft_trace_chance
+							save_scope_as = bismarck_art_theft_traced
+						}
+					}
+					if = {
+						limit = { exists = scope:bismarck_art_theft_traced }
+						bismarck_art_theft_traced_effect = yes
+					}
+					else = {
+						bismarck_art_theft_untraced_effect = yes
 					}
 				}
 				else = {
-					random_list = {
-						25 = { bismarck_art_theft_traced_effect = yes }
-						75 = { bismarck_art_theft_untraced_effect = yes }
-					}
+					bismarck_art_theft_failed_effect = yes
 				}
 			}
 		}

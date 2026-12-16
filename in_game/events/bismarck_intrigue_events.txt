@@ -89,3 +89,48 @@ bismarck_intrigue.4 = {
 		name = bismarck_intrigue.4.a
 	}
 }
+
+# Victim: a theft attempt was foiled.
+bismarck_intrigue.5 = {
+	type = country_event
+	title = bismarck_intrigue.5.title
+	desc = bismarck_intrigue.5.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_art_thief
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.5.a
+		custom_tooltip = bismarck_intrigue.1.a.tt
+	}
+}
+
+# Thief: our attempt failed and our agents were caught.
+bismarck_intrigue.6 = {
+	type = country_event
+	title = bismarck_intrigue.6.title
+	desc = bismarck_intrigue.6.desc
+	outcome = negative
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_art_victim
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.6.a
+	}
+}

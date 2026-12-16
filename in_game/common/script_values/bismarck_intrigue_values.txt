@@ -1,6 +1,6 @@
 ﻿# Bismarck intrigue: spy network costs and odds for art theft and agent purges.
 
-# Root is a work of art.
+# Root is a work of art. Spy network needed and spent in the victim.
 bismarck_art_theft_spy_cost = {
 	value = 40
 	if = {
@@ -18,9 +18,16 @@ bismarck_art_theft_spy_cost = {
 	}
 }
 
-# Chance (percent) that a theft is traced back to the thief. Root is a work of art.
-bismarck_art_theft_trace_chance = {
-	value = 25
+# Root is a work of art. Gold paid in bribes, win or lose: half the sale price.
+bismarck_art_theft_bribe_cost = {
+	value = art_price
+	multiply = 0.5
+	min = 25
+}
+
+# Root is a work of art. Chance (percent) the theft succeeds at all.
+bismarck_art_theft_success_chance = {
+	value = 70
 	if = {
 		limit = {
 			OR = {
@@ -28,12 +35,66 @@ bismarck_art_theft_trace_chance = {
 				art_quality >= 70
 			}
 		}
-		value = 60
+		value = 25
 	}
 	else_if = {
 		limit = { art_quality >= 40 }
-		value = 40
+		value = 45
 	}
+}
+
+# Root is a work of art. Chance (percent) a successful theft is traced to the thief.
+# The victim's own spy network in the thief raises it by up to 15.
+# Expects scope:bismarck_art_thief and scope:bismarck_art_victim.
+bismarck_art_theft_trace_chance = {
+	value = 40
+	if = {
+		limit = {
+			OR = {
+				art_is_priceless = yes
+				art_quality >= 70
+			}
+		}
+		value = 80
+	}
+	else_if = {
+		limit = { art_quality >= 40 }
+		value = 60
+	}
+	if = {
+		limit = {
+			scope:bismarck_art_victim = {
+				spy_network = {
+					target = scope:bismarck_art_thief
+					value >= 25
+				}
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = {
+			scope:bismarck_art_victim = {
+				spy_network = {
+					target = scope:bismarck_art_thief
+					value >= 50
+				}
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = {
+			scope:bismarck_art_victim = {
+				spy_network = {
+					target = scope:bismarck_art_thief
+					value >= 75
+				}
+			}
+		}
+		add = 5
+	}
+	max = 95
 }
 
 # Root is the country purging foreign agents.
