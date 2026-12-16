@@ -81,6 +81,18 @@ Run by the project's playtest lab on batch branch `test/batch-20261216` at `311e
 - After the run, `scope:target.province_definition = {` was changed to `?= {` (as vanilla does), so a charter with no province can't cause a script error. This change has not been run in game.
 - Not yet covered: Lost at Sea options, charter UI, the one-colonial-nation-per-region check, and the 1337 to 1500 observer runs.
 
+### Lab batch 2, December 16, 2026
+
+Batch branch `test/batch-20261216b` at `3f861db` (main + this PR at `c38ee66` + PR 8 + PR 6), EU5 1.4.10. Checksum **d86c debug on**; debug off unknown (not captured). Comparison build without this PR (`e68b6d8`): **12e0 debug on**.
+
+- Inland Africa rule works. Setup: Castile was given Asante and Fante by console and the area was revealed, because the game itself deletes charters on undiscovered or non-bordering land at the tick. Without `jesuits_bark`, an inland Akan charter was destroyed at the monthly tick. With the rule switched off live, the same kind of charter survived. With `jesuits_bark` and the rule on, it survived two ticks. A diagnostic confirmed the monthly charter pulse runs on the charter's owner.
+- Anomaly, not reproduced: a charter created in the same console command that granted `jesuits_bark` was destroyed anyway (possibly evaluated before the advance applied).
+- The "Fever in the Interior" destruction was confirmed, but the popup was hidden under other events, so the event UI is still unchecked. Whether the AI re-creates rejected charters was not measured.
+- Lost at Sea was not tested: no exploration existed by 1346, and a console-started one never left construction.
+- The Castile second-Caribbean-charter check is still pending (no colonial nation exists in 1337).
+- Observer runs were cut to about 30 minutes (about 3.4 game years per 10 minutes). With this PR the run reached 1346-01-01, without it 1349-07-07. Neither run had colonies, and both logged vanilla errors only. A full 1337 to 1500 comparison needs about 8 hours per build.
+- Warning for testers: running `within_colonial_range_of` over every province from the console crashed EU5.
+
 ## Limitations and open items
 
 - All numbers are first guesses. How far a unit of colonial range reaches, and whether range is measured from the capital or any owned port, is unverified; the observer run is the calibration step.
