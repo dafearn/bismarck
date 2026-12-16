@@ -1,0 +1,22 @@
+﻿namespace = bismarck_war_intent
+
+bismarck_war_intent.1 = {
+ type = country_event
+ title = bismarck_war_intent.1.title
+ desc = bismarck_war_intent.1.desc
+ outcome = negative
+ illustration_tags = {
+  10 = regular
+  10 = interior
+ }
+
+ trigger = {
+  is_ai = no
+  exists = scope:bismarck_war_intent_actor
+  exists = scope:bismarck_war_intent_target
+ }
+
+ option = {
+  name = bismarck_war_intent.1.a
+ }
+}

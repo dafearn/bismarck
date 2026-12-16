@@ -1,0 +1,52 @@
+﻿# The server rules require a player war to be announced in chat 6 in-game months ahead.
+# This puts the announcement in the game: every human gets an event naming the target,
+# and the actor carries a dated record. It does not block or delay war declarations.
+bismarck_announce_war_intent = {
+	type = diplomacy
+	category = CATEGORY_HOSTILE_ACTIONS
+
+	block_when_at_war = no
+
+	potential = {
+		scope:actor = { is_ai = no }
+	}
+	allow = {
+	}
+	cooldown = {
+		type = bismarck_announce_war_intent
+		months = 6
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		column = {
+			data = name
+		}
+		visible = {
+			NOT = { this = scope:actor }
+			NOT = { scope:actor = { is_at_war_with = prev } }
+		}
+	}
+
+	accept = {
+		value = 1000
+	}
+
+	effect = {
+		scope:actor = {
+			set_variable = {
+				name = bismarck_war_intent_target
+				value = scope:recipient
+				years = 2
+			}
+			save_scope_as = bismarck_war_intent_actor
+		}
+		scope:recipient = { save_scope_as = bismarck_war_intent_target }
+		every_country = {
+			limit = { is_ai = no }
+			trigger_event_non_silently = { id = bismarck_war_intent.1 }
+		}
+	}
+}
