@@ -50,6 +50,8 @@ Points to check in game:
 - `bismarck_house.1` fires. Running the option effects from the console moved the ruler and their children into a new house.
 - Still pending, because the lab had no computer use: picking options in the event UI, the decision button and its prestige gate.
 
+**Playtest lab batch 2, December 16, 2026.** Build `test/batch-20261216b` at `3f861db` (main plus PR 5 `c38ee66`, PR 8 `8bba9b7` and PR 6 `21d719f`), EU5 1.4.10. Checksum **d86c** with debug on. The debug-off checksum was not captured, so it's unknown. The message localization fix works: no placeholder lines at startup. The only remaining log line is the expected warning that `bismarck_war_intent_target` is set but never read. UI checks are still pending computer-use approval.
+
 ## Limits
 
 - No free-text names.

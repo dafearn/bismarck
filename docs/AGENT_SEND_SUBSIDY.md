@@ -39,6 +39,8 @@ Points to check in game:
 - The message-type fix works: no "Failed to find message type" errors. But the messages showed 28 placeholder lines ("TODO : Write a desc") because their `_SETUP/_HEADER/_TITLE/_EFFECTS/_LOG/_BTN1-3/_MAP` keys were missing. Those keys were added afterwards (modeled on vanilla `request_loan`) and still need an in-game check.
 - Still pending, because the lab had no computer use: the slider and the gold transfer.
 
+**Playtest lab batch 2, December 16, 2026.** Build `test/batch-20261216b` at `3f861db` (main plus PR 5 `c38ee66`, PR 8 `8bba9b7` and PR 6 `21d719f`), EU5 1.4.10. Checksum **d86c** with debug on. The debug-off checksum was not captured, so it's unknown. The message localization fix works: no placeholder lines at startup. The only remaining log line is the expected warning that `bismarck_war_intent_target` is set but never read. UI checks are still pending computer-use approval.
+
 ## Limits
 
 - It doesn't create papal-specific tools such as funding a crusade or mediating peace. It only gives the Pope's gold a use.
