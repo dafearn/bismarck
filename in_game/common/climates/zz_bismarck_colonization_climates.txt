@@ -1,0 +1,28 @@
+﻿# Bismarck colonization pacing: tropical friction. See docs/AGENT_COLONIZATION_PACING.md.
+
+REPLACE:tropical = {
+	winter = none
+	color = climate_tropical
+	
+	location_modifier = {
+		local_population_capacity_modifier = 0.50
+		local_monthly_development_modifier = -0.10		
+		local_life_expectancy = -5
+		
+		free_capacity_attracts_pops = yes
+		
+		local_food_decay = 0.002
+
+	}
+	unit_modifier = {
+	}
+
+
+	
+	colonial_migration_size_modifier = -0.33
+	
+	audio_tags = {
+		masDataClimateZone = 1.0
+	}
+	debug_color = rgb { 14 58 9 } # for climate_screenshot mapmode
+}
