@@ -39,7 +39,7 @@ bismarck_announce_war_intent = {
 			set_variable = {
 				name = bismarck_war_intent_target
 				value = scope:recipient
-				years = 2
+				days = 730
 			}
 			save_scope_as = bismarck_war_intent_actor
 		}
