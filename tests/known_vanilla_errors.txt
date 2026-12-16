@@ -1,0 +1,12 @@
+# Regexes for error.log lines already seen without our change (vanilla,
+# companion mods, or pre-existing Bismarck warnings). One per line; # starts a
+# comment. Add a pattern only after confirming the line also appears in a run
+# without the change, and say where in the feature doc. Test-Eu5Logs.ps1
+# counts these separately; it does not prove they are harmless.
+
+# Vanilla 1.4.7 invalid religious_figure references (docs/AGENT_DEBUG_CONSOLE.md)
+character_triggers\.txt:87
+# Map-sharing message types also missing in vanilla/upstream (docs/AGENT_SPY_INTRIGUE.md on its branch)
+Failed to find message type: WE_PERFORM_share_(all_)?maps_with_player
+# Database size notices seen on every launch
+[Dd]atabase.*size
