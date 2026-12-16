@@ -63,11 +63,13 @@ bismarck_art_theft_trace_chance = {
 	}
 }
 
-# Root is a work of art. Monthly Secrecy loss. Bigger prizes are guarded better, and a
+# Root is a work of art. Monthly Secrecy loss (6 / 9 / 12 by tier, +2 / +4 for the victim's
+# spy network in the thief). Measured travel Paris-Valladolid is about a month each way, so a
+# nearby heist takes about 5 months (3 at the target); distant ones risk running out. Bigger prizes are guarded better, and a
 # victim with a spy network in the thief spots the agents sooner.
 # Expects scope:bismarck_art_thief and scope:bismarck_art_victim.
 bismarck_art_heist_secrecy_drain = {
-	value = 4
+	value = 6
 	if = {
 		limit = {
 			OR = {
@@ -75,11 +77,11 @@ bismarck_art_heist_secrecy_drain = {
 				art_quality >= 70
 			}
 		}
-		value = 8
+		value = 12
 	}
 	else_if = {
 		limit = { art_quality >= 40 }
-		value = 6
+		value = 9
 	}
 	if = {
 		limit = {

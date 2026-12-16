@@ -12,9 +12,15 @@ bismarck_purge_foreign_agents = {
 			text = bismarck_purge_foreign_agents_has_spies_tt
 			any_country = {
 				NOT = { this = root }
-				spy_network = {
-					target = root
-					value > 0
+				OR = {
+					spy_network = {
+						target = root
+						value > 0
+					}
+					any_expedition = {
+						expedition_type = expedition_type:bismarck_art_heist_expedition
+						var:bismarck_heist_victim ?= root
+					}
 				}
 			}
 		}

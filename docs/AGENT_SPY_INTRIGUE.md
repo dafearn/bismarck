@@ -11,8 +11,11 @@ Covert Actions > Steal Work of Art: pick a country, then one of its works, then 
 - Unstealable (refused with a reason): types war looting cannot capture (`mansion`, `monument`, `palace`, `temple_tower`, `treatise`, `oral_traditions`), imperial/sacred regalia (`work_of_art_is_imperial_regalia`), and works stolen in the last 10 years.
 - Costs at launch, paid win or lose: spy network in the target (in the overlord for a foreign subject, as vanilla assassination does) of 40 below quality 40, 70 for quality 40-69, 100 for quality 70+ or priceless; and gold bribes of half the work's `art_price` (minimum 25). Starts a country-wide 10-year cooldown. Only one heist at a time.
 - Route: our capital, then the victim's capital as a hidden waypoint (shown to others as "???"), then home (`returns_home`).
-- Secrecy (expedition variable `bismarck_heist_secrecy`, piechart in the expedition tooltip): starts at 100 and drains 4 / 6 / 8 a month by tier, +2 if the victim has 25 spy network in the thief and +2 more at 50. At 0 the agent is caught (`fail_expedition`).
-- At the victim's capital: success chance = tier base 70 / 45 / 25, plus (Secrecy - 50) / 5, plus the agent's diplomacy / 10, clamped 5-95. Success: ownership passes to the thief at once, victim gets `bismarck_intrigue.2` (work named, thief not), thief gets `.13`. Failure: exposed (`.5` / `.6`). If the work is gone, the agent comes home (`.11`).
+- Secrecy (expedition variable `bismarck_heist_secrecy`, piechart in the expedition tooltip): starts at 100 and drains 6 / 9 / 12 a month by tier, +2 if the victim has 25 spy network in the thief and +2 more at 50. At 0 the agent is caught (`fail_expedition`). Raised from 4 / 6 / 8 after test 3 showed a Paris-Valladolid round trip cost only 12 Secrecy.
+- At the victim's capital the agent stalls (`stall_expedition`): 2 months casing the target, then the attempt, then 1 month lying low with the loot before `resume_expedition` sends them home. A nearby heist takes about 5 months; distant ones can run out of Secrecy.
+- The attempt: success chance = tier base 70 / 45 / 25, plus (Secrecy - 50) / 5, plus the agent's diplomacy / 10, clamped 5-95. Success: ownership passes to the thief at once, victim gets `bismarck_intrigue.2` (work named, thief not), thief gets `.13`. Failure: exposed (`.5` / `.6`). If the work is gone, the agent comes home (`.11`).
+- The end-of-heist rolls are inside `hidden_effect` so the vanilla Expedition Returns popup does not reveal the odds.
+- Agent: adult, not the ruler, heir or consort, not already leading an expedition or exploration (cardinals can still be picked).
 - Home with the loot (`on_end`): the work moves to the thief's capital; trace chance = tier base 40 / 60 / 80 minus Secrecy / 4, clamped 10-95. Traced: `.1` / `.3`. Not traced: `.4`.
 - Caught on the way home: ownership returns to the victim, `.7` / `.8`. The agent dying without exposure: quiet failure, loot returned, `.12`.
 - Exposure (failed, caught or traced): victim gets -50 opinion, -20 trust, +30 antagonism towards the thief and a 10-year `cb_bismarck_stolen_treasure` (war goal `humiliate`); the thief's other neighbors get +10 antagonism; the thief loses `prestige_severe_penalty`.
@@ -21,7 +24,7 @@ Covert Actions > Steal Work of Art: pick a country, then one of its works, then 
 ### Purge Foreign Agents (Decisions > Government)
 
 - Human players only. Needs at least one foreign spy network in us (any country with `spy_network` in us above 0, built actively or not) and gold of 6 months' income (minimum 50).
-- Costs that gold and `stability_mild_penalty`; cuts every foreign spy network in us by 30; foils every Art Heist in progress against us (its sponsor is exposed); 5-year cooldown.
+- Costs that gold and `stability_mild_penalty`; cuts every foreign spy network in us by 30; foils every Art Heist in progress against us (its sponsor is exposed); 5-year cooldown. Also usable when the only foreign presence is a heist in progress (a thief who spent its whole network would otherwise leave nothing to purge).
 
 ## Files
 
@@ -63,13 +66,26 @@ Bugs found and fixed after test 1:
 - Purge used `every_spy_network_built_in_us`, which only covers countries actively building; idle networks were blocked from enabling it and escaped the cut. Now loops over every country with `spy_network` in us above 0.
 - Added the missing message type. `random` chances now use `chance = { value = ... }`, as vanilla does.
 
-### Runtime test 2 (rebalanced instant build, 7de3590)
+### Runtime test 2 (rebalanced instant build, 7de3590), 2026-12-16
 
-In progress.
+Partial run, superseded by the heist rebuild. Checksum debug ON `945e`. Purge cut an idle network (Castile 30 to 0) and an active one (England 50 to 20), gold -297.05. The country list showed only art owners. One natural theft (Llywelyn's Coronet) succeeded and was traced: bribe -287.5 gold (half of 575), -40 network, -15 prestige; 10-year cooldown set.
 
-### Runtime test 3 (Art Heist expedition)
+### Runtime test 3 (Art Heist expedition, ee81496), 2026-12-16
 
-Pending. Untested engine points: launching an expedition from a country interaction with a custom leader stage, hidden waypoints to a foreign capital, `var:` reads in expedition `monthly_change` and script values, `expedition_leader.dip`, `var:bismarck_heist_victim ?= root` in an expedition limit, and `fail_expedition = this` from another country's decision.
+- Same game and setup as test 1 (France, 1337, local test mod copy, playsets.json restored afterwards). Console used only for spy networks, gold, tag switches and clearing the cooldown between runs.
+- Checksums: debug ON `6963`, debug OFF `dd14`.
+- Launch: country, work, agent stages in order. Cantigas de Santa Maria (quality 52) cost -70 network and -68.70 gold at launch; event `.10` fired; the expedition tooltip showed Secrecy 100 with "Guards and informants -6.00" a month; waypoints showed "Paris" and "???"; the type did not appear in the normal Start Expedition panel.
+- Agent reached Valladolid one month after launch; the (then instant) attempt succeeded, events `.13` and `.2` fired; back in Paris after about 2 months with Secrecy 94 -> 88; clean getaway `.4`; work owned by France and located in Paris.
+- The vanilla Expedition Returns popup previewed the trace roll ("38% chance") and penalties: fixed by moving the rolls into `hidden_effect`.
+- Purge by the victim (tag switched to Castile) failed an in-progress heist against Cantar de Mio Cid: events `.5` / `.6`, France's prestige 10.71 -> 0. Purge was first blocked because France had spent its whole network: fixed by also enabling Purge while a heist targets us.
+- Stability: unpaused 1337-04-01 to 1337-07-12, events resolved, date advanced.
+- error.log: no script errors from the new files; the message-type error is gone. New: a localization hash collision between `PERFORM_press_claims_ACTION_BTN2` and `bismarck_intrigue.6.desc` (text still displayed); renamed to `bismarck_intrigue.6.caught_desc`.
+- Not covered: Secrecy running out, a natural failed attempt, events `.11` / `.12`, many-attempt statistics, multiplayer.
+- Other observations: after a heist ended, Diplomacy > Actions > Covert did not list Steal Work of Art again until opened from a country's own panel (looks like a stale vanilla list); the interaction description was one very long line (now broken into paragraphs).
+
+### Runtime test 4 (casing stall, higher drain, hidden rolls)
+
+Pending.
 
 ## Limitations
 

@@ -117,7 +117,7 @@ bismarck_intrigue.5 = {
 bismarck_intrigue.6 = {
 	type = country_event
 	title = bismarck_intrigue.6.title
-	desc = bismarck_intrigue.6.desc
+	desc = bismarck_intrigue.6.caught_desc
 	outcome = negative
 
 	illustration_tags = {

@@ -106,6 +106,8 @@ bismarck_steal_work_of_art = {
 		visible = {
 			is_adult = yes
 			is_ruler = no
+			is_heir = no
+			is_consort = no
 			is_expedition_leader = no
 			has_exploration = no
 		}

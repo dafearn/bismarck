@@ -4,7 +4,8 @@
 #
 # Route: our capital -> victim's capital (hidden waypoint) -> home (returns_home).
 # Secrecy drains every month; at 0 the agents are caught. At the victim's capital the
-# heist is attempted; on the way home the loot can still be lost if Secrecy runs out.
+# agent stalls to case the target for 2 months, attempts the heist, then lies low for a
+# month before heading home; on the way home the loot can still be lost if Secrecy runs out.
 #
 # Expedition variables:
 #   bismarck_heist_secrecy                  declared below, 100 at launch
@@ -14,6 +15,8 @@
 #   bismarck_heist_art         work of art
 #   bismarck_heist_has_loot    set once the work is taken
 #   bismarck_heist_exposed     set before fail_expedition when the agents are caught
+#   bismarck_heist_at_target   set while stalled at the victim's capital
+#   bismarck_heist_months_at_target   months spent there
 
 bismarck_art_heist_expedition = {
 	unique = yes
@@ -58,6 +61,8 @@ bismarck_art_heist_expedition = {
 	leader = {
 		is_adult = yes
 		is_ruler = no
+		is_heir = no
+		is_consort = no
 		is_expedition_leader = no
 		has_exploration = no
 	}
@@ -103,6 +108,36 @@ bismarck_art_heist_expedition = {
 			}
 			fail_expedition = scope:expedition
 		}
+		else_if = {
+			limit = {
+				scope:expedition = { has_variable = bismarck_heist_at_target }
+			}
+			scope:expedition = {
+				change_variable = { name = bismarck_heist_months_at_target add = 1 }
+			}
+			bismarck_art_heist_save_scopes = yes
+			if = {
+				# After 2 months casing the target: attempt the heist.
+				limit = {
+					scope:expedition = {
+						NOT = { has_variable = bismarck_heist_has_loot }
+						var:bismarck_heist_months_at_target >= 2
+					}
+				}
+				bismarck_art_heist_attempt_effect = yes
+			}
+			else_if = {
+				# A month lying low with the loot, then head home.
+				limit = {
+					scope:expedition = {
+						has_variable = bismarck_heist_has_loot
+						var:bismarck_heist_months_at_target >= 3
+					}
+				}
+				scope:expedition = { remove_variable = bismarck_heist_at_target }
+				resume_expedition = scope:expedition
+			}
+		}
 	}
 
 	on_arrive_to_waypoint = {
@@ -111,44 +146,23 @@ bismarck_art_heist_expedition = {
 			limit = {
 				scope:expedition = {
 					NOT = { has_variable = bismarck_heist_has_loot }
+					NOT = { has_variable = bismarck_heist_at_target }
 					expedition_is_returning = no
 				}
 				scope:location = scope:bismarck_art_victim.capital
 			}
-			if = {
-				limit = {
-					# The work must still be in the victim's hands and stealable.
-					scope:bismarck_stolen_art = {
-						is_art_destroyed = no
-						owner ?= scope:bismarck_art_victim
-					}
-				}
-				scope:expedition = {
-					random = {
-						chance = { value = bismarck_art_heist_success_chance }
-						save_scope_as = bismarck_art_theft_succeeded
-					}
-				}
-				if = {
-					limit = { exists = scope:bismarck_art_theft_succeeded }
-					bismarck_art_heist_take_loot_effect = yes
-				}
-				else = {
-					scope:expedition = {
-						set_variable = { name = bismarck_heist_exposed value = yes }
-					}
-					fail_expedition = scope:expedition
-				}
+			scope:expedition = {
+				set_variable = { name = bismarck_heist_at_target value = yes }
+				set_variable = { name = bismarck_heist_months_at_target value = 0 }
 			}
-			else = {
-				# The work was moved, sold or destroyed before we arrived: come home quietly.
-				trigger_event_non_silently = { id = bismarck_intrigue.11 }
-			}
+			stall_expedition = scope:expedition
 		}
 	}
 
 	on_end = {
 		bismarck_art_heist_save_scopes = yes
+		custom_tooltip = bismarck_art_heist_end_tt
+		hidden_effect = {
 		if = {
 			limit = { scope:expedition = { has_variable = bismarck_heist_has_loot } }
 			scope:bismarck_stolen_art = {
@@ -170,10 +184,13 @@ bismarck_art_heist_expedition = {
 				}
 			}
 		}
+		}
 	}
 
 	on_fail = {
 		bismarck_art_heist_save_scopes = yes
+		custom_tooltip = bismarck_art_heist_fail_tt
+		hidden_effect = {
 		if = {
 			limit = { scope:expedition = { has_variable = bismarck_heist_has_loot } }
 			# The loot goes back to its owner.
@@ -194,6 +211,7 @@ bismarck_art_heist_expedition = {
 		else = {
 			# Agent died or was lost without being exposed.
 			trigger_event_non_silently = { id = bismarck_intrigue.12 }
+		}
 		}
 	}
 }

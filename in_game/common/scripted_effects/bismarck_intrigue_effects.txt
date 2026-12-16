@@ -32,6 +32,42 @@ bismarck_art_heist_take_loot_effect = {
 	}
 }
 
+# Country scope (the thief), from the heist's on_monthly while stalled at the victim's
+# capital. Expects the heist scopes saved.
+bismarck_art_heist_attempt_effect = {
+	if = {
+		limit = {
+			# The work must still be in the victim's hands.
+			scope:bismarck_stolen_art = {
+				is_art_destroyed = no
+				owner ?= scope:bismarck_art_victim
+			}
+		}
+		scope:expedition = {
+			random = {
+				chance = { value = bismarck_art_heist_success_chance }
+				save_scope_as = bismarck_art_theft_succeeded
+			}
+		}
+		if = {
+			limit = { exists = scope:bismarck_art_theft_succeeded }
+			bismarck_art_heist_take_loot_effect = yes
+		}
+		else = {
+			scope:expedition = {
+				set_variable = { name = bismarck_heist_exposed value = yes }
+			}
+			fail_expedition = scope:expedition
+		}
+	}
+	else = {
+		# The work was moved, sold or destroyed: come home quietly.
+		scope:expedition = { remove_variable = bismarck_heist_at_target }
+		resume_expedition = scope:expedition
+		trigger_event_non_silently = { id = bismarck_intrigue.11 }
+	}
+}
+
 # Caught on the way home with the loot: the work has already been handed back by on_fail.
 bismarck_art_heist_caught_with_loot_effect = {
 	bismarck_art_theft_exposed_effect = yes
