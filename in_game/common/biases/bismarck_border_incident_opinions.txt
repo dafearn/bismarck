@@ -1,0 +1,21 @@
+﻿# Border incidents between player countries. See docs/AGENT_BORDER_INCIDENTS.md.
+
+bismarck_border_incident_apology = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_border_incident_reparations_paid = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_border_incident_refused = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_border_incident_provoked = {
+	value = -40
+	yearly_decay = 2
+}

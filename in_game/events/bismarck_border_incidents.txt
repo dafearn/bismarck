@@ -1,0 +1,174 @@
+﻿namespace = bismarck_border_incident
+
+# Border incidents between player countries. See docs/AGENT_BORDER_INCIDENTS.md.
+# Saved scopes: bismarck_incident_instigator, bismarck_incident_rival,
+# bismarck_incident_location (optional), bismarck_incident_reparations (value).
+
+# The clash, sent to the instigating player.
+bismarck_border_incident.1 = {
+	type = country_event
+	title = bismarck_border_incident.1.title
+	desc = bismarck_border_incident.1.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		bismarck_border_incident_can_instigate = yes
+	}
+
+	immediate = {
+		save_scope_as = bismarck_incident_instigator
+		random_neighbor_country = {
+			limit = { bismarck_border_incident_valid_rival = yes }
+			save_scope_as = bismarck_incident_rival
+			random_army = {
+				limit = { unit_location ?= { is_neighbor_of = root } }
+				unit_location = { save_scope_as = bismarck_incident_location }
+			}
+		}
+		set_variable = { name = bismarck_border_incident_cooldown years = 3 }
+		scope:bismarck_incident_rival = {
+			set_variable = { name = bismarck_border_incident_cooldown years = 3 }
+		}
+	}
+
+	# Apologise: we take the blame.
+	option = {
+		name = bismarck_border_incident.1.a
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_incident_rival = {
+			add_opinion = { target = root modifier = bismarck_border_incident_apology }
+			trigger_event_non_silently = bismarck_border_incident.2
+		}
+	}
+
+	# Demand reparations: they decide whether to pay.
+	option = {
+		name = bismarck_border_incident.1.b
+		custom_tooltip = bismarck_border_incident.1.b.tt
+		scope:bismarck_incident_rival = {
+			trigger_event_non_silently = bismarck_border_incident.3
+		}
+	}
+
+	# Escalate: claim a Border Feud against them.
+	option = {
+		name = bismarck_border_incident.1.c
+		add_casus_belli = {
+			target = scope:bismarck_incident_rival
+			type = casus_belli:cb_border_war
+			years = 2
+		}
+		scope:bismarck_incident_rival = {
+			add_opinion = { target = root modifier = bismarck_border_incident_provoked }
+			trigger_event_non_silently = bismarck_border_incident.4
+		}
+	}
+}
+
+# The rival hears the instigator apologised.
+bismarck_border_incident.2 = {
+	type = country_event
+	title = bismarck_border_incident.2.title
+	desc = bismarck_border_incident.2.desc
+	outcome = positive
+
+	option = {
+		name = bismarck_border_incident.2.a
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# The rival is asked to pay reparations.
+bismarck_border_incident.3 = {
+	type = country_event
+	title = bismarck_border_incident.3.title
+	desc = bismarck_border_incident.3.desc
+	outcome = neutral
+
+	immediate = {
+		save_scope_value_as = {
+			name = bismarck_incident_reparations
+			value = bismarck_border_incident_reparations
+		}
+	}
+
+	# Pay.
+	option = {
+		name = bismarck_border_incident.3.a
+		add_gold = {
+			value = scope:bismarck_incident_reparations
+			multiply = -1
+		}
+		scope:bismarck_incident_instigator = {
+			add_gold = scope:bismarck_incident_reparations
+			add_opinion = { target = root modifier = bismarck_border_incident_reparations_paid }
+			trigger_event_non_silently = bismarck_border_incident.5
+		}
+	}
+
+	# Refuse: the instigator gains a Border Feud against us.
+	option = {
+		name = bismarck_border_incident.3.b
+		scope:bismarck_incident_instigator = {
+			add_casus_belli = {
+				target = root
+				type = casus_belli:cb_border_war
+				years = 2
+			}
+			add_opinion = { target = root modifier = bismarck_border_incident_refused }
+			trigger_event_non_silently = bismarck_border_incident.6
+		}
+	}
+}
+
+# The rival learns the instigator escalated.
+bismarck_border_incident.4 = {
+	type = country_event
+	title = bismarck_border_incident.4.title
+	desc = bismarck_border_incident.4.desc
+	outcome = negative
+
+	# Answer in kind.
+	option = {
+		name = bismarck_border_incident.4.a
+		add_casus_belli = {
+			target = scope:bismarck_incident_instigator
+			type = casus_belli:cb_border_war
+			years = 2
+		}
+	}
+
+	# Let them come.
+	option = {
+		name = bismarck_border_incident.4.b
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# The instigator receives reparations.
+bismarck_border_incident.5 = {
+	type = country_event
+	title = bismarck_border_incident.5.title
+	desc = bismarck_border_incident.5.desc
+	outcome = positive
+
+	option = {
+		name = bismarck_border_incident.5.a
+	}
+}
+
+# The instigator's demand was refused.
+bismarck_border_incident.6 = {
+	type = country_event
+	title = bismarck_border_incident.6.title
+	desc = bismarck_border_incident.6.desc
+	outcome = negative
+
+	option = {
+		name = bismarck_border_incident.6.a
+	}
+}
