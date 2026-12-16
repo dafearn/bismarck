@@ -133,7 +133,7 @@ bismarck_steal_work_of_art = {
 			hidden_effect = {
 				scope:target = {
 					random = {
-						chance = bismarck_art_theft_success_chance
+						chance = { value = bismarck_art_theft_success_chance }
 						save_scope_as = bismarck_art_theft_succeeded
 					}
 				}
@@ -150,7 +150,7 @@ bismarck_steal_work_of_art = {
 					}
 					scope:target = {
 						random = {
-							chance = bismarck_art_theft_trace_chance
+							chance = { value = bismarck_art_theft_trace_chance }
 							save_scope_as = bismarck_art_theft_traced
 						}
 					}

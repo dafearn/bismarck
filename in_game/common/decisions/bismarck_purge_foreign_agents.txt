@@ -1,4 +1,5 @@
-﻿# Bismarck intrigue: counter-espionage. Cuts every foreign spy network built in us.
+﻿# Bismarck intrigue: counter-espionage. Cuts every foreign spy network in us, whether
+# or not it is still being built (every_spy_network_built_in_us only covers active builders).
 bismarck_purge_foreign_agents = {
 	decision_category = government_decisions
 
@@ -9,7 +10,8 @@ bismarck_purge_foreign_agents = {
 	allow = {
 		custom_tooltip = {
 			text = bismarck_purge_foreign_agents_has_spies_tt
-			any_spy_network_built_in_us = {
+			any_country = {
+				NOT = { this = root }
 				spy_network = {
 					target = root
 					value > 0
@@ -36,7 +38,14 @@ bismarck_purge_foreign_agents = {
 			add_stability = stability_mild_penalty
 			custom_tooltip = bismarck_purge_foreign_agents_effect_tt
 			hidden_effect = {
-				every_spy_network_built_in_us = {
+				every_country = {
+					limit = {
+						NOT = { this = root }
+						spy_network = {
+							target = root
+							value > 0
+						}
+					}
 					add_spy_network = {
 						target = root
 						value = {
