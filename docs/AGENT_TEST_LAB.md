@@ -65,6 +65,7 @@ git worktree add ..\bismarck-test-batch origin/main       # once; later just che
 | `Test-Eu5Logs.ps1` | Splits new error.log lines into ours, unknown, and known patterns from `tests/known_vanilla_errors.txt` |
 | `Get-Eu5SaveDate.ps1` | Reads the date from text (debug) saves |
 | `Send-Eu5ScanKey.ps1` | Scan-code keys and console text for the EU5 window |
+| `Invoke-Eu5Console.ps1` | Types console commands and prints their debug.log results |
 | `Save-Eu5Screenshot.ps1` | PNG of the EU5 window (default `<EU5 user dir>\bismarck_lab\screens\`) |
 
 All lab scripts take `-UserDirectory` (default `Documents\Paradox Interactive\Europa Universalis V`) and the launcher takes `-GameExecutable`.
@@ -136,6 +137,26 @@ So: edit existing files freely; restart after adding a file or folder (or put a 
 - A fresh New Game checkpoint (and a mid-game one), the Decisions screen, and creating playsets through the UI need computer use. Requests for `eu5.exe` timed out twice while David was away.
 - Direct exe vs Steam launcher checksum.
 - Whether on_actions reload live.
+
+## Batch runs
+
+### Batch 2026-12-16 (311e6be): PRs 4-9
+
+- Local branch `test/batch-20261216` in `Dev\bismarck-test-batch` at `311e6be` (not pushed): `origin/main` 346f8d1 + PR 4 dca7ed0, PR 5 cb83873, PR 6 ebdc65a, PR 7 9a41420, PR 8 e657752, PR 9 e37a154. Only `docs/DEVELOPMENT.md` and `.gitattributes` conflicted (kept both sides).
+- Checksums: debug ON `67a9`, debug OFF `6218`. PR 8 fixture build (debug ON) `3419`.
+- No computer use (the `eu5.exe` request timed out three times), so everything ran through the console, `trigger`/`effect` probes, screenshots and debug.log. Each feature document has the per-PR record on a local `lab-results/<branch>` commit (in `Dev\bismarck-lab-results`), waiting for approval to push.
+- Stability: 1337-04-01 to 1337-10-01 unpaused from `bismarck_ckpt_1337_FRA`; France played until 1 June, then observer mode because a vanilla event needed a click. No error.log lines during the run.
+- Summary: PR 7 verified (limits and removal); PR 5 range values verified, Africa rule inconclusive, a `?=` guard recommended; PR 6 message-type fix verified but its message types lack localization; PR 8 eligibility bug (`prev` resolves to the army) means incidents can never fire; PR 4 and PR 9 log-clean, UI checks pending.
+
+### Console-only testing notes (1.4.10)
+
+- `script_docs` (works at the main menu) writes `triggers.log`, `effects.log`, `event_targets.log`, `on_actions.log` and `modifiers.log` to `<EU5 user dir>\docs`. Use them for exact names and syntax, for example `create_colonial_charter = { target = ... }` and `start_exploration = { area location character price = price:start_exploration_sea price_modifier }`.
+- `scripts/Invoke-Eu5Console.ps1 -Command '...','...'` types each command and prints the matching `console_success`/`console_failure` lines from debug.log. `trigger` results come back as TRUE/FALSE; to read a number, use `effect add_gold = <value>` (for example `c:CAS.colonial_range`) and read "We gain +X" in a screenshot.
+- In console `trigger` commands `root` is not set (`Invalid country for CArmyListBuilder: empty`), so scripted triggers that use `root` must be tested through `event <id>` (its trigger tooltip is printed to debug.log) or a monthly pulse.
+- AI countries' derived values such as colonial range update at the next monthly tick, not right after an effect.
+- `tick_day N` runs the simulation for setup but does not count as stability time. A player event that needs a click blocks time (`run_months` too); `observe` hands the country to the AI and lets time run.
+- Loading a save opens the Agenda, and vanilla `agenda_view.gui:664` then writes tens of thousands of lines that rotate all six error logs within seconds. Run `Test-Eu5Logs.ps1` on a launch without loading a save for the startup check, and `-Mark` after the load for the test itself.
+- Console-created colonial charters out of range are removed by the engine at the next monthly tick.
 
 ## Limitations
 
