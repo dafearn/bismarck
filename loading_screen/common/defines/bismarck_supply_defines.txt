@@ -1,4 +1,4 @@
 ﻿NCombat = {
-	FOOD_PERCENTAGE_LOST_AT_OCCUPATION = 0.9	# share of location food lost when it is occupied
+	FOOD_PERCENTAGE_LOST_AT_OCCUPATION = 0.5	# share of location food lost when it is occupied, vanilla 0.9
 	FOOD_PERCENTAGE_LOST_AT_RETREAT = 0.25	# share of army food lost on retreat, vanilla 0.5
 }

@@ -5,7 +5,7 @@
 	local_monthly_prosperity = -0.025
 	local_maritime_presence = -2.0
 	local_max_control = -0.10
-	hostile_food_multiplier = -0.75
+	hostile_food_multiplier = -0.25	# Bismarck: vanilla -0.75; your own blockade no longer starves your landing
 	local_monthly_development_modifier = -0.20
 	local_trade_embark_disembark_efficiency = -2
 	local_construction_speed = -0.10
@@ -17,7 +17,7 @@ REPLACE:under_siege = {
 	game_data = {
 		category = location
 	}
-	hostile_food_multiplier = -1.0
+	hostile_food_multiplier = -0.5	# Bismarck: vanilla -1.0; besiegers can still forage half
 	local_monthly_development_modifier = -0.20
 	road_building_blocked = yes
 	local_prosperity_decay = 0.05
