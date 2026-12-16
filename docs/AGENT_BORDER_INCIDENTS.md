@@ -49,13 +49,29 @@ No vanilla definitions are replaced, so there is no baseline commit.
 
 ## Validation
 
-Unverified. Written against the HLJSXK vanilla mirror (~1.4.7) and the
-modding-digests 1.4 effect/trigger lists, modelled on vanilla
-`border_friction.txt`. Not yet loaded in EU5; no checksum observed.
+### Lab batch 1 (2026-12-16), commit e657752: failed
 
-Single-player can only provide one human country, so runtime coverage of the
-two-human path needs either a temporary fixture that widens
-`bismarck_border_incident_is_player`, or a real multiplayer session.
+Run by the project's playtest lab in batch build `test/batch-20261216` at
+311e6be (main + PRs 4 to 9), EU5 **1.4.10**.
+
+- Checksums: batch build **67a9** debug on, **6218** debug off. The temporary
+  fixture build (`bismarck_border_incident_is_player` changed to
+  `always = yes`) was **3419**; its debug state was not reported to this
+  thread.
+- Bug: in `bismarck_border_incident_valid_rival`, `is_neighbor_of = prev`
+  inside `root = { any_army = { unit_location ... } }` resolved to the army
+  rather than the rival country, so no country ever qualified. With the
+  fixture, three months passed with no incident.
+- The four opinion modifiers had no localization.
+- The clean batch build ran unpaused from 1337-04-01 to 1337-10-01 (6 months)
+  with no errors. This shows the batch loads and runs; it does not exercise the
+  incident path.
+
+Fixed after batch 1: the rival is saved with `save_temporary_scope_as =
+bismarck_incident_candidate` and compared against that scope; opinion
+modifier localization was added. The fix is untested and awaits the next batch.
+
+The two-human path needs either the fixture or a real multiplayer session.
 
 ## Limitations and open questions
 

@@ -28,9 +28,10 @@ bismarck_border_incident_valid_rival = {
 	any_army = {
 		unit_location ?= { is_neighbor_of = root }
 	}
+	save_temporary_scope_as = bismarck_incident_candidate
 	root = {
 		any_army = {
-			unit_location ?= { is_neighbor_of = prev }
+			unit_location ?= { is_neighbor_of = scope:bismarck_incident_candidate }
 		}
 	}
 }

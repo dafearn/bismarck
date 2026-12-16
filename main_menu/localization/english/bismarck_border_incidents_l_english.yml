@@ -22,3 +22,7 @@
  bismarck_border_incident.6.title: "Reparations Refused"
  bismarck_border_incident.6.desc: "The [bismarck_incident_rival.GetLongName] refuses to pay for the blood spilled on our border. We now hold a pretext for war against them."
  bismarck_border_incident.6.a: "They will regret this."
+ bismarck_border_incident_apology: "Apologised for a Border Clash"
+ bismarck_border_incident_reparations_paid: "Paid Border Reparations"
+ bismarck_border_incident_refused: "Refused Border Reparations"
+ bismarck_border_incident_provoked: "Escalated a Border Clash"
