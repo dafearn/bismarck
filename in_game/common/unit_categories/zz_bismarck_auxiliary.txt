@@ -11,7 +11,7 @@
 	
 	supply_weight = 0.2
 	
-	food_storage_per_strength = 3000
+	food_storage_per_strength = 4000	# Bismarck: vanilla 3000; supply carts carry a third more food
 	food_consumption_per_strength = 0.2
 	
 	
