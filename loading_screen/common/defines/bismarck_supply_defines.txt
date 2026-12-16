@@ -1,0 +1,3 @@
+﻿NCombat = {
+	FOOD_PERCENTAGE_LOST_AT_RETREAT = 0.5		# share of army food lost on retreat
+}
