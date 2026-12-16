@@ -1,0 +1,68 @@
+﻿# Player treasuries piled up with nothing to buy (Kyiv Mendle Crash #8: the Papacy held
+# 1.96M gold on about 1 gold a month in 1704; Poland-Lithuania 691k in 1649). This lets a
+# human send any amount to another country, so hoards can bankroll allies, proxies and
+# causes. The amount slider follows vanilla incite_desertion.
+bismarck_send_subsidy = {
+	type = diplomacy
+	category = CATEGORY_ECONOMY_ACTIONS
+
+	block_when_at_war = no
+
+	potential = {
+		scope:actor = { is_ai = no }
+	}
+	allow = {
+		scope:actor = { gold >= 1 }
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		column = {
+			data = country_diplomacy_info_trade
+		}
+		visible = {
+			NOT = { this = scope:actor }
+		}
+	}
+	select_trigger = {
+		looking_for_a = value
+		target_flag = target_value
+		name = "bismarck_send_subsidy_select_gold_amount"
+		min = 1
+		max = scope:actor.gold
+		step = {
+			value = scope:actor.monthly_income_total
+			min = 1
+		}
+		default = {
+			value = scope:actor.monthly_income_total
+			multiply = 12
+			min = 1
+			max = scope:actor.gold
+		}
+		ai_override_value = {
+			value = 0
+		}
+	}
+
+	accept = {
+		value = 1000
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target_value }
+			scope:actor = {
+				add_gold = {
+					value = scope:target_value
+					multiply = -1
+				}
+			}
+			scope:recipient = {
+				add_gold = scope:target_value
+			}
+		}
+	}
+}
