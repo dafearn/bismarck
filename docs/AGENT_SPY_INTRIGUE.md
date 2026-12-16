@@ -83,9 +83,12 @@ Partial run, superseded by the heist rebuild. Checksum debug ON `945e`. Purge cu
 - Not covered: Secrecy running out, a natural failed attempt, events `.11` / `.12`, many-attempt statistics, multiplayer.
 - Other observations: after a heist ended, Diplomacy > Actions > Covert did not list Steal Work of Art again until opened from a country's own panel (looks like a stale vanilla list); the interaction description was one very long line (now broken into paragraphs).
 
-### Runtime test 4 (casing stall, higher drain, hidden rolls)
+### Runtime test 4 (batch load test with e37a154), 2026-12-16
 
-Pending.
+- Batch build `test/batch-20261216` at 311e6be (main plus PRs 4-9, including this PR at e37a154), EU5 1.4.10, playset "Bismarck Test". Run by the shared playtest batch, not on this branch alone.
+- Checksums: debug ON `67a9`, debug OFF `6218` (batch build, not this branch by itself).
+- Stability: unpaused 1337-04-01 to 1337-10-01 with no errors. error.log had no lines naming `bismarck_intrigue` and no hash collision for `bismarck_intrigue.6`.
+- Not covered: the e37a154 heist changes (casing stall, higher drain, hidden end rolls, Purge unlock while a heist is under way, agent filter) were not exercised through the UI, because computer use was not approved for the batch. These remain untested at runtime.
 
 ## Limitations
 
