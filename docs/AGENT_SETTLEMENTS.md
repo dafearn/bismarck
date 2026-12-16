@@ -25,7 +25,22 @@ The discussion and the options not taken (absolute pop only, tying removal to op
 
 ## Validation
 
-Not yet tested in game. This section will hold the runtime record.
+Static check: the baseline commit matches the installed EU5 1.4.10 `settlement_building` line for line, apart from the `REPLACE:` prefix.
+
+### Batch run, December 16, 2026
+
+Run by the project's shared playtest session, not on this branch alone. Summary as reported by that session. This thread did not observe the game directly.
+
+- Build: batch branch `test/batch-20261216` at `311e6be` (main plus PRs 4 to 9, including this branch at `9a41420`). EU5 **1.4.10**, playset "Bismarck Test".
+- Checksums: **67a9** with debug on, **6218** with debug off. These are for the combined batch build, not this branch alone. This branch's own checksums are unknown.
+- Coverage: console and trigger probes, not the normal build UI. Settlement was buildable only under 9% of capacity and under 12.5k pops. Frontier Post was buildable under 9% with no headcount cap. Above 15% (or above 15k pops for Settlement) both were removed, and a Frontier Post at 10 to 14% stayed.
+- Stability: 1337-04-01 to 1337-10-01 unpaused, six simulated months. No errors reported.
+- Logs: no `error.log` lines for this change's files.
+
+### Gaps
+
+- Not yet checked in the normal UI: build-menu offers and tooltips, the "15%" description text, the Frontier Post icon and name, and the location modifier breakdown after the buildings finish. That run had no computer use.
+- The growth and migration effects over time, AI construction of the new post, and multiplayer were not observed.
 
 ## Limitations
 
