@@ -134,3 +134,135 @@ bismarck_intrigue.6 = {
 		name = bismarck_intrigue.6.a
 	}
 }
+
+# Victim: heist agents caught on the way home; the work is recovered.
+bismarck_intrigue.7 = {
+	type = country_event
+	title = bismarck_intrigue.7.title
+	desc = bismarck_intrigue.7.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_art_thief
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.7.a
+		custom_tooltip = bismarck_intrigue.1.a.tt
+	}
+}
+
+# Thief: agents caught on the way home; the work is lost again.
+bismarck_intrigue.8 = {
+	type = country_event
+	title = bismarck_intrigue.8.title
+	desc = bismarck_intrigue.8.desc
+	outcome = negative
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_art_victim
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.8.a
+	}
+}
+
+# Thief: the heist has begun.
+bismarck_intrigue.10 = {
+	type = country_event
+	title = bismarck_intrigue.10.title
+	desc = bismarck_intrigue.10.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_art_victim
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.10.a
+	}
+}
+
+# Thief: the target was gone when the agents arrived.
+bismarck_intrigue.11 = {
+	type = country_event
+	title = bismarck_intrigue.11.title
+	desc = bismarck_intrigue.11.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_art_victim
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.11.a
+	}
+}
+
+# Thief: the agent was lost without being exposed.
+bismarck_intrigue.12 = {
+	type = country_event
+	title = bismarck_intrigue.12.title
+	desc = bismarck_intrigue.12.desc
+	outcome = negative
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.12.a
+	}
+}
+
+# Thief: the agents have the work and are heading home.
+bismarck_intrigue.13 = {
+	type = country_event
+	title = bismarck_intrigue.13.title
+	desc = bismarck_intrigue.13.desc
+	outcome = positive
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_art_victim
+		exists = scope:bismarck_stolen_art
+	}
+
+	option = {
+		name = bismarck_intrigue.13.a
+	}
+}

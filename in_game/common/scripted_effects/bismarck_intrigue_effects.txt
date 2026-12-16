@@ -1,6 +1,48 @@
 ﻿# Bismarck intrigue effects. Expect scope:bismarck_art_thief, scope:bismarck_art_victim
 # and scope:bismarck_stolen_art to be saved by the caller.
 
+# Country scope (the thief), inside an Art Heist expedition hook.
+bismarck_art_heist_save_scopes = {
+	save_scope_as = bismarck_art_thief
+	scope:expedition = {
+		var:bismarck_heist_victim = { save_scope_as = bismarck_art_victim }
+		var:bismarck_heist_art = { save_scope_as = bismarck_stolen_art }
+	}
+}
+
+# The agents have the work at the victim's capital. Ownership moves now; the work itself
+# reaches our capital only if they make it home (on_end).
+bismarck_art_heist_take_loot_effect = {
+	scope:bismarck_stolen_art = {
+		set_art_owner = scope:bismarck_art_thief
+	}
+	add_to_global_variable_list = {
+		name = bismarck_recently_stolen_art
+		target = scope:bismarck_stolen_art
+		years = 10
+	}
+	scope:expedition = {
+		set_variable = { name = bismarck_heist_has_loot value = yes }
+	}
+	scope:bismarck_art_victim = {
+		trigger_event_non_silently = { id = bismarck_intrigue.2 }
+	}
+	scope:bismarck_art_thief = {
+		trigger_event_non_silently = { id = bismarck_intrigue.13 }
+	}
+}
+
+# Caught on the way home with the loot: the work has already been handed back by on_fail.
+bismarck_art_heist_caught_with_loot_effect = {
+	bismarck_art_theft_exposed_effect = yes
+	scope:bismarck_art_victim = {
+		trigger_event_non_silently = { id = bismarck_intrigue.7 }
+	}
+	scope:bismarck_art_thief = {
+		trigger_event_non_silently = { id = bismarck_intrigue.8 }
+	}
+}
+
 # Shared consequences whenever the thief is exposed (failed or traced theft).
 bismarck_art_theft_exposed_effect = {
 	scope:bismarck_art_victim = {
@@ -40,15 +82,6 @@ bismarck_art_theft_traced_effect = {
 	}
 	scope:bismarck_art_thief = {
 		trigger_event_non_silently = { id = bismarck_intrigue.3 }
-	}
-}
-
-bismarck_art_theft_untraced_effect = {
-	scope:bismarck_art_victim = {
-		trigger_event_non_silently = { id = bismarck_intrigue.2 }
-	}
-	scope:bismarck_art_thief = {
-		trigger_event_non_silently = { id = bismarck_intrigue.4 }
 	}
 }
 

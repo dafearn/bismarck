@@ -37,6 +37,7 @@ bismarck_purge_foreign_agents = {
 			}
 			add_stability = stability_mild_penalty
 			custom_tooltip = bismarck_purge_foreign_agents_effect_tt
+			custom_tooltip = bismarck_purge_foreign_agents_heist_tt
 			hidden_effect = {
 				every_country = {
 					limit = {
@@ -52,6 +53,23 @@ bismarck_purge_foreign_agents = {
 							value = bismarck_purge_foreign_agents_network_loss
 							multiply = -1
 						}
+					}
+				}
+				# Foil every Art Heist in progress against us; the agents are caught.
+				every_country = {
+					limit = {
+						any_expedition = {
+							expedition_type = expedition_type:bismarck_art_heist_expedition
+							var:bismarck_heist_victim ?= root
+						}
+					}
+					every_expedition = {
+						limit = {
+							expedition_type = expedition_type:bismarck_art_heist_expedition
+							var:bismarck_heist_victim ?= root
+						}
+						set_variable = { name = bismarck_heist_exposed value = yes }
+						fail_expedition = this
 					}
 				}
 				set_variable = {

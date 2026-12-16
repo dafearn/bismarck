@@ -1,6 +1,9 @@
-﻿# Bismarck intrigue: steal a work of art from another country with the spy network.
-# Modelled on vanilla request_work_of_art_purchase (target selection) and
-# assassinate_character (spy network spending, including foreign subjects).
+﻿# Bismarck intrigue: launch an Art Heist against another country's work of art.
+# Picks the victim, the work and the agent, pays the costs, then starts the
+# bismarck_art_heist_expedition, which plays the heist out over the following months.
+# Modelled on vanilla request_work_of_art_purchase (target selection),
+# assassinate_character (spy network spending, including foreign subjects) and
+# pilgrimage (starting an expedition from an action).
 bismarck_steal_work_of_art = {
 	type = diplomacy
 	category = CATEGORY_COVERT_ACTIONS
@@ -17,6 +20,16 @@ bismarck_steal_work_of_art = {
 			text = bismarck_steal_art_cooldown_tt
 			scope:actor = {
 				NOT = { has_variable = bismarck_art_theft_cooldown }
+			}
+		}
+		custom_tooltip = {
+			text = bismarck_steal_art_heist_running_tt
+			scope:actor = {
+				NOT = {
+					any_expedition = {
+						expedition_type = expedition_type:bismarck_art_heist_expedition
+					}
+				}
 			}
 		}
 	}
@@ -81,9 +94,29 @@ bismarck_steal_work_of_art = {
 		}
 	}
 
+	select_trigger = {
+		looking_for_a = character
+		source = actor
+		target_flag = bismarck_heist_agent
+		name = "bismarck_steal_art_select_agent"
+		none_available_msg_key = "bismarck_steal_art_no_agent"
+		column = {
+			data = character_info
+		}
+		visible = {
+			is_adult = yes
+			is_ruler = no
+			is_expedition_leader = no
+			has_exploration = no
+		}
+	}
+
 	effect = {
 		if = {
-			limit = { exists = scope:target }
+			limit = {
+				exists = scope:target
+				exists = scope:bismarck_heist_agent
+			}
 			scope:actor = { save_scope_as = bismarck_art_thief }
 			scope:recipient = { save_scope_as = bismarck_art_victim }
 			scope:target = { save_scope_as = bismarck_stolen_art }
@@ -129,41 +162,17 @@ bismarck_steal_work_of_art = {
 				}
 			}
 
+			custom_tooltip = bismarck_steal_art_heist_tt
 			custom_tooltip = bismarck_steal_art_odds_tt
 			hidden_effect = {
-				scope:target = {
-					random = {
-						chance = { value = bismarck_art_theft_success_chance }
-						save_scope_as = bismarck_art_theft_succeeded
+				scope:actor = {
+					set_variable = { name = bismarck_heist_launching value = yes }
+					set_variable = { name = bismarck_heist_victim_pending value = scope:recipient }
+					set_variable = { name = bismarck_heist_art_pending value = scope:target }
+					start_expedition = {
+						type = expedition_type:bismarck_art_heist_expedition
+						leader = scope:bismarck_heist_agent
 					}
-				}
-				if = {
-					limit = { exists = scope:bismarck_art_theft_succeeded }
-					scope:target = {
-						move_art = scope:actor.capital
-						set_art_owner = scope:actor
-					}
-					add_to_global_variable_list = {
-						name = bismarck_recently_stolen_art
-						target = scope:target
-						years = 10
-					}
-					scope:target = {
-						random = {
-							chance = { value = bismarck_art_theft_trace_chance }
-							save_scope_as = bismarck_art_theft_traced
-						}
-					}
-					if = {
-						limit = { exists = scope:bismarck_art_theft_traced }
-						bismarck_art_theft_traced_effect = yes
-					}
-					else = {
-						bismarck_art_theft_untraced_effect = yes
-					}
-				}
-				else = {
-					bismarck_art_theft_failed_effect = yes
 				}
 			}
 		}

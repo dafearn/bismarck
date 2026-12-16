@@ -4,25 +4,29 @@ CK3-inspired intrigue built on EU5 spy networks, requested for competitive multi
 
 ## Behavior
 
-### Steal Work of Art (Diplomacy > Covert Actions)
+### Steal Work of Art and the Art Heist expedition
 
-- Pick a country, then one of its works of art.
-- Unstealable (greyed out with a reason): types war looting cannot capture (`mansion`, `monument`, `palace`, `temple_tower`, `treatise`, `oral_traditions`), imperial/sacred regalia (`work_of_art_is_imperial_regalia`), and any work stolen in the last 10 years.
-- Costs, paid on every attempt: spy network in the target (in the overlord for a foreign subject, as vanilla assassination does) of 40 below quality 40, 70 for quality 40-69, 100 for quality 70+ or priceless; and gold bribes of half the work's `art_price` (minimum 25).
-- Success roll: 70% / 45% / 25% by tier. A failure is always exposed (`bismarck_intrigue.5` to victim, `.6` to thief).
-- On success the work moves to the thief's capital and changes owner, then a trace roll: 40% / 60% / 80% by tier, +5 for each of 25, 50 and 75 spy network the victim has in the thief (cap 95). Traced: `bismarck_intrigue.1` / `.3`. Untraced: victim gets `bismarck_intrigue.2` (names the work, not the thief), thief gets `.4`.
-- Exposure (failed or traced): victim gets -50 opinion, -20 trust, +30 antagonism towards the thief and a 10-year `cb_bismarck_stolen_treasure` (war goal `humiliate`); the thief's other neighbors get +10 antagonism; the thief loses `prestige_severe_penalty`.
-- Rough odds on a masterpiece: 25% success, 5% to 6% success without being traced.
-- One attempt per country every 10 years, whatever the target. Not usable against countries at war with us (looting covers that) or our own subjects. AI never uses it (`ai_tick = never`); vanilla's default target message is suppressed (`show_message_to_target = no`) so untraced thefts do not leak the thief.
+Covert Actions > Steal Work of Art: pick a country, then one of its works, then an agent from our court (adult, not the ruler, not already leading an expedition or exploration). This pays the costs and starts a `bismarck_art_heist_expedition` (David's suggestion on 2026-12-16 to reuse the expedition mechanic behind Coastal Survey; it replaced the first instant version).
+
+- Unstealable (refused with a reason): types war looting cannot capture (`mansion`, `monument`, `palace`, `temple_tower`, `treatise`, `oral_traditions`), imperial/sacred regalia (`work_of_art_is_imperial_regalia`), and works stolen in the last 10 years.
+- Costs at launch, paid win or lose: spy network in the target (in the overlord for a foreign subject, as vanilla assassination does) of 40 below quality 40, 70 for quality 40-69, 100 for quality 70+ or priceless; and gold bribes of half the work's `art_price` (minimum 25). Starts a country-wide 10-year cooldown. Only one heist at a time.
+- Route: our capital, then the victim's capital as a hidden waypoint (shown to others as "???"), then home (`returns_home`).
+- Secrecy (expedition variable `bismarck_heist_secrecy`, piechart in the expedition tooltip): starts at 100 and drains 4 / 6 / 8 a month by tier, +2 if the victim has 25 spy network in the thief and +2 more at 50. At 0 the agent is caught (`fail_expedition`).
+- At the victim's capital: success chance = tier base 70 / 45 / 25, plus (Secrecy - 50) / 5, plus the agent's diplomacy / 10, clamped 5-95. Success: ownership passes to the thief at once, victim gets `bismarck_intrigue.2` (work named, thief not), thief gets `.13`. Failure: exposed (`.5` / `.6`). If the work is gone, the agent comes home (`.11`).
+- Home with the loot (`on_end`): the work moves to the thief's capital; trace chance = tier base 40 / 60 / 80 minus Secrecy / 4, clamped 10-95. Traced: `.1` / `.3`. Not traced: `.4`.
+- Caught on the way home: ownership returns to the victim, `.7` / `.8`. The agent dying without exposure: quiet failure, loot returned, `.12`.
+- Exposure (failed, caught or traced): victim gets -50 opinion, -20 trust, +30 antagonism towards the thief and a 10-year `cb_bismarck_stolen_treasure` (war goal `humiliate`); the thief's other neighbors get +10 antagonism; the thief loses `prestige_severe_penalty`.
+- Not usable against countries at war with us (looting covers that) or our own subjects. AI never uses it (interaction `ai_tick = never`, expedition `ai = no`), and the expedition type only appears while the interaction is launching it. Vanilla's default target message is suppressed so the victim is told only through our events.
 
 ### Purge Foreign Agents (Decisions > Government)
 
 - Human players only. Needs at least one foreign spy network in us (any country with `spy_network` in us above 0, built actively or not) and gold of 6 months' income (minimum 50).
-- Costs that gold and `stability_mild_penalty`; cuts every foreign spy network in us by 30; 5-year cooldown.
+- Costs that gold and `stability_mild_penalty`; cuts every foreign spy network in us by 30; foils every Art Heist in progress against us (its sponsor is exposed); 5-year cooldown.
 
 ## Files
 
 - `in_game/common/country_interactions/bismarck_steal_work_of_art.txt`
+- `in_game/common/expedition_types/bismarck_art_heist.txt`
 - `in_game/common/decisions/bismarck_purge_foreign_agents.txt`
 - `in_game/common/script_values/bismarck_intrigue_values.txt`
 - `in_game/common/scripted_triggers/bismarck_intrigue_triggers.txt`
@@ -33,7 +37,7 @@ CK3-inspired intrigue built on EU5 spy networks, requested for competitive multi
 - `main_menu/localization/english/bismarck_intrigue_l_english.yml`
 - `main_menu/gui/messagetypes/bismarck_intrigue_messagetypes.txt`
 
-All are new files; no vanilla definitions are overridden, so there is no vanilla baseline commit. Patterns were taken from vanilla `request_work_of_art_purchase`, `assassinate_character`, `incite_desertion` and `military_access`.
+All are new files; no vanilla definitions are overridden, so there is no vanilla baseline commit. Patterns were taken from vanilla `request_work_of_art_purchase`, `assassinate_character`, `incite_desertion` `military_access`, and the expedition types `cartographic_survey`, `grand_tour` and `circumnavigation` (variables and monthly_change), plus the 1.4.10 expedition_types readme.
 
 ## Validation
 
@@ -59,9 +63,13 @@ Bugs found and fixed after test 1:
 - Purge used `every_spy_network_built_in_us`, which only covers countries actively building; idle networks were blocked from enabling it and escaped the cut. Now loops over every country with `spy_network` in us above 0.
 - Added the missing message type. `random` chances now use `chance = { value = ... }`, as vanilla does.
 
-### Runtime test 2 (rebalanced build)
+### Runtime test 2 (rebalanced instant build, 7de3590)
 
-Pending.
+In progress.
+
+### Runtime test 3 (Art Heist expedition)
+
+Pending. Untested engine points: launching an expedition from a country interaction with a custom leader stage, hidden waypoints to a foreign capital, `var:` reads in expedition `monthly_change` and script values, `expedition_leader.dip`, `var:bismarck_heist_victim ?= root` in an expedition limit, and `fail_expedition = this` from another country's decision.
 
 ## Limitations
 
