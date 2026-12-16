@@ -45,6 +45,11 @@ Points to check in game:
 5. The loc scopes `[bismarck_house_capital.GetName]` and `[bismarck_house_birthplace.GetName]` render.
 6. `error.log` has no new script errors after load and after three unpaused months.
 
+**Playtest lab batch, December 16, 2026.** Batch branch `test/batch-20261216` at `311e6be` (main plus PRs 4 to 9, PR 6 at `ebdc65a`), EU5 **1.4.10**, playset **Bismarck Test**. Checksums **67a9** with debug on and **6218** with debug off. Unpaused single-player stability run from 1337-04-01 to 1337-10-01 (6 months, crossing monthly ticks) with no errors logged. Results come from the lab thread's report; the lab did not push to this branch.
+
+- `bismarck_house.1` fires. Running the option effects from the console moved the ruler and their children into a new house.
+- Still pending, because the lab had no computer use: picking options in the event UI, the decision button and its prestige gate.
+
 ## Limits
 
 - No free-text names.

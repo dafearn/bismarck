@@ -33,6 +33,10 @@ Points to check in game:
 3. After `bismarck_cac_unlocked` is set, the disaster can start as in vanilla.
 4. Run at least three unpaused months as the rules require, and check `error.log`.
 
+**Playtest lab batch, December 16, 2026.** Batch branch `test/batch-20261216` at `311e6be` (main plus PRs 4 to 9, PR 6 at `ebdc65a`), EU5 **1.4.10**, playset **Bismarck Test**. Checksums **67a9** with debug on and **6218** with debug off. Unpaused single-player stability run from 1337-04-01 to 1337-10-01 (6 months, crossing monthly ticks) with no errors logged. Results come from the lab thread's report; the lab did not push to this branch.
+
+- Loads with no errors. The roll and the disaster start were not exercised: they need Age 5, and the lab couldn't cover that in single player in this batch.
+
 ## Limits
 
 - The roll is per year, so the earliest unlock comes at the first yearly pulse after Age 5 begins.

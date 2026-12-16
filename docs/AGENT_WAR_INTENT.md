@@ -35,6 +35,11 @@ Points to check in game:
 3. The variable is set on the actor, and the cooldown applies.
 4. Run at least three unpaused months and check `error.log`.
 
+**Playtest lab batch, December 16, 2026.** Batch branch `test/batch-20261216` at `311e6be` (main plus PRs 4 to 9, PR 6 at `ebdc65a`), EU5 **1.4.10**, playset **Bismarck Test**. Checksums **67a9** with debug on and **6218** with debug off. Unpaused single-player stability run from 1337-04-01 to 1337-10-01 (6 months, crossing monthly ticks) with no errors logged. Results come from the lab thread's report; the lab did not push to this branch.
+
+- The message-type fix works. The message localization had the same placeholder text as Send a Subsidy. Those keys were added afterwards and still need an in-game check.
+- Still pending, because the lab had no computer use: the action and the event shown to every human.
+
 ## Limits
 
 - An announcement can't be withdrawn, but it expires after 2 years.

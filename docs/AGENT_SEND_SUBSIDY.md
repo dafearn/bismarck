@@ -34,6 +34,11 @@ Points to check in game:
 3. The messages and the incoming-offer popup render.
 4. Run at least three unpaused months and check `error.log`.
 
+**Playtest lab batch, December 16, 2026.** Batch branch `test/batch-20261216` at `311e6be` (main plus PRs 4 to 9, PR 6 at `ebdc65a`), EU5 **1.4.10**, playset **Bismarck Test**. Checksums **67a9** with debug on and **6218** with debug off. Unpaused single-player stability run from 1337-04-01 to 1337-10-01 (6 months, crossing monthly ticks) with no errors logged. Results come from the lab thread's report; the lab did not push to this branch.
+
+- The message-type fix works: no "Failed to find message type" errors. But the messages showed 28 placeholder lines ("TODO : Write a desc") because their `_SETUP/_HEADER/_TITLE/_EFFECTS/_LOG/_BTN1-3/_MAP` keys were missing. Those keys were added afterwards (modeled on vanilla `request_loan`) and still need an in-game check.
+- Still pending, because the lab had no computer use: the slider and the gold transfer.
+
 ## Limits
 
 - It doesn't create papal-specific tools such as funding a crusade or mediating peace. It only gives the Pope's gold a use.
