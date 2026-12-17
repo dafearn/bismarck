@@ -19,7 +19,7 @@ The capital itself may always build or upgrade its fort. If a capital without a 
 
 Files: `in_game/common/building_types/bismarck_fort_spacing.txt`, `in_game/common/scripted_triggers/bismarck_fort_triggers.txt`, `in_game/common/scripted_triggers/bismarck_strait_triggers.txt` (generated), `scripts/Update-StraitTrigger.ps1`, `main_menu/localization/english/bismarck_forts_l_english.yml`. The fort trigger uses LF line endings.
 
-No automatic demolition or retroactive cleanup is introduced, by David's choice. Existing, annexed and conquered forts remain. Whether a fort still under construction counts depends on whether `has_building` is true during construction; this has not been checked. Special fort buildings outside the five listed types (coastal forts, city walls, unique buildings) are unaffected.
+No automatic demolition or retroactive cleanup is introduced, by David's choice. Existing, annexed and conquered forts remain. A fort still under construction counts, because `has_building` is true from the moment it is queued (lab check, December 17, 2026). Special fort buildings outside the five listed types (coastal forts, city walls, unique buildings) are unaffected.
 
 ### December 2026 change: validation status
 
@@ -31,6 +31,16 @@ Unverified in game. Static checks only (balanced braces, UTF-8 BOM, vanilla prec
 4. Subjects and rivals: a human overlord can build next to its subject's fort and next to a foreign fort; a human's AI subject can build next to its overlord's fort but not next to its own.
 5. Queued construction: queue a fort, then check whether the neighbor's build menu still offers one (tells us whether `has_building` counts a fort under construction).
 6. Three or more unpaused months, checksums with debug on and off.
+
+#### Lab results, December 17, 2026 (head 6c16c8d)
+
+Reported by the playtest batch (batch build 6012cac), checksum **b83b, debug on**. Debug-off checksum: unknown. EU5 version and dates were not reported to this thread. These were console probes of `bismarck_fort_spacing_allowed`, not the build menu.
+
+- Paris (fortified French capital): one Paris neighbor was allowed a fort.
+- After queuing a castle in Montmorency through normal construction (not instant), Montmorency counted as a fort at once, so `has_building` is true for a fort under construction. No other Paris neighbor was then allowed a fort, and France's other neighbors of Montmorency were blocked.
+- A French subject building next to Montmorency was allowed.
+
+Not yet covered: the strait case, the build-menu display and tooltip, the debug-off checksum, and the three-month unpaused stability run (scheduled in the overnight batch).
 
 ## Validation
 
