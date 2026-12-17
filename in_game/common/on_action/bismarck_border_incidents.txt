@@ -1,0 +1,14 @@
+﻿# Border incidents between player countries. See docs/AGENT_BORDER_INCIDENTS.md.
+# Each eligible player has a 3% chance per month to start one; both sides then
+# wait 3 years (cooldown set in the event) before another can involve them.
+monthly_country_pulse = { on_actions = { bismarck_border_incident_pulse } }
+
+bismarck_border_incident_pulse = {
+	trigger = {
+		bismarck_border_incident_can_instigate = yes
+	}
+	random_events = {
+		chance_to_happen = 3
+		100 = bismarck_border_incident.1
+	}
+}

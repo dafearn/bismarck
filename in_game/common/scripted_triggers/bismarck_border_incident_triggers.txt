@@ -1,0 +1,37 @@
+﻿# Border incidents between player countries. See docs/AGENT_BORDER_INCIDENTS.md.
+
+# Who counts as a player for border incidents. Kept separate so a test fixture
+# can swap only this check; production requires a human-controlled country.
+bismarck_border_incident_is_player = {
+	is_ai = no
+}
+
+# Country scope: can this country start a border incident this month?
+bismarck_border_incident_can_instigate = {
+	bismarck_border_incident_is_player = yes
+	NOT = { has_variable = bismarck_border_incident_cooldown }
+	any_neighbor_country = { bismarck_border_incident_valid_rival = yes }
+}
+
+# Country scope (the rival); root is the instigator.
+# Both are players at peace and unbound by alliance, truce or subjecthood,
+# and each has an army standing next to the other's land.
+bismarck_border_incident_valid_rival = {
+	this != root
+	bismarck_border_incident_is_player = yes
+	NOT = { has_variable = bismarck_border_incident_cooldown }
+	is_subject = no
+	root = { is_subject = no }
+	NOT = { is_at_war_with = root }
+	NOT = { has_truce_with = root }
+	NOT = { is_allied_with = { target = root } }
+	any_army = {
+		unit_location ?= { is_neighbor_of = root }
+	}
+	save_temporary_scope_as = bismarck_incident_candidate
+	root = {
+		any_army = {
+			unit_location ?= { is_neighbor_of = scope:bismarck_incident_candidate }
+		}
+	}
+}

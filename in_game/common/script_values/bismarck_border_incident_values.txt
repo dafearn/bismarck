@@ -1,0 +1,15 @@
+﻿# Border incidents between player countries. See docs/AGENT_BORDER_INCIDENTS.md.
+# Reparations, evaluated in the paying country's scope. Uses the same inputs as
+# vanilla scaled_gold_for_effect (capital wealth and economic base) at about
+# twice its scale-1 size, clamped so small and huge countries both pay a
+# noticeable but survivable sum.
+bismarck_border_incident_reparations = {
+	value = capital_wealth
+	multiply = 0.4
+	add = {
+		value = country_economical_base
+		multiply = 0.1
+	}
+	min = 10
+	max = 2000
+}
