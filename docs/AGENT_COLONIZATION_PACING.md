@@ -93,6 +93,10 @@ Batch branch `test/batch-20261216b` at `3f861db` (main + this PR at `c38ee66` + 
 - Observer runs were cut to about 30 minutes (about 3.4 game years per 10 minutes). With this PR the run reached 1346-01-01, without it 1349-07-07. Neither run had colonies, and both logged vanilla errors only. A full 1337 to 1500 comparison needs about 8 hours per build.
 - Warning for testers: running `within_colonial_range_of` over every province from the console crashed EU5.
 
+### Lab UI check, December 17, 2026
+
+Batch build `6012cac` containing this PR at `072124f`, EU5 1.4.10. Checksum **b83b debug on**; debug off unknown. Playing as Portugal without Jesuit's Bark, an inland Akan charter was destroyed at the monthly tick, and the "Fever in the Interior" event appeared in the UI. Lost at Sea is still untested, because no exploration was available.
+
 ## Limitations and open items
 
 - All numbers are first guesses. How far a unit of colonial range reaches, and whether range is measured from the capital or any owned port, is unverified; the observer run is the calibration step.
