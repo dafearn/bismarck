@@ -58,6 +58,8 @@ Points to check in game:
 - Choosing the capital turned the French ruler into "Philippe VI the Fortunate de Paris", cost 10 prestige, and greyed out the decision.
 - **Bug found and fixed afterwards:** 4,296 errors at `events/bismarck_found_house.txt:60`, "scope:bismarck_house_ruler returned an unset scope". The decision tooltip evaluates the option triggers before the event's `immediate` saves its scopes. The option triggers now read `ruler ?=`, `root.capital` and `root.ruler.dynasty` directly. That fix needs a re-run.
 
+**Fix re-check, December 17, 2026.** Batch `b0710f3` (batch `6012cac` with PR 6 swapped to `2668c63`), EU5 1.4.10. Checksums **34c8** with debug on and **6b42** with debug off. The house event, fired from the console, showed the capital, mother and Keep options and hid the birthplace option. It logged no `bismarck_found_house` errors. Taking the decision by click wasn't re-tested, because the full-control approval timed out. The stability run was on `6012cac`, not this build: unpaused from 1337-04-01 to 1337-07-15 as an observer, with no errors after load. So `b0710f3` still needs its own three-month unpaused run.
+
 ## Limits
 
 - No free-text names.
