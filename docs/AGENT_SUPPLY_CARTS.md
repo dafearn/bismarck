@@ -47,10 +47,17 @@ Run by the project's batch playtest on David's PC, not as a dedicated PR 4 run.
 - Logs: `error.log` has no entries at any of the four PR 4 files, and the replaced definitions loaded.
 - Not checked: none of the gameplay checks below were made, because computer use on the PC was not approved, so no tooltips or clicks were possible. The run also stayed in 1337 (Age of Traditions), so no logistics advance was researched, and no siege, blockade or retreat was observed.
 
+### Batch UI checks (December 17, 2026)
+
+Run by the batch playtest on David's PC with computer use. Build: batch `6012cac`, which includes PR 4 at `79db68b` and others, so this is again a combined build. Main-menu checksum **b83b with debug on**. The test session showed **0e9d with debug on** because PR 8's test fixture was present. Debug-off checksums for this build are unknown. Game version and playset are as in the batch run above.
+
+- Cart storage: two Camp Followers regiments of 50 men each showed **400** food capacity, which is 4000 per strength. Vanilla would give 300.
+- Logistics advance: after the Renaissance supply depot advance, the army food consumption tooltip listed **Supply Depots (Age II) -5.00%**, and daily consumption went from **-0.51 to -0.48**.
+- Not tested: retreat food loss, siege and blockade foraging, and occupation food loss, all of which need battles or sieges.
+
 Still to test in game with the production playset (UI checks need computer use approved on the PC):
 
-- An army with a cart shows the larger food capacity, and the Military > Advances tooltips for the four supply depot advances list the food consumption bonus.
-- After researching a supply depot advance (console `research_advance` or normal research), the army food consumption tooltip falls by 5%.
+- The Discovery, Absolutism and Revolutions supply depot advances each list the -5% food consumption.
 - A lost battle leaves about three quarters of the army's food.
 - An army besieging a location, and one on a coast blockaded by its own fleet, still gathers food (army food tooltip), and a newly occupied location keeps about half its food.
 - At least three unpaused in-game months with monthly updates afterward.
