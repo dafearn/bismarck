@@ -37,9 +37,18 @@ Run by the project's shared playtest session, not on this branch alone. Summary 
 - Stability: 1337-04-01 to 1337-10-01 unpaused, six simulated months. No errors reported.
 - Logs: no `error.log` lines for this change's files.
 
+### UI check, December 17, 2026
+
+Also run by the shared playtest session on batch build `6012cac` (includes this branch at `fb95141`), checksum **b83b** with debug on. Debug-off checksum for this build is unknown. Summary as reported by that session.
+
+- Norway, Alvdal at 11% of capacity, with build-list filters cleared. Frontier Post showed +1.00 migration attraction, 365 days, 50 gold, and the 15% removal text. Settlement showed +1.00% growth and the "15% or 15,000 pops" text. The "%" renders correctly.
+- At 11%, both were listed only as unavailable for this location, as expected above the 9% limit.
+- Both buildings show the same house icon. The Frontier Post icon is a copy of the vanilla settlement icon, so this is expected, but it can't be told apart from the settlement in the list.
+
 ### Gaps
 
-- Not yet checked in the normal UI: build-menu offers and tooltips, the "15%" description text, the Frontier Post icon and name, and the location modifier breakdown after the buildings finish. That run had no computer use.
+- Not yet checked in the normal UI: building both under 9% and the location modifier breakdown after they finish.
+- Frontier Post has no distinct icon.
 - The growth and migration effects over time, AI construction of the new post, and multiplayer were not observed.
 
 ## Limitations
