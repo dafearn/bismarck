@@ -40,7 +40,9 @@ Reported by the playtest batch (batch build 6012cac), checksum **b83b, debug on*
 - After queuing a castle in Montmorency through normal construction (not instant), Montmorency counted as a fort at once, so `has_building` is true for a fort under construction. No other Paris neighbor was then allowed a fort, and France's other neighbors of Montmorency were blocked.
 - A French subject building next to Montmorency was allowed.
 
-Not yet covered: the strait case, the build-menu display and tooltip, the debug-off checksum, and the three-month unpaused stability run (scheduled in the overnight batch).
+Stability: the batch build 6012cac ran unpaused in observer mode from **April 1 to July 15, 1337** (three monthly updates crossed), with no errors after load reported. A later batch build b0710f3, with the same PR 11 files, showed **34c8 debug on** and **6b42 debug off**. These are combined batch checksums, not standalone PR 11 checksums. Observer mode has no human country, so the stability run did not exercise the human build gate.
+
+Not yet covered: the strait case, the build-menu display and tooltip, and multiplayer.
 
 ## Validation
 
