@@ -87,8 +87,20 @@ Build `test/batch-20261216b` at 3f861db (main + PR 5 c38ee66 + PR 8 + PR 6
   valid rival logs unset-scope errors, because the console skips the event
   trigger. The monthly pulse checks the trigger first, so this is a test
   artifact, not a production path.
-- Not yet verified: clicking each of the three options of `.1` and the
-  rival-side events `.2` to `.6` (gold transfer, prestige, opinion, Border
+### Lab UI pass (2026-12-17), test build 7d09248, fixture, debug on
+
+- Setup: armies spawned on both sides of a French border; the event fired as
+  France. The rival chosen was the Republic of Verdun.
+- All three options rendered: "Offer an apology", "Demand reparations",
+  "This insult will be answered!".
+- The apology tooltip listed -10 prestige, +15 Verdun opinion and the
+  follow-up event. Choosing it took France's prestige from 11.37 to 1.37.
+- The build's checksum was not reported to this thread (**unknown**).
+- Not yet clicked: the reparations and escalate options and their follow-up
+  effects. The lab kept a save, `lab_pr8_pre`, for these.
+
+- Not yet verified (after the UI pass): the reparations and escalate options and the
+  rival-side events `.3` to `.6` (gold transfer, prestige, opinion, Border
   Feud casus belli). Production debug-off checksum. Real two-human behavior.
 
 The two-human path needs either the fixture or a real multiplayer session.
