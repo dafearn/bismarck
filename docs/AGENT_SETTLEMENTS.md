@@ -45,6 +45,8 @@ Also run by the shared playtest session on batch build `6012cac` (includes this 
 - At 11%, both were listed only as unavailable for this location, as expected above the 9% limit.
 - Both buildings show the same house icon. The Frontier Post icon is a copy of the vanilla settlement icon, so this is expected, but it can't be told apart from the settlement in the list.
 
+- Stability on `6012cac`: unpaused in observer mode from 1337-04-01 to 1337-07-15, three monthly updates. No errors after load. A sibling batch build `b0710f3`, with the same PR 7 content, showed **34c8** with debug on and **6b42** with debug off.
+
 ### Gaps
 
 - Not yet checked in the normal UI: building both under 9% and the location modifier breakdown after they finish.
