@@ -1,0 +1,11 @@
+﻿# Bismarck intrigue message types. The thief and victim also get events, so the
+# message is log-only.
+WE_PERFORM_bismarck_steal_work_of_art_ACTION = {
+log=yes
+onmap=no
+popup=no
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
