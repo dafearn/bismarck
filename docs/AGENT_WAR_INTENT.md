@@ -42,6 +42,12 @@ Points to check in game:
 
 **Playtest lab batch 2, December 16, 2026.** Build `test/batch-20261216b` at `3f861db` (main plus PR 5 `c38ee66`, PR 8 `8bba9b7` and PR 6 `21d719f`), EU5 1.4.10. Checksum **d86c** with debug on. The debug-off checksum was not captured, so it's unknown. The message localization fix works: no placeholder lines at startup. The only remaining log line is the expected warning that `bismarck_war_intent_target` is set but never read. UI checks are still pending computer-use approval.
 
+**Playtest lab UI run, December 16 to 17, 2026.** Batch `6012cac` (main plus PRs 4, 5, 6 at `82c5fb0`, 7, 8, 9 and 11), EU5 1.4.10. Main-menu checksum **b83b** with debug on. The in-game session also loaded PR 8's test fixture, checksum **0e9d** with debug on. Debug-off checksums for this build weren't captured, so they're unknown. A clean unpaused stability run for this build is still to come.
+
+- The "War Is Coming" event named France and Castile. The 6-month cooldown ran to 1338-03-01, and `bismarck_war_intent_target` was set.
+- The tooltip said "reasons to accept 0.00, needs 1 positive", but the action went through anyway. That's cosmetic.
+- The event's grammar ("France intend") was reworded afterwards to "the ruler of France has declared an intent to make war on ...".
+
 ## Limits
 
 - An announcement can't be withdrawn, but it expires after 2 years.

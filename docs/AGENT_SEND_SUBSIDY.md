@@ -7,7 +7,7 @@ Player treasuries in Kyiv Mendle Crash #8 piled up with nothing to buy. The Papa
 ## Behavior
 
 - A new diplomatic action, **Send a Subsidy**, under economy actions, for human actors only. The recipient can be any other country, AI or human.
-- A slider picks the amount, from 1 to the whole treasury. The step is one month of the actor's total income, and the default is 12 months, capped at the treasury.
+- A slider picks the amount, from 1 to the whole treasury. The step is one month of the actor's total income. The script asks for a default of 12 months, but in game the slider starts at 1.
 - The recipient always accepts. The actor loses the gold and the recipient gains it.
 - No cooldown. The AI never uses it.
 
@@ -40,6 +40,12 @@ Points to check in game:
 - Still pending, because the lab had no computer use: the slider and the gold transfer.
 
 **Playtest lab batch 2, December 16, 2026.** Build `test/batch-20261216b` at `3f861db` (main plus PR 5 `c38ee66`, PR 8 `8bba9b7` and PR 6 `21d719f`), EU5 1.4.10. Checksum **d86c** with debug on. The debug-off checksum was not captured, so it's unknown. The message localization fix works: no placeholder lines at startup. The only remaining log line is the expected warning that `bismarck_war_intent_target` is set but never read. UI checks are still pending computer-use approval.
+
+**Playtest lab UI run, December 16 to 17, 2026.** Batch `6012cac` (main plus PRs 4, 5, 6 at `82c5fb0`, 7, 8, 9 and 11), EU5 1.4.10. Main-menu checksum **b83b** with debug on. The in-game session also loaded PR 8's test fixture, checksum **0e9d** with debug on. Debug-off checksums for this build weren't captured, so they're unknown. A clean unpaused stability run for this build is still to come.
+
+- It works. Sending 109.20 gold took the treasury from 573.33 to 464.13. The step is about 54 gold (one month of income).
+- The slider starts at 1.00, not the 12 months of income that `default` asks for. The game seems to ignore `default` here. Set the amount by hand.
+- Like other diplomatic actions, it uses a diplomat for about a month. The recipient's side (Castile) wasn't checked.
 
 ## Limits
 

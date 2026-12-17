@@ -11,7 +11,7 @@
  INCOMING_OFFER_TITLE_bismarck_announce_war_intent: "A Declaration of Intent"
  INCOMING_OFFER_bismarck_announce_war_intent: "$ACTOR$ announce that they intend to make war on us.\n\n$INFO$"
  bismarck_war_intent.1.title: "War Is Coming"
- bismarck_war_intent.1.desc: "Heralds bring word to every court: [bismarck_war_intent_actor.GetName] intend to make war on [bismarck_war_intent_target.GetName]. Under the agreed rules, the war may begin six months from today."
+ bismarck_war_intent.1.desc: "Heralds bring word to every court: the ruler of [bismarck_war_intent_actor.GetName] has declared an intent to make war on [bismarck_war_intent_target.GetName]. Under the agreed rules, the war may begin six months from today."
  bismarck_war_intent.1.a: "We will remember the date."
  WE_PERFORM_bismarck_announce_war_intent_ACTION_SETUP: "When we announce our intent to make war on another [country|e]."
  WE_PERFORM_bismarck_announce_war_intent_ACTION_HEADER: "$MESSENGER$"

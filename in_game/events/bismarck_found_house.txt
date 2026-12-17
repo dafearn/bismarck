@@ -28,10 +28,13 @@ bismarck_house.1 = {
   ruler.birth_location ?= { save_scope_as = bismarck_house_birthplace }
  }
 
+ # Option triggers read root, not saved scopes: the decision tooltip evaluates them
+ # before immediate has run (4,296 unset-scope errors in the lab test).
+
  # House named for the capital.
  option = {
   name = bismarck_house.1.a
-  trigger = { exists = scope:bismarck_house_capital }
+  trigger = { exists = capital }
   custom_tooltip = bismarck_house.1.a.tt
   hidden_effect = {
    scope:bismarck_house_capital = { bismarck_found_house_at_location = yes }
@@ -43,8 +46,11 @@ bismarck_house.1 = {
  option = {
   name = bismarck_house.1.b
   trigger = {
-   exists = scope:bismarck_house_birthplace
-   NOT = { scope:bismarck_house_birthplace = scope:bismarck_house_capital }
+   ruler ?= {
+    birth_location ?= {
+     NOT = { this = root.capital }
+    }
+   }
   }
   custom_tooltip = bismarck_house.1.b.tt
   hidden_effect = {
@@ -57,10 +63,11 @@ bismarck_house.1 = {
  option = {
   name = bismarck_house.1.c
   trigger = {
-   scope:bismarck_house_ruler = {
+   ruler ?= {
+    has_dynasty = yes
     mother ?= {
      has_dynasty = yes
-     dynasty = { NOT = { this = scope:bismarck_house_old_house } }
+     dynasty = { NOT = { this = root.ruler.dynasty } }
     }
    }
   }

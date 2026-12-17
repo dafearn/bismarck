@@ -52,6 +52,12 @@ Points to check in game:
 
 **Playtest lab batch 2, December 16, 2026.** Build `test/batch-20261216b` at `3f861db` (main plus PR 5 `c38ee66`, PR 8 `8bba9b7` and PR 6 `21d719f`), EU5 1.4.10. Checksum **d86c** with debug on. The debug-off checksum was not captured, so it's unknown. The message localization fix works: no placeholder lines at startup. The only remaining log line is the expected warning that `bismarck_war_intent_target` is set but never read. UI checks are still pending computer-use approval.
 
+**Playtest lab UI run, December 16 to 17, 2026.** Batch `6012cac` (main plus PRs 4, 5, 6 at `82c5fb0`, 7, 8, 9 and 11), EU5 1.4.10. Main-menu checksum **b83b** with debug on. The in-game session also loaded PR 8's test fixture, checksum **0e9d** with debug on. Debug-off checksums for this build weren't captured, so they're unknown. A clean unpaused stability run for this build is still to come.
+
+- The decision tooltip and the 10-prestige gate are correct. The event showed the capital option (named for Paris), the mother option and Keep. The birthplace option was hidden, as expected for that ruler.
+- Choosing the capital turned the French ruler into "Philippe VI the Fortunate de Paris", cost 10 prestige, and greyed out the decision.
+- **Bug found and fixed afterwards:** 4,296 errors at `events/bismarck_found_house.txt:60`, "scope:bismarck_house_ruler returned an unset scope". The decision tooltip evaluates the option triggers before the event's `immediate` saves its scopes. The option triggers now read `ruler ?=`, `root.capital` and `root.ruler.dynasty` directly. That fix needs a re-run.
+
 ## Limits
 
 - No free-text names.
