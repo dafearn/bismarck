@@ -114,8 +114,16 @@ Batch 6012cac. Main-menu checksum **b83b**, debug on. Fixture session checksum
   "scope dependent values in localization inside an any trigger" at the
   `is_neighbor_of` checks. They are harmless; wrapping the army checks in a
   `custom_tooltip` would quiet them.
-- Still pending at the time of writing: the clean production stability run
-  and the debug-off checksum.
+
+### Production stability (2026-12-17)
+
+- Batch 6012cac with PR 8 at 6fd0fa3, no fixture: ran unpaused in observer
+  mode from 1337-04-01 to 1337-07-15 (3.5 months, crossing the May, June and
+  July monthly updates) with no errors after load.
+- Production checksums: batch b0710f3 (same PR 8 content, only PR 6
+  differed) **34c8** debug on, **6b42** debug off; batch 6012cac **b83b**
+  debug on (its debug-off checksum is **unknown**).
+- These are combined-batch checksums with other open PRs, not PR 8 alone.
 
 - Not yet verified (after UI pass 2): the reparations pay branch (`.5`)
   and the rival's own choice screens (gold transfer, prestige, opinion, Border
