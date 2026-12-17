@@ -1,6 +1,2 @@
 ﻿l_english:
- bismarck_fort_spacing_allowed_tt: "You cannot build a fort next to another fort of your own country, unless one of them is in your capital or they are across a strait. Forts of subjects, overlords and other countries do not count."
- bismarck_fort_rule.1.title: "Forts Too Close"
- bismarck_fort_rule.1.desc: "Our forts in [bismarck_fort_rule_a.GetName] and [bismarck_fort_rule_b.GetName] stand on neighboring land. The fort rule forbids two forts of one country from touching, unless one guards the capital. One of them must be dismantled."
- bismarck_fort_rule.1.a: "Dismantle the fort in [bismarck_fort_rule_a.GetName]."
- bismarck_fort_rule.1.b: "Dismantle the fort in [bismarck_fort_rule_b.GetName]."
+ bismarck_fort_spacing_allowed_tt: "You cannot build a fort next to another fort you own. Your capital is the one exception: it may have a single fort of yours right next to it. Forts across a strait, and forts of other countries, subjects and overlords, do not count."

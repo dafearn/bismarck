@@ -1,7 +1,8 @@
 ﻿# Root is the proposed building location; actor is the country paying.
-# Implements the MP fort rule (docs/AGENT_FORT_SPACING.md): forts of the same
-# country may not touch, except a capital's fort or across a strait. Subjects
-# and overlords are separate countries, so their forts may touch each other.
+# Implements the MP fort rule (docs/AGENT_FORT_SPACING.md): a new fort may not
+# touch another fort of the same owner. The one exception is the capital: its
+# fort may touch one fort right outside it, but not a ring of them. Subjects and
+# overlords are separate owners, and a fort across a strait does not touch.
 
 # This location has one of the five fort buildings (built or under construction).
 bismarck_location_has_fort = {
@@ -14,24 +15,6 @@ bismarck_location_has_fort = {
     }
 }
 
-# This location touches a non-capital fort owned by this location's owner.
-bismarck_fort_touches_own_fort = {
-    any_neighbor_location = {
-        is_capital = no
-        bismarck_location_has_fort = yes
-        owner ?= prev.owner
-        # A fort across a strait does not block (see bismarck_strait_triggers.txt).
-        NOT = { bismarck_is_strait_crossing_to_prev = yes }
-    }
-}
-
-# This location holds a non-capital fort that breaks the rule.
-bismarck_fort_rule_violation = {
-    is_capital = no
-    bismarck_location_has_fort = yes
-    bismarck_fort_touches_own_fort = yes
-}
-
 bismarck_fort_spacing_allowed = {
     custom_tooltip = {
         text = bismarck_fort_spacing_allowed_tt
@@ -41,9 +24,36 @@ bismarck_fort_spacing_allowed = {
                 is_ai = yes
                 NOT = { any_overlord_or_above = { is_ai = no } }
             }
-            # Capitals may always fortify, and a capital's fort never blocks its neighbors.
+            # The capital itself may always build or upgrade its fort.
             is_capital = yes
-            NOT = { bismarck_fort_touches_own_fort = yes }
+            AND = {
+                # No non-capital fort of the same owner next to this location.
+                NOT = {
+                    any_neighbor_location = {
+                        is_capital = no
+                        bismarck_location_has_fort = yes
+                        owner ?= prev.owner
+                        # A fort across a strait does not block (see bismarck_strait_triggers.txt).
+                        NOT = { bismarck_is_strait_crossing_to_prev = yes }
+                    }
+                }
+                # Next to the owner's fortified capital, only if no other location
+                # next to that capital already has one of the owner's forts.
+                NOT = {
+                    any_neighbor_location = {
+                        is_capital = yes
+                        bismarck_location_has_fort = yes
+                        owner ?= prev.owner
+                        NOT = { bismarck_is_strait_crossing_to_prev = yes }
+                        any_neighbor_location = {
+                            NOT = { this = root }
+                            bismarck_location_has_fort = yes
+                            owner ?= prev.owner
+                            NOT = { bismarck_is_strait_crossing_to_prev = yes }
+                        }
+                    }
+                }
+            }
         }
     }
 }
