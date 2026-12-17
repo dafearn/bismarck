@@ -2,13 +2,36 @@
 
 Adds actor-scoped spacing checks for stockade, castle, bastion, star_fort, and fortress, inspired by Gekkaversalis Rebalance Campaign v3.2 (Workshop 3791919953). This is newly written code using a shared trigger and `allow` injections, not a copy of the upstream file. Vanilla fort definitions remain inherited; no upstream baseline was invented.
 
-Human builders and AI builders with a human overlord anywhere in their hierarchy cannot build next to an existing listed fort in their own realm. Realm includes the builder, its ancestors/descendants, and countries sharing its top overlord. Independent AI realms remain exempt regardless of the construction location; a human building in an AI subject is restricted. The upstream advanced-fort restriction against city walls is retained for all builders. The rule uses `allow` to provide an explanatory disabled requirement and a documented `scope:actor`, rather than relying on `location_potential` to supply the builder.
+Human builders and AI builders with a human overlord anywhere in their hierarchy cannot build a listed fort next to an existing listed fort owned by the same country. Independent AI realms remain exempt. The upstream advanced-fort restriction against city walls is retained for all builders. The rule uses `allow` to provide an explanatory disabled requirement and a documented `scope:actor`, rather than relying on `location_potential` to supply the builder.
 
-Two exceptions apply. A capital may always build a fort, and a fort in a capital never blocks its neighbors (`is_capital`, so subject capitals count too). A fort across a strait never blocks either. EU5's `any_neighbor_location` includes locations joined by a strait crossing, and no script trigger tells those apart from land borders. So `bismarck_is_strait_crossing_to_prev` lists the 184 `sea` crossings from vanilla `in_game/map_data/adjacencies.csv`, both directions, compared against `prev`, the location whose neighbors are being checked. Canals are excluded. After a game update changes the map, rerun `scripts/Update-StraitTrigger.ps1` and review the diff. A pair that shares a land border as well as a strait would also be exempt. No such pair was checked for.
+### Source rule (December 2026 change)
 
-Files: `in_game/common/building_types/bismarck_fort_spacing.txt`, `in_game/common/scripted_triggers/bismarck_fort_triggers.txt`, `in_game/common/scripted_triggers/bismarck_strait_triggers.txt` (generated). The fort trigger now uses LF line endings, matching the tested bytes, `scripts/Update-StraitTrigger.ps1`, `main_menu/localization/english/bismarck_forts_l_english.yml`.
+The MP server's "EU5 RP Rules" (Standard Game Rules 9 and Appendix 1) say: forts may not touch within the same country; the capital fort does not count and may touch other forts as long as those do not touch each other; forts may touch across borders; subjects do not count as part of their overlord, but once a subject is annexed, or a fort is conquered, the owner must delete one of the touching forts.
 
-No automatic demolition or retroactive cleanup is introduced. Existing/conquered forts remain. Only existing buildings are checked; concurrent construction queues are not explicitly counted. Special fort buildings outside the five listed types are unaffected. These limits must not be mistaken for continuous map-wide enforcement.
+Until December 2026 the mod treated the whole realm as one country: a fort was blocked by a fort of the builder's subjects, overlords, or anything under the same top overlord. That was stricter than the server rule, so an overlord could not build next to its own subject's fort. The check now compares the neighboring fort's owner with the owner of the location being built in (`owner ?= prev.owner`), so subjects and overlords are separate countries, as the rule says. The AI-builder exemption still looks at the builder's hierarchy, so an AI subject of a player follows the rule inside its own land.
+
+Two exceptions apply. A capital may always build a fort, and a fort in a capital never blocks its neighbors (`is_capital`, so subject capitals count too). A fort across a strait never blocks either. The server rule does not mention straits; this exemption is upstream's choice and is kept. EU5's `any_neighbor_location` includes locations joined by a strait crossing, and no script trigger tells those apart from land borders. So `bismarck_is_strait_crossing_to_prev` lists the 184 `sea` crossings from vanilla `in_game/map_data/adjacencies.csv`, both directions, compared against `prev`, the location whose neighbors are being checked. Canals are excluded. After a game update changes the map, rerun `scripts/Update-StraitTrigger.ps1` and review the diff. A pair that shares a land border as well as a strait would also be exempt. No such pair was checked for.
+
+### Enforcement of existing forts
+
+The build gate cannot cover forts that arrive by annexing a subject, by conquest in a peace deal, by moving the capital, or by two adjacent forts queued at the same time (if the engine does not count a fort under construction in `has_building`). To enforce the rule's "must delete one of the forts", `monthly_country_pulse` checks every human country. If it owns a non-capital fort touching another of its own non-capital forts (not across a strait), event `bismarck_fort_rule.1` names both locations and makes the player dismantle one of them. There is no option to keep both. The event sets a one-month variable so it does not stack while open, and it fires again next month if another pair remains. AI countries never get the event. Dismantling uses the same `destroy_building = "building(building_type:<fort>|owner)"` pattern as vanilla `earthquake_events.txt`.
+
+On a running campaign, every player who already has touching forts will get the event at the first monthly tick after the update.
+
+Files: `in_game/common/building_types/bismarck_fort_spacing.txt`, `in_game/common/scripted_triggers/bismarck_fort_triggers.txt`, `in_game/common/scripted_triggers/bismarck_strait_triggers.txt` (generated), `in_game/common/scripted_effects/bismarck_fort_effects.txt`, `in_game/common/on_action/bismarck_fort_rule.txt`, `in_game/events/bismarck_fort_rule.txt`, `scripts/Update-StraitTrigger.ps1`, `main_menu/localization/english/bismarck_forts_l_english.yml`. The fort trigger uses LF line endings.
+
+Special fort buildings outside the five listed types (coastal forts, city walls, unique buildings) are unaffected.
+
+### December 2026 change: validation status
+
+Unverified in game. Only static checks were done (balanced braces, UTF-8 BOM, vanilla syntax for `destroy_building`, `owner ?= prev.owner`, `monthly_country_pulse`). The validation records below were made on the earlier whole-realm version; the capital and strait results still describe the same code paths, but the subject cases now have the opposite expected result. Needed checks:
+
+1. Startup: no error.log lines for `bismarck_fort_*` files, the event, or its localization.
+2. Build gate, own land: a human cannot build a fort next to its own non-capital fort; can next to its capital; can across a strait.
+3. Build gate, subjects: a human overlord can build next to its subject's fort, and a human's AI subject can build next to its overlord's fort; that AI subject cannot build next to its own fort.
+4. Queued construction: queue a fort, then check whether the neighbor's build menu still offers one (tells us whether `has_building` counts a fort under construction).
+5. Enforcement: give a human two touching non-capital forts (for example, annex a subject whose fort touches one of yours, or `change_location_owner` a neighboring fort location), cross a monthly tick, see the event with both names, take each option over a reload and confirm the chosen fort is gone and the event does not come back; no event when one of the pair is the capital or the pair is across a strait.
+6. Three or more unpaused months, checksums with debug on and off.
 
 ## Validation
 

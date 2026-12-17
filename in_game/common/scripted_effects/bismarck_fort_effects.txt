@@ -1,0 +1,24 @@
+﻿# Location scope. Removes whichever of the five fort buildings this location has.
+# Same pattern as vanilla earthquake_events.txt.
+bismarck_dismantle_fort = {
+    if = {
+        limit = { has_building = building_type:stockade }
+        destroy_building = "building(building_type:stockade|owner)"
+    }
+    if = {
+        limit = { has_building = building_type:castle }
+        destroy_building = "building(building_type:castle|owner)"
+    }
+    if = {
+        limit = { has_building = building_type:bastion }
+        destroy_building = "building(building_type:bastion|owner)"
+    }
+    if = {
+        limit = { has_building = building_type:star_fort }
+        destroy_building = "building(building_type:star_fort|owner)"
+    }
+    if = {
+        limit = { has_building = building_type:fortress }
+        destroy_building = "building(building_type:fortress|owner)"
+    }
+}

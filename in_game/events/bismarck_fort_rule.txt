@@ -1,0 +1,51 @@
+﻿namespace = bismarck_fort_rule
+
+# Two forts of this country touch. See docs/AGENT_FORT_SPACING.md.
+# Saved scopes: bismarck_fort_rule_a, bismarck_fort_rule_b (both locations).
+bismarck_fort_rule.1 = {
+    type = country_event
+    title = bismarck_fort_rule.1.title
+    desc = bismarck_fort_rule.1.desc
+    outcome = negative
+    illustration_tags = {
+        10 = armed
+        10 = exterior
+    }
+
+    trigger = {
+        is_ai = no
+        any_owned_location = { bismarck_fort_rule_violation = yes }
+    }
+
+    immediate = {
+        # Stops the monthly check from stacking events while this one is open.
+        set_variable = { name = bismarck_fort_rule_pending months = 1 }
+        random_owned_location = {
+            limit = { bismarck_fort_rule_violation = yes }
+            save_scope_as = bismarck_fort_rule_a
+            random_neighbor_location = {
+                limit = {
+                    is_capital = no
+                    bismarck_location_has_fort = yes
+                    owner ?= prev.owner
+                    NOT = { bismarck_is_strait_crossing_to_prev = yes }
+                }
+                save_scope_as = bismarck_fort_rule_b
+            }
+        }
+    }
+
+    option = {
+        name = bismarck_fort_rule.1.a
+        scope:bismarck_fort_rule_a = { bismarck_dismantle_fort = yes }
+    }
+
+    option = {
+        name = bismarck_fort_rule.1.b
+        scope:bismarck_fort_rule_b = { bismarck_dismantle_fort = yes }
+    }
+
+    after = {
+        remove_variable = bismarck_fort_rule_pending
+    }
+}
