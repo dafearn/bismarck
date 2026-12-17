@@ -12,7 +12,7 @@ Covert Actions > Steal Work of Art: pick a country, then one of its works, then 
 - Costs at launch, paid win or lose: spy network in the target (in the overlord for a foreign subject, as vanilla assassination does) of 40 below quality 40, 70 for quality 40-69, 100 for quality 70+ or priceless; and gold bribes of half the work's `art_price` (minimum 25). Starts a country-wide 10-year cooldown. Only one heist at a time.
 - Route: our capital, then the victim's capital as a hidden waypoint (shown to others as "???"), then home (`returns_home`).
 - Secrecy (expedition variable `bismarck_heist_secrecy`, piechart in the expedition tooltip): starts at 100 and drains 6 / 9 / 12 a month by tier, +2 if the victim has 25 spy network in the thief and +2 more at 50. At 0 the agent is caught (`fail_expedition`). Raised from 4 / 6 / 8 after test 3 showed a Paris-Valladolid round trip cost only 12 Secrecy.
-- At the victim's capital the agent stalls (`stall_expedition`): 2 months casing the target, then the attempt, then 1 month lying low with the loot before `resume_expedition` sends them home. A nearby heist takes about 5 months; distant ones can run out of Secrecy.
+- At the victim's capital the agent stalls (`stall_expedition`): the attempt happens on the second monthly tick after arrival (1 to 2 months casing the target, depending on the arrival day), then one more monthly tick lying low with the loot before `resume_expedition` sends them home. A nearby heist takes about 5 months; distant ones can run out of Secrecy.
 - The attempt: success chance = tier base 70 / 45 / 25, plus (Secrecy - 50) / 5, plus the agent's diplomacy / 10, clamped 5-95. Success: ownership passes to the thief at once, victim gets `bismarck_intrigue.2` (work named, thief not), thief gets `.13`. Failure: exposed (`.5` / `.6`). If the work is gone, the agent comes home (`.11`).
 - The end-of-heist rolls are inside `hidden_effect` so the vanilla Expedition Returns popup does not reveal the odds.
 - Agent: adult, not the ruler, heir or consort, not already leading an expedition or exploration (cardinals can still be picked).
@@ -99,3 +99,11 @@ Partial run, superseded by the heist rebuild. Checksum debug ON `945e`. Purge cu
 - Vanilla `share_maps_with_player` / `share_all_maps_with_player` (from upstream) log the same missing message-type error; not fixed here.
 - "Recently stolen" is tracked in a global variable list keyed by the work of art; whether work-of-art scopes are accepted as variable-list targets needs runtime confirmation.
 - No peace term to return stolen art; the Stolen Treasure CB uses the generic humiliate war goal.
+
+### Runtime test 5 (batch UI test with the e37a154 heist), 2026-12-17
+
+- Batch build 7d09248 (latest heads of PRs 4-9), EU5 1.4.10, debug on. Checksum not reported for this build (unknown). Run by the shared playtest batch.
+- Steal Work of Art from Castile's Covert Actions: England refused with "They have no works of art"; monuments greyed out in Castile's list.
+- Launch cost 70 spy network and 68.70 gold; "The Heist Begins" on 1337-04-01. Theft succeeded on 1337-06-01 ("The Prize Is Ours"), the second monthly tick after arrival (about 1 month at the target, as designed: ticks are counted, not days). "A Clean Getaway" on 1337-08-02. The Expedition Returns popup no longer showed the trace odds.
+- Purge Foreign Agents: requirements tooltip correct; gold 898.04 to 573.33 (-324.71), stability 35 to 28, England's network in France 30 to 0.
+- Still to do: the unpaused stability run for this build and its checksums; Secrecy running out; a natural failed attempt; Purge foiling a heist on this build; events `.7`, `.8`, `.11`, `.12`; multiplayer.
