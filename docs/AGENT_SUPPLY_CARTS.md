@@ -53,6 +53,7 @@ Run by the batch playtest on David's PC with computer use. Build: batch `6012cac
 
 - Cart storage: two Camp Followers regiments of 50 men each showed **400** food capacity, which is 4000 per strength. Vanilla would give 300.
 - Logistics advance: after the Renaissance supply depot advance, the army food consumption tooltip listed **Supply Depots (Age II) -5.00%**, and daily consumption went from **-0.51 to -0.48**.
+- Stability for batch `6012cac`: unpaused in observer mode from **April 1 to July 15, 1337** (three monthly updates), with no errors after load. A related batch build, `b0710f3`, has the same PR 4 commit and showed **34c8 with debug on** and **6b42 with debug off**.
 - Not tested: retreat food loss, siege and blockade foraging, and occupation food loss, all of which need battles or sieges.
 
 Still to test in game with the production playset (UI checks need computer use approved on the PC):
