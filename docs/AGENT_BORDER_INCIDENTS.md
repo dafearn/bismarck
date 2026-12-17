@@ -99,8 +99,26 @@ Build `test/batch-20261216b` at 3f861db (main + PR 5 c38ee66 + PR 8 + PR 6
 - Not yet clicked: the reparations and escalate options and their follow-up
   effects. The lab kept a save, `lab_pr8_pre`, for these.
 
-- Not yet verified (after the UI pass): the reparations and escalate options and the
-  rival-side events `.3` to `.6` (gold transfer, prestige, opinion, Border
+### Lab UI pass 2 (2026-12-17), commit 6fd0fa3, fixture, debug on
+
+Batch 6012cac. Main-menu checksum **b83b**, debug on. Fixture session checksum
+**0e9d**, debug on.
+
+- Apology: as in pass 1 (-10 prestige, +15 Verdun opinion, follow-up event).
+- Demand reparations: the AI rival (Verdun) refused. France received the
+  "Reparations Refused" notice and a Border Feud casus belli on Verdun. The
+  **pay** branch (gold transfer, `.5`) was not exercised.
+- Escalate: the tooltip listed the 2-year Border Feud casus belli, -40 Verdun
+  opinion and "Our Neighbour Escalates". The option went through.
+- No script errors from the incident files. Tooltip generation logs warnings
+  "scope dependent values in localization inside an any trigger" at the
+  `is_neighbor_of` checks. They are harmless; wrapping the army checks in a
+  `custom_tooltip` would quiet them.
+- Still pending at the time of writing: the clean production stability run
+  and the debug-off checksum.
+
+- Not yet verified (after UI pass 2): the reparations pay branch (`.5`)
+  and the rival's own choice screens (gold transfer, prestige, opinion, Border
   Feud casus belli). Production debug-off checksum. Real two-human behavior.
 
 The two-human path needs either the fixture or a real multiplayer session.
