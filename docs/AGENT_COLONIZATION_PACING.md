@@ -97,6 +97,12 @@ Batch branch `test/batch-20261216b` at `3f861db` (main + this PR at `c38ee66` + 
 
 Batch build `6012cac` containing this PR at `072124f`, EU5 1.4.10. Checksum **b83b debug on**; debug off unknown. Playing as Portugal without Jesuit's Bark, an inland Akan charter was destroyed at the monthly tick, and the "Fever in the Interior" event appeared in the UI. Lost at Sea is still untested, because no exploration was available.
 
+### Lab overnight run, December 17 to 18, 2026
+
+The batch build `b0710f3` contained this PR at `072124f`. The observer run stalled at 1342-07-01, with every save from 01:27 to 03:51 dated the same day. The cause is unknown, and there were no crashes. As a result there is no colonization data and no 1435 checkpoint.
+
+Bug: AIs fired `bismarck_exploration.1` on their own, as intended. Option 1 then logged 18 errors at `events/bismarck_exploration.txt:28`. It cancelled the exploration, which is the event root, before `kill_character`, so the kill failed and the explorer probably survived. Fixed by killing the explorer first and cancelling afterwards. The fix is not yet retested.
+
 ## Limitations and open items
 
 - All numbers are first guesses. How far a unit of colonial range reaches, and whether range is measured from the capital or any owned port, is unverified; the observer run is the calibration step.

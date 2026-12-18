@@ -21,11 +21,12 @@ bismarck_exploration.1 = { # Lost at sea
 
 	option = { # The sea has claimed them
 		name = bismarck_exploration.1.a
-		owner = {
-			cancel_area_exploration = scope:target_area
-			add_prestige = prestige_weak_penalty
-		}
+		# Kill while the exploration (the event root) still exists, then cancel it.
 		kill_character = scope:target_explorer
+		owner = {
+			add_prestige = prestige_weak_penalty
+			cancel_area_exploration = scope:target_area
+		}
 	}
 
 	option = { # A skilled captain limps back to port
