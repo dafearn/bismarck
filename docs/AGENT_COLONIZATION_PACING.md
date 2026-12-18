@@ -103,6 +103,15 @@ The batch build `b0710f3` contained this PR at `072124f`. The observer run stall
 
 Bug: AIs fired `bismarck_exploration.1` on their own, as intended. Option 1 then logged 18 errors at `events/bismarck_exploration.txt:28`. It cancelled the exploration, which is the event root, before `kill_character`, so the kill failed and the explorer probably survived. Fixed by killing the explorer first and cancelling afterwards. The fix is not yet retested.
 
+### Lab Lost at Sea check, December 18, 2026
+
+Tested at `159a74a` as Naples, with the exploration started by console. Lost at Sea **passed**:
+
+- **Option 1:** the explorer dies, the exploration ends, and the line-28 error is gone.
+- **Option 2** (captain with more than 60 military): the captain survives and the exploration continues, at a cost of 0.80 progress and 24 gold.
+
+The console-fired event logged 3 errors at line 35, the option-2 `scope:target_explorer.mil` trigger. The 18 natural firings overnight logged none, so the errors are probably console-only. Line 35 was then changed to `scope:target_explorer ?= { mil > 60 }`, which is not yet retested.
+
 ## Limitations and open items
 
 - All numbers are first guesses. How far a unit of colonial range reaches, and whether range is measured from the capital or any owned port, is unverified; the observer run is the calibration step.

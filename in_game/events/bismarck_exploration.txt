@@ -32,7 +32,7 @@ bismarck_exploration.1 = { # Lost at sea
 	option = { # A skilled captain limps back to port
 		name = bismarck_exploration.1.b
 		trigger = {
-			scope:target_explorer.mil > 60
+			scope:target_explorer ?= { mil > 60 }
 		}
 		change_exploration_progress = {
 			value = exploration_monthly_progress
