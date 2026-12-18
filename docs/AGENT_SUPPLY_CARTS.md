@@ -9,7 +9,6 @@ Makes supply carts (the `army_auxiliary` line: camp followers, supply carts, sup
 | Army food consumption from each age's supply depot advance (Renaissance, Discovery, Absolutism, Revolutions) | none | `food_consumption_modifier = -0.05` each |
 | Cart food storage (`army_auxiliary.food_storage_per_strength`) | 3000 | 4000 |
 | Army food lost on retreat (`NCombat.FOOD_PERCENTAGE_LOST_AT_RETREAT`) | 0.5 | 0.25 |
-| Foraging by besiegers (`under_siege.hostile_food_multiplier`) | -1.0 | -0.5 |
 | Foraging by hostile armies on a blockaded coast (`is_blockaded_by_enemies.hostile_food_multiplier`) | -0.75 | -0.25 |
 | Location food lost on occupation (`NCombat.FOOD_PERCENTAGE_LOST_AT_OCCUPATION`) | 0.9 | 0.5 |
 
@@ -19,13 +18,13 @@ Expected effect, from the vanilla values rather than a game run: a 10-infantry, 
 
 Vanilla reference values are kept in the project notes; the source mirror is HLJSXK/eu5-modding-base `reference_game_files` at `b62f249` (EU5 1.4.7+).
 
-Naval invasions (added after player reports from the December 2026 session): an army that lands, blockades the coast with its own fleet, and sieges got no food from the siege target, a quarter of normal foraging on the blockaded coast, and almost nothing from forts it took, since occupation wiped 90% of their stored food and occupied land forages at -50% (unchanged). The three rows above relax each step, so a beachhead can sustain a siege. They apply equally to defenders fighting in their own occupied or besieged land, for example two armies competing for food in a small pocket like English Gascony. Transport food storage and ship supply range were left alone: the range define (`NAI.NAVAL_SUPPLY_RANGE`) is AI-only, and transport storage lives in six age templates.
+Naval invasions (added after player reports from the December 2026 session): an army that lands, blockades the coast with its own fleet, and sieges got no food from the siege target, a quarter of normal foraging on the blockaded coast, and almost nothing from forts it took, since occupation wiped 90% of their stored food and occupied land forages at -50% (unchanged). The blockade and occupation rows relax two of those steps. A siege change was tried and dropped (see Validation), so besiegers still live on carried food, which the bigger carts help with. They apply equally to defenders fighting in their own occupied or besieged land, for example two armies competing for food in a small pocket like English Gascony. Transport food storage and ship supply range were left alone: the range define (`NAI.NAVAL_SUPPLY_RANGE`) is AI-only, and transport storage lives in six age templates.
 
 ## Files
 
 - `in_game/common/advances/zz_bismarck_logistics.txt`: four `INJECT`s, each adding a field the vanilla advance does not have.
 - `in_game/common/unit_categories/zz_bismarck_auxiliary.txt`: `REPLACE:army_auxiliary`, the full vanilla category with only the storage value changed. A `REPLACE` is used because injecting an existing field may leave both values active (see [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md)).
-- `main_menu/common/static_modifiers/zz_bismarck_siege_food.txt`: `REPLACE:under_siege` and `REPLACE:is_blockaded_by_enemies`, full vanilla bodies with only `hostile_food_multiplier` changed.
+- `main_menu/common/static_modifiers/zz_bismarck_siege_food.txt`: `REPLACE:is_blockaded_by_enemies`, the full vanilla body with only `hostile_food_multiplier` changed.
 - `loading_screen/common/defines/bismarck_supply_defines.txt`: the retreat and occupation defines.
 
 The unchanged vanilla copies are in separate baseline commits before the feature commit.
@@ -66,10 +65,18 @@ Run by the batch playtest on David's PC as Naples in 1337, on batch `b0710f3` (P
 - **Blockade: not confirmed.** A fleet sat off Syracuse for about two weeks and the blockade modifier never appeared. A blockade may need an explicit order.
 - EU5 crashed with an access violation about 30 seconds after the tester edited the siege modifier in the mod folder mid-game. This is most likely the live edit rather than this PR, and no PR file appeared in the log.
 
+### Blockade and siege follow-up (December 18, 2026)
+
+Build `c209415`, with the same PR 4 files as `b0710f3`. Checksums for this build were not reported to this thread and are unknown.
+
+- **Blockade: works.** Blockaded towns showed hostile food **-0.25** (vanilla -0.75). The modifier needs enough ships: 10 galleys did not blockade, 100 ships did. No special order is needed.
+- **Siege: no effect, so the change was dropped.** In a control run with the siege penalty set to 0 from startup, a besieging army still got no food in 6 days from a town with a food surplus. Something other than `under_siege.hostile_food_multiplier` stops besiegers from foraging. That control was a temporary test build. The `under_siege` replacement was then removed from the mod, so vanilla's definition applies again.
+
 Still to test in game with the production playset (UI checks need computer use approved on the PC):
 
 - The Discovery, Absolutism and Revolutions supply depot advances each list the -5% food consumption.
-- Whether besiegers can draw any food from the sieged location, and whether an army on a coast blockaded by its own fleet gathers more food than in vanilla.
+- Whether an army on a coast blockaded by its own fleet actually gathers more food than in vanilla (only the modifier value has been checked).
+- A fresh load check after removing the `under_siege` replacement.
 - At least three unpaused in-game months with monthly updates afterward.
 
 ## Limitations

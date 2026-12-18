@@ -11,17 +11,3 @@
 	local_construction_speed = -0.10
 	local_mercenaries_modifier = 0.25
 }
-
-
-REPLACE:under_siege = {
-	game_data = {
-		category = location
-	}
-	hostile_food_multiplier = -0.5	# Bismarck: vanilla -1.0; besiegers can still forage half
-	local_monthly_development_modifier = -0.20
-	road_building_blocked = yes
-	local_prosperity_decay = 0.05
-
-	constructions_stalled = yes
-	local_mercenaries_modifier = 0.25
-}
