@@ -1,0 +1,74 @@
+﻿# Bismarck colonization pacing. Targeted replacements of vanilla advances; see docs/AGENT_COLONIZATION_PACING.md.
+
+REPLACE:open_sea_exploration = {
+	age = age_3_discovery
+	icon = maritime_advance_age_4
+	requires = explorer_commisions_advance
+	allow_open_sea_exploration = yes
+	colonial_range = 500 # Bismarck: vanilla 1500; the Atlantic now opens in steps
+
+	ai_preference_tags = {
+		exploration
+	}
+
+	ai_weight = {
+		if = {
+			limit = {
+				has_preference_tag = "exploration"
+			}
+			add = 100
+		}
+	}
+}
+
+REPLACE:colonial_charters = {
+	age = age_3_discovery
+	icon = colonies
+
+	requires = new_world_advance
+	colonial_migration_size_modifier = 0.25
+	create_colonial_charter_cost_modifier = -0.2
+	colonial_maintenance_efficiency = 0.40
+	colonial_range = 400 # Bismarck: added, second discovery step
+
+	ai_preference_tags = {
+		exploration
+	}
+}
+
+REPLACE:cas_new_world = {
+	content_priority = 1100
+	age = age_3_discovery
+	icon = cas_new_world
+
+	potential = {
+		has_or_had_tag = CAS
+		original_tag = CAS
+	}
+
+	colonial_migration_size_modifier = 0.25
+	colonial_range_modifier = 0.2
+	colonial_range = 800 # Bismarck: added, Iberian head start
+
+	ai_weight = { add = 5 }
+
+	requires = open_sea_exploration
+}
+
+REPLACE:por_carreira_da_india = {
+	age = age_3_discovery
+	icon = global_trade_routes_advance
+
+	potential = {
+		OR = {
+			has_or_had_tag = POR
+			is_portuguese_spain = yes
+		}
+	}
+
+	global_sailors_modifier = 0.1
+	naval_range_modifier = 0.1
+	colonial_range = 800 # Bismarck: added, Iberian head start
+
+	requires = crown_power_advance_discovery
+}

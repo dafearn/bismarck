@@ -1,0 +1,18 @@
+﻿# Bismarck colonization pacing phase 2. See docs/AGENT_COLONIZATION_PACING.md.
+
+# province_definition scope: sub-Saharan African province with no coastal location.
+bismarck_is_african_interior_province = {
+	continent = continent:africa
+	NOT = { sub_continent = sub_continent:north_africa }
+	NOT = {
+		any_location_in_province_definition = { is_coastal = yes }
+	}
+}
+
+# country scope: outsiders may not charter the interior until Jesuit's Bark
+# (vanilla Age 5 advance, +10% malaria resistance). African-capital countries
+# are exempt.
+bismarck_african_interior_closed_to_country = {
+	NOT = { capital ?= { continent = continent:africa } }
+	NOT = { has_advance = jesuits_bark }
+}

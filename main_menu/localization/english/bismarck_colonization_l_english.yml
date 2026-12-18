@@ -1,0 +1,9 @@
+﻿l_english:
+ bismarck_exploration.1.title: "Lost at Sea"
+ bismarck_exploration.1.desc: "Weeks have passed without word from [target_explorer.GetName]'s ships in [target_area.GetName]. The last sighting spoke of a gathering storm and failing provisions. The harbor masters have begun to fear the worst."
+ bismarck_exploration.1.a: "The sea has claimed them."
+ bismarck_exploration.1.b: "A skilled captain brings what is left of the fleet back to port."
+ bismarck_colonization.1.title: "Fever in the Interior"
+ bismarck_colonization.1.desc: "Our settlers bound for the interior have succumbed to fever before ever reaching it. Without the coast and the sea at their backs, no colony can survive the African interior. Only a remedy for the fevers will open these lands to us."
+ bismarck_colonization.1.a: "Then we will hold to the coast."
+ bismarck_colonization.1.tt: "Outsiders cannot colonize inland provinces of sub-Saharan Africa until they research Jesuit's Bark. Provinces with any coastal location are unaffected."

@@ -1,0 +1,45 @@
+﻿# Bismarck exploration hazard. See docs/AGENT_COLONIZATION_PACING.md.
+# root = exploration. Monthly chance comes from bismarck_exploration_hazard in
+# in_game/common/on_action/bismarck_exploration.txt.
+namespace = bismarck_exploration
+
+bismarck_exploration.1 = { # Lost at sea
+	type = exploration_event
+	title = bismarck_exploration.1.title
+	desc = bismarck_exploration.1.desc
+	outcome = negative
+
+	trigger = {
+		area = { is_area_sea = yes }
+		exists = leader
+	}
+
+	immediate = {
+		leader ?= { save_scope_as = target_explorer }
+		area = { save_scope_as = target_area }
+	}
+
+	option = { # The sea has claimed them
+		name = bismarck_exploration.1.a
+		# Kill while the exploration (the event root) still exists, then cancel it.
+		kill_character = scope:target_explorer
+		owner = {
+			add_prestige = prestige_weak_penalty
+			cancel_area_exploration = scope:target_area
+		}
+	}
+
+	option = { # A skilled captain limps back to port
+		name = bismarck_exploration.1.b
+		trigger = {
+			scope:target_explorer ?= { mil > 60 }
+		}
+		change_exploration_progress = {
+			value = exploration_monthly_progress
+			multiply = -4
+		}
+		owner = {
+			add_gold = { value = ROOT.exploration_monthly_cost multiply = -3 }
+		}
+	}
+}

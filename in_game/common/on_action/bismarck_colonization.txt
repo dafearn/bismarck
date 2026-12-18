@@ -1,0 +1,15 @@
+﻿# Bismarck colonization pacing phase 2: coast-first sub-Saharan Africa.
+# Charter creation is engine code since 1.4.5, so the interior rule is enforced
+# after the fact on the vanilla monthly charter pulse (root = country,
+# scope:target = colonial_charter). See docs/AGENT_COLONIZATION_PACING.md.
+colonial_charter_monthly_pulse = { on_actions = { bismarck_reject_african_interior_charter } }
+bismarck_reject_african_interior_charter = {
+	trigger = {
+		bismarck_african_interior_closed_to_country = yes
+		scope:target.province_definition ?= { bismarck_is_african_interior_province = yes }
+	}
+	effect = {
+		destroy_colonial_charter = scope:target
+		trigger_event_non_silently = bismarck_colonization.1
+	}
+}
