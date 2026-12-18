@@ -56,11 +56,20 @@ Run by the batch playtest on David's PC with computer use. Build: batch `6012cac
 - Stability for batch `6012cac`: unpaused in observer mode from **April 1 to July 15, 1337** (three monthly updates), with no errors after load. A related batch build, `b0710f3`, has the same PR 4 commit and showed **34c8 with debug on** and **6b42 with debug off**.
 - Not tested: retreat food loss, siege and blockade foraging, and occupation food loss, all of which need battles or sieges.
 
+### Batch battle and siege checks (December 18, 2026)
+
+Run by the batch playtest on David's PC as Naples in 1337, on batch `b0710f3` (PR 4 at `79db68b`), checksum **34c8 with debug on** and **6b42 with debug off**.
+
+- **Retreat: works.** An army went from 62% to 44% food after a retreat. That fits the new 25% loss. Vanilla's 50% would have left about 30%.
+- **Occupation: works.** A province's food went from 2,552 to 1,092 on occupation, including what the army ate. That fits the new 50% loss. Vanilla's 90% would have left at most 255.
+- **Siege: the value loads (Under Siege shows -0.50), but no effect was seen.** In the Messina, Syracuse and Termini sieges, the besiegers ate only their own food, even at Termini, which had a food surplus. At Syracuse the army refilled only after the town fell. A control test is pending to find out whether `hostile_food_multiplier` affects besiegers at all.
+- **Blockade: not confirmed.** A fleet sat off Syracuse for about two weeks and the blockade modifier never appeared. A blockade may need an explicit order.
+- EU5 crashed with an access violation about 30 seconds after the tester edited the siege modifier in the mod folder mid-game. This is most likely the live edit rather than this PR, and no PR file appeared in the log.
+
 Still to test in game with the production playset (UI checks need computer use approved on the PC):
 
 - The Discovery, Absolutism and Revolutions supply depot advances each list the -5% food consumption.
-- A lost battle leaves about three quarters of the army's food.
-- An army besieging a location, and one on a coast blockaded by its own fleet, still gathers food (army food tooltip), and a newly occupied location keeps about half its food.
+- Whether besiegers can draw any food from the sieged location, and whether an army on a coast blockaded by its own fleet gathers more food than in vanilla.
 - At least three unpaused in-game months with monthly updates afterward.
 
 ## Limitations
