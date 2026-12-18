@@ -23,7 +23,7 @@ No automatic demolition or retroactive cleanup is introduced, by David's choice.
 
 ### December 2026 change: validation status
 
-Unverified in game. Static checks only (balanced braces, UTF-8 BOM, vanilla precedent for `owner ?= prev.owner`-style comparisons). The validation records below were made on the earlier whole-realm version; the strait results still describe the same code path, but the subject and capital cases now have different expected results. Needed checks:
+Tested in single player (results below); multiplayer not tested. The validation records below were made on the earlier whole-realm version; the strait results still describe the same code path, but the subject and capital cases now have different expected results. Needed checks:
 
 1. Startup: no error.log lines for `bismarck_fort_triggers.txt` or the localization.
 2. Own land: a human cannot build a fort next to its own non-capital fort; can across a strait.
@@ -42,7 +42,9 @@ Reported by the playtest batch (batch build 6012cac), checksum **b83b, debug on*
 
 Stability: the batch build 6012cac ran unpaused in observer mode from **April 1 to July 15, 1337** (three monthly updates crossed), with no errors after load reported. A later batch build b0710f3, with the same PR 11 files, showed **34c8 debug on** and **6b42 debug off**. These are combined batch checksums, not standalone PR 11 checksums. Observer mode has no human country, so the stability run did not exercise the human build gate.
 
-Not yet covered: the strait case, the build-menu display and tooltip, and multiplayer.
+Build menu (batch b0710f3, **34c8 debug on**, **6b42 debug off**, December 18, 2026 lab run): with Messina's fort across the strait, Reggio's normal build menu offered a Castle and building it worked. With that castle queued, neighboring Palmi offered no fort; after cancelling the Reggio castle, Palmi offered a Castle again. A blocked fort is hidden from the build list rather than shown greyed out, so players do not see the `bismarck_fort_spacing_allowed_tt` explanation there.
+
+Not yet covered: multiplayer.
 
 ## Validation
 
