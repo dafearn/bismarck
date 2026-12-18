@@ -110,7 +110,11 @@ Tested at `159a74a` as Naples, with the exploration started by console. Lost at 
 - **Option 1:** the explorer dies, the exploration ends, and the line-28 error is gone.
 - **Option 2** (captain with more than 60 military): the captain survives and the exploration continues, at a cost of 0.80 progress and 24 gold.
 
-The console-fired event logged 3 errors at line 35, the option-2 `scope:target_explorer.mil` trigger. The 18 natural firings overnight logged none, so the errors are probably console-only. Line 35 was then changed to `scope:target_explorer ?= { mil > 60 }`, which is not yet retested.
+The console-fired event logged 3 errors at line 35, the option-2 `scope:target_explorer.mil` trigger. The 18 natural firings overnight logged none, so the errors are probably console-only. Line 35 was then changed to `scope:target_explorer ?= { mil > 60 }`. At `f227b1a`, a console-fired event as Naples opened with both options available and the line-35 errors were gone.
+
+### Stall check, December 18, 2026
+
+The 1342 stall did not recur in either build. Without this PR the game ran to 1347-04. With this PR at `f227b1a` it ran to 1344-01. Neither run logged mod script errors. One run paused in July 1337 because the lab script's keystrokes reached the game. The original stall was probably the same thing (not proven), so this PR is likely not the cause. The latest batch `084d216` (all PRs, this PR at `f227b1a`) has checksums **7ed2 debug on** and **9c17 debug off**. The long colonization run, from 1337 toward 1435 and beyond, is still pending.
 
 ## Limitations and open items
 
