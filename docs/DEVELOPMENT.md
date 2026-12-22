@@ -19,6 +19,8 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Anti-raiding pacts](AGENT_ANTI_RAIDING.md): player pact and peace term that keep privateers and coastal raids out of a country's waters; unverified in game.
 - [Supply carts and army food](AGENT_SUPPLY_CARTS.md): logistics food curve, bigger carts, smaller retreat food loss, naval invasion and siege foraging; not yet tested in game.
 - [Settlements](AGENT_SETTLEMENTS.md): catch-up settlement limits, the split Frontier Post, and test evidence.
+- [Fort spacing](AGENT_FORT_SPACING.md): builder and subject rules, gameplay tests, final checksums, and limits.
+- [Italian minors flavor](AGENT_ITALIAN_FLAVOR.md): events, reforms, privileges and decisions for Sicily, Savoy, Ferrara, Mantua and Urbino; runtime unverified.
 - [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md) documents the targeted replacements and game checks.
 - [Found a new house](AGENT_FOUND_HOUSE.md): player-only decision to found or join a house; untested.
 - [Staggered Court and Country](AGENT_COURT_AND_COUNTRY.md): yearly roll spreads the Age 5 crisis across players; untested.

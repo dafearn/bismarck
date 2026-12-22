@@ -1,0 +1,94 @@
+﻿# Sicily
+bismarck_sic_mero_e_misto = {
+	content_priority = 700
+	estate = nobles_estate
+	potential = {
+		has_or_had_tag = SIC
+	}
+	can_revoke = {
+		custom_tooltip = {
+			text = bismarck_sic_barons_weak5_tt
+			has_variable = bismarck_sic_barons
+			var:bismarck_sic_barons <= 5
+		}
+	}
+	country_modifier = {
+		global_nobles_estate_power = 0.25
+		nobles_estate_target_satisfaction = large_privilege_target_satisfaction
+		nobles_estate_levy_size = 0.25
+		stability_investment = standard_stability_investment
+		global_max_control = -0.025
+	}
+}
+
+
+# Savoy
+bismarck_sav_mountain_toll_lords = {
+	content_priority = 700
+	estate = nobles_estate
+	potential = {
+		has_or_had_tag = SAV
+	}
+	country_modifier = {
+		global_nobles_estate_power = 0.1
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_defensive = 0.1
+		global_merchant_capacity_modifier = 0.05
+		tax_income_efficiency = small_tax_income_efficiency_penalty
+	}
+}
+
+
+# Ferrara and Modena
+bismarck_fer_comacchio_salters = {
+	content_priority = 700
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = FER
+	}
+	allow = {
+		owns = location:comacchio
+	}
+	country_modifier = {
+		global_burghers_estate_power = 0.15
+		burghers_estate_target_satisfaction = large_privilege_target_satisfaction
+		tax_income_efficiency = medium_tax_income_efficiency_bonus
+		global_merchant_capacity_modifier = 0.05
+	}
+}
+
+
+# Mantua
+bismarck_man_stables_of_the_te = {
+	content_priority = 700
+	estate = nobles_estate
+	potential = {
+		has_or_had_tag = MAN
+	}
+	allow = {
+		owns = location:mantova
+	}
+	country_modifier = {
+		global_nobles_estate_power = 0.1
+		nobles_estate_target_satisfaction = large_privilege_target_satisfaction
+		army_heavy_cavalry_power = 0.1
+		tax_income_efficiency = small_tax_income_efficiency_penalty
+	}
+}
+
+
+# Urbino
+bismarck_urb_feltrian_rocks = {
+	content_priority = 700
+	estate = nobles_estate
+	potential = {
+		has_or_had_tag = URB
+	}
+	country_modifier = {
+		global_nobles_estate_power = 0.1
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		fort_maintenance_efficiency = 0.25
+		global_defensive = 0.15
+		global_max_control = -0.01
+	}
+}
