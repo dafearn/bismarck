@@ -6,18 +6,17 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 
 - [Computer-control tips](AGENT_EU5_COMPUTER_TIPS.md): verified workflows useful across unrelated features.
 - [Playtest lab](AGENT_TEST_LAB.md): shared-PC lock, permanent test slot, batch runs, run files, log checks, and launch/input scripts.
+- [December 2026 audit](AGENT_AUDIT_2026_12.md): what is in the combined branch, what the audit fixed, what the game has and hasn't confirmed, and merge order.
 - [EU5 references](AGENT_EU5_RESOURCES.md): script/API reference starting points.
 - [Local path example](AGENT_LOCAL_PATHS.example.md): copy to `docs/AGENT_LOCAL_PATHS.md` and adjust locally; the copy is gitignored.
 - [Campaign setup and nation removal](AGENT_NATION_REMOVAL.md): behavior, implementation, historical test evidence, and limitations.
 - [Player alliances](AGENT_PLAYER_ALLIANCES.md): two-human opinion exception, vanilla trigger replacement, synthetic coverage, and production checks.
 - [HRE antagonism](AGENT_HRE_ANTAGONISM.md): imperial land-taking surcharge, early cabinet access, and test provenance.
-- [Vision alliance](AGENT_VISION_ALLIANCE.md): consensual spectator pact, proxy coverage, and final production checks.
 - [Map sharing](AGENT_MAP_SHARING.md): the two player-to-player map actions and their messages.
 - [Tea in the Columbian Exchange](AGENT_TEA_EXCHANGE.md): goods injection, planting rules, and historical validation.
 - [Fort spacing](AGENT_FORT_SPACING.md): MP fort rule build gate (same owner, one fort next to the capital), gameplay tests, checksums, and limits.
 - [Vision alliance](AGENT_VISION_ALLIANCE.md): consensual spectator pact, proxy coverage, final production checks, and the unverified any-distance offer (issue #9).
 - [Anti-raiding pacts](AGENT_ANTI_RAIDING.md): player pact and peace term that keep privateers and coastal raids out of a country's waters; unverified in game.
-- [Fort spacing](AGENT_FORT_SPACING.md): builder and subject rules, gameplay tests, final checksums, and limits.
 - [Supply carts and army food](AGENT_SUPPLY_CARTS.md): logistics food curve, bigger carts, smaller retreat food loss, naval invasion and siege foraging; not yet tested in game.
 - [Settlements](AGENT_SETTLEMENTS.md): catch-up settlement limits, the split Frontier Post, and test evidence.
 - [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md) documents the targeted replacements and game checks.
