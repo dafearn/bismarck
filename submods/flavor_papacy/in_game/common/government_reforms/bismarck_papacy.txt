@@ -1,0 +1,16 @@
+﻿# Papal States flavor. See docs/AGENT_PAPACY_FLAVOR.md.
+
+bismarck_pap_congregations = {
+	age = age_4_reformation
+	unique = yes
+	government = theocracy
+	potential = {
+		tag = PAP
+	}
+	country_modifier = {
+		country_cabinet_efficiency = 0.05
+		clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+		global_crown_estate_power = -0.05
+	}
+	years = 2
+}
