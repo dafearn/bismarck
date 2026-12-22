@@ -1,0 +1,219 @@
+﻿# Shared Italian
+# Scope country pays $target$ $months$ months of its own trade and tax income (at least 5 gold per month counted).
+bismarck_ita_pay_effect = {
+	add_gold = {
+		save_temporary_value_as = {
+			name = bismarck_ita_payment
+			value = { value = monthly_income_trade_and_tax min = 5 multiply = $months$ }
+		}
+		value = scope:bismarck_ita_payment
+		multiply = -1
+	}
+	$target$ ?= { add_gold = scope:bismarck_ita_payment }
+}
+
+# Save the Iberian crown with an interest in Italy: Spain, Aragon or Castile. Leaves the scope empty if none fits.
+bismarck_ita_save_iberian_effect = {
+	if = {
+		limit = {
+			country_exists = c:SPA
+			c:SPA = {
+				this != root
+				is_subject = no
+				NOT = { is_at_war_with = root }
+			}
+		}
+		c:SPA = { save_scope_as = $scope_name$ }
+	}
+	else_if = {
+		limit = {
+			country_exists = c:ARA
+			c:ARA = {
+				this != root
+				is_subject = no
+				NOT = { is_at_war_with = root }
+			}
+		}
+		c:ARA = { save_scope_as = $scope_name$ }
+	}
+	else_if = {
+		limit = {
+			country_exists = c:CAS
+			c:CAS = {
+				this != root
+				is_subject = no
+				NOT = { is_at_war_with = root }
+			}
+		}
+		c:CAS = { save_scope_as = $scope_name$ }
+	}
+}
+
+# Save the strongest European power outside Italy. Player countries always come before the AI.
+bismarck_ita_save_crown_effect = {
+	ordered_known_country = {
+		limit = {
+			this != root
+			is_subject = no
+			NOT = { is_at_war_with = root }
+			country_rank_level >= 2
+			capital ?= {
+				continent = continent:europe
+				NOT = { region = region:italy_region }
+			}
+		}
+		order_by = {
+			value = great_power_score
+			if = {
+				limit = { is_ai = no }
+				add = 100000
+			}
+		}
+		max = 1
+		check_range_bounds = no
+		save_scope_as = $scope_name$
+	}
+}
+
+# Save the strongest independent Italian state. Player countries always come before the AI.
+bismarck_ita_save_italian_effect = {
+	ordered_known_country = {
+		limit = {
+			this != root
+			is_subject = no
+			NOT = { is_at_war_with = root }
+			capital ?= { region = region:italy_region }
+		}
+		order_by = {
+			value = great_power_score
+			if = {
+				limit = { is_ai = no }
+				add = 100000
+			}
+		}
+		max = 1
+		check_range_bounds = no
+		save_scope_as = $scope_name$
+	}
+}
+
+# Start a civil war in every location of the list bismarck_rising_locations. The event must fill the list first.
+bismarck_ita_rising_effect = {
+	create_rebel = {
+		category = estate
+		estate = $estate$_estate
+		name = $name$
+		save_scope_as = bismarck_rising
+	}
+	create_instant_rebellion = { list = bismarck_rising_locations rebel = scope:bismarck_rising }
+}
+
+# Marry $target$ to an unmarried adult of the ruling house of the current country. A cousin is created if nobody fits.
+bismarck_ita_wed_effect = {
+	save_scope_as = bismarck_wedding_country
+	random_character = {
+		limit = {
+			is_alive = yes
+			is_adult = yes
+			is_married = no
+			is_ruler = no
+			is_heir = no
+			age_in_years < 40
+			dynasty ?= scope:bismarck_wedding_country.ruler.dynasty
+			NOT = { is_same_gender = $target$ }
+		}
+		save_scope_as = bismarck_spouse
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:bismarck_spouse }
+			$target$ = { is_female = yes }
+		}
+		create_character = {
+			dynasty = scope:bismarck_wedding_country.ruler.dynasty
+			culture = scope:bismarck_wedding_country.culture
+			religion = scope:bismarck_wedding_country.religion
+			estate = estate_type:nobles_estate
+			min_age = 18
+			max_age = 28
+			save_scope_as = bismarck_spouse
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { exists = scope:bismarck_spouse }
+		}
+		create_character = {
+			female = yes
+			dynasty = scope:bismarck_wedding_country.ruler.dynasty
+			culture = scope:bismarck_wedding_country.culture
+			religion = scope:bismarck_wedding_country.religion
+			estate = estate_type:nobles_estate
+			min_age = 18
+			max_age = 28
+			save_scope_as = bismarck_spouse
+		}
+	}
+	$target$ = { marry_character = scope:bismarck_spouse }
+}
+
+# Give the current country a conquest casus belli on the province around location:$location$, unless it already owns the location.
+bismarck_ita_claim_province_effect = {
+	if = {
+		limit = {
+			location:$location$ = {
+				has_owner = yes
+				owner = { this != root }
+			}
+		}
+		add_casus_belli = {
+			target = location:$location$.owner
+			type = casus_belli:cb_conquer_province
+			province = location:$location$.province
+			years = $years$
+		}
+	}
+}
+
+
+# Sicily
+# Start the 0-10 baron grip counter at 4. Safe to call repeatedly.
+bismarck_sic_barons_init_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = bismarck_sic_barons }
+		}
+		hidden_effect = {
+			set_variable = { name = bismarck_sic_barons value = 4 }
+			add_country_modifier = {
+				modifier = bismarck_sic_baronial_grip
+				years = -1
+				mode = replace
+				size = 4
+			}
+		}
+	}
+}
+
+# Move the baron grip counter and resize its country modifier. key = up1..up4 / down1..down4, value = signed amount
+bismarck_sic_barons_effect = {
+	bismarck_sic_barons_init_effect = yes
+	custom_tooltip = bismarck_sic_barons_$key$
+	hidden_effect = {
+		change_variable = { name = bismarck_sic_barons add = $value$ }
+		clamp_variable = { name = bismarck_sic_barons max = 10 min = 0 }
+		if = {
+			limit = { has_country_modifier = bismarck_sic_baronial_grip }
+			remove_country_modifier = bismarck_sic_baronial_grip
+		}
+		if = {
+			limit = { var:bismarck_sic_barons > 0 }
+			add_country_modifier = {
+				modifier = bismarck_sic_baronial_grip
+				years = -1
+				mode = replace
+				size = var:bismarck_sic_barons
+			}
+		}
+	}
+}

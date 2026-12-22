@@ -1,0 +1,265 @@
+﻿# Sicily
+bismarck_sic_baronial_grip = {
+	game_data = { category = country }
+	global_nobles_estate_power = 0.04
+	nobles_estate_levy_size = 0.05
+	global_max_control = -0.01
+	tax_income_efficiency = -0.01
+}
+
+bismarck_sic_latin_court = {
+	game_data = { category = country }
+	global_burghers_estate_power = 0.05
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+	tax_income_efficiency = medium_tax_income_efficiency_bonus
+}
+
+bismarck_sic_catalan_court = {
+	game_data = { category = country }
+	land_morale_modifier = 0.1
+	monthly_army_tradition = 0.05
+	fort_maintenance_efficiency = 0.15
+}
+
+bismarck_sic_confiscated_county = {
+	game_data = { category = location }
+	local_max_control = 0.15
+	local_nobles_estate_power = -0.5
+}
+
+bismarck_sic_dukes_regency = {
+	game_data = { category = country }
+	global_max_control = 0.05
+	stability_investment = large_stability_investment
+	country_cabinet_efficiency = 0.1
+	legislative_efficiency = 0.1
+}
+
+bismarck_sic_closed_harbors = {
+	game_data = { category = country }
+	global_disease_resistance = 0.2
+	global_merchant_capacity_modifier = -0.15
+}
+
+bismarck_sic_agathas_veil = {
+	game_data = { category = country }
+	global_disease_resistance = 0.1
+	clergy_estate_target_satisfaction = large_permanent_target_satisfaction
+	monthly_religious_influence = 0.2
+}
+
+bismarck_sic_citys_justice = {
+	game_data = { category = location }
+	local_burghers_estate_power = 0.25
+	local_production_efficiency = large_production_efficiency_bonus
+	local_max_control = -0.05
+}
+
+bismarck_sic_silenced_city = {
+	game_data = { category = location }
+	local_max_control = 0.1
+	local_production_efficiency = medium_production_efficiency_penalty
+}
+
+bismarck_sic_vespers_remembered = {
+	game_data = { category = country }
+	land_morale_modifier = 0.1
+	global_defensive = 0.15
+	global_levy_size_modifier = 0.15
+}
+
+bismarck_sic_chiaramonte_welcome = {
+	game_data = { category = country }
+	siege_ability = 0.25
+	naval_morale_modifier = 0.1
+}
+
+bismarck_sic_four_vicars = {
+	game_data = { category = country }
+	nobles_estate_target_satisfaction = huge_permanent_target_satisfaction
+	nobles_estate_levy_size = 0.5
+	country_cabinet_efficiency = -0.15
+	global_max_control = -0.05
+	tax_income_efficiency = medium_tax_income_efficiency_penalty
+}
+
+bismarck_sic_kings_companies = {
+	game_data = { category = country }
+	land_morale_modifier = 0.1
+	mercenary_maintenance_efficiency = 0.25
+	siege_ability = 0.1
+}
+
+bismarck_sic_sicilian_marriage = {
+	game_data = { category = character }
+	monthly_legitimacy = 0.1
+	stability_investment = standard_stability_investment
+}
+
+bismarck_sic_foreign_escort = {
+	game_data = { category = country }
+	global_max_control = 0.03
+	land_morale_modifier = 0.05
+	monthly_legitimacy = 0.1
+}
+
+bismarck_sic_royal_steri = {
+	game_data = { category = location }
+	local_max_control = 0.1
+	local_cultural_influence = 0.1
+}
+
+bismarck_sic_lady_vicar = {
+	game_data = { category = country }
+	stability_investment = large_stability_investment
+	country_cabinet_efficiency = 0.1
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_sic_justiciars_peace = {
+	game_data = { category = country }
+	monthly_army_tradition = 0.1
+	nobles_estate_levy_size = 0.25
+	global_burghers_estate_power = -0.05
+}
+
+bismarck_sic_guild_consulates = {
+	game_data = { category = location }
+	local_burghers_estate_power = 0.5
+	local_production_efficiency = huge_production_efficiency_bonus
+	local_monthly_development = 0.01
+}
+
+bismarck_sic_ring_of_towers = {
+	game_data = { category = country }
+	global_defensive = 0.1
+	fort_maintenance_efficiency = 0.1
+	global_trade_protection_factor = 0.15
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_sic_corsair_hunters = {
+	game_data = { category = country }
+	navy_galley_power = 0.1
+	naval_morale_modifier = 0.1
+	monthly_navy_tradition = 0.1
+}
+
+bismarck_sic_corsair_truce = {
+	game_data = { category = country }
+	global_merchant_capacity_modifier = 0.1
+	monthly_prestige = monthly_prestige_weak_penalty
+}
+
+bismarck_sic_grain_speculation = {
+	game_data = { category = country }
+	export_efficiency = large_trade_efficiency_bonus
+	global_monthly_food_modifier = monthly_food_productivity_mild_penalty
+	global_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_sic_santuzza = {
+	game_data = { category = country }
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+	global_disease_resistance = 0.05
+	tolerance_own = 1
+}
+
+bismarck_sic_dalesi_articles = {
+	game_data = { category = country }
+	burghers_estate_target_satisfaction = large_permanent_target_satisfaction
+	peasants_estate_target_satisfaction = large_permanent_target_satisfaction
+	tax_income_efficiency = large_tax_income_efficiency_penalty
+	global_levy_size_modifier = 0.1
+}
+
+bismarck_sic_broken_messina = {
+	game_data = { category = location }
+	local_max_control = 0.2
+	local_production_efficiency = large_production_efficiency_penalty
+	local_burghers_estate_power = -0.5
+}
+
+bismarck_sic_free_messina = {
+	game_data = { category = location }
+	local_production_efficiency = huge_production_efficiency_bonus
+	local_merchant_capacity_modifier = 0.25
+	local_max_control = -0.15
+	local_monthly_development = 0.01
+}
+
+bismarck_sic_second_capital = {
+	game_data = { category = location }
+	local_max_control = 0.1
+	local_monthly_development = 0.02
+	local_migration_attraction = 0.5
+}
+
+bismarck_sic_jealous_palermo = {
+	game_data = { category = location }
+	local_max_control = -0.05
+}
+
+bismarck_sic_foreign_powder = {
+	game_data = { category = location }
+	local_max_control = -0.15
+	local_defensive = 0.15
+}
+
+bismarck_sic_rebuilding = {
+	game_data = { category = country }
+	global_build_buildings_efficiency = 0.2
+	global_construction_speed = 0.2
+}
+
+bismarck_sic_tax_holiday = {
+	game_data = { category = country }
+	tax_income_efficiency = medium_tax_income_efficiency_penalty
+	peasants_estate_target_satisfaction = large_permanent_target_satisfaction
+	rural_migration_attraction = 0.25
+}
+
+bismarck_sic_legate_recognized = {
+	game_data = { category = country }
+	global_crown_estate_power = 0.1
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+	monthly_legitimacy = 0.1
+}
+
+bismarck_sic_defiant_legate = {
+	game_data = { category = country }
+	global_crown_estate_power = 0.2
+	clergy_estate_target_satisfaction = large_permanent_target_satisfaction_penalty
+	global_clergy_estate_power = -0.2
+}
+
+bismarck_sic_caracciolo_reforms = {
+	game_data = { category = country }
+	research_speed_modifier = 0.1
+	country_cabinet_efficiency = 0.1
+	global_max_control = 0.03
+	tax_income_efficiency = large_tax_income_efficiency_bonus
+}
+
+bismarck_sic_secret_archive = {
+	game_data = { category = country }
+	global_crown_estate_power = 0.15
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+}
+
+bismarck_sic_constitution = {
+	game_data = { category = country }
+	legislative_efficiency = 0.2
+	burghers_estate_target_satisfaction = large_permanent_target_satisfaction
+	research_speed_modifier = 0.1
+	global_max_control = 0.05
+}
+
+bismarck_sic_royal_demesne = {
+	game_data = { category = country }
+	global_crown_estate_power = 0.15
+	global_max_control = 0.05
+	tax_income_efficiency = large_tax_income_efficiency_bonus
+	monthly_legitimacy = 0.1
+}

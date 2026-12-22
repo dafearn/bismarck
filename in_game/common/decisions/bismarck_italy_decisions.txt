@@ -1,0 +1,101 @@
+﻿# Sicily
+bismarck_sic_demesne_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+	potential = {
+		has_or_had_tag = SIC
+		has_variable = bismarck_sic_parliament
+	}
+	allow = {
+		at_war = no
+		stability >= 20
+		owns = location:palermo
+		owns = location:messina
+		owns = location:syracuse
+		custom_tooltip = { text = bismarck_sic_barons_weak_tt var:bismarck_sic_barons <= 3 }
+	}
+	ai_will_do = { value = 100 }
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:nobles_estate
+			background = estate_type:nobles_estate
+		}
+	}
+	historical_info = bismarck_sic_demesne_decision.historical_info
+	option = {
+		name = bismarck_sic_demesne_decision.a
+		ai_chance = { value = 70 }
+		effect = {
+			add_government_power = government_power_extreme_bonus
+			add_estate_satisfaction = {
+				type = estate_type:nobles_estate
+				value = estate_satisfaction_extreme_penalty
+			}
+			add_estate_satisfaction = {
+				type = estate_type:burghers_estate
+				value = estate_satisfaction_severe_bonus
+			}
+			add_country_modifier = { modifier = bismarck_sic_royal_demesne years = -1 mode = add_and_extend }
+			bismarck_sic_barons_effect = { key = down3 value = -3 }
+		}
+	}
+	option = {
+		name = bismarck_sic_demesne_decision.b
+		ai_chance = { value = 30 }
+		effect = {
+			change_gold_effect = { scale = 12 }
+			add_estate_satisfaction = {
+				type = estate_type:nobles_estate
+				value = estate_satisfaction_mild_bonus
+			}
+			bismarck_sic_barons_effect = { key = up2 value = 2 }
+		}
+	}
+}
+
+bismarck_sic_ultra_farum_decision = {
+	decision_category = expansion_decisions
+	only_once = yes
+	potential = {
+		has_or_had_tag = SIC
+		tag = SIC
+	}
+	allow = {
+		at_war = no
+		is_subject = no
+		stability >= 0
+		owns_or_has_subject_in = location:messina
+		prestige >= 10
+		custom_tooltip = {
+			text = bismarck_sic_barons_weak5_tt
+			has_variable = bismarck_sic_barons
+			var:bismarck_sic_barons <= 5
+		}
+		location:reggiocal = {
+			has_owner = yes
+			owner = { this != root }
+		}
+	}
+	ai_will_do = { value = 30 }
+	historical_info = bismarck_sic_ultra_farum_decision.historical_info
+	option = {
+		name = bismarck_sic_ultra_farum_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			custom_tooltip = bismarck_sic_ultra_farum_decision.a.tt1
+			hidden_effect = {
+				ROOT = {
+					bismarck_ita_claim_province_effect = { location = reggiocal years = 25 }
+					bismarck_ita_claim_province_effect = { location = cosenza years = 25 }
+				}
+			}
+			add_navy_tradition = navy_tradition_mild_bonus
+			add_country_modifier = {
+				modifier = bismarck_sic_vespers_remembered
+				years = 10
+				mode = add_and_extend
+			}
+		}
+	}
+}
