@@ -1,0 +1,831 @@
+﻿# Denmark flavor modifiers. See docs/AGENT_DENMARK_FLAVOR.md.
+
+bismarck_dan_knight_sepulchre = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.1
+	diplomatic_reputation = 1
+}
+
+bismarck_dan_redeemed_castle = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.05
+	local_monthly_control = 0.001
+}
+
+bismarck_dan_redeeming_the_realm = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.05
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_dan_wild_hunt = {
+	game_data = {
+		category = country
+	}
+
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+	global_max_control = -0.01
+}
+
+bismarck_dan_paper_crown = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.1
+	monthly_rebel_growth = -0.001
+}
+
+bismarck_dan_queens_wall = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+	local_unrest = -0.2
+}
+
+bismarck_dan_fined_parishes = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = 0.25
+	local_monthly_control = 0.001
+}
+
+bismarck_dan_forever_undivided = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 1
+	subject_loyalty = 5
+}
+
+bismarck_dan_lombard_ledgers = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.03
+}
+
+bismarck_dan_royal_panther = {
+	game_data = {
+		category = location
+	}
+
+	local_migration_attraction = 0.1
+}
+
+bismarck_dan_three_rooms = {
+	game_data = {
+		category = country
+	}
+
+	subject_loyalty = 10
+	diplomatic_capacity = 1
+}
+
+bismarck_dan_wall_taken_down = {
+	game_data = {
+		category = country
+	}
+
+	global_integration_speed_modifier = 0.1
+	subject_loyalty = -5
+}
+
+bismarck_dan_one_grammar = {
+	game_data = {
+		category = country
+	}
+
+	global_pop_assimilation_speed_modifier = 0.15
+	global_max_literacy = 2
+}
+
+bismarck_dan_danish_bible = {
+	game_data = {
+		category = country
+	}
+
+	global_pop_assimilation_speed_modifier = 0.25
+	monthly_rebel_growth = 0.001
+}
+
+bismarck_dan_northern_army = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.03
+	army_maintenance_efficiency = 0.03
+}
+
+bismarck_dan_mixed_companies = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.05
+	global_pop_assimilation_speed_modifier = 0.1
+}
+
+bismarck_dan_sigbrits_customs = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_dan_deeds_judge = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.1
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+}
+
+bismarck_dan_kingdom_without_king = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = -0.1
+}
+
+bismarck_dan_returned_king = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.1
+	monthly_legitimacy = 0.1
+}
+
+bismarck_dan_clements_town = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = -0.001
+	local_unrest = 0.25
+}
+
+bismarck_dan_forfeited_farms = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.05
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_dan_bishops_land = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.1
+	tax_income_efficiency = 0.05
+}
+
+bismarck_dan_shared_land = {
+	game_data = {
+		category = country
+	}
+
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+	tax_income_efficiency = 0.03
+}
+
+bismarck_dan_bishops_schools = {
+	game_data = {
+		category = country
+	}
+
+	global_max_literacy = 4
+	global_monthly_literacy = 0.01
+}
+
+bismarck_dan_castle_of_heavens = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.03
+	artist_monthly_start_chance = 0.05
+}
+
+bismarck_dan_hven = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 5
+	local_unrest = 0.25
+}
+
+bismarck_dan_tychos_figures = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.04
+	naval_range_modifier = 0.1
+}
+
+bismarck_dan_round_tower = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 5
+}
+
+bismarck_dan_price_you_name = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+	tax_income_efficiency = 0.03
+}
+
+bismarck_dan_friendly_strait = {
+	game_data = {
+		category = location
+	}
+
+	local_trade_center_power = 0.1
+	local_monthly_prosperity = 0.0005
+}
+
+bismarck_dan_toll_security = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_dan_barrels = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = 0.25
+	local_population_growth = -0.0002
+}
+
+bismarck_dan_daemonology = {
+	game_data = {
+		category = country
+	}
+
+	monthly_towards_spiritualist = societal_value_monthly_move
+	monthly_rebel_growth = 0.001
+}
+
+bismarck_dan_hamlets_castle = {
+	game_data = {
+		category = location
+	}
+
+	local_migration_attraction = 0.1
+	local_monthly_prosperity = 0.0005
+}
+
+bismarck_dan_whale_train = {
+	game_data = {
+		category = location
+	}
+
+	local_trade_center_power = 0.1
+}
+
+bismarck_dan_new_denmark = {
+	game_data = {
+		category = country
+	}
+
+	naval_range_modifier = 0.15
+	global_fur_output_modifier = 0.1
+}
+
+bismarck_dan_english_money = {
+	game_data = {
+		category = country
+	}
+
+	army_maintenance_efficiency = 0.1
+	land_morale_modifier = 0.05
+}
+
+bismarck_dan_sons_in_law = {
+	game_data = {
+		category = country
+	}
+
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+	country_cabinet_efficiency = 0.05
+}
+
+bismarck_dan_lofty_mast = {
+	game_data = {
+		category = country
+	}
+
+	naval_morale_modifier = 0.1
+	land_morale_modifier = 0.03
+}
+
+bismarck_dan_nest = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.5
+	local_unrest = -0.3
+}
+
+bismarck_dan_soldiers_wall = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+}
+
+bismarck_dan_white_shirts = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_dan_western_gap = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = -0.002
+	local_defensive = 0.1
+}
+
+bismarck_dan_goose_country = {
+	game_data = {
+		category = location
+	}
+
+	local_hostile_attrition = 2
+	local_defensive = 0.1
+}
+
+bismarck_dan_free_shooters = {
+	game_data = {
+		category = country
+	}
+
+	global_hostile_attrition = 0.5
+}
+
+bismarck_dan_never_again = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+	local_unrest = -0.3
+	local_max_control = 0.05
+}
+
+bismarck_dan_new_commandant = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.1
+	local_unrest = 0.25
+}
+
+bismarck_dan_anatomical_theater = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 5
+}
+
+bismarck_dan_harder_than_death = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.05
+	monthly_legitimacy = 0.1
+}
+
+bismarck_dan_merchants_son = {
+	game_data = {
+		category = country
+	}
+
+	country_cabinet_efficiency = 0.1
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_dan_danish_mile = {
+	game_data = {
+		category = country
+	}
+
+	global_merchant_capacity_modifier = 0.05
+	tax_income_efficiency = 0.03
+}
+
+bismarck_dan_street_lamps = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.2
+	local_migration_attraction = 0.1
+}
+
+bismarck_dan_land_register = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_control = 0.001
+	local_max_control = 0.05
+}
+
+bismarck_dan_post_at_kalfatjorn = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = 0.25
+}
+
+bismarck_dan_open_fjords = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+	local_unrest = -0.3
+}
+
+bismarck_dan_printed_sagas = {
+	game_data = {
+		category = country
+	}
+
+	global_max_literacy = 3
+	cultural_influence_modifier = 0.05
+}
+
+bismarck_dan_greenland_seas = {
+	game_data = {
+		category = country
+	}
+
+	naval_range_modifier = 0.1
+	navy_maintenance_efficiency = 0.03
+}
+
+bismarck_dan_end_of_the_world = {
+	game_data = {
+		category = country
+	}
+
+	naval_range_modifier = 0.15
+	exploration_mission_speed_modifier = 0.1
+}
+
+bismarck_dan_stavnsbaand = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.1
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_dan_lower_rents = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0002
+}
+
+bismarck_dan_farm_boys_at_sea = {
+	game_data = {
+		category = country
+	}
+
+	global_sailors_modifier = 0.15
+}
+
+bismarck_dan_bonds_are_cut = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0002
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_dan_confirmed = {
+	game_data = {
+		category = country
+	}
+
+	global_max_literacy = 5
+	global_monthly_literacy = 0.02
+}
+
+bismarck_dan_village_schools = {
+	game_data = {
+		category = country
+	}
+
+	global_max_literacy = 4
+	global_monthly_literacy = 0.01
+}
+
+bismarck_dan_salys_school = {
+	game_data = {
+		category = country
+	}
+
+	artist_monthly_start_chance = 0.1
+	num_possible_artists = 1
+}
+
+bismarck_dan_the_one_who_returned = {
+	game_data = {
+		category = country
+	}
+
+	country_cabinet_efficiency = 0.05
+}
+
+bismarck_dan_red_sea_charts = {
+	game_data = {
+		category = country
+	}
+
+	naval_range_modifier = 0.1
+	global_merchant_capacity_modifier = 0.05
+}
+
+bismarck_dan_quilt_taken_down = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.015
+	diplomatic_reputation = 1
+}
+
+bismarck_dan_behind_the_river = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+}
+
+bismarck_dan_strong_medicine = {
+	game_data = {
+		category = country
+	}
+
+	country_cabinet_efficiency = 0.1
+	research_speed_modifier = 0.05
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+}
+
+bismarck_dan_mild_medicine = {
+	game_data = {
+		category = country
+	}
+
+	country_cabinet_efficiency = 0.05
+	global_max_literacy = 2
+}
+
+bismarck_dan_inkwell = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.1
+	country_cabinet_efficiency = 0.05
+}
+
+bismarck_dan_queen_regent = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.03
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_dan_haze = {
+	game_data = {
+		category = location
+	}
+
+	local_population_growth = -0.002
+	local_monthly_food_modifier = -0.25
+}
+
+bismarck_dan_collection_fund = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.02
+}
+
+bismarck_dan_flour_ships = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.5
+	local_migration_attraction = 0.1
+}
+
+bismarck_dan_open_harbors = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+	local_trade_center_power = 0.1
+}
+
+bismarck_dan_ten_years = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_dan_first_to_stop = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 2
+	monthly_legitimacy = 0.05
+}
+
+bismarck_dan_armed_neutral = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+	navy_maintenance_efficiency = 0.05
+}
+
+bismarck_dan_the_second_of_april = {
+	game_data = {
+		category = country
+	}
+
+	naval_morale_modifier = 0.05
+	monthly_legitimacy = 0.05
+}
+
+bismarck_dan_neutral_on_every_page = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.1
+}
+
+bismarck_dan_the_mound = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.3
+}
+
+bismarck_dan_burned_city = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = -0.002
+}
+
+bismarck_dan_gunboats = {
+	game_data = {
+		category = country
+	}
+
+	navy_galley_power = 0.2
+	navy_galley_build_cost_modifier = -0.2
+	global_sailors_modifier = 0.1
+}
+
+bismarck_dan_stone_city = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+	local_max_literacy = 5
+}
+
+bismarck_dan_dog_days = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = -0.1
+}
+
+bismarck_dan_althing = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.5
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_dan_golden_horns_poem = {
+	game_data = {
+		category = country
+	}
+
+	cultural_influence_modifier = 0.1
+	artist_monthly_start_chance = 0.05
+}
+
+bismarck_dan_the_needle_moves = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+	global_max_literacy = 2
+}
+
+bismarck_dan_wire_to_kiel = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.015
+}
+
+bismarck_dan_eidsvoll = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.5
+	local_max_control = 0.05
+	local_defensive = 0.25
+}
+
+bismarck_dan_prince_in_the_north = {
+	game_data = {
+		category = country
+	}
+
+	subject_loyalty = 10
+	monthly_legitimacy = 0.05
+}

@@ -1,0 +1,126 @@
+﻿# Denmark flavor. See docs/AGENT_DENMARK_FLAVOR.md.
+
+bismarck_dan_council_of_north = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_dan_council_of_north.historical_info
+
+	potential = {
+		OR = { has_or_had_tag = DAN has_or_had_tag = SCA }
+	}
+
+	allow = {
+		at_war = no
+		is_subject = no
+		owns = location:kobenhavn
+		custom_tooltip = {
+			text = bismarck_dan_council_of_north.cd
+			NOT = { has_variable = bismarck_dan_called_council }
+		}
+	}
+
+	ai_will_do = { value = 40 }
+
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_dan_council_of_north.a
+		ai_chance = { value = 60 }
+		effect = {
+			set_variable = { name = bismarck_dan_called_council value = yes years = 25 }
+			change_gold_effect = { scale = -4 }
+			add_prestige = prestige_mild_bonus
+			add_diplomats = diplomats_mild_bonus
+			custom_tooltip = bismarck_dan_council_of_north.tt
+			hidden_effect = {
+				save_scope_as = bismarck_denmark
+				location:stockholm.owner ?= { if = { limit = { NOT = { this = scope:bismarck_denmark } NOT = { is_at_war_with = scope:bismarck_denmark } } trigger_event_non_silently = { id = bismarck_denmark.411 days = 15 } } }
+				location:lubeck.owner ?= { if = { limit = { NOT = { this = scope:bismarck_denmark } NOT = { this = location:stockholm.owner } NOT = { is_at_war_with = scope:bismarck_denmark } } trigger_event_non_silently = { id = bismarck_denmark.411 days = 15 } } }
+				location:amsterdam.owner ?= { if = { limit = { NOT = { this = scope:bismarck_denmark } NOT = { this = location:stockholm.owner } NOT = { this = location:lubeck.owner } NOT = { is_at_war_with = scope:bismarck_denmark } } trigger_event_non_silently = { id = bismarck_denmark.411 days = 15 } } }
+				location:edinburgh.owner ?= { if = { limit = { NOT = { this = scope:bismarck_denmark } NOT = { this = location:stockholm.owner } NOT = { this = location:lubeck.owner } NOT = { this = location:amsterdam.owner } NOT = { is_at_war_with = scope:bismarck_denmark } } trigger_event_non_silently = { id = bismarck_denmark.411 days = 15 } } }
+			}
+		}
+	}
+	option = {
+		name = bismarck_dan_council_of_north.b
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_dan_called_council value = yes years = 25 }
+			change_gold_effect = { scale = -2 }
+			add_navy_tradition = navy_tradition_severe_bonus
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			change_societal_value = { type = land_vs_naval value = societal_value_move_to_right }
+		}
+	}
+}
+
+bismarck_dan_soldiers_for_hire = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_dan_soldiers_for_hire.historical_info
+
+	potential = {
+		OR = { has_or_had_tag = DAN has_or_had_tag = SCA }
+		current_year >= 1640
+	}
+
+	allow = {
+		at_war = no
+		is_subject = no
+		custom_tooltip = {
+			text = bismarck_dan_soldiers_for_hire.cd
+			NOT = { has_variable = bismarck_dan_hired_out }
+		}
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = exterior 10 = armed }
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		location:london.owner ?= { save_scope_as = bismarck_london }
+		location:amsterdam.owner ?= { save_scope_as = bismarck_amsterdam }
+		location:paris.owner ?= { save_scope_as = bismarck_paris }
+	}
+
+	option = {
+		name = bismarck_dan_soldiers_for_hire.a
+		trigger = { location:london.owner ?= { NOT = { this = root } at_war = yes } }
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_dan_hired_out value = yes years = 20 }
+			hidden_effect = { save_scope_as = bismarck_denmark }
+			location:london.owner = { trigger_event_non_silently = { id = bismarck_denmark.401 days = 15 } }
+		}
+	}
+	option = {
+		name = bismarck_dan_soldiers_for_hire.b
+		trigger = { location:amsterdam.owner ?= { NOT = { this = root } at_war = yes } }
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_dan_hired_out value = yes years = 20 }
+			hidden_effect = { save_scope_as = bismarck_denmark }
+			location:amsterdam.owner = { trigger_event_non_silently = { id = bismarck_denmark.401 days = 15 } }
+		}
+	}
+	option = {
+		name = bismarck_dan_soldiers_for_hire.c
+		trigger = { location:paris.owner ?= { NOT = { this = root } at_war = yes } }
+		ai_chance = { value = 20 }
+		effect = {
+			set_variable = { name = bismarck_dan_hired_out value = yes years = 20 }
+			hidden_effect = { save_scope_as = bismarck_denmark }
+			location:paris.owner = { trigger_event_non_silently = { id = bismarck_denmark.401 days = 15 } }
+		}
+	}
+	option = {
+		name = bismarck_dan_soldiers_for_hire.d
+		ai_chance = { value = 10 }
+		effect = {
+			set_variable = { name = bismarck_dan_hired_out value = yes years = 5 }
+			add_army_tradition = army_tradition_mild_bonus
+			change_gold_effect = { scale = -1 }
+		}
+	}
+}

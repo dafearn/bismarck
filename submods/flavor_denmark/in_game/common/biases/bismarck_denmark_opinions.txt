@@ -1,0 +1,471 @@
+﻿# Denmark flavor opinions. See docs/AGENT_DENMARK_FLAVOR.md.
+
+bismarck_dan_opinion_inn_guest = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_sent_oluf = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_kept_oluf = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_lost_oluf = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_kept_king = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_ribe_loan = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_ribe_quarrel = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_up_ewig = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_locked_knights = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_pilgrim_king = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_panther_king = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_danish_bible = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_own_bible = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_three_crowns_gate = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_kept_crowns = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_painted_over = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_took_our_lions = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_crown_bill = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_painted_treaty = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_small_house = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_castles_pledged = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_sold_guest = {
+	value = -80
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_cargo_toll = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_toll_friend = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_truthful_captains = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_toll_security = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_dry_princess = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_northern_wedding = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_theobalds = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_sober_guest = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_locked_cellar = {
+	value = -5
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_rotten_state = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_better_ending = {
+	value = 35
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_northern_champion = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_one_month = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_paid_in_full = {
+	value = 90
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_unpaid_men = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_light_chest = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_relief_of_copenhagen = {
+	value = 100
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_closed_the_door = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_sent_relief = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_herring_and_powder = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_new_doorkeeper = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_asked_the_enemy = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_delivered_lady = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_lent_anatomist = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_tower_ride = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_winter_guests = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_broke_camp = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_one_more_month = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_late_landing = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_hired_shipwrights = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_tower_drawing = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_sent_bering = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_six_gentlemen = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_called_back = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_holstein_shoes = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_fleet_for_a_queen = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_quiet_letter = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_no_answer = {
+	value = -5
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_child_and_mother = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_queens_return = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_armed_neutrality = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_armed_neutrals = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_only_coffee = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_league_of_masts = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_shared_convoys = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_brothers_letter = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_unopened_letter = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_borrowed_pilot = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_on_the_shoal = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_lent_fleet = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_late_french = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_lent_to_england = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_open_gates = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_opened_gates = {
+	value = -80
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_burned_fleet = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_burned_city = {
+	value = -150
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_lay_off_harbor = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_left_alone = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_returned_iceland = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_kept_the_flag = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_more_soap = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_consolation = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_prince_north = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_forgot_oslo = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_promised_kingdom = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_late_wedding = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_danish_corps = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_dan_opinion_slow_payments = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_declined_corps = {
+	value = 5
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_council_of_the_north = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_took_notes = {
+	value = 5
+	yearly_decay = 1
+}
+
+bismarck_dan_opinion_stove_seat = {
+	value = -25
+	yearly_decay = 1
+}

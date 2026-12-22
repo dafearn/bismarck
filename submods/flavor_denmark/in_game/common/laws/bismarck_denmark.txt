@@ -1,0 +1,80 @@
+﻿# Denmark flavor. See docs/AGENT_DENMARK_FLAVOR.md.
+
+bismarck_dan_bond_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		OR = { has_or_had_tag = DAN has_or_had_tag = SCA }
+	}
+
+	bismarck_dan_bond_estate = {
+		country_modifier = {
+			global_manpower_modifier = 0.1
+			tax_income_efficiency = 0.02
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_serfdom = societal_value_monthly_move
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+
+	bismarck_dan_bond_lease = {
+		country_modifier = {
+			tax_income_efficiency = 0.03
+			global_monthly_food_modifier = 0.03
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+		}
+		estate_preferences = { clergy_estate burghers_estate }
+		years = 2
+	}
+
+	bismarck_dan_bond_free = {
+		country_modifier = {
+			global_population_growth = 0.0001
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_free_subjects = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate }
+		years = 2
+	}
+}
+
+bismarck_dan_atlantic_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		OR = { has_or_had_tag = DAN has_or_had_tag = SCA }
+		location:reikjavik.owner ?= { OR = { this = root is_subject_of = root in_union_with = root } }
+	}
+
+	bismarck_dan_atlantic_monopoly = {
+		country_modifier = {
+			trade_income = 0.05
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_mercantilism = societal_value_monthly_move
+		}
+		estate_preferences = { burghers_estate }
+		years = 2
+	}
+
+	bismarck_dan_atlantic_stewards = {
+		country_modifier = {
+			global_max_control = 0.01
+			global_sailors_modifier = 0.1
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+
+	bismarck_dan_atlantic_open = {
+		country_modifier = {
+			global_merchant_capacity_modifier = 0.05
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_free_trade = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate }
+		years = 2
+	}
+}
