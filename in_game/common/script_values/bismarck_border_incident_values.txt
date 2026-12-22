@@ -13,3 +13,11 @@ bismarck_border_incident_reparations = {
 	min = 10
 	max = 2000
 }
+
+# A quieter sum for the cause-specific options: 3 months of income.
+bismarck_border_incident_small_sum = {
+	value = monthly_income_total
+	multiply = 3
+	min = 5
+	max = 500
+}

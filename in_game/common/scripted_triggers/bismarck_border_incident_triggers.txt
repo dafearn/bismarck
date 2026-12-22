@@ -35,3 +35,31 @@ bismarck_border_incident_valid_rival = {
 		}
 	}
 }
+
+# Instigator scope: was the clash about CAUSE? See the list in the events file.
+bismarck_border_incident_cause_is = {
+	has_variable = bismarck_border_incident_cause
+	var:bismarck_border_incident_cause = $CAUSE$
+}
+
+# Country scope: an unsettled border feud with OTHER in the last 10 years?
+bismarck_border_incident_has_feud_with = {
+	has_variable_list = bismarck_border_feuds
+	is_target_in_variable_list = {
+		name = bismarck_border_feuds
+		target = $OTHER$
+	}
+}
+
+# Country scope (the candidate), root is the instigator and the rival is saved: a player
+# with no war or alliance with either side, and nobody's subject.
+bismarck_border_incident_valid_arbiter = {
+	this != root
+	this != scope:bismarck_incident_rival
+	bismarck_border_incident_is_player = yes
+	is_subject = no
+	NOT = { is_at_war_with = root }
+	NOT = { is_at_war_with = scope:bismarck_incident_rival }
+	NOT = { is_allied_with = { target = root } }
+	NOT = { is_allied_with = { target = scope:bismarck_incident_rival } }
+}

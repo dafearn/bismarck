@@ -15,17 +15,41 @@ it on 2026-12-16.
   borders the other's territory (`unit_location` + `is_neighbor_of`).
 - When the incident fires, both countries get a 3-year cooldown variable
   (`bismarck_border_incident_cooldown`).
-- The instigator chooses:
+- Each incident has a cause, picked at random and told in the event text. Each
+  cause adds one option of its own to the shared ones:
+
+  | Cause | When | Extra option for the instigator |
+  |---|---|---|
+  | Patrols clash | always | Court-martial our captain: weak army tradition loss, +20 rival opinion |
+  | Smugglers | always | Let them through for a cut: 3 months' income, -15 rival opinion |
+  | Deserters | always | Buy the men back: pays the rival 3 months of our income, gains 6 months of manpower |
+  | Cattle raid | always | Raid back: 60% takes 3 months of the rival's income, 40% is caught (-10 prestige); starts a feud either way |
+  | Shrine | the two religions differ | Rebuild it together: gold and religious influence, +20 rival opinion |
+  | Surveyors | Age of Discovery on | Joint mapping: gold, +20 opinion both ways, no incidents for either side for 10 years |
+  | Old feud | an unsettled feud between the two (very likely then) | Offer to end it: the rival accepts (+40 opinion and weak stability for both) or refuses |
+
+- The shared options:
   - **Offer an apology:** -10 prestige; the rival gains +15 opinion of the
-    instigator and gets a notice (`.2`, +5 prestige).
+    instigator and gets a notice (`.2`, +5 prestige). Ends any feud.
   - **Demand reparations:** the rival gets `.3` and chooses to pay (gold from
-    `bismarck_border_incident_reparations`, paid in full to the instigator,
-    who gains +10 opinion of the rival and a notice `.5`) or refuse (the
-    instigator gets a 2-year vanilla `cb_border_war` "Border Feud" casus belli
-    on the rival, -30 opinion, and a notice `.6`).
-  - **Escalate:** the instigator gets the 2-year Border Feud casus belli; the
-    rival gains -40 opinion of the instigator and gets `.4`, where it can claim
-    its own 2-year Border Feud back or take +5 prestige.
+    `bismarck_border_incident_reparations`, doubled during a feud, paid in full
+    to the instigator, who gains +10 opinion and a notice `.5`; ends the feud)
+    or refuse (the instigator gets a Border Feud casus belli, -30 opinion, and a
+    notice `.6`).
+  - **Escalate:** the instigator gets the Border Feud casus belli; the rival
+    gains -40 opinion of the instigator and gets `.4`, where it can claim its own
+    or take +5 prestige.
+  - **Let a third court judge:** offered when a third player is not allied to, at
+    war with, or a subject of anyone involved. The most prestigious such player is
+    asked (`.7`). They rule for one side, blame both, or decline. The loser pays
+    (`.17`) or defies the ruling: -10 prestige, -30 opinion from the arbiter, and
+    a casus belli for the winner. Taking sides earns the arbiter +25 opinion from
+    the winner and -20 from the loser. Declining sends the plain reparations
+    demand to the rival.
+- **Feuds.** Claiming a casus belli or raiding records a feud on both sides for
+  10 years (variable list `bismarck_border_feuds`). The next incident between the
+  same two is then usually about the feud, reparations are doubled, and the vanilla
+  `cb_border_war` casus belli lasts 5 years instead of 2.
 - AI countries are never involved. The player check is isolated in
   `bismarck_border_incident_is_player` so a test fixture can swap only it.
 - Monthly timing only, compatible with the Faster Universalis daily-tick setup.
@@ -36,18 +60,29 @@ it on 2026-12-16.
 
 - `in_game/common/on_action/bismarck_border_incidents.txt`: monthly pulse hook.
 - `in_game/common/scripted_triggers/bismarck_border_incident_triggers.txt`:
-  eligibility triggers.
-- `in_game/events/bismarck_border_incidents.txt`: events `.1` to `.6`.
+  eligibility triggers, the cause and feud checks, and who can judge.
+- `in_game/common/scripted_effects/bismarck_border_incident_effects.txt`:
+  picking the cause, feuds, casus belli, rulings.
+- `in_game/events/bismarck_border_incidents.txt`: events `.1` to `.21`.
 - `in_game/common/biases/bismarck_border_incident_opinions.txt`: opinion
   modifiers.
 - `in_game/common/script_values/bismarck_border_incident_values.txt`:
   reparations amount (0.4 x capital wealth + 0.1 x economic base, clamped
-  10 to 2000).
+  10 to 2000) and the smaller sum used by cause options (3 months of income,
+  clamped 5 to 500).
 - `main_menu/localization/english/bismarck_border_incidents_l_english.yml`.
 
 No vanilla definitions are replaced, so there is no baseline commit.
 
 ## Validation
+
+**The December 22, 2026 revision (causes, feuds, arbitration) has not been run in
+EU5.** It was checked statically: every trigger and effect exists in the 1.4.10
+script docs, braces balance and no localization key is missing. Its checksums are
+unknown. The runs below are of the earlier single-cause version. To check in game:
+each cause's text and option, the arbiter's three-country chain (`.7` then `.17` to
+`.21`), and that a second incident after a refusal is an old feud with doubled
+reparations and a 5-year casus belli.
 
 ### Lab batch 1 (2026-12-16), commit e657752: failed
 
@@ -132,6 +167,9 @@ Batch 6012cac. Main-menu checksum **b83b**, debug on. Fixture session checksum
 The two-human path needs either the fixture or a real multiplayer session.
 
 ## Limitations and open questions
+
+- The instigator can't pick the arbiter, and arbitration needs at least three
+  players with one of them neutral.
 
 - `is_neighbor_of` on a location is assumed to mean "borders a location owned
   by that country"; verify in game.
