@@ -1,0 +1,63 @@
+﻿# Message types for Bismarck diplomatic actions. Without these, startup logs
+# "Failed to find message type" for each WE_PERFORM_/ACTION_..._PERFORMED_ON_US key.
+# Same fields as vanilla main_menu/gui/messagetypes/00_messagetypes.txt (request_loan).
+
+WE_PERFORM_bismarck_send_subsidy_ACTION={
+log=yes
+onmap=no
+popup=no
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+ACTION_bismarck_send_subsidy_PERFORMED_ON_US={
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_announce_war_intent_ACTION={
+log=yes
+onmap=no
+popup=no
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+ACTION_bismarck_announce_war_intent_PERFORMED_ON_US={
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_withdraw_war_intent_ACTION={
+log=yes
+onmap=no
+popup=no
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+ACTION_bismarck_withdraw_war_intent_PERFORMED_ON_US={
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}

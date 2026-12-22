@@ -18,6 +18,11 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Supply carts and army food](AGENT_SUPPLY_CARTS.md): logistics food curve, bigger carts, smaller retreat food loss, naval invasion and siege foraging; not yet tested in game.
 - [Settlements](AGENT_SETTLEMENTS.md): catch-up settlement limits, the split Frontier Post, and test evidence.
 - [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md) documents the targeted replacements and game checks.
+- [Found a new house](AGENT_FOUND_HOUSE.md): player-only decision to found or join a house; untested.
+- [Staggered Court and Country](AGENT_COURT_AND_COUNTRY.md): yearly roll spreads the Age 5 crisis across players; untested.
+- [War exhaustion in long player wars](AGENT_PLAYER_WAR_EXHAUSTION.md): monthly war exhaustion after 5 years of a player-vs-player war; untested.
+- [Send a Subsidy](AGENT_SEND_SUBSIDY.md): human-only diplomatic action to send any amount of gold; untested.
+- [Announce intent to wage war](AGENT_WAR_INTENT.md): in-game record of the 6-month war notice rule; untested.
 - [Debug console](AGENT_DEBUG_CONSOLE.md): integrated debug shortcut, source attribution, scan-code input workflow, production checksums, and runtime evidence.
 
 Document each future mod change here, including what changed and why, affected files, runtime test setup and evidence, and anything not verified. Historical tests describe what was actually done; they are not precedents overriding the current testing requirements.

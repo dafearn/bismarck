@@ -1,0 +1,13 @@
+﻿# War scope; root is the country being checked. True when the war has lasted 5 years
+# and has a human on root's side (root included) and a human on the other side.
+bismarck_long_player_war = {
+ war_length_in_years >= 5
+ any_war_participant = {
+  is_ai = no
+  root = { is_at_war_with = prev }
+ }
+ any_war_participant = {
+  is_ai = no
+  NOT = { root = { is_at_war_with = prev } }
+ }
+}

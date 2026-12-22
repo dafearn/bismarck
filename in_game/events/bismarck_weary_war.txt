@@ -1,0 +1,45 @@
+﻿namespace = bismarck_weary_war
+
+# A player war has lasted 5 years.
+bismarck_weary_war.1 = {
+	type = country_event
+	title = bismarck_weary_war.1.title
+	desc = bismarck_weary_war.1.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		is_ai = no
+		exists = scope:bismarck_weary_war
+	}
+
+	option = {
+		name = bismarck_weary_war.1.a
+		custom_tooltip = bismarck_weary_war.1.a.tt
+	}
+}
+
+# A player war has lasted 10 years.
+bismarck_weary_war.2 = {
+	type = country_event
+	title = bismarck_weary_war.2.title
+	desc = bismarck_weary_war.2.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		is_ai = no
+		exists = scope:bismarck_weary_war
+	}
+
+	option = {
+		name = bismarck_weary_war.2.a
+		custom_tooltip = bismarck_weary_war.2.a.tt
+	}
+}
