@@ -1,0 +1,77 @@
+﻿# Denmark flavor. See docs/AGENT_DENMARK_FLAVOR.md.
+
+bismarck_dan_haandfaestning = {
+	age = age_1_traditions
+	unique = yes
+	government = monarchy
+	potential = {
+		OR = { has_or_had_tag = DAN has_or_had_tag = SCA }
+	}
+	allow = {
+		NOT = { has_reform = government_reform:bismarck_dan_whole_state }
+		NOT = { has_reform = government_reform:bismarck_dan_cabinet_orders }
+	}
+	country_modifier = {
+		nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+		clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+		country_cabinet_efficiency = 0.05
+		global_nobles_estate_power = 0.05
+	}
+	years = 2
+}
+
+bismarck_dan_three_councils = {
+	age = age_2_renaissance
+	unique = yes
+	government = monarchy
+	potential = {
+		OR = { has_or_had_tag = DAN has_or_had_tag = SCA }
+		has_unlocked_government_reform_trigger = { type = bismarck_dan_three_councils }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_dan_whole_state } }
+	country_modifier = {
+		subject_loyalty = 5
+		diplomatic_capacity = 1
+		global_integration_speed_modifier = 0.05
+		monthly_towards_decentralization = societal_value_monthly_move
+	}
+	years = 2
+}
+
+bismarck_dan_whole_state = {
+	age = age_5_absolutism
+	unique = yes
+	government = monarchy
+	potential = {
+		OR = { has_or_had_tag = DAN has_or_had_tag = SCA }
+	}
+	allow = {
+		NOT = { has_reform = government_reform:bismarck_dan_three_councils }
+		NOT = { has_reform = government_reform:bismarck_dan_haandfaestning }
+	}
+	country_modifier = {
+		global_crown_estate_power = 0.05
+		tax_income_efficiency = 0.03
+		global_max_control = 0.015
+		global_sailors_modifier = 0.1
+	}
+	years = 2
+}
+
+bismarck_dan_cabinet_orders = {
+	age = age_6_revolutions
+	unique = yes
+	government = monarchy
+	potential = {
+		OR = { has_or_had_tag = DAN has_or_had_tag = SCA }
+		has_unlocked_government_reform_trigger = { type = bismarck_dan_cabinet_orders }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_dan_haandfaestning } }
+	country_modifier = {
+		country_cabinet_efficiency = 0.1
+		research_speed_modifier = 0.05
+		global_burghers_estate_power = 0.05
+		nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+	}
+	years = 2
+}

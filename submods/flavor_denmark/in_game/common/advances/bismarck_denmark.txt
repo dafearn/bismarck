@@ -1,0 +1,65 @@
+﻿# Denmark flavor. See docs/AGENT_DENMARK_FLAVOR.md.
+
+bismarck_dan_land_with_law = {
+	age = age_1_traditions
+	icon = laws
+	potential = { OR = { has_or_had_tag = DAN has_or_had_tag = SCA } }
+	global_max_control = 0.01
+	monthly_rebel_growth = -0.0005
+}
+
+bismarck_dan_royal_bailiffs = {
+	age = age_2_renaissance
+	icon = court_accounting
+	potential = { OR = { has_or_had_tag = DAN has_or_had_tag = SCA } }
+	tax_income_efficiency = 0.02
+	global_crown_estate_power = 0.03
+}
+
+bismarck_dan_kings_shipyard = {
+	age = age_3_discovery
+	icon = baltic_shipyard
+	potential = { OR = { has_or_had_tag = DAN has_or_had_tag = SCA } }
+	ship_build_speed = 0.1
+	navy_heavy_ship_power = 0.05
+}
+
+bismarck_dan_latin_schools = {
+	age = age_4_reformation
+	icon = library_advance
+	potential = { OR = { has_or_had_tag = DAN has_or_had_tag = SCA } }
+	global_max_literacy = 3
+	research_speed_modifier = 0.02
+}
+
+bismarck_dan_land_survey = {
+	age = age_5_absolutism
+	icon = abacus_advance
+	potential = { OR = { has_or_had_tag = DAN has_or_had_tag = SCA } }
+	tax_income_efficiency = 0.03
+	army_maintenance_efficiency = 0.03
+}
+
+bismarck_dan_national_militia = {
+	age = age_5_absolutism
+	icon = drill_army_advance
+	potential = { OR = { has_or_had_tag = DAN has_or_had_tag = SCA } }
+	global_manpower_modifier = 0.05
+	land_morale_modifier = 0.03
+}
+
+bismarck_dan_neutral_flag = {
+	age = age_6_revolutions
+	icon = a_trading_hub
+	potential = { OR = { has_or_had_tag = DAN has_or_had_tag = SCA } }
+	trade_income = 0.05
+	navy_maintenance_efficiency = 0.05
+}
+
+bismarck_dan_moved_out_farms = {
+	age = age_6_revolutions
+	icon = agriculture_advance
+	potential = { OR = { has_or_had_tag = DAN has_or_had_tag = SCA } }
+	global_population_growth = 0.0002
+	global_production_efficiency = 0.025
+}

@@ -39,6 +39,7 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Player diplomatic alerts](AGENT_PLAYER_DIPLO_ALERTS.md): blinking banner and sound for offers from human players, two-template GUI override, alternatives ruled out; unverified in game.
 - [Flavor pack strength](AGENT_FLAVOR_BALANCE.md): how strong the flavor packs make their countries next to the big majors, the target band and the scoring method; static estimate.
 - [Bohemia, Hungary and Austria flavor](AGENT_DANUBE_FLAVOR.md): 180 events, reforms, privileges and late Bohemian advances; static checks only, test list included.
+- [Denmark flavor](AGENT_DENMARK_FLAVOR.md): 109 events, a union kept or lost, reforms, laws and decisions, which other players each story asks, and sources; static checks only.
 
 Document each future mod change here, including what changed and why, affected files, runtime test setup and evidence, and anything not verified. Historical tests describe what was actually done; they are not precedents overriding the current testing requirements.
 
