@@ -11,7 +11,13 @@
 	}
 
 	allow = {
-		country_rank = country_rank:rank_empire
+		# Vanilla asks for imperial rank only, which Bohemia rarely reaches in multiplayer.
+		OR = {
+			country_rank = country_rank:rank_empire
+			has_reform = government_reform:bismarck_boh_confederation
+			has_variable = bismarck_boh_letter
+			any_accepted_culture = { count >= 3 always = yes }
+		}
 		at_war = no
 		government_type = government_type:monarchy
 	}

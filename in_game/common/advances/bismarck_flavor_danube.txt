@@ -1,0 +1,45 @@
+﻿# Late advances for Bohemia, Hungary and Austria, where vanilla has few or none.
+bismarck_boh_defensors = {
+	age = age_5_absolutism
+	icon = kutnohorian_deal
+	potential = {
+		has_or_had_tag = BOH
+	}
+	requires = absolute_rulership
+	tolerance_heretic = 1
+	legislative_efficiency = 0.1
+}
+
+bismarck_boh_baroque = {
+	age = age_5_absolutism
+	icon = bohemian_crystal
+	potential = {
+		has_or_had_tag = BOH
+	}
+	requires = artists_advance_absolutism
+	cultural_influence_modifier = 0.1
+	cultural_tradition_modifier = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_boh_northern_looms = {
+	age = age_6_revolutions
+	icon = urbanization_decrees
+	potential = {
+		has_or_had_tag = BOH
+	}
+	requires = rgo_size_advance_revolutions
+	global_production_efficiency = small_production_efficiency_bonus
+	trade_income = 0.05
+}
+
+bismarck_boh_learned_society = {
+	age = age_6_revolutions
+	icon = students_of_foreign_courts
+	potential = {
+		has_or_had_tag = BOH
+	}
+	requires = artists_advance_revolutions
+	research_speed_modifier = 0.05
+	global_monthly_literacy = 0.02
+}

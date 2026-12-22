@@ -1,0 +1,126 @@
+﻿# Unlocked by events in the Bohemia, Austria and Hungary flavor pack.
+bismarck_boh_utraquist_kingdom = {
+	unique = yes
+	government = monarchy
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_boh_utraquist_kingdom }
+	}
+	country_modifier = {
+		tolerance_heretic = 1
+		burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+		global_defensive = 0.1
+		levy_combat_efficiency_modifier = 0.1
+		monthly_towards_plutocracy = societal_value_monthly_move
+	}
+	years = 2
+}
+
+bismarck_boh_confederation = {
+	unique = yes
+	government = monarchy
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_boh_confederation }
+	}
+	country_modifier = {
+		tolerance_heretic = 2
+		nobles_estate_target_satisfaction = large_permanent_target_satisfaction
+		accepted_culture_maintenance_cost_modifier = -0.25
+		legislative_efficiency = 0.15
+		global_crown_estate_power = -0.1
+		monthly_towards_decentralization = societal_value_monthly_move
+	}
+	years = 2
+}
+
+bismarck_boh_renewed_ordinance = {
+	unique = yes
+	government = monarchy
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_boh_renewed_ordinance }
+	}
+	country_modifier = {
+		global_crown_estate_power = 0.15
+		global_pop_conversion_speed_modifier = 0.25
+		country_cabinet_efficiency = 0.05
+		nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+		monthly_towards_absolutism = societal_value_monthly_move
+		monthly_towards_centralization = societal_value_monthly_move
+	}
+	years = 2
+}
+
+bismarck_hun_two_crowns_diet = {
+	unique = yes
+	government = monarchy
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_hun_two_crowns_diet }
+	}
+	country_modifier = {
+		legislative_efficiency = 0.15
+		nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+		global_levy_size_modifier = 0.1
+		monthly_towards_aristocracy = societal_value_monthly_move
+	}
+	years = 2
+}
+
+bismarck_hun_standing_host = {
+	unique = yes
+	government = monarchy
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_hun_standing_host }
+	}
+	country_modifier = {
+		discipline = 0.05
+		monthly_army_tradition = 0.05
+		global_manpower_modifier = 0.2
+		nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+		monthly_towards_quality = societal_value_monthly_move
+	}
+	years = 2
+}
+
+bismarck_hun_religious_concord = {
+	unique = yes
+	government = monarchy
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_hun_religious_concord }
+	}
+	country_modifier = {
+		tolerance_heretic = 2
+		stability_investment = standard_stability_investment
+		legislative_efficiency = 0.1
+		monthly_towards_humanist = societal_value_monthly_move
+	}
+	years = 2
+}
+
+bismarck_hab_court_chancery = {
+	unique = yes
+	government = monarchy
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_hab_court_chancery }
+	}
+	country_modifier = {
+		country_cabinet_efficiency = 0.1
+		diplomatic_reputation = 1
+		monthly_towards_centralization = societal_value_monthly_move
+	}
+	years = 2
+}
+
+bismarck_hab_directorium = {
+	unique = yes
+	government = monarchy
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_hab_directorium }
+	}
+	country_modifier = {
+		tax_income_efficiency = 0.1
+		country_cabinet_efficiency = 0.1
+		global_manpower_modifier = 0.1
+		nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+		monthly_towards_centralization = societal_value_monthly_move
+	}
+	years = 2
+}

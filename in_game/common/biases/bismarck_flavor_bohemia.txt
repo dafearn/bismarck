@@ -1,0 +1,171 @@
+﻿# Bismarck flavor pack: Bohemia.
+
+bismarck_boh_died_for_us = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_boh_sent_knights = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_boh_brother_in_arms = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_boh_ingratitude = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_boh_honoured_enemy = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_boh_pallium_granted = {
+	value = 50
+	yearly_decay = 2
+}
+
+bismarck_boh_pallium_sold = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_boh_pallium_refused = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_boh_threatened_us = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_boh_left_in_peace = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_boh_marriage_contract = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_boh_refused_contract = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_boh_family_settled = {
+	value = 50
+	yearly_decay = 2
+}
+
+bismarck_boh_refused_margrave = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_boh_fair_judge = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_boh_bought_judge = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_boh_gaoler = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_boh_took_our_masters = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_boh_returned_our_masters = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_boh_promised_hearing = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_boh_compacts_signed = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_boh_brothers_for_hire = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_boh_our_house_reigns = {
+	value = 80
+	yearly_decay = 3
+}
+
+bismarck_boh_fellow_reformers = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_boh_annulled_pact = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_boh_allowed_pact = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_boh_pamphlet_war = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_boh_would_not_buy = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_boh_stole_our_crown = {
+	value = -100
+	yearly_decay = 4
+}
+
+bismarck_boh_paid_our_rebels = {
+	value = -50
+	yearly_decay = 2
+}
+
+bismarck_boh_refused_our_rebels = {
+	value = 50
+	yearly_decay = 2
+}
+
+bismarck_boh_sheltered_exiles = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_boh_useful_letters = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_boh_took_our_composer = {
+	value = -10
+	yearly_decay = 1
+}
