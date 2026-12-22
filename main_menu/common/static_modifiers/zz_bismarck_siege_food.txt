@@ -18,4 +18,5 @@ REPLACE:in_siege = {
 	}
 	experience_decay = -0.03
 	monthly_experience_gain = 0.10
+	food_consumption_modifier = -0.35	# Bismarck: a dug-in siege camp eats less, because besiegers cannot forage at all
 }

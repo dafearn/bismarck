@@ -10,6 +10,7 @@ Makes supply carts (the `army_auxiliary` line: camp followers, supply carts, sup
 | Cart food storage (`army_auxiliary.food_storage_per_strength`) | 3000 | 4000 |
 | Army food lost on retreat (`NCombat.FOOD_PERCENTAGE_LOST_AT_RETREAT`) | 0.5 | 0.25 |
 | Foraging by hostile armies on a blockaded coast (`is_blockaded_by_enemies.hostile_food_multiplier`) | -0.75 | -0.25 |
+| Food eaten by an army in a siege (`in_siege.food_consumption_modifier`) | none | -0.35 |
 | Location food lost on occupation (`NCombat.FOOD_PERCENTAGE_LOST_AT_OCCUPATION`) | 0.9 | 0.5 |
 
 With vanilla's -10% from `military_administration` (Age of Reformation), the cumulative logistics bonus is -5% Renaissance, -10% Discovery, -20% Reformation, -25% Absolutism, -30% Revolutions. The Supply Trains military choice (-10%) still stacks on top.
@@ -18,13 +19,13 @@ Expected effect, from the vanilla values rather than a game run: a 10-infantry, 
 
 Vanilla reference values are kept in the project notes; the source mirror is HLJSXK/eu5-modding-base `reference_game_files` at `b62f249` (EU5 1.4.7+).
 
-Naval invasions (added after player reports from the December 2026 session): an army that lands, blockades the coast with its own fleet, and sieges got no food from the siege target, a quarter of normal foraging on the blockaded coast, and almost nothing from forts it took, since occupation wiped 90% of their stored food and occupied land forages at -50% (unchanged). The blockade and occupation rows relax two of those steps. A siege change was tried and dropped (see Validation), so besiegers still live on carried food, which the bigger carts help with. The blockade and occupation changes apply equally to defenders fighting in their own occupied or blockaded land, for example two armies competing for food in a small pocket like English Gascony. Transport food storage and ship supply range were left alone: the range define (`NAI.NAVAL_SUPPLY_RANGE`) is AI-only, and transport storage lives in six age templates.
+Naval invasions (added after player reports from the December 2026 session): an army that lands, blockades the coast with its own fleet, and sieges got no food from the siege target, a quarter of normal foraging on the blockaded coast, and almost nothing from forts it took, since occupation wiped 90% of their stored food and occupied land forages at -50% (unchanged). The blockade and occupation rows relax two of those steps. Besiegers never forage in game, whatever the foraging modifier says (see Validation), so the first siege change was dropped. Its replacement, added December 22, 2026, works on the other side of the sum: the engine puts the `in_siege` unit modifier on an army that is besieging, and that modifier now also lowers the food it eats by 35%. **The in_siege change has not been tested in game yet.** It is not known whether the engine reads `food_consumption_modifier` from `in_siege`; the vanilla comment in `subunit.txt` only says the modifier is read per subunit. In-game check: note an army's daily food use in its tooltip, start a siege, and confirm the tooltip lists "In Siege -35%". The blockade and occupation changes apply equally to defenders fighting in their own occupied or blockaded land, for example two armies competing for food in a small pocket like English Gascony. Transport food storage and ship supply range were left alone: the range define (`NAI.NAVAL_SUPPLY_RANGE`) is AI-only, and transport storage lives in six age templates.
 
 ## Files
 
 - `in_game/common/advances/zz_bismarck_logistics.txt`: four `INJECT`s, each adding a field the vanilla advance does not have.
 - `in_game/common/unit_categories/zz_bismarck_auxiliary.txt`: `REPLACE:army_auxiliary`, the full vanilla category with only the storage value changed. A `REPLACE` is used because injecting an existing field may leave both values active (see [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md)).
-- `main_menu/common/static_modifiers/zz_bismarck_siege_food.txt`: `REPLACE:is_blockaded_by_enemies`, the full vanilla body with only `hostile_food_multiplier` changed.
+- `main_menu/common/static_modifiers/zz_bismarck_siege_food.txt`: `REPLACE:is_blockaded_by_enemies`, the full vanilla body with only `hostile_food_multiplier` changed, and `REPLACE:in_siege`, the full vanilla body plus `food_consumption_modifier`.
 - `loading_screen/common/defines/bismarck_supply_defines.txt`: the retreat and occupation defines.
 
 The unchanged vanilla copies are in separate baseline commits before the feature commit.
