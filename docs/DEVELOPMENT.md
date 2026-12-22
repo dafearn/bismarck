@@ -23,6 +23,7 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [War exhaustion in long player wars](AGENT_PLAYER_WAR_EXHAUSTION.md): monthly war exhaustion after 5 years of a player-vs-player war; untested.
 - [Send a Subsidy](AGENT_SEND_SUBSIDY.md): human-only diplomatic action to send any amount of gold; untested.
 - [Announce intent to wage war](AGENT_WAR_INTENT.md): in-game record of the 6-month war notice rule; untested.
+- [Border incidents](AGENT_BORDER_INCIDENTS.md): peacetime clashes between neighbouring player armies with seven causes, reparations, feuds and a third player as judge.
 - [Debug console](AGENT_DEBUG_CONSOLE.md): integrated debug shortcut, source attribution, scan-code input workflow, production checksums, and runtime evidence.
 
 Document each future mod change here, including what changed and why, affected files, runtime test setup and evidence, and anything not verified. Historical tests describe what was actually done; they are not precedents overriding the current testing requirements.
