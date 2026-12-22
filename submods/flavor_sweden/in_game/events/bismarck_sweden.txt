@@ -1,0 +1,3509 @@
+﻿# Sweden flavor. Chains and event numbers are listed in docs/AGENT_SWEDEN_FLAVOR.md.
+namespace = bismarck_sweden
+
+bismarck_sweden.101 = { # The King's Letter about the Ship
+	type = country_event
+	title = bismarck_sweden.101.title
+	desc = bismarck_sweden.101.desc
+	outcome = negative
+	historical_info = bismarck_sweden.101.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1348.1.1
+		to = 1354.1.1
+		monthly_chance = 40
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_sweden.101.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_sweden.101.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = { modifier = bismarck_swe_closed_roads years = 4 mode = add_and_extend }
+		add_government_power = government_power_mild_bonus
+	}
+
+	option = {
+		name = bismarck_sweden.101.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_swe_empty_farms years = 25 mode = add_and_extend }
+	}
+}
+
+bismarck_sweden.111 = { # The Griffin's Castles
+	type = country_event
+	title = bismarck_sweden.111.title
+	desc = bismarck_sweden.111.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.111.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1366.1.1
+		to = 1386.1.1
+		monthly_chance = 12
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		create_character = {
+			first_name = bismarck_swe_first_bo
+			last_name = bismarck_swe_jonsson_grip
+			birth_date = 1335.1.1
+			adm = 85
+			dip = 78
+			mil = 45
+			estate = estate_type:nobles_estate
+			culture = culture:swedish
+			birth_location = location:linkoping
+			save_scope_as = bismarck_grip
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.111.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 8 }
+		scope:bismarck_grip = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_severe_penalty
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_swe_pledged_castles years = 20 mode = add_and_extend }
+		set_variable = { name = bismarck_swe_castles_pledged value = yes years = 25 }
+		trigger_event_silently = { id = bismarck_sweden.112 days = { 2500 4500 } }
+	}
+
+	option = {
+		name = bismarck_sweden.111.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		scope:bismarck_grip = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		trigger_event_silently = { id = bismarck_sweden.112 days = { 2500 4500 } }
+	}
+
+	option = {
+		name = bismarck_sweden.111.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_stability = stability_mild_penalty
+		add_government_power = government_power_severe_bonus
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		hidden_effect = { kill_character_silently = scope:bismarck_grip }
+	}
+}
+
+bismarck_sweden.112 = { # The Griffin's Will
+	type = country_event
+	title = bismarck_sweden.112.title
+	desc = bismarck_sweden.112.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.112.historical_info
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		location:kobenhavn.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:kobenhavn.owner = { save_scope_as = bismarck_denmark }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.112.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		scope:bismarck_denmark = { trigger_event_non_silently = { id = bismarck_sweden.113 days = 20 } }
+		create_rebel = {
+			category = estate
+			estate = nobles_estate
+			name = bismarck_swe_executors
+			save_scope_as = bismarck_swe_executors_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_swe_executors_scope }
+			scope:bismarck_swe_executors_scope = { add_rebel_progress = 0.25 }
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.112.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -8 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_sweden.112.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_mild_penalty
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_sweden.113 = { # Ten Gentlemen with Keys
+	type = country_event
+	title = bismarck_sweden.113.title
+	desc = bismarck_sweden.113.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.113.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_casus_belli = { target = scope:bismarck_sweden type = casus_belli:cb_claim_throne years = 15 }
+		change_gold_effect = { scale = -3 }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_executors }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_took_keys } }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_sweden.113.b
+		ai_chance = { base = 35 }
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_returned_keys }
+		add_diplomats = diplomats_mild_bonus
+	}
+
+	option = {
+		name = bismarck_sweden.113.c
+		ai_chance = { base = 25 }
+		add_spy_network = { target = scope:bismarck_sweden value = 30 }
+		change_gold_effect = { scale = -1 }
+	}
+}
+
+bismarck_sweden.121 = { # A Bell from Every Church
+	type = country_event
+	title = bismarck_sweden.121.title
+	desc = bismarck_sweden.121.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.121.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1526.1.1
+		to = 1536.1.1
+		monthly_chance = 14
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.121.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 7 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_severe_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		location:leksand = { add_location_modifier = { modifier = bismarck_swe_silent_parish years = 40 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_sweden.121.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {
+		name = bismarck_sweden.121.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+	}
+}
+
+bismarck_sweden.131 = { # Nils Dacke in the Woods
+	type = country_event
+	title = bismarck_sweden.131.title
+	desc = bismarck_sweden.131.desc
+	outcome = negative
+	historical_info = bismarck_sweden.131.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		from = 1538.1.1
+		to = 1552.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:vaxjo
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_sweden.131.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_penalty
+		set_variable = { name = bismarck_swe_dacke_truce value = yes years = 5 }
+		trigger_event_silently = { id = bismarck_sweden.133 days = { 300 500 } }
+		custom_tooltip = bismarck_sweden.131.a.tt
+		hidden_effect = {
+			random_list = {
+				35 = { trigger_event_non_silently = { id = bismarck_sweden.134 days = { 90 200 } } }
+				65 = { trigger_event_non_silently = { id = bismarck_sweden.135 days = { 90 200 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.131.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_army_tradition = army_tradition_mild_bonus
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_swe_dackes_men
+			save_scope_as = bismarck_swe_dackes_men_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_swe_dackes_men_scope }
+			scope:bismarck_swe_dackes_men_scope = { add_rebel_progress = 0.3 }
+		}
+		add_government_power = government_power_mild_bonus
+	}
+
+	option = {
+		name = bismarck_sweden.131.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_penalty
+		unlock_government_reform_effect = { type = bismarck_swe_peasant_king }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+}
+
+bismarck_sweden.133 = { # The Snow Melts in Småland
+	type = country_event
+	title = bismarck_sweden.133.title
+	desc = bismarck_sweden.133.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.133.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_manpower = { value = root.monthly_manpower multiply = -1 }
+		location:vaxjo = { add_location_modifier = { modifier = bismarck_swe_dackes_country years = 30 mode = add_and_extend } }
+		add_country_modifier = { modifier = bismarck_swe_dackes_head years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.133.b
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_mild_bonus
+		add_stability = stability_mild_bonus
+		unlock_government_reform_effect = { type = bismarck_swe_peasant_king }
+	}
+}
+
+bismarck_sweden.134 = { # A Letter to a Farmer
+	type = country_event
+	title = bismarck_sweden.134.title
+	desc = bismarck_sweden.134.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		location:vienna.owner ?= { NOT = { this = root } }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		save_scope_as = bismarck_sweden
+		save_scope_as = bismarck_sweden
+		location:vienna.owner ?= { save_scope_as = bismarck_emperor }
+	}
+
+	option = {
+		name = bismarck_sweden.134.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		add_opinion = { target = scope:bismarck_emperor modifier = bismarck_swe_opinion_dacke_letter }
+		add_casus_belli = { target = scope:bismarck_emperor type = casus_belli:cb_insulted_us years = 10 }
+	}
+
+	option = {
+		name = bismarck_sweden.134.b
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion = { target = scope:bismarck_emperor modifier = bismarck_swe_opinion_dacke_letter }
+		scope:bismarck_emperor = { trigger_event_non_silently = { id = bismarck_sweden.136 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_sweden.134.c
+		ai_chance = { base = 20 }
+		scope:bismarck_emperor = { trigger_event_non_silently = { id = bismarck_sweden.137 days = 20 } }
+		add_government_power = government_power_weak_bonus
+	}
+}
+
+bismarck_sweden.135 = { # A Quiet Winter
+	type = country_event
+	title = bismarck_sweden.135.title
+	desc = bismarck_sweden.135.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.135.a
+		ai_chance = { base = 100 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+bismarck_sweden.136 = { # Returned to Sender
+	type = country_event
+	title = bismarck_sweden.136.title
+	desc = bismarck_sweden.136.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.136.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_prestige = prestige_weak_penalty
+	}
+
+	option = {
+		name = bismarck_sweden.136.b
+		ai_chance = { base = 50 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_secretary_blamed }
+	}
+}
+
+bismarck_sweden.137 = { # The Farmer Writes Back
+	type = country_event
+	title = bismarck_sweden.137.title
+	desc = bismarck_sweden.137.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.137.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		scope:bismarck_sweden = { change_gold_effect = { scale = 5 } }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_oak_tree }
+	}
+
+	option = {
+		name = bismarck_sweden.137.b
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_government_power = government_power_weak_bonus
+	}
+}
+
+bismarck_sweden.141 = { # The King Goes Courting
+	type = country_event
+	title = bismarck_sweden.141.title
+	desc = bismarck_sweden.141.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.141.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1556.1.1
+		to = 1568.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:london.owner = { save_scope_as = bismarck_england }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.141.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -5 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_england = { trigger_event_non_silently = { id = bismarck_sweden.142 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_sweden.141.b
+		ai_chance = { base = 30 }
+		trigger_event_silently = { id = bismarck_sweden.144 days = { 200 500 } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+	}
+
+	option = {
+		name = bismarck_sweden.141.c
+		ai_chance = { base = 25 }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_sweden.142 = { # The Swedish Suitor
+	type = country_event
+	title = bismarck_sweden.142.title
+	desc = bismarck_sweden.142.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.142.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 4 }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_nine_pages } }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.143 days = 25 } }
+	}
+
+	option = {
+		name = bismarck_sweden.142.b
+		ai_chance = { base = 30 }
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_suitor_pact }
+		add_diplomats = diplomats_mild_bonus
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.146 days = 25 } }
+	}
+
+	option = {
+		name = bismarck_sweden.142.c
+		ai_chance = { base = 20 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_compared_letters } }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.143 days = 25 } }
+	}
+}
+
+bismarck_sweden.143 = { # "Regrets, Esteem, and Nine Pages of Latin"
+	type = country_event
+	title = bismarck_sweden.143.title
+	desc = bismarck_sweden.143.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_england
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.143.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		trigger_event_silently = { id = bismarck_sweden.144 days = { 100 300 } }
+	}
+
+	option = {
+		name = bismarck_sweden.143.b
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -3 }
+		add_diplomats = diplomats_severe_bonus
+	}
+}
+
+bismarck_sweden.144 = { # The Girl Who Sold Nuts
+	type = country_event
+	title = bismarck_sweden.144.title
+	desc = bismarck_sweden.144.desc
+	outcome = positive
+	historical_info = bismarck_sweden.144.historical_info
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		create_character = {
+			first_name = bismarck_swe_first_karin
+			last_name = bismarck_swe_mansdotter
+			birth_date = 1550.11.6
+			adm = 45
+			dip = 70
+			mil = 5
+			estate = estate_type:peasants_estate
+			culture = culture:swedish
+			female = yes
+			birth_location = location:stockholm
+			save_scope_as = bismarck_karin
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.144.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_karin = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_stability = stability_mild_penalty
+		add_country_modifier = { modifier = bismarck_swe_nut_girl years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.144.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		location:birkala = { add_location_modifier = { modifier = bismarck_swe_karins_farm years = 40 mode = add_and_extend } }
+		hidden_effect = { kill_character_silently = scope:bismarck_karin }
+	}
+}
+
+bismarck_sweden.146 = { # No Wedding, and Two Good Friends
+	type = country_event
+	title = bismarck_sweden.146.title
+	desc = bismarck_sweden.146.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_england
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_sweden.146.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_swe_suitor_trade years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.146.b
+		ai_chance = { base = 40 }
+		add_prestige = prestige_mild_penalty
+		change_gold_effect = { scale = 6 }
+	}
+}
+
+bismarck_sweden.151 = { # The Burghers of Reval
+	type = country_event
+	title = bismarck_sweden.151.title
+	desc = bismarck_sweden.151.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.151.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		from = 1556.1.1
+		to = 1566.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:tallinn.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:tallinn.owner = { save_scope_as = bismarck_livonia }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.151.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_casus_belli = { target = scope:bismarck_livonia type = casus_belli:cb_fabricated_conquer_province years = 10 }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_livonia = { trigger_event_non_silently = { id = bismarck_sweden.152 days = 15 } }
+		set_variable = { name = bismarck_swe_reval_signed value = yes years = 5 }
+	}
+
+	option = {
+		name = bismarck_sweden.151.b
+		ai_chance = { base = 25 }
+		scope:bismarck_livonia = { trigger_event_non_silently = { id = bismarck_sweden.153 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_sweden.151.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_livonia modifier = bismarck_swe_opinion_sold_powder }
+	}
+}
+
+bismarck_sweden.152 = { # Our City Has Been Swearing Oaths
+	type = country_event
+	title = bismarck_sweden.152.title
+	desc = bismarck_sweden.152.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.152.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		location:tallinn = { add_location_modifier = { modifier = bismarck_swe_double_garrison years = 15 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_reval_oath }
+	}
+
+	option = {
+		name = bismarck_sweden.152.b
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_mild_penalty
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_reval_oath }
+	}
+}
+
+bismarck_sweden.153 = { # An Offer for the City
+	type = country_event
+	title = bismarck_sweden.153.title
+	desc = bismarck_sweden.153.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.153.a
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 15 }
+		add_prestige = prestige_severe_penalty
+		custom_tooltip = bismarck_sweden.153.a.tt
+		hidden_effect = { location:tallinn = { change_location_owner = scope:bismarck_sweden } }
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_sold_reval }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.154 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_sweden.153.b
+		historical_option = yes
+		ai_chance = { base = 75 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_no_sale } }
+	}
+}
+
+bismarck_sweden.154 = { # Keys, Paid For
+	type = country_event
+	title = bismarck_sweden.154.title
+	desc = bismarck_sweden.154.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_livonia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.154.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -12 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+	}
+
+	option = {
+		name = bismarck_sweden.154.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -12 }
+		add_prestige = prestige_severe_bonus
+		add_government_power = government_power_mild_bonus
+		location:tallinn = { add_location_modifier = { modifier = bismarck_swe_thirty_privileges years = 20 mode = add_and_extend } }
+	}
+}
+
+bismarck_sweden.161 = { # Five Thousand Men for a Fortress
+	type = country_event
+	title = bismarck_sweden.161.title
+	desc = bismarck_sweden.161.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.161.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		from = 1604.1.1
+		to = 1614.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		OR = { location:moscow.owner = { at_war = yes } location:moscow.owner = { stability < 0 } }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		create_character = {
+			first_name = bismarck_swe_first_jacob
+			last_name = bismarck_swe_de_la_gardie
+			birth_date = 1583.6.20
+			adm = 70
+			dip = 72
+			mil = 80
+			estate = estate_type:nobles_estate
+			culture = culture:swedish
+			birth_location = location:tallinn
+			save_scope_as = bismarck_delagardie
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.161.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		scope:bismarck_delagardie = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_sweden.162 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_sweden.161.b
+		ai_chance = { base = 25 }
+		scope:bismarck_delagardie = { move_country = root }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 5 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_sweden.161.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_moscow modifier = bismarck_swe_opinion_sent_bread }
+		add_prestige = prestige_mild_bonus
+		hidden_effect = { kill_character_silently = scope:bismarck_delagardie }
+	}
+}
+
+bismarck_sweden.162 = { # Swedes for Rent
+	type = country_event
+	title = bismarck_sweden.162.title
+	desc = bismarck_sweden.162.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.162.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_manpower = { value = root.monthly_manpower multiply = 3 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_viborg_treaty }
+		add_prestige = prestige_mild_penalty
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		if = {
+			limit = { owns = location:korela }
+			custom_tooltip = bismarck_sweden.162.a.tt
+			hidden_effect = { location:korela = { change_location_owner = scope:bismarck_sweden } }
+		}
+		else = {
+			change_gold_effect = { scale = -4 }
+		}
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.163 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_sweden.162.b
+		ai_chance = { base = 25 }
+		add_manpower = { value = root.monthly_manpower multiply = 3 }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_lost_paperwork } }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.164 days = 60 } }
+	}
+
+	option = {
+		name = bismarck_sweden.162.c
+		ai_chance = { base = 30 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_sweden.163 = { # A Triumph in Moscow
+	type = country_event
+	title = bismarck_sweden.163.title
+	desc = bismarck_sweden.163.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.163.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -3 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_prestige = prestige_severe_bonus
+	}
+
+	option = {
+		name = bismarck_sweden.163.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 4 }
+		add_army_tradition = army_tradition_weak_bonus
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_swe_opinion_stayed_too_long } }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_sweden.164 = { # The Paperwork Is Lost
+	type = country_event
+	title = bismarck_sweden.164.title
+	desc = bismarck_sweden.164.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.164.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 10 }
+		change_gold_effect = { scale = 4 }
+		add_army_tradition = army_tradition_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_sweden.164.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_swe_opinion_lost_paperwork }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_sweden.165 = { # Novgorod Would Like a Prince
+	type = country_event
+	title = bismarck_sweden.165.title
+	desc = bismarck_sweden.165.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.165.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		from = 1610.1.1
+		to = 1617.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:novgorod.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:novgorod.owner = { stability < 25 }
+		ruler ?= { is_adult = yes }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		location:novgorod.owner = { save_scope_as = bismarck_novgorod }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.165.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -6 }
+		add_casus_belli = { target = scope:bismarck_novgorod type = casus_belli:cb_claim_throne years = 15 }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_swe_opinion_swedish_prince } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_sweden.165.b
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_prestige = prestige_mild_penalty
+		change_gold_effect = { scale = 2 }
+		add_stability = stability_weak_bonus
+		scope:bismarck_novgorod = { trigger_event_non_silently = { id = bismarck_sweden.166 days = 400 } }
+	}
+
+	option = {
+		name = bismarck_sweden.165.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_swe_novgorod_house years = 20 mode = add_and_extend }
+	}
+}
+
+bismarck_sweden.166 = { # A Prince Who Did Not Come
+	type = country_event
+	title = bismarck_sweden.166.title
+	desc = bismarck_sweden.166.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.166.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_bonus
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_slow_prince }
+	}
+
+	option = {
+		name = bismarck_sweden.166.b
+		ai_chance = { base = 50 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		change_gold_effect = { scale = 5 }
+	}
+}
+
+bismarck_sweden.201 = { # The King Rides into the Mist
+	type = country_event
+	title = bismarck_sweden.201.title
+	desc = bismarck_sweden.201.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.201.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1600.1.1
+		to = 1720.1.1
+		monthly_chance = 3
+	}
+
+	trigger = {
+		at_war = yes
+		has_ruler = yes
+		has_regent = no
+		war_exhaustion >= 1
+		ruler ?= { is_adult = yes is_female = no }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_sweden.201.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		custom_tooltip = bismarck_sweden.201.a.tt
+		add_army_tradition = army_tradition_mild_bonus
+		hidden_effect = {
+			random_list = {
+				45 = { trigger_event_non_silently = { id = bismarck_sweden.202 days = 1 } }
+				55 = { trigger_event_non_silently = { id = bismarck_sweden.203 days = 1 } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.201.b
+		ai_chance = { base = 55 }
+		add_army_tradition = army_tradition_weak_penalty
+		add_prestige = prestige_mild_penalty
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_sweden.202 = { # The Horse Came Back
+	type = country_event
+	title = bismarck_sweden.202.title
+	desc = bismarck_sweden.202.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		ruler ?= { save_scope_as = bismarck_fallen }
+	}
+
+	option = {
+		name = bismarck_sweden.202.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		custom_tooltip = bismarck_sweden.202.a.tt
+		kill_character = { target = scope:bismarck_fallen reason = battle }
+		add_army_tradition = army_tradition_extreme_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 3 }
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_swe_lion_of_the_north years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.202.b
+		ai_chance = { base = 40 }
+		custom_tooltip = bismarck_sweden.202.b.tt
+		kill_character = { target = scope:bismarck_fallen reason = battle }
+		add_army_tradition = army_tradition_severe_bonus
+		add_government_power = government_power_severe_bonus
+		add_stability = stability_mild_bonus
+		add_war_exhaustion = war_exhaustion_mild_bonus
+	}
+}
+
+bismarck_sweden.203 = { # The King Came Back
+	type = country_event
+	title = bismarck_sweden.203.title
+	desc = bismarck_sweden.203.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.203.a
+		ai_chance = { base = 60 }
+		add_army_tradition = army_tradition_extreme_bonus
+		add_prestige = prestige_extreme_bonus
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		add_country_modifier = { modifier = bismarck_swe_hole_in_coat years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.203.b
+		ai_chance = { base = 40 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_stability = stability_severe_bonus
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_sweden.211 = { # Crates from Prague
+	type = country_event
+	title = bismarck_sweden.211.title
+	desc = bismarck_sweden.211.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.211.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1630.1.1
+		to = 1660.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		location:prague.owner ?= {
+			NOT = { this = root }
+			is_at_war_with = root
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		save_scope_as = bismarck_sweden
+		location:prague.owner = { save_scope_as = bismarck_bohemia }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.211.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_prestige = prestige_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		location:uppsala = {
+			create_art = {
+				key = bismarck_swe_silver_bible
+				quality = 95
+				type = work_of_art_type:scripture
+			}
+		}
+		location:stockholm = {
+			create_art = {
+				key = bismarck_swe_devils_bible
+				quality = 85
+				type = work_of_art_type:scripture
+			}
+		}
+		scope:bismarck_bohemia = { trigger_event_non_silently = { id = bismarck_sweden.212 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_sweden.211.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 9 }
+		add_army_tradition = army_tradition_mild_bonus
+		scope:bismarck_bohemia = { trigger_event_non_silently = { id = bismarck_sweden.212 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_sweden.211.c
+		ai_chance = { base = 25 }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_opinion_mutual_effect = { target = scope:bismarck_bohemia modifier = bismarck_swe_opinion_spared_library }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_sweden.212 = { # Empty Shelves
+	type = country_event
+	title = bismarck_sweden.212.title
+	desc = bismarck_sweden.212.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.212.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_stolen_books }
+		add_casus_belli = { target = scope:bismarck_sweden type = casus_belli:cb_insulted_us years = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_sweden.212.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_stolen_books }
+	}
+}
+
+bismarck_sweden.221 = { # Philosophy at Five in the Morning
+	type = country_event
+	title = bismarck_sweden.221.title
+	desc = bismarck_sweden.221.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.221.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1644.1.1
+		to = 1656.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		create_character = {
+			first_name = bismarck_swe_first_rené
+			last_name = bismarck_swe_descartes
+			birth_date = 1596.3.31
+			adm = 60
+			dip = 40
+			mil = 25
+			estate = estate_type:burghers_estate
+			culture = culture:french
+			religion = religion:catholic
+			save_scope_as = bismarck_descartes
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.221.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_research_progress = research_progress_severe_bonus
+		add_prestige = prestige_mild_bonus
+		kill_character = { target = scope:bismarck_descartes reason = fever }
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_sweden.222 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_sweden.221.b
+		ai_chance = { base = 35 }
+		scope:bismarck_descartes = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		add_research_progress = research_progress_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+	}
+
+	option = {
+		name = bismarck_sweden.221.c
+		ai_chance = { base = 20 }
+		add_research_progress = research_progress_mild_bonus
+		kill_character = { target = scope:bismarck_descartes reason = vanished }
+	}
+}
+
+bismarck_sweden.222 = { # A Philosopher Freezes
+	type = country_event
+	title = bismarck_sweden.222.title
+	desc = bismarck_sweden.222.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.222.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		change_gold_effect = { scale = -2 }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_froze_philosopher }
+	}
+
+	option = {
+		name = bismarck_sweden.222.b
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_froze_philosopher }
+	}
+}
+
+bismarck_sweden.223 = { # A Crown Is Heavier Than It Looks
+	type = country_event
+	title = bismarck_sweden.223.title
+	desc = bismarck_sweden.223.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.223.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1650.1.1
+		to = 1670.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		religion = religion:lutheran
+		location:rome.owner = { religion = religion:catholic }
+		has_ruler = yes
+		has_regent = no
+		has_heir = yes
+		ruler ?= { is_adult = yes }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		save_scope_as = bismarck_sweden
+		ruler ?= { save_scope_as = bismarck_monarch }
+		heir ?= { save_scope_as = bismarck_successor }
+	}
+
+	option = {
+		name = bismarck_sweden.223.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		custom_tooltip = bismarck_sweden.223.a.tt
+		hidden_effect = {
+			set_new_ruler = scope:bismarck_successor
+			scope:bismarck_monarch = { move_country = location:rome.owner }
+		}
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		change_gold_effect = { scale = -5 }
+		add_stability = stability_mild_penalty
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_swe_quiet_succession years = 15 mode = add_and_extend }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_sweden.224 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_sweden.223.b
+		ai_chance = { base = 60 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_mild_penalty
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_swe_opinion_expelled_jesuits } }
+	}
+}
+
+bismarck_sweden.224 = { # A Guest on a White Horse
+	type = country_event
+	title = bismarck_sweden.224.title
+	desc = bismarck_sweden.224.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.224.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_extreme_bonus }
+		add_prestige = prestige_severe_bonus
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_royal_convert }
+	}
+
+	option = {
+		name = bismarck_sweden.224.b
+		ai_chance = { base = 30 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_research_progress = research_progress_mild_bonus
+		change_gold_effect = { scale = -1 }
+	}
+
+	option = {
+		name = bismarck_sweden.224.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 5 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_spy_network = { target = scope:bismarck_sweden value = 25 }
+	}
+}
+
+bismarck_sweden.231 = { # The Ice on the Belts
+	type = country_event
+	title = bismarck_sweden.231.title
+	desc = bismarck_sweden.231.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.231.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1640.1.1
+		to = 1720.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		location:kobenhavn.owner ?= {
+			NOT = { this = root }
+			is_at_war_with = root
+		}
+		OR = { current_month = 12 current_month = 1 current_month = 2 }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		location:kobenhavn.owner = { save_scope_as = bismarck_denmark }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.231.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_sweden.231.a.tt
+		hidden_effect = {
+			random_list = {
+				60 = { trigger_event_non_silently = { id = bismarck_sweden.232 days = { 3 8 } } }
+				40 = { trigger_event_non_silently = { id = bismarck_sweden.233 days = { 3 8 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.231.b
+		ai_chance = { base = 50 }
+		add_army_tradition = army_tradition_weak_penalty
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_sweden.232 = { # Hoofbeats on the Sea
+	type = country_event
+	title = bismarck_sweden.232.title
+	desc = bismarck_sweden.232.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_denmark
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.232.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_prestige = prestige_extreme_bonus
+		add_war_exhaustion = war_exhaustion_severe_bonus
+		change_gold_effect = { scale = 6 }
+		add_country_modifier = { modifier = bismarck_swe_over_the_ice years = 5 mode = add_and_extend }
+		scope:bismarck_denmark = { trigger_event_non_silently = { id = bismarck_sweden.234 days = 2 } }
+	}
+
+	option = {
+		name = bismarck_sweden.232.b
+		ai_chance = { base = 40 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_prestige = prestige_severe_bonus
+		add_war_exhaustion = war_exhaustion_mild_penalty
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_swe_all_of_denmark years = 8 mode = add_and_extend }
+		scope:bismarck_denmark = { trigger_event_non_silently = { id = bismarck_sweden.234 days = 2 } }
+	}
+}
+
+bismarck_sweden.233 = { # The Sea Took a Side
+	type = country_event
+	title = bismarck_sweden.233.title
+	desc = bismarck_sweden.233.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_denmark
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.233.a
+		ai_chance = { base = 100 }
+		add_manpower = { value = root.monthly_manpower multiply = -5 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_prestige = prestige_severe_penalty
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_war_exhaustion = war_exhaustion_mild_penalty
+	}
+}
+
+bismarck_sweden.234 = { # Horsemen from the Sea
+	type = country_event
+	title = bismarck_sweden.234.title
+	desc = bismarck_sweden.234.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.234.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		location:kobenhavn = { add_location_modifier = { modifier = bismarck_swe_icy_ramparts years = 5 mode = add_and_extend } }
+		add_war_exhaustion = war_exhaustion_mild_penalty
+		set_variable = { name = bismarck_swe_stayed_in_nest value = yes years = 20 }
+	}
+
+	option = {
+		name = bismarck_sweden.234.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		add_prestige = prestige_severe_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_sweden.241 = { # The Road to Blåkulla
+	type = country_event
+	title = bismarck_sweden.241.title
+	desc = bismarck_sweden.241.desc
+	outcome = negative
+	historical_info = bismarck_sweden.241.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1664.1.1
+		to = 1678.1.1
+		monthly_chance = 14
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.241.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		location:mora = { change_prosperity = prosperity_severe_penalty }
+		trigger_event_silently = { id = bismarck_sweden.242 days = { 700 1400 } }
+	}
+
+	option = {
+		name = bismarck_sweden.241.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_research_progress = research_progress_mild_bonus
+		add_country_modifier = { modifier = bismarck_swe_one_at_a_time years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.241.c
+		ai_chance = { base = 20 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_weak_penalty
+	}
+}
+
+bismarck_sweden.242 = { # The Children Take It Back
+	type = country_event
+	title = bismarck_sweden.242.title
+	desc = bismarck_sweden.242.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.242.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_mild_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_sweden.242.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_mild_bonus
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_swe_names_read years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.242.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+	}
+}
+
+bismarck_sweden.251 = { # Black Gold
+	type = country_event
+	title = bismarck_sweden.251.title
+	desc = bismarck_sweden.251.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.251.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1636.1.1
+		to = 1668.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:korsholm
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		location:london.owner = { save_scope_as = bismarck_england }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.251.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+		unlock_estate_privilege_effect = { type = bismarck_swe_tar_company }
+		set_variable = { name = bismarck_swe_tar_monopoly value = yes years = 30 }
+		scope:bismarck_england = { trigger_event_non_silently = { id = bismarck_sweden.252 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_sweden.251.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		location:korsholm = { add_location_modifier = { modifier = bismarck_swe_farmers_tar years = 40 mode = add_and_extend } }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_sweden.251.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 3 }
+		scope:bismarck_england = { trigger_event_non_silently = { id = bismarck_sweden.252 days = 40 } }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_sweden.252 = { # The Navy Needs Tar
+	type = country_event
+	title = bismarck_sweden.252.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_sweden ?= { has_variable = bismarck_swe_tar_monopoly } }
+				desc = bismarck_sweden.252.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_sweden.252.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.252.a
+		ai_chance = { base = 40 }
+		trigger = { scope:bismarck_sweden ?= { NOT = { has_variable = bismarck_swe_tar_monopoly } } }
+		change_gold_effect = { scale = -3 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_tar_contract }
+		add_country_modifier = { modifier = bismarck_swe_swedish_tar years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.252.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -5 }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_tar_price }
+	}
+
+	option = {
+		name = bismarck_sweden.252.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_swe_colonial_tar years = 25 mode = add_and_extend }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_tar_price }
+	}
+}
+
+bismarck_sweden.261 = { # The Drum of Lars Nilsson
+	type = country_event
+	title = bismarck_sweden.261.title
+	desc = bismarck_sweden.261.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.261.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1680.1.1
+		to = 1700.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		owns = location:arjeplog
+		religion.group = religion_group:christian
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.261.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		location:arjeplog = { add_location_modifier = { modifier = bismarck_swe_burned_drums years = 50 mode = add_and_extend } }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_sweden.261.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		location:arjeplog = { add_location_modifier = { modifier = bismarck_swe_kept_drums years = 50 mode = add_and_extend } }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = bismarck_sweden.261.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		location:stockholm = {
+			create_art = {
+				key = bismarck_swe_sami_drum
+				quality = 80
+				type = work_of_art_type:regalia
+			}
+		}
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+	}
+}
+
+bismarck_sweden.271 = { # Men in the Beech Woods
+	type = country_event
+	title = bismarck_sweden.271.title
+	desc = bismarck_sweden.271.desc
+	outcome = negative
+	historical_info = bismarck_sweden.271.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1660.1.1
+		to = 1690.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		owns = location:malmo
+		location:osby = { owner = root }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = bismarck_swe_first_lille
+			last_name = bismarck_swe_mads
+			birth_date = 1650.1.1
+			adm = 30
+			dip = 50
+			mil = 78
+			estate = estate_type:peasants_estate
+			culture = culture:danish
+			save_scope_as = bismarck_ennes
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.271.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		location:malmo = { add_location_modifier = { modifier = bismarck_swe_made_swedish years = 40 mode = add_and_extend } }
+		location:osby = { add_location_modifier = { modifier = bismarck_swe_made_swedish years = 40 mode = add_and_extend } }
+		location:helsingborg = { add_location_modifier = { modifier = bismarck_swe_made_swedish years = 40 mode = add_and_extend } }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		hidden_effect = { kill_character_silently = scope:bismarck_ennes }
+	}
+
+	option = {
+		name = bismarck_sweden.271.b
+		ai_chance = { base = 30 }
+		add_government_power = government_power_mild_penalty
+		location:malmo = { add_location_modifier = { modifier = bismarck_swe_own_laws years = 40 mode = add_and_extend } }
+		location:osby = { add_location_modifier = { modifier = bismarck_swe_own_laws years = 40 mode = add_and_extend } }
+		location:helsingborg = { add_location_modifier = { modifier = bismarck_swe_own_laws years = 40 mode = add_and_extend } }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		hidden_effect = { kill_character_silently = scope:bismarck_ennes }
+	}
+
+	option = {
+		name = bismarck_sweden.271.c
+		ai_chance = { base = 25 }
+		scope:bismarck_ennes = { move_country = root }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_swe_free_shooters years = 20 mode = add_and_extend }
+	}
+}
+
+bismarck_sweden.301 = { # A Guest of the Sultan
+	type = country_event
+	title = bismarck_sweden.301.title
+	desc = bismarck_sweden.301.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.301.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		from = 1700.1.1
+		to = 1725.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		has_ruler = yes
+		has_regent = no
+		location:moscow.owner ?= { is_at_war_with = root }
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		save_scope_as = bismarck_sweden
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		location:constantinople.owner = { save_scope_as = bismarck_sultan }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.301.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_penalty
+		set_variable = { name = bismarck_swe_king_abroad value = yes years = 6 }
+		add_country_modifier = { modifier = bismarck_swe_ruled_by_letter years = 5 mode = add_and_extend }
+		scope:bismarck_sultan = { trigger_event_non_silently = { id = bismarck_sweden.302 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_sweden.301.b
+		ai_chance = { base = 50 }
+		add_manpower = { value = root.monthly_manpower multiply = 2 }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+bismarck_sweden.302 = { # A Tall Guest in Riding Boots
+	type = country_event
+	title = bismarck_sweden.302.title
+	desc = bismarck_sweden.302.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.302.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 5 }
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_iron_head }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.303 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_sweden.302.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -5 }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_iron_head } }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.304 days = { 500 900 } } }
+	}
+
+	option = {
+		name = bismarck_sweden.302.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 6 }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_sold_guest } }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.304 days = { 100 300 } } }
+	}
+}
+
+bismarck_sweden.303 = { # The Horsetails Are Raised
+	type = country_event
+	title = bismarck_sweden.303.title
+	desc = bismarck_sweden.303.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sultan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_sweden.303.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -4 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		add_opinion = { target = scope:bismarck_sultan modifier = bismarck_swe_opinion_sultans_war }
+	}
+
+	option = {
+		name = bismarck_sweden.303.b
+		ai_chance = { base = 40 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_war_exhaustion = war_exhaustion_weak_bonus
+	}
+}
+
+bismarck_sweden.304 = { # The Tumult at Bender
+	type = country_event
+	title = bismarck_sweden.304.title
+	desc = bismarck_sweden.304.desc
+	outcome = negative
+	historical_info = bismarck_sweden.304.historical_info
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sultan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.304.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_mild_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
+		add_stability = stability_weak_penalty
+	}
+
+	option = {
+		name = bismarck_sweden.304.b
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_severe_penalty
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		add_war_exhaustion = war_exhaustion_mild_bonus
+	}
+}
+
+bismarck_sweden.311 = { # The Baron's Coins
+	type = country_event
+	title = bismarck_sweden.311.title
+	desc = bismarck_sweden.311.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.311.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1712.1.1
+		to = 1722.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		at_war = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_swe_first_georg_heinrich
+			last_name = bismarck_swe_von_görtz
+			birth_date = 1668.1.1
+			adm = 85
+			dip = 88
+			mil = 15
+			estate = estate_type:nobles_estate
+			culture = culture:east_franconian
+			save_scope_as = bismarck_goertz
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.311.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = 13 }
+		scope:bismarck_goertz = { move_country = root }
+		add_inflation = inflation_severe_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		trigger_event_silently = { id = bismarck_sweden.312 days = { 900 1600 } }
+	}
+
+	option = {
+		name = bismarck_sweden.311.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 5 }
+		scope:bismarck_goertz = { move_country = root }
+		add_inflation = inflation_weak_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = capital_economy_vs_traditional_economy value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_sweden.311.c
+		ai_chance = { base = 20 }
+		add_war_exhaustion = war_exhaustion_severe_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_mild_penalty
+		add_army_tradition = army_tradition_mild_penalty
+		hidden_effect = { kill_character_silently = scope:bismarck_goertz }
+	}
+}
+
+bismarck_sweden.312 = { # Somebody Has to Pay for the Gods
+	type = country_event
+	title = bismarck_sweden.312.title
+	desc = bismarck_sweden.312.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.312.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_inflation = inflation_mild_bonus
+		add_government_power = government_power_mild_penalty
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_sweden.312.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -13 }
+		add_inflation = inflation_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_severe_bonus
+	}
+
+	option = {
+		name = bismarck_sweden.312.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_diplomats = diplomats_mild_bonus
+		add_inflation = inflation_weak_bonus
+	}
+}
+
+bismarck_sweden.321 = { # Galleys among the Islands
+	type = country_event
+	title = bismarck_sweden.321.title
+	desc = bismarck_sweden.321.desc
+	outcome = negative
+	historical_info = bismarck_sweden.321.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1710.1.1
+		to = 1745.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		owns = location:norrkoping
+		location:moscow.owner ?= { is_at_war_with = root navy_size >= 5 }
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+		save_scope_as = bismarck_sweden
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		location:london.owner = { save_scope_as = bismarck_england }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.321.a
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -6 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_country_modifier = { modifier = bismarck_swe_skerries_fleet years = 25 mode = add_and_extend }
+		location:norrkoping = { change_prosperity = prosperity_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_sweden.321.b
+		historical_option = yes
+		ai_chance = { base = 40 }
+		location:norrkoping = { change_prosperity = prosperity_severe_penalty }
+		add_diplomats = diplomats_weak_penalty
+		scope:bismarck_england = { trigger_event_non_silently = { id = bismarck_sweden.322 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_sweden.321.c
+		ai_chance = { base = 25 }
+		add_war_exhaustion = war_exhaustion_severe_bonus
+		add_prestige = prestige_severe_penalty
+		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_swe_opinion_asked_terms }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_sweden.322 = { # A Request from the Smoke
+	type = country_event
+	title = bismarck_sweden.322.title
+	desc = bismarck_sweden.322.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.322.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_sent_squadron }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_swe_opinion_baltic_squadron } }
+		add_navy_tradition = navy_tradition_mild_bonus
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.323 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_sweden.322.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		scope:bismarck_sweden = { change_gold_effect = { scale = 6 } }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_sent_squadron } }
+	}
+
+	option = {
+		name = bismarck_sweden.322.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_moscow modifier = bismarck_swe_opinion_tar_friends }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_no_squadron } }
+	}
+}
+
+bismarck_sweden.323 = { # The Keels Are Too Deep
+	type = country_event
+	title = bismarck_sweden.323.title
+	desc = bismarck_sweden.323.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_england
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.323.a
+		ai_chance = { base = 100 }
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_sweden.331 = { # Tea by Way of Gothenburg
+	type = country_event
+	title = bismarck_sweden.331.title
+	desc = bismarck_sweden.331.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.331.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1728.1.1
+		to = 1742.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:amsterdam.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_ports = yes
+		owns = location:lodose
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:amsterdam.owner = { save_scope_as = bismarck_holland }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.331.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_swe_china_ships years = 25 mode = add_and_extend }
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_sweden.332 days = 60 } }
+	}
+
+	option = {
+		name = bismarck_sweden.331.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 3 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_country_modifier = { modifier = bismarck_swe_honest_tea years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.331.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -1 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+bismarck_sweden.332 = { # A Scotsman Undersells Us
+	type = country_event
+	title = bismarck_sweden.332.title
+	desc = bismarck_sweden.332.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.332.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_tea_rivals }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_sweden.332.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_tea_cousins }
+	}
+
+	option = {
+		name = bismarck_sweden.332.c
+		ai_chance = { base = 25 }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_slow_counting } }
+		add_navy_tradition = navy_tradition_weak_bonus
+		change_gold_effect = { scale = 2 }
+	}
+}
+
+bismarck_sweden.341 = { # The Apostles of Linnaeus
+	type = country_event
+	title = bismarck_sweden.341.title
+	desc = bismarck_sweden.341.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.341.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1745.1.1
+		to = 1770.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		owns = location:uppsala
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.341.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -5 }
+		add_research_progress = research_progress_severe_bonus
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+		trigger_event_silently = { id = bismarck_sweden.342 days = { 1100 2000 } }
+		add_country_modifier = { modifier = bismarck_swe_apostles years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.341.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -7 }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		trigger_event_silently = { id = bismarck_sweden.342 days = { 1100 2000 } }
+	}
+
+	option = {
+		name = bismarck_sweden.341.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_swe_cold_tea years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_sweden.342 = { # One of Them Came Back
+	type = country_event
+	title = bismarck_sweden.342.title
+	desc = bismarck_sweden.342.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.342.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_research_progress = research_progress_severe_bonus
+		add_prestige = prestige_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_sweden.342.b
+		ai_chance = { base = 50 }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_swe_travellers_tales years = 20 mode = add_and_extend }
+	}
+}
+
+bismarck_sweden.351 = { # The Countess and the Potato
+	type = country_event
+	title = bismarck_sweden.351.title
+	desc = bismarck_sweden.351.desc
+	outcome = positive
+	historical_info = bismarck_sweden.351.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1744.1.1
+		to = 1756.1.1
+		monthly_chance = 12
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = bismarck_swe_first_eva
+			last_name = bismarck_swe_ekeblad
+			birth_date = 1724.7.10
+			adm = 78
+			dip = 60
+			mil = 5
+			estate = estate_type:nobles_estate
+			culture = culture:swedish
+			female = yes
+			birth_location = location:stockholm
+			save_scope_as = bismarck_ekeblad
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.351.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_ekeblad = { move_country = root }
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_swe_potato_bread years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.351.b
+		ai_chance = { base = 40 }
+		scope:bismarck_ekeblad = { move_country = root }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = { modifier = bismarck_swe_potato_brandy years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.351.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		add_country_modifier = { modifier = bismarck_swe_potato_priests years = 30 mode = add_and_extend }
+		hidden_effect = { kill_character_silently = scope:bismarck_ekeblad }
+	}
+}
+
+bismarck_sweden.361 = { # Costumes from the Opera
+	type = country_event
+	title = bismarck_sweden.361.title
+	desc = bismarck_sweden.361.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.361.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1780.1.1
+		to = 1795.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_ruler = yes
+		owns = location:vyborg
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.361.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -1 }
+		custom_tooltip = bismarck_sweden.361.a.tt
+		hidden_effect = {
+			random_list = {
+				50 = { trigger_event_non_silently = { id = bismarck_sweden.363 days = { 20 40 } } }
+				50 = { trigger_event_non_silently = { id = bismarck_sweden.364 days = { 20 40 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.361.b
+		ai_chance = { base = 30 }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 5 }
+	}
+
+	option = {
+		name = bismarck_sweden.361.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -3 }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_prestige = prestige_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_sweden.363 = { # "The Cossacks Have Fired on Us!"
+	type = country_event
+	title = bismarck_sweden.363.title
+	desc = bismarck_sweden.363.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.363.a
+		historical_option = yes
+		ai_chance = { base = 100 }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 5 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_mild_bonus
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_sweden.365 days = 5 } }
+	}
+}
+
+bismarck_sweden.364 = { # The Buttons Were Wrong
+	type = country_event
+	title = bismarck_sweden.364.title
+	desc = bismarck_sweden.364.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.364.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 5 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_mild_bonus
+		add_prestige = prestige_severe_penalty
+	}
+
+	option = {
+		name = bismarck_sweden.364.b
+		ai_chance = { base = 50 }
+		add_prestige = prestige_severe_penalty
+		add_stability = stability_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_sweden.365 days = 5 } }
+	}
+}
+
+bismarck_sweden.365 = { # An Opera in Two Acts
+	type = country_event
+	title = bismarck_sweden.365.title
+	desc = bismarck_sweden.365.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.365.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_comic_opera } }
+	}
+
+	option = {
+		name = bismarck_sweden.365.b
+		ai_chance = { base = 55 }
+		add_casus_belli = { target = scope:bismarck_sweden type = casus_belli:cb_insulted_us years = 5 }
+		add_army_tradition = army_tradition_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+}
+
+bismarck_sweden.371 = { # A Marshal for a Crown
+	type = country_event
+	title = bismarck_sweden.371.title
+	desc = bismarck_sweden.371.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.371.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1800.1.1
+		to = 1816.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_ruler = yes
+		is_subject = no
+		government_type = government_type:monarchy
+		OR = { has_heir = no ruler ?= { age_in_years >= 55 } }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		save_scope_as = bismarck_sweden
+	}
+
+	option = {
+		name = bismarck_sweden.371.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_sweden.372 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_sweden.371.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_bonus
+		add_diplomats = diplomats_mild_bonus
+	}
+
+	option = {
+		name = bismarck_sweden.371.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_severe_penalty
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+	}
+}
+
+bismarck_sweden.372 = { # A Lieutenant Offers a Kingdom
+	type = country_event
+	title = bismarck_sweden.372.title
+	desc = bismarck_sweden.372.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.372.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_our_marshal }
+		add_army_tradition = army_tradition_weak_penalty
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.373 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_sweden.372.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -5 }
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_our_marshal }
+		add_prestige = prestige_severe_bonus
+		scope:bismarck_sweden = { change_gold_effect = { scale = 4 } }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.373 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_sweden.372.c
+		ai_chance = { base = 25 }
+		add_army_tradition = army_tradition_weak_bonus
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_kept_marshal } }
+	}
+}
+
+bismarck_sweden.373 = { # The Marshal Learns to Like Herring
+	type = country_event
+	title = bismarck_sweden.373.title
+	desc = bismarck_sweden.373.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_paris
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		create_character = {
+			first_name = bismarck_swe_first_jean_baptiste
+			last_name = bismarck_swe_bernadotte
+			birth_date = 1763.1.26
+			adm = 72
+			dip = 85
+			mil = 85
+			estate = estate_type:nobles_estate
+			culture = culture:french
+			save_scope_as = bismarck_bernadotte
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.373.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		custom_tooltip = bismarck_sweden.373.a.tt
+		scope:bismarck_bernadotte = { move_country = root }
+		add_prestige = prestige_severe_bonus
+		add_stability = stability_severe_bonus
+		add_army_tradition = army_tradition_severe_bonus
+		trigger_event_silently = { id = bismarck_sweden.374 days = { 300 700 } }
+		add_country_modifier = { modifier = bismarck_swe_charles_john years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.373.b
+		ai_chance = { base = 40 }
+		scope:bismarck_bernadotte = { move_country = root }
+		add_army_tradition = army_tradition_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		trigger_event_silently = { id = bismarck_sweden.374 days = { 300 700 } }
+	}
+}
+
+bismarck_sweden.374 = { # "We Shall Be Alone on Our Island"
+	type = country_event
+	title = bismarck_sweden.374.title
+	desc = bismarck_sweden.374.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:paris.owner = { save_scope_as = bismarck_paris }
+	}
+
+	option = {
+		name = bismarck_sweden.374.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+		add_diplomats = diplomats_severe_bonus
+		add_opinion = { target = scope:bismarck_paris modifier = bismarck_swe_opinion_ungrateful_marshal }
+		scope:bismarck_paris = { add_opinion = { target = root modifier = bismarck_swe_opinion_ungrateful_marshal_fr } }
+		add_country_modifier = { modifier = bismarck_swe_two_hundred_years years = 40 mode = add_and_extend }
+		if = {
+			limit = { location:oslo.owner ?= { NOT = { this = root } } }
+			location:oslo.owner = { save_scope_as = bismarck_norway }
+			add_casus_belli = { target = scope:bismarck_norway type = casus_belli:cb_claim_throne years = 10 }
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.374.b
+		ai_chance = { base = 45 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_swe_opinion_marshal_faithful }
+		if = {
+			limit = { location:abo.owner ?= { NOT = { this = root } } }
+			location:abo.owner = { save_scope_as = bismarck_finland }
+			add_casus_belli = { target = scope:bismarck_finland type = casus_belli:cb_claim_throne years = 10 }
+		}
+		add_army_tradition = army_tradition_mild_bonus
+	}
+}
+
+bismarck_sweden.381 = { # The Count's Carriage
+	type = country_event
+	title = bismarck_sweden.381.title
+	desc = bismarck_sweden.381.desc
+	outcome = negative
+	historical_info = bismarck_sweden.381.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = SWE
+		tag = SCA
+		from = 1794.1.1
+		to = 1814.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		owns = location:stockholm
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		create_character = {
+			first_name = bismarck_swe_first_axel_von
+			last_name = bismarck_swe_fersen
+			birth_date = 1755.9.4
+			adm = 60
+			dip = 82
+			mil = 65
+			estate = estate_type:nobles_estate
+			culture = culture:swedish
+			birth_location = location:stockholm
+			save_scope_as = bismarck_fersen
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_sweden.381.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		kill_character = { target = scope:bismarck_fersen reason = hanged_by_mob }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_severe_penalty
+		add_stability = stability_mild_penalty
+	}
+
+	option = {
+		name = bismarck_sweden.381.b
+		ai_chance = { base = 35 }
+		scope:bismarck_fersen = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {
+		name = bismarck_sweden.381.c
+		ai_chance = { base = 25 }
+		custom_tooltip = bismarck_sweden.381.c.tt
+		scope:bismarck_fersen = { move_country = root }
+		add_government_power = government_power_severe_bonus
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_sweden.401 = { # The Price of an Army
+	type = country_event
+	title = bismarck_sweden.401.title
+	desc = bismarck_sweden.401.desc
+	outcome = neutral
+	historical_info = bismarck_sweden.401.historical_info
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.401.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -7 }
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_swe_opinion_subsidy_treaty }
+		add_country_modifier = { modifier = bismarck_swe_paid_ally years = 10 mode = add_and_extend }
+		scope:bismarck_sweden = { change_gold_effect = { scale = 8 } }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.402 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_sweden.401.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_half_subsidy } }
+		scope:bismarck_sweden = { change_gold_effect = { scale = 3 } }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.402 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_sweden.401.c
+		ai_chance = { base = 30 }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_swe_opinion_no_subsidy } }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_sweden.403 days = 15 } }
+	}
+}
+
+bismarck_sweden.402 = { # Somebody Else's Money
+	type = country_event
+	title = bismarck_sweden.402.title
+	desc = bismarck_sweden.402.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.402.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_manpower = { value = root.monthly_manpower multiply = 3 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_swe_subsidized_army years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_sweden.402.b
+		ai_chance = { base = 50 }
+		add_inflation = inflation_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_weak_penalty
+	}
+}
+
+bismarck_sweden.403 = { # The Receipt Book Is Still Empty
+	type = country_event
+	title = bismarck_sweden.403.title
+	desc = bismarck_sweden.403.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_sweden.403.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 2 }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_left }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = bismarck_sweden.403.b
+		ai_chance = { base = 40 }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_left }
+		change_gold_effect = { scale = -2 }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+}

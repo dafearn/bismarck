@@ -1,0 +1,128 @@
+﻿# Sweden flavor. See docs/AGENT_SWEDEN_FLAVOR.md.
+
+bismarck_swe_eriksgata = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_swe_eriksgata.historical_info
+
+	potential = {
+		OR = { has_or_had_tag = SWE has_or_had_tag = SCA }
+		government_type = government_type:monarchy
+	}
+
+	allow = {
+		at_war = no
+		has_ruler = yes
+		has_regent = no
+		owns = location:uppsala
+		owns = location:linkoping
+		owns = location:skara
+		owns = location:orebro
+		custom_tooltip = {
+			text = bismarck_swe_eriksgata.cd
+			NOT = { has_variable = bismarck_swe_rode_eriksgata }
+		}
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = exterior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate } }
+
+	option = {
+		name = bismarck_swe_eriksgata.a
+		ai_chance = { value = 50 }
+		effect = {
+			set_variable = { name = bismarck_swe_rode_eriksgata value = yes years = 30 }
+			change_gold_effect = { scale = -3 }
+			add_government_power = government_power_severe_bonus
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+			location:uppsala = { add_location_modifier = { modifier = bismarck_swe_rode_through years = 20 mode = add_and_extend } }
+			location:linkoping = { add_location_modifier = { modifier = bismarck_swe_rode_through years = 20 mode = add_and_extend } }
+			location:skara = { add_location_modifier = { modifier = bismarck_swe_rode_through years = 20 mode = add_and_extend } }
+			location:orebro = { add_location_modifier = { modifier = bismarck_swe_rode_through years = 20 mode = add_and_extend } }
+		}
+	}
+	option = {
+		name = bismarck_swe_eriksgata.b
+		ai_chance = { value = 30 }
+		effect = {
+			set_variable = { name = bismarck_swe_rode_eriksgata value = yes years = 30 }
+			change_gold_effect = { scale = -6 }
+			add_prestige = prestige_severe_bonus
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+			change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		}
+	}
+	option = {
+		name = bismarck_swe_eriksgata.c
+		ai_chance = { value = 20 }
+		effect = {
+			set_variable = { name = bismarck_swe_rode_eriksgata value = yes years = 30 }
+			add_government_power = government_power_mild_penalty
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+			change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+			add_manpower = { value = root.monthly_manpower multiply = 1 }
+		}
+	}
+}
+
+bismarck_swe_subsidies = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_swe_subsidies.historical_info
+
+	potential = {
+		OR = { has_or_had_tag = SWE has_or_had_tag = SCA }
+		current_year >= 1600
+	}
+
+	allow = {
+		at_war = yes
+		is_subject = no
+		custom_tooltip = {
+			text = bismarck_swe_subsidies.cd
+			NOT = { has_variable = bismarck_swe_asked_subsidy }
+		}
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		location:paris.owner ?= { save_scope_as = bismarck_paris }
+		location:london.owner ?= { save_scope_as = bismarck_london }
+		location:amsterdam.owner ?= { save_scope_as = bismarck_amsterdam }
+	}
+
+	option = {
+		name = bismarck_swe_subsidies.a
+		trigger = { location:paris.owner ?= { NOT = { this = root } NOT = { is_at_war_with = root } } }
+		ai_chance = { value = 50 }
+		effect = {
+			set_variable = { name = bismarck_swe_asked_subsidy value = yes years = 20 }
+			hidden_effect = { save_scope_as = bismarck_sweden }
+			location:paris.owner = { trigger_event_non_silently = { id = bismarck_sweden.401 days = 15 } }
+		}
+	}
+	option = {
+		name = bismarck_swe_subsidies.b
+		trigger = { location:london.owner ?= { NOT = { this = root } NOT = { is_at_war_with = root } } }
+		ai_chance = { value = 30 }
+		effect = {
+			set_variable = { name = bismarck_swe_asked_subsidy value = yes years = 20 }
+			hidden_effect = { save_scope_as = bismarck_sweden }
+			location:london.owner = { trigger_event_non_silently = { id = bismarck_sweden.401 days = 15 } }
+		}
+	}
+	option = {
+		name = bismarck_swe_subsidies.c
+		trigger = { location:amsterdam.owner ?= { NOT = { this = root } NOT = { is_at_war_with = root } } }
+		ai_chance = { value = 30 }
+		effect = {
+			set_variable = { name = bismarck_swe_asked_subsidy value = yes years = 20 }
+			hidden_effect = { save_scope_as = bismarck_sweden }
+			location:amsterdam.owner = { trigger_event_non_silently = { id = bismarck_sweden.401 days = 15 } }
+		}
+	}
+}

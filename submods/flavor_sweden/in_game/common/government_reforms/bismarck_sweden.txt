@@ -1,0 +1,36 @@
+﻿# Sweden flavor. See docs/AGENT_SWEDEN_FLAVOR.md.
+
+bismarck_swe_colleges = {
+	age = age_5_absolutism
+	unique = yes
+	potential = {
+		OR = { has_or_had_tag = SWE has_or_had_tag = SCA }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_swe_peasant_king } }
+	country_modifier = {
+		country_cabinet_efficiency = 0.05
+		tax_income_efficiency = 0.05
+		global_crown_estate_power = 0.05
+		nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+	}
+	years = 2
+}
+
+bismarck_swe_peasant_king = {
+	age = age_3_discovery
+	unique = yes
+	government = monarchy
+	potential = {
+		OR = { has_or_had_tag = SWE has_or_had_tag = SCA }
+		has_unlocked_government_reform_trigger = { type = bismarck_swe_peasant_king }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_swe_colleges } }
+	country_modifier = {
+		peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+		global_manpower_modifier = 0.1
+		global_nobles_estate_power = -0.1
+		nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		monthly_towards_free_subjects = societal_value_monthly_move
+	}
+	years = 2
+}
