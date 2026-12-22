@@ -11,3 +11,11 @@
 	local_construction_speed = -0.10
 	local_mercenaries_modifier = 0.25
 }
+
+REPLACE:in_siege = {
+	game_data = {
+		category = unit
+	}
+	experience_decay = -0.03
+	monthly_experience_gain = 0.10
+}
