@@ -1,0 +1,18 @@
+﻿# Bismarck: Saxe-Wittenberg, the Arch-Marshal's electorate (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_swb_electoral_house_ordinance = {
+	age = age_1_traditions
+	unique = yes
+	government = monarchy
+	potential = {
+		has_or_had_tag = SWB
+		has_unlocked_government_reform_trigger = { type = bismarck_swb_electoral_house_ordinance }
+	}
+	country_modifier = {
+		monthly_legitimacy = 0.1
+		global_crown_estate_power = 0.15
+		global_monthly_control = 0.002
+		diplomatic_capacity = 1
+	}
+	years = 2
+}

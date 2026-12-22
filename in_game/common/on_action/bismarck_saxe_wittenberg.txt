@@ -1,0 +1,12 @@
+﻿# Bismarck: Saxe-Wittenberg, the Arch-Marshal's electorate (docs/AGENT_GERMAN_FLAVOR.md)
+
+yearly_country_pulse = { on_actions = { bismarck_swb_yearly_pulse } }
+# The Emperor strips a Protestant Saxon elector who is at war with him.
+bismarck_swb_yearly_pulse = {
+	trigger = {
+		current_year >= 1520
+		exists = international_organization:hre
+		is_leader_of_international_organization = international_organization:hre
+	}
+	events = { bismarck_swb.22 }
+}

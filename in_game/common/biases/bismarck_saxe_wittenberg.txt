@@ -1,0 +1,66 @@
+﻿# Bismarck: Saxe-Wittenberg, the Arch-Marshal's electorate (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_swb_rhense_oath = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_swb_papal_party = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_swb_vote_dispute = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_swb_vote_settled = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_swb_sold_vote = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_swb_vote_insult = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_swb_luneburg_claim = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_swb_luneburg_pact = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_swb_sheltered_heretic = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_swb_gave_up_luther = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_swb_league_brother = {
+	value = 60
+	yearly_decay = 1
+}
+
+bismarck_swb_judas = {
+	value = -75
+	yearly_decay = 1
+}
+
+bismarck_swb_spared = {
+	value = 40
+	yearly_decay = 1
+}
