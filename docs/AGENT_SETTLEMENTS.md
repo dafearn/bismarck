@@ -20,6 +20,7 @@ The discussion and the options not taken (absolute pop only, tying removal to op
 ## Files
 
 - `in_game/common/building_types/zz_bismarck_settlements.txt`: `REPLACE:settlement_building` (baseline commit is the unchanged vanilla definition) and the new `bismarck_frontier_post`.
+- `main_menu/gfx/interface/icons/buildings/bismarck_frontier_post.dds`: its icon.
 - `main_menu/localization/english/bismarck_settlements_l_english.yml`: Frontier Post name and description.
 - `main_menu/localization/english/replace/bismarck_settlements_l_english.yml`: Settlement description updated for the growth-only role and limits.
 
@@ -50,7 +51,7 @@ Also run by the shared playtest session on batch build `6012cac` (includes this 
 ### Gaps
 
 - Not yet checked in the normal UI: building both under 9% and the location modifier breakdown after they finish.
-- Frontier Post has no distinct icon.
+- The Frontier Post's own icon (added December 22, 2026: log houses behind a palisade, composed from the vanilla settlement and stockade icons, 128x128 DXT5 like the original) has not been seen in game. The runs above showed the old copy of the settlement icon.
 - The growth and migration effects over time, AI construction of the new post, and multiplayer were not observed.
 
 ## Limitations
