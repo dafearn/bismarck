@@ -1,0 +1,373 @@
+﻿# Colonial rivalry: two-sided chains between neighbouring colonial powers.
+# .1 .4 .7 .10 start chains (bismarck_colonial_rivalry_pulse), the rest answer them.
+# scope:bismarck_challenger = who started it, scope:bismarck_rival = the other side.
+# See docs/AGENT_COLONIAL_FLAVOR.md.
+namespace = bismarck_colonial_rivalry
+
+bismarck_colonial_rivalry.1 = { # Interlopers
+	type = country_event
+	title = bismarck_colonial_rivalry.1.title
+	desc = bismarck_colonial_rivalry.1.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/golden_age_of_piracy.dds"
+
+	trigger = {
+		bismarck_has_colonial_neighbor = yes
+	}
+
+	immediate = {
+		save_scope_as = bismarck_challenger
+		bismarck_pick_colonial_rival = yes
+		bismarck_start_colonial_rivalry_cooldown = yes
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.1.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 2 }
+		scope:bismarck_rival = { trigger_event_non_silently = { id = bismarck_colonial_rivalry.2 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.1.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 1 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		scope:bismarck_rival = {
+			add_country_modifier = { modifier = bismarck_interloper_profits years = 10 mode = add_and_extend }
+			add_opinion = { target = root modifier = bismarck_opinion_colonial_accord }
+		}
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.1.c
+		ai_chance = { base = 20 }
+		scope:bismarck_colony = { add_liberty_desire = liberty_desire_mild_minus }
+		scope:bismarck_rival = { add_country_modifier = { modifier = bismarck_interloper_profits years = 10 mode = add_and_extend } }
+	}
+}
+
+bismarck_colonial_rivalry.2 = { # Ships seized
+	type = country_event
+	title = bismarck_colonial_rivalry.2.title
+	desc = bismarck_colonial_rivalry.2.desc
+	outcome = negative
+	image = "gfx/interface/illustrations/situation/golden_age_of_piracy.dds"
+
+	trigger = {
+		exists = scope:bismarck_challenger
+		NOT = { is_at_war_with = scope:bismarck_challenger }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.2.a
+		ai_chance = { base = 45 }
+		scope:bismarck_challenger = { trigger_event_non_silently = { id = bismarck_colonial_rivalry.3 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.2.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 2 }
+		add_navy_tradition = navy_tradition_weak_bonus
+		scope:bismarck_challenger = {
+			change_gold_effect = { scale = -2 }
+			add_opinion = { target = root modifier = bismarck_opinion_trespass }
+			add_casus_belli = { target = root type = casus_belli:cb_colonial_conflict years = 5 }
+		}
+		add_opinion = { target = scope:bismarck_challenger modifier = bismarck_opinion_trespass }
+		add_casus_belli = { target = scope:bismarck_challenger type = casus_belli:cb_colonial_conflict years = 5 }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.2.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_weak_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_colonial_rivalry.3 = { # Restitution demanded
+	type = country_event
+	title = bismarck_colonial_rivalry.3.title
+	desc = bismarck_colonial_rivalry.3.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_rival
+		NOT = { is_at_war_with = scope:bismarck_rival }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.3.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_rival = {
+			change_gold_effect = { scale = 3 }
+			add_opinion = { target = root modifier = bismarck_opinion_restitution }
+		}
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.3.b
+		ai_chance = { base = 60 }
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_rival = {
+			add_opinion = { target = root modifier = bismarck_opinion_trespass }
+			add_casus_belli = { target = root type = casus_belli:cb_colonial_conflict years = 5 }
+		}
+	}
+}
+
+bismarck_colonial_rivalry.4 = { # A line on the map
+	type = country_event
+	title = bismarck_colonial_rivalry.4.title
+	desc = bismarck_colonial_rivalry.4.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		bismarck_has_colonial_neighbor = yes
+	}
+
+	immediate = {
+		save_scope_as = bismarck_challenger
+		bismarck_pick_colonial_rival = yes
+		bismarck_start_colonial_rivalry_cooldown = yes
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.4.a
+		ai_chance = { base = 60 }
+		scope:bismarck_rival = { trigger_event_non_silently = { id = bismarck_colonial_rivalry.5 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.4.b
+		ai_chance = { base = 40 }
+		scope:bismarck_rival = { add_opinion = { target = root modifier = bismarck_opinion_refused_line } }
+		add_country_modifier = { modifier = bismarck_colonial_rush years = 5 mode = add_and_extend }
+	}
+}
+
+bismarck_colonial_rivalry.5 = { # A line is offered
+	type = country_event
+	title = bismarck_colonial_rivalry.5.title
+	desc = bismarck_colonial_rivalry.5.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_challenger
+		NOT = { is_at_war_with = scope:bismarck_challenger }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.5.a
+		ai_chance = { base = 60 }
+		bismarck_seal_colonial_accord = yes
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.5.b
+		ai_chance = { base = 40 }
+		scope:bismarck_challenger = { trigger_event_non_silently = { id = bismarck_colonial_rivalry.6 days = 20 } }
+	}
+}
+
+bismarck_colonial_rivalry.6 = { # The line refused
+	type = country_event
+	title = bismarck_colonial_rivalry.6.title
+	desc = bismarck_colonial_rivalry.6.desc
+	outcome = negative
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_rival
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.6.a
+		ai_chance = { base = 50 }
+		add_casus_belli = { target = scope:bismarck_rival type = casus_belli:cb_colonial_conflict years = 5 }
+		add_opinion = { target = scope:bismarck_rival modifier = bismarck_opinion_refused_line }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.6.b
+		ai_chance = { base = 50 }
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+bismarck_colonial_rivalry.7 = { # A fort on the river
+	type = country_event
+	title = bismarck_colonial_rivalry.7.title
+	desc = bismarck_colonial_rivalry.7.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		bismarck_has_colonial_neighbor = yes
+	}
+
+	immediate = {
+		save_scope_as = bismarck_challenger
+		bismarck_pick_colonial_rival = yes
+		bismarck_start_colonial_rivalry_cooldown = yes
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.7.a
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_colony.capital = { add_location_modifier = { modifier = bismarck_river_fort years = 25 mode = add_and_extend } }
+		scope:bismarck_rival = { trigger_event_non_silently = { id = bismarck_colonial_rivalry.8 days = 60 } }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.7.b
+		ai_chance = { base = 45 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_colonial_rivalry.8 = { # A palisade in the wilderness
+	type = country_event
+	title = bismarck_colonial_rivalry.8.title
+	desc = bismarck_colonial_rivalry.8.desc
+	outcome = negative
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_challenger
+		NOT = { is_at_war_with = scope:bismarck_challenger }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.8.a
+		ai_chance = { base = 45 }
+		scope:bismarck_challenger = { trigger_event_non_silently = { id = bismarck_colonial_rivalry.9 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.8.b
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_other_colony.capital = { add_location_modifier = { modifier = bismarck_river_fort years = 25 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.8.c
+		ai_chance = { base = 10 }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_colonial_rivalry.9 = { # An ultimatum
+	type = country_event
+	title = bismarck_colonial_rivalry.9.title
+	desc = bismarck_colonial_rivalry.9.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_rival
+		NOT = { is_at_war_with = scope:bismarck_rival }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.9.a
+		ai_chance = { base = 60 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_rival = {
+			add_opinion = { target = root modifier = bismarck_opinion_trespass }
+			add_casus_belli = { target = root type = casus_belli:cb_colonial_conflict years = 5 }
+		}
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.9.b
+		ai_chance = { base = 40 }
+		scope:bismarck_colony.capital = { remove_location_modifier = bismarck_river_fort }
+		add_prestige = prestige_weak_penalty
+		scope:bismarck_rival = { add_opinion = { target = root modifier = bismarck_opinion_restitution } }
+	}
+}
+
+bismarck_colonial_rivalry.10 = { # The stolen seeds
+	type = country_event
+	title = bismarck_colonial_rivalry.10.title
+	desc = bismarck_colonial_rivalry.10.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/global_trade.dds"
+
+	trigger = {
+		bismarck_can_steal_coffee = yes
+	}
+
+	immediate = {
+		save_scope_as = bismarck_challenger
+		bismarck_pick_coffee_heist = yes
+		set_variable = bismarck_coffee_heist
+		bismarck_start_colonial_rivalry_cooldown = yes
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.10.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_colonial_rivalry.10.a.tt
+		scope:bismarck_site = {
+			change_raw_material = goods:coffee
+			add_location_modifier = { modifier = bismarck_first_plantations years = 20 mode = add_and_extend }
+		}
+		scope:bismarck_rival = { trigger_event_non_silently = { id = bismarck_colonial_rivalry.11 days = 120 } }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.10.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -4 }
+		scope:bismarck_rival = {
+			change_gold_effect = { scale = 3 }
+			add_opinion = { target = root modifier = bismarck_opinion_restitution }
+		}
+		scope:bismarck_site = {
+			change_raw_material = goods:coffee
+			add_location_modifier = { modifier = bismarck_first_plantations years = 20 mode = add_and_extend }
+		}
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.10.c
+		ai_chance = { base = 15 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_colonial_rivalry.11 = { # Our coffee abroad
+	type = country_event
+	title = bismarck_colonial_rivalry.11.title
+	desc = bismarck_colonial_rivalry.11.desc
+	outcome = negative
+	image = "gfx/interface/illustrations/institutions/global_trade.dds"
+
+	trigger = {
+		exists = scope:bismarck_challenger
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.11.a
+		ai_chance = { base = 60 }
+		add_opinion = { target = scope:bismarck_challenger modifier = bismarck_opinion_trespass }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = bismarck_colonial_rivalry.11.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = { modifier = bismarck_colonial_trade_boom years = 10 mode = add_and_extend }
+	}
+}

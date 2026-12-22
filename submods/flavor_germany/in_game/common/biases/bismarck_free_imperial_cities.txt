@@ -1,0 +1,101 @@
+﻿# Bismarck: the free imperial cities (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_fic_safe_roads = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_fic_hanged_noble = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_fic_stolen_serf = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_fic_returned_serf = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_fic_sworn_city = {
+	value = 60
+	yearly_decay = 1
+}
+
+bismarck_fic_broke_league = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_fic_good_creditor = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_fic_paid_note = {
+	value = 60
+	yearly_decay = 1
+}
+
+bismarck_fic_defaulted = {
+	value = -80
+	yearly_decay = 1
+}
+
+bismarck_fic_refused_loan = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_fic_hosted_emperor = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_fic_unhosted_emperor = {
+	value = -35
+	yearly_decay = 1
+}
+
+bismarck_fic_taller_tower = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_fic_pawned_city = {
+	value = -60
+	yearly_decay = 1
+}
+
+bismarck_fic_burned_castle = {
+	value = -80
+	yearly_decay = 1
+}
+
+bismarck_fic_bought_castle = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_fic_regalia = {
+	value = 80
+	yearly_decay = 1
+}
+
+bismarck_fic_peace_banquet = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_fic_financed_election = {
+	value = 100
+	yearly_decay = 1
+}
+
+bismarck_fic_financed_rival = {
+	value = -60
+	yearly_decay = 1
+}

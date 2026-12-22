@@ -1,0 +1,41 @@
+﻿# Georgia flavor. See docs/AGENT_GEORGIA_FLAVOR.md.
+
+bismarck_geo_darbazi = {
+	age = age_2_renaissance
+	unique = yes
+	government = monarchy
+	potential = {
+		has_or_had_tag = GEO
+		has_unlocked_government_reform_trigger = { type = bismarck_geo_darbazi }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_geo_king_of_kings } }
+	country_modifier = {
+		parliament_base_support = 0.05
+		stability_decay = -0.00025
+		global_manpower_modifier = 0.05
+		nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+		clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+		monthly_towards_decentralization = societal_value_minor_monthly_move
+	}
+	years = 2
+}
+
+bismarck_geo_king_of_kings = {
+	age = age_2_renaissance
+	unique = yes
+	government = monarchy
+	potential = {
+		has_or_had_tag = GEO
+		has_unlocked_government_reform_trigger = { type = bismarck_geo_king_of_kings }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_geo_darbazi } }
+	country_modifier = {
+		monthly_legitimacy = 0.05
+		monthly_prestige = 0.05
+		global_integration_speed_modifier = 0.1
+		tolerance_heathen = 1
+		global_crown_estate_power = 0.05
+		monthly_towards_centralization = societal_value_monthly_move
+	}
+	years = 2
+}

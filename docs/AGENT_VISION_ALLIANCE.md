@@ -41,3 +41,62 @@ The final **debug-off production run (d657)** advanced normally from **August 1 
 The final error log contained no vision/fort/proxy references, unknown effects, invalid references, or script-system errors. Existing map-sharing message/localization warnings, defines BOM warning, database-size notices, DLC backend notices, and save-repair notices remained. The newest crash directory remained November 4. This is single-player smoke coverage plus the separately identified synthetic diplomacy tests; it establishes neither true multiplayer synchronization nor long-term campaign stability. The original checkpoint was not overwritten. EU5 was exited to desktop without saving.
 
 Static validation checked UTF-8 BOM, balanced braces, exactly two production human predicates, use of `can_create_subject_alliance`, removal of fixture markers from production, matching AGENTS.md/CLAUDE.md bytes, and Git whitespace. The final paired checksums above are for the unchanged combined production files used for this run.
+
+## Issue #9: Vision Alliance beyond diplomatic range
+
+**Status: implemented, not verified in game.** No EU5 installation was available for this change. Nothing below is a test result, and no checksum exists for this build (debug on: unknown, debug off: unknown).
+
+### Findings
+
+EU5 version of the references: vanilla script mirror about 1.4.7, engine script docs dump (`effects.log`, `triggers.log`, `modifiers.log`, `data_types_*.txt`), and the 1.4.5 to 1.4.9 change notes.
+
+- **No script key removes the range requirement from a scripted relation.** `in_game/common/scripted_relations/readme.txt` lists every relation key; none concerns range or diplomats for the offer (the only diplomat key is `skip_diplomat_for_cancel`). `in_game/common/country_interactions/readme.txt` has none either. No `ignore_range`, `requires_diplomatic_range`, or similar key exists in either readme or in the change notes.
+- **No define controls it.** `loading_screen/common/defines/00_defines.txt` mentions diplomatic range only in two AI defines (`AI_PERFORMANCE_INVITE_SAMPLE_SIZE`, `AI_RIVAL_DISTANCE_FACTOR`) and `RANGE_MULTIPLIER_FOR_RIVALRY`.
+- **The only lever on range itself is the country modifier** `diplomatic_range` / `diplomatic_range_modifier` (`modifiers.log`). It is country-wide: it would also widen alliances, rivalries, foreign buildings, AI targeting and every other ranged action. It cannot be scoped to one action, so it was **rejected** as a balance change. This matches the owner's comment on the issue.
+- **The block is in engine code.** Vanilla localization has a hardcoded group of diplomat failure texts next to each other in `diplomacy_l_english.yml`: `DIPLO_NONE_AVAILABLE`, `DIPLO_ENROUTE`, `DIPLO_NOT_DISCOVERED`, `DIPLO_OUT_OF_RANGE` ("$NAME$ is outside our diplomatic range!"). No script or GUI file references `DIPLO_OUT_OF_RANGE`, so the engine emits it. The texts are about sending a diplomat to the other capital.
+- **Range checks do exist in script where vanilla wants them**, which suggests the engine does not apply the check to everything: `request_loan.txt` and `rtr_demand_annexation.txt` (country interactions), `fondaco_rights.txt` (a scripted relation), and several generic actions all test `within_diplomatic_range = scope:actor` explicitly. This is suggestive, not proof: the explicit tests may only hide list entries.
+- The country picker's `country_only_within_diplomatic_range` filter (`in_game/gui/filters/06_country.txt`, `enabled_at_start = yes`) is a user-toggleable list filter, not a rule. Out-of-range countries can be listed once it is switched off.
+- `type = subject` / `type = union` relations and interactions are restricted to subjects and union partners, so they are no use between independent players.
+- **A relation can be created without the diplomatic action.** `create_relation = { type first second }` and `remove_relation` are documented in `effects.log` and used by vanilla (`scripted_relations/alliance.txt`, `guarantee.txt`, `support_heir.txt`). `has_mutual_scripted_relation = { type target }` is in `triggers.log` and used in `situations/hussite_wars.txt`.
+- **Country interactions ask a human recipient.** Vanilla has `INCOMING_OFFER_<interaction>` texts such as `INCOMING_OFFER_request_loan` ("... Do we wish to accept?") for interactions that define `accept` / `diplo_chance`.
+
+**Open question that only the game can answer:** whether the engine's diplomat range check also applies to `type = diplomacy` country interactions that set `use_enroute = no`. Vanilla only sets `use_enroute = no` on four subject interactions, so there is no vanilla precedent either way.
+
+### What was built
+
+Two country interactions in the Friendly Actions category, both with `use_enroute = no` and `block_when_at_war = no`, both human-only:
+
+- **Offer Vision Alliance (Any Distance)** (`bismarck_offer_vision_alliance_any_range`). Lists every other human country without the pact. A country is selectable only if `bismarck_vision_alliance_can_exist` holds, the same eligibility as the original relation. The recipient gets the normal incoming-offer prompt and must accept. On acceptance the effect re-checks eligibility and calls `create_relation` for `bismarck_vision_alliance`. Declining does nothing.
+- **End Vision Alliance (Any Distance)** (`bismarck_end_vision_alliance_any_range`). Lists pact partners and removes the relation at once, with no consent. It exists because the relation's own End action is a diplomatic action too and may be blocked out of range, which would trap both players in the pact.
+
+The original relation and its Offer/End actions are unchanged. Both paths produce the same relation, so `will_expire_trigger`, `break_on_war`, `break_on_becoming_subject`, fog lifting, and the map colour behave identically. `will_expire_trigger` has no range condition, so script does not end a pact because the partners are far apart.
+
+`accept = { value = 100000 }` follows `share_maps_with_player.txt`. It only matters for an AI recipient, and an AI cannot be one: AI countries are hidden from the list and the effect re-checks `is_ai = no` on both sides. If a player drops to AI between offer and answer, no relation is created.
+
+Files:
+
+- `in_game/common/country_interactions/bismarck_vision_alliance_any_range.txt`
+- `main_menu/gui/messagetypes/bismarck_vision_messagetypes.txt` (message types for the two interactions, modelled on vanilla `share_maps`)
+- `main_menu/localization/english/bismarck_vision_any_range_l_english.yml`
+
+### Validation
+
+Static checks only: UTF-8 BOM on the three new files, balanced braces, every trigger and effect confirmed in the engine docs or vanilla usage as cited above. `save_temporary_scope_as` is used as a trigger in the picker (documented in `triggers.log`, used in `ask_reject_curia_proposal.txt`) because the shared eligibility trigger nests scopes and cannot take `this`.
+
+**Unverified in game.** A tester needs two humans (real multiplayer; the earlier `is_ai` proxy build does not cover the incoming-offer prompt) whose capitals are outside each other's diplomatic range, for example a European and an East Asian country in 1337. Checks, in order of importance:
+
+1. **Range.** With the picker's "Diplomatic Range" filter switched off, does the far player appear in Offer Vision Alliance (Any Distance) and can the offer be sent? If the tooltip shows "is outside our diplomatic range!", the engine check applies to interactions too and this approach fails; see the fallback below.
+2. **Consent.** Does the recipient get an accept/decline prompt, and does declining leave no relation? The pact must never appear without the recipient's answer.
+3. **Result.** After acceptance, both players see each other's territory without fog, the diplomacy view shows Vision Alliance, and the pact survives at least three unpaused months.
+4. **Ending.** End Vision Alliance (Any Distance) removes the pact for both, from either side. Also note whether the relation's own End action works out of range.
+5. **Undiscovered capital.** Try a recipient whose capital the actor has not discovered. The engine may refuse (`DIPLO_NOT_DISCOVERED`); script cannot change that.
+6. **Regression.** In range, the original Offer/End actions still work, and the new offer is not selectable for a partner who already has the pact, for allies, or for war enemies.
+7. **Logs.** `error.log` has no entries naming `bismarck_vision_alliance_any_range`, `create_relation`, `remove_relation`, or missing message/localization keys for the two interactions.
+
+Record game version, checksums with debug on and off, and the outcome here.
+
+### Limitations and fallback
+
+- If check 1 fails, country interactions are range-gated by the engine and no diplomatic-action route exists. The remaining range-free route is one that involves no diplomat at all: a country decision that sends an accept/decline country event to eligible human players, with `create_relation` in the accept option. A decision cannot pick a target, so that would be a broadcast offer to all eligible humans out of range. It was not built, to avoid shipping two untested mechanisms for one feature.
+- The mod cannot make the relation's own Offer button work out of range.
+- An actor may see two offer actions for an in-range player. Both lead to the same relation.

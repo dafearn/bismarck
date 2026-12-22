@@ -1,0 +1,320 @@
+﻿# Colonial event and treaty port modifiers. See docs/AGENT_COLONIAL_FLAVOR.md.
+
+bismarck_chartered_venture = {
+	game_data = {
+		category = country
+	}
+
+	colonial_range = 3000
+	colonial_migration_size_modifier = 0.25
+}
+
+bismarck_colonial_rush = {
+	game_data = {
+		category = country
+	}
+
+	create_colonial_charter_cost_modifier = -0.25
+	colonial_migration_size_modifier = 0.25
+}
+
+bismarck_first_in_region = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.1
+	colonial_migration_size_modifier = 0.1
+}
+
+bismarck_company_monopoly = {
+	game_data = {
+		category = country
+	}
+
+	create_colonial_charter_cost_modifier = -0.2
+	global_merchant_power = 0.1
+	subject_loyalty = -5
+}
+
+bismarck_crown_colonies = {
+	game_data = {
+		category = country
+	}
+
+	colonial_maintenance_efficiency = 0.2
+	subject_loyalty = 5
+}
+
+bismarck_colonial_trade_boom = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.1
+	global_merchant_power = 0.05
+}
+
+bismarck_guinea_forts = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.1
+	colonial_range_modifier = 0.2
+}
+
+bismarck_cape_garden = {
+	game_data = {
+		category = country
+	}
+
+	colonial_range_modifier = 0.2
+	naval_morale_modifier = 0.05
+	global_merchant_power = 0.05
+}
+
+bismarck_ostend_company = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.15
+	global_merchant_power = 0.1
+}
+
+bismarck_interloper_profits = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_colonial_accord = {
+	game_data = {
+		category = country
+	}
+
+	colonial_maintenance_efficiency = 0.2
+	subject_loyalty = 5
+}
+
+bismarck_colonial_assemblies = {
+	game_data = {
+		category = country
+	}
+
+	subject_loyalty = 10
+	colonial_migration_size_modifier = 0.1
+}
+
+bismarck_salutary_neglect = {
+	game_data = {
+		category = country
+	}
+
+	subject_loyalty = 10
+	colonial_migration_size_modifier = 0.1
+}
+
+bismarck_navigation_laws = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.1
+	subject_loyalty = -5
+}
+
+bismarck_trade_with_strangers = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.1
+	global_merchant_power = 0.05
+}
+
+bismarck_foreign_muskets = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.1
+}
+
+bismarck_guarded_shore = {
+	game_data = {
+		category = country
+	}
+
+	naval_damage_done = 0.1
+	land_morale_modifier = 0.05
+}
+
+bismarck_trusted_interpreter = {
+	game_data = {
+		category = country
+	}
+
+	global_merchant_power = 0.1
+	monthly_prestige = 0.05
+}
+
+bismarck_treaty_port_host = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.1
+}
+
+bismarck_native_trade_post = {
+	game_data = {
+		category = location
+	}
+
+	local_merchant_power = 2
+	local_migration_attraction = 0.25
+	local_unrest = -0.1
+}
+
+bismarck_hungry_settlement = {
+	game_data = {
+		category = location
+	}
+
+	local_population_growth = -0.005
+	local_migration_attraction = -0.25
+}
+
+bismarck_fever_hospital = {
+	game_data = {
+		category = location
+	}
+
+	local_disease_resistance = 0.25
+	local_migration_attraction = 0.1
+}
+
+bismarck_fever_coast = {
+	game_data = {
+		category = location
+	}
+
+	local_population_growth = -0.002
+	local_migration_attraction = -0.1
+}
+
+bismarck_boom_town = {
+	game_data = {
+		category = location
+	}
+
+	local_migration_attraction = 1
+	local_raw_material_output = 0.2
+	local_unrest = 0.2
+}
+
+bismarck_orderly_settlement = {
+	game_data = {
+		category = location
+	}
+
+	local_population_growth = 0.002
+	local_max_control = 0.05
+	local_unrest = -0.1
+}
+
+bismarck_first_plantations = {
+	game_data = {
+		category = location
+	}
+
+	local_raw_material_output = 0.25
+	local_migration_attraction = 0.1
+}
+
+bismarck_refugee_haven = {
+	game_data = {
+		category = location
+	}
+
+	local_migration_attraction = 0.25
+	local_population_growth = 0.002
+	local_pop_conversion_speed_modifier = -0.5
+}
+
+bismarck_penal_settlement = {
+	game_data = {
+		category = location
+	}
+
+	local_raw_material_output = 0.1
+	local_unrest = 0.2
+}
+
+bismarck_frontier_raids = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = 0.25
+	local_max_control = -0.1
+	local_migration_attraction = -0.1
+}
+
+bismarck_kings_daughters = {
+	game_data = {
+		category = location
+	}
+
+	local_population_growth = 0.004
+}
+
+bismarck_river_fort = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.1
+	local_merchant_power = 2
+}
+
+bismarck_storm_ruin = {
+	game_data = {
+		category = location
+	}
+
+	local_raw_material_output = -0.2
+	local_population_growth = -0.002
+}
+
+bismarck_maroon_war = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = 0.25
+	local_raw_material_output = -0.1
+}
+
+bismarck_colonial_college = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_development = 0.02
+	local_migration_attraction = 0.1
+}
+
+bismarck_treaty_port = {
+	game_data = {
+		category = location
+	}
+
+	local_merchant_power = 5
+	local_max_control = 0.25
+	local_migration_attraction = 0.25
+}

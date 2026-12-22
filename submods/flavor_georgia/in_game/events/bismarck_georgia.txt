@@ -1,0 +1,3738 @@
+﻿# Georgia flavor. Chains and event numbers are listed in docs/AGENT_GEORGIA_FLAVOR.md.
+namespace = bismarck_georgia
+
+bismarck_georgia.101 = { # A Law for the Mountains
+	type = country_event
+	title = bismarck_georgia.101.title
+	desc = bismarck_georgia.101.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.101.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1337.1.1
+		to = 1350.1.1
+		monthly_chance = 12
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_georgia.101.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = { modifier = bismarck_geo_mountain_law years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_mild_bonus
+		location:shatili = { add_location_modifier = { modifier = bismarck_geo_law_of_blood years = -1 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_georgia.101.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		location:shatili = { add_location_modifier = { modifier = bismarck_geo_pass_castle years = -1 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_georgia.101.c
+		ai_chance = { base = 25 }
+		add_manpower = { value = root.monthly_manpower multiply = 4 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_geo_highland_guard years = 15 mode = add_and_extend }
+		location:shatili = { add_location_modifier = { modifier = bismarck_geo_law_of_blood_none years = 15 mode = add_and_extend } }
+	}
+}
+
+bismarck_georgia.102 = { # The Buried Jars
+	type = country_event
+	title = bismarck_georgia.102.title
+	desc = bismarck_georgia.102.desc
+	outcome = positive
+	historical_info = bismarck_georgia.102.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1350.1.1
+		to = 1700.1.1
+		monthly_chance = 1
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.102.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_diplomats = diplomats_severe_bonus
+		add_country_modifier = { modifier = bismarck_geo_supra years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.102.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		location:telavi = { change_prosperity = prosperity_severe_bonus }
+		add_country_modifier = { modifier = bismarck_geo_kakhetian_vines years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.102.c
+		ai_chance = { base = 25 }
+		add_spy_network = { target = location:constantinople.owner value = 15 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_georgia.103 = { # What the Towers Hide
+	type = country_event
+	title = bismarck_georgia.103.title
+	desc = bismarck_georgia.103.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.103.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1386.1.1
+		to = 1480.1.1
+		monthly_chance = 3
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.103.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		location:ushguli = { add_location_modifier = { modifier = bismarck_geo_svan_towers years = -1 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.103.b
+		ai_chance = { base = 30 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		location:mtskheta = { add_location_modifier = { modifier = bismarck_geo_treasure_home years = 30 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_georgia.103.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 8 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_georgia.111 = { # A Silver Coin from Every Hearth
+	type = country_event
+	title = bismarck_georgia.111.title
+	desc = bismarck_georgia.111.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.111.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1405.1.1
+		to = 1440.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		owns = location:mtskheta
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_georgia.111.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_geo_hearth_silver years = 25 mode = add_and_extend }
+		location:mtskheta = { add_location_modifier = { modifier = bismarck_geo_great_cathedral years = -1 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_georgia.111.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -7 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_country_modifier = { modifier = bismarck_geo_ten_free_years years = 15 mode = add_and_extend }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_georgia.111.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -5 }
+		add_country_modifier = { modifier = bismarck_geo_walls_first years = 25 mode = add_and_extend }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+	}
+}
+
+bismarck_georgia.121 = { # A Bride for the Emperor
+	type = country_event
+	title = bismarck_georgia.121.title
+	desc = bismarck_georgia.121.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.121.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1447.1.1
+		to = 1453.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		religion = religion:orthodox
+		location:constantinople.owner = { religion.group = religion_group:christian }
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.121.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -6 }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_georgia.122 days = 20 } }
+		custom_tooltip = bismarck_georgia.121.a.tt
+	}
+
+	option = {
+		name = bismarck_georgia.121.b
+		ai_chance = { base = 30 }
+		add_manpower = { value = root.monthly_manpower multiply = -4 }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_georgia.123 days = 20 } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.121.c
+		ai_chance = { base = 25 }
+		add_stability = stability_mild_bonus
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_geo_opinion_kept_daughter } }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+		custom_tooltip = bismarck_georgia.121.c.tt
+	}
+}
+
+bismarck_georgia.122 = { # A Dowry in Gold
+	type = country_event
+	title = bismarck_georgia.122.title
+	desc = bismarck_georgia.122.desc
+	outcome = positive
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.122.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 8 }
+		create_alliance = { target = scope:bismarck_georgia }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_imperial_match }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.124 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_georgia.122.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 5 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_next_spring } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.125 days = 15 } }
+	}
+}
+
+bismarck_georgia.123 = { # A Dowry on Horseback
+	type = country_event
+	title = bismarck_georgia.123.title
+	desc = bismarck_georgia.123.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.123.a
+		ai_chance = { base = 60 }
+		add_manpower = { value = root.monthly_manpower multiply = 6 }
+		add_country_modifier = { modifier = bismarck_geo_georgian_horse years = 15 mode = add_and_extend }
+		create_alliance = { target = scope:bismarck_georgia }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_imperial_match }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.124 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_georgia.123.b
+		ai_chance = { base = 40 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_next_spring } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.125 days = 15 } }
+	}
+}
+
+bismarck_georgia.124 = { # The Empress from Tbilisi
+	type = country_event
+	title = bismarck_georgia.124.title
+	desc = bismarck_georgia.124.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_georgia.124.a
+		ai_chance = { base = 100 }
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_geo_imperial_kin years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.125 = { # Next Spring
+	type = country_event
+	title = bismarck_georgia.125.title
+	desc = bismarck_georgia.125.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.125.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 3 }
+		add_casus_belli = { target = scope:bismarck_ottoman type = casus_belli:cb_insulted_us years = 3 }
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {
+		name = bismarck_georgia.125.b
+		ai_chance = { base = 50 }
+		add_diplomats = diplomats_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_georgia.131 = { # The Friar and His Ambassadors
+	type = country_event
+	title = bismarck_georgia.131.title
+	desc = bismarck_georgia.131.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.131.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1456.1.1
+		to = 1470.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.131.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_georgia.132 days = 25 } }
+		custom_tooltip = bismarck_georgia.131.a.tt
+	}
+
+	option = {
+		name = bismarck_georgia.131.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -1 }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_georgia.133 days = 25 } }
+		add_government_power = government_power_weak_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.131.c
+		ai_chance = { base = 25 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+	}
+}
+
+bismarck_georgia.132 = { # The Magnificent Embassy
+	type = country_event
+	title = bismarck_georgia.132.title
+	desc = bismarck_georgia.132.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.132.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		add_prestige = prestige_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_crusade_friends }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.134 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.132.b
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -1 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_dinner_only } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.135 days = 20 } }
+	}
+}
+
+bismarck_georgia.133 = { # An Honest Man from the Caucasus
+	type = country_event
+	title = bismarck_georgia.133.title
+	desc = bismarck_georgia.133.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.133.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -4 }
+		transfer_yearly_gold = { value = 0.2 target = scope:bismarck_georgia }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_crusade_friends }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.134 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.133.b
+		ai_chance = { base = 40 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_dinner_only } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.135 days = 20 } }
+	}
+}
+
+bismarck_georgia.134 = { # Powder from Rome
+	type = country_event
+	title = bismarck_georgia.134.title
+	desc = bismarck_georgia.134.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.134.a
+		ai_chance = { base = 100 }
+		add_country_modifier = { modifier = bismarck_geo_roman_powder years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+}
+
+bismarck_georgia.135 = { # They Were Given a Dinner
+	type = country_event
+	title = bismarck_georgia.135.title
+	desc = bismarck_georgia.135.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.135.a
+		ai_chance = { base = 50 }
+		add_country_modifier = { modifier = bismarck_geo_alone_again years = 25 mode = add_and_extend }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.135.b
+		ai_chance = { base = 50 }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_diplomats = diplomats_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_geo_nearer_friends years = 25 mode = add_and_extend }
+	}
+}
+
+bismarck_georgia.141 = { # The Atabag's Boat
+	type = country_event
+	title = bismarck_georgia.141.title
+	desc = bismarck_georgia.141.desc
+	outcome = negative
+	historical_info = bismarck_georgia.141.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/coup_attempt.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1462.1.1
+		to = 1478.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		owns_or_non_sovereign_subject_owns = location:akhaltsikhe
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_georgia.141.a
+		ai_chance = { base = 45 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_severe_bonus
+		add_country_modifier = { modifier = bismarck_geo_atabag_humbled years = 25 mode = add_and_extend }
+		change_gold_effect = { scale = 4 }
+	}
+
+	option = {
+		name = bismarck_georgia.141.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_geo_atabag_reconciled years = 25 mode = add_and_extend }
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {
+		name = bismarck_georgia.141.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		add_stability = stability_severe_penalty
+		add_prestige = prestige_severe_penalty
+		change_gold_effect = { scale = -6 }
+		create_rebel = {
+			category = estate
+			estate = nobles_estate
+			name = bismarck_geo_atabag_rising
+			save_scope_as = bismarck_geo_atabag_rising_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_geo_atabag_rising_scope }
+			scope:bismarck_geo_atabag_rising_scope = { add_rebel_progress = 0.5 }
+		}
+	}
+}
+
+bismarck_georgia.142 = { # Three Heirs, One Crown
+	type = country_event
+	title = bismarck_georgia.142.title
+	desc = bismarck_georgia.142.desc
+	outcome = negative
+	historical_info = bismarck_georgia.142.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/succession_crisis.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1478.1.1
+		to = 1495.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		is_subject = no
+		NOT = { has_country_modifier = bismarck_geo_bailiffs }
+		NOT = { has_reform = government_reform:bismarck_geo_darbazi }
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+	}
+
+	option = {
+		name = bismarck_georgia.142.a
+		ai_chance = { base = 45 }
+		create_rebel = {
+			category = estate
+			estate = nobles_estate
+			name = bismarck_geo_two_crowns
+			save_scope_as = bismarck_geo_two_crowns_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_geo_two_crowns_scope }
+			scope:bismarck_geo_two_crowns_scope = { add_rebel_progress = 0.55 }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_army_tradition = army_tradition_severe_bonus
+		add_country_modifier = { modifier = bismarck_geo_one_crown years = 25 mode = add_and_extend }
+		unlock_government_reform_effect = { type = bismarck_geo_king_of_kings }
+		custom_tooltip = bismarck_georgia.142.a.tt
+	}
+
+	option = {
+		name = bismarck_georgia.142.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -4 }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_geo_three_courts years = 25 mode = add_and_extend }
+		unlock_government_reform_effect = { type = bismarck_geo_darbazi }
+		custom_tooltip = bismarck_georgia.142.b.tt
+	}
+
+	option = {
+		name = bismarck_georgia.142.c
+		historical_option = yes
+		ai_chance = { base = 20 }
+		add_stability = stability_extreme_penalty
+		add_prestige = prestige_extreme_penalty
+		location:kutaisi = { change_development = development_mild_penalty }
+		location:telavi = { change_development = development_mild_bonus }
+		add_country_modifier = { modifier = bismarck_geo_three_kingdoms years = 25 mode = add_and_extend }
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_geo_opinion_divided_georgia } }
+	}
+}
+
+bismarck_georgia.151 = { # A Letter to Queen Isabella
+	type = country_event
+	title = bismarck_georgia.151.title
+	desc = bismarck_georgia.151.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.151.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1491.1.1
+		to = 1499.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:toledo.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:toledo.owner = { save_scope_as = bismarck_toledo }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.151.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_toledo = { trigger_event_non_silently = { id = bismarck_georgia.152 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_georgia.151.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_research_progress = research_progress_mild_bonus
+		add_country_modifier = { modifier = bismarck_geo_granada_guns years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.151.c
+		ai_chance = { base = 20 }
+		location:cairo.owner = { save_scope_as = bismarck_cairo }
+		add_opinion_mutual_effect = { target = scope:bismarck_cairo modifier = bismarck_geo_opinion_caucasus_and_nile }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_georgia.152 = { # Greetings from the End of the World
+	type = country_event
+	title = bismarck_georgia.152.title
+	desc = bismarck_georgia.152.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.152.a
+		ai_chance = { base = 40 }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_two_ends }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.153 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_georgia.152.b
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -1 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_two_ends } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.154 days = 40 } }
+	}
+}
+
+bismarck_georgia.153 = { # Race You There
+	type = country_event
+	title = bismarck_georgia.153.title
+	desc = bismarck_georgia.153.desc
+	outcome = positive
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_toledo
+	}
+
+	option = {
+		name = bismarck_georgia.153.a
+		ai_chance = { base = 100 }
+		add_country_modifier = { modifier = bismarck_geo_race_to_the_city years = 12 mode = add_and_extend }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+}
+
+bismarck_georgia.154 = { # With Our Prayers
+	type = country_event
+	title = bismarck_georgia.154.title
+	desc = bismarck_georgia.154.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_toledo
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.154.a
+		ai_chance = { base = 60 }
+		location:mtskheta = { add_location_modifier = { modifier = bismarck_geo_orange_tree years = 60 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.154.b
+		ai_chance = { base = 40 }
+		add_diplomats = diplomats_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_georgia.201 = { # The Peace of Other People
+	type = country_event
+	title = bismarck_georgia.201.title
+	desc = bismarck_georgia.201.desc
+	outcome = negative
+	historical_info = bismarck_georgia.201.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1548.1.1
+		to = 1562.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:tabriz.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		is_subject = no
+		NOT = { location:constantinople.owner = location:tabriz.owner }
+	}
+
+	immediate = {
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		location:tabriz.owner = { save_scope_as = bismarck_tabriz }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.201.a
+		ai_chance = { base = 35 }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_georgia.202 days = 15 } }
+		add_opinion = { target = scope:bismarck_tabriz modifier = bismarck_geo_opinion_drew_the_line }
+		scope:bismarck_tabriz = { add_opinion = { target = root modifier = bismarck_geo_opinion_chose_other_side } }
+	}
+
+	option = {
+		name = bismarck_georgia.201.b
+		ai_chance = { base = 35 }
+		scope:bismarck_tabriz = { trigger_event_non_silently = { id = bismarck_georgia.202 days = 15 } }
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_geo_opinion_drew_the_line }
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_geo_opinion_chose_other_side } }
+	}
+
+	option = {
+		name = bismarck_georgia.201.c
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_geo_opinion_drew_the_line }
+		add_opinion = { target = scope:bismarck_tabriz modifier = bismarck_geo_opinion_drew_the_line }
+		scope:bismarck_ottoman = { add_opinion_mutual_effect = { target = scope:bismarck_tabriz modifier = bismarck_geo_opinion_mislaid_map } }
+		add_country_modifier = { modifier = bismarck_geo_between_empires years = 25 mode = add_and_extend }
+	}
+}
+
+bismarck_georgia.202 = { # The Georgian at the Conference
+	type = country_event
+	title = bismarck_georgia.202.title
+	desc = bismarck_georgia.202.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.202.a
+		ai_chance = { base = 40 }
+		create_alliance = { target = scope:bismarck_georgia }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_seventh_article }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.203 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_georgia.202.b
+		ai_chance = { base = 35 }
+		create_relation = { first = root second = scope:bismarck_georgia type = relation_type:guarantee years = 20 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_seventh_article } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.203 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_georgia.202.c
+		historical_option = yes
+		ai_chance = { base = 30 }
+		add_government_power = government_power_mild_bonus
+		add_casus_belli = { target = scope:bismarck_georgia type = casus_belli:cb_conquer_province province = location:tbilisi.province years = 10 }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.204 days = 15 } }
+	}
+}
+
+bismarck_georgia.203 = { # The Seventh Article
+	type = country_event
+	title = bismarck_georgia.203.title
+	desc = bismarck_georgia.203.desc
+	outcome = positive
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+		exists = scope:bismarck_tabriz
+	}
+
+	option = {
+		name = bismarck_georgia.203.a
+		ai_chance = { base = 100 }
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_geo_the_blot years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.204 = { # The Line Is Drawn
+	type = country_event
+	title = bismarck_georgia.204.title
+	desc = bismarck_georgia.204.desc
+	outcome = negative
+	image = "gfx/interface/illustrations/disaster/decline_of_empire.dds"
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+		exists = scope:bismarck_tabriz
+	}
+
+	option = {
+		name = bismarck_georgia.204.a
+		ai_chance = { base = 50 }
+		add_country_modifier = { modifier = bismarck_geo_dig_the_line years = 25 mode = add_and_extend }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.204.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -5 }
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_geo_opinion_polite_tribute } }
+		scope:bismarck_tabriz = { add_opinion = { target = root modifier = bismarck_geo_opinion_polite_tribute } }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_georgia.211 = { # The King in the Seven Towers
+	type = country_event
+	title = bismarck_georgia.211.title
+	desc = bismarck_georgia.211.desc
+	outcome = negative
+	historical_info = bismarck_georgia.211.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/coup_attempt.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1595.1.1
+		to = 1606.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		is_subject = no
+	}
+
+	immediate = {
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		create_character = {
+			first_name = bismarck_geo_first_simon
+			dynasty = dynasty:bagrationi_dynasty
+			birth_date = 1537.1.1
+			adm = 50
+			dip = 45
+			mil = 90
+			estate = estate_type:nobles_estate
+			culture = culture:georgian_culture
+			religion = religion:orthodox
+			birth_location = location:tbilisi
+			save_scope_as = bismarck_simon
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.211.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_georgia.212 days = 20 } }
+		hidden_effect = { kill_character_silently = scope:bismarck_simon }
+	}
+
+	option = {
+		name = bismarck_georgia.211.b
+		ai_chance = { base = 45 }
+		add_country_modifier = { modifier = bismarck_geo_mad_simon years = 25 mode = add_and_extend }
+		change_gold_effect = { scale = -3 }
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_geo_opinion_seven_towers }
+		add_army_tradition = army_tradition_severe_bonus
+	}
+}
+
+bismarck_georgia.212 = { # A Difficult Prisoner
+	type = country_event
+	title = bismarck_georgia.212.title
+	desc = bismarck_georgia.212.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+		exists = scope:bismarck_simon
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.212.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 6 }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_simon_home }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.213 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_georgia.212.b
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = 3 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_seven_towers } }
+		kill_character = { target = scope:bismarck_simon reason = fever }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.214 days = 15 } }
+	}
+}
+
+bismarck_georgia.213 = { # Simon Rides In
+	type = country_event
+	title = bismarck_georgia.213.title
+	desc = bismarck_georgia.213.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+		exists = scope:bismarck_simon
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.213.a
+		ai_chance = { base = 100 }
+		scope:bismarck_simon = { move_country = root }
+		change_gold_effect = { scale = -1 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		location:tbilisi = { add_location_modifier = { modifier = bismarck_geo_simons_gate years = 40 mode = add_and_extend } }
+	}
+}
+
+bismarck_georgia.214 = { # He Asked for His Own Wine
+	type = country_event
+	title = bismarck_georgia.214.title
+	desc = bismarck_georgia.214.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.214.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = { modifier = bismarck_geo_simons_drawings years = 25 mode = add_and_extend }
+		add_casus_belli = { target = scope:bismarck_ottoman type = casus_belli:cb_insulted_us years = 10 }
+	}
+
+	option = {
+		name = bismarck_georgia.214.b
+		ai_chance = { base = 40 }
+		add_country_modifier = { modifier = bismarck_geo_mad_simon years = 25 mode = add_and_extend }
+		add_casus_belli = { target = scope:bismarck_ottoman type = casus_belli:cb_war_from_event years = 8 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.221 = { # The Shah's Georgians
+	type = country_event
+	title = bismarck_georgia.221.title
+	desc = bismarck_georgia.221.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.221.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1588.1.1
+		to = 1614.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		location:isfahan.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:isfahan.owner = { save_scope_as = bismarck_isfahan }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.221.a
+		ai_chance = { base = 40 }
+		add_spy_network = { target = scope:bismarck_isfahan value = 50 }
+		add_country_modifier = { modifier = bismarck_geo_walnut_letters years = 25 mode = add_and_extend }
+		scope:bismarck_isfahan = { trigger_event_non_silently = { id = bismarck_georgia.222 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_georgia.221.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -4 }
+		add_manpower = { value = root.monthly_manpower multiply = 5 }
+		add_country_modifier = { modifier = bismarck_geo_returned_ghulams years = 25 mode = add_and_extend }
+		scope:bismarck_isfahan = { add_opinion = { target = root modifier = bismarck_geo_opinion_lured_guards } }
+	}
+
+	option = {
+		name = bismarck_georgia.221.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+	}
+}
+
+bismarck_georgia.222 = { # Letters in a Round Alphabet
+	type = country_event
+	title = bismarck_georgia.222.title
+	desc = bismarck_georgia.222.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.222.a
+		ai_chance = { base = 45 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_walnuts } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.222.b
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_army_tradition = army_tradition_mild_bonus
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_guards_moved } }
+		add_government_power = government_power_mild_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.222.c
+		ai_chance = { base = 20 }
+		add_spy_network = { target = scope:bismarck_georgia value = 40 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_forged_walnuts } }
+	}
+}
+
+bismarck_georgia.231 = { # An Invitation to Hunt
+	type = country_event
+	title = bismarck_georgia.231.title
+	desc = bismarck_georgia.231.desc
+	outcome = negative
+	historical_info = bismarck_georgia.231.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/time_of_troubles.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1610.1.1
+		to = 1622.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		location:isfahan.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		is_subject = no
+		location:isfahan.owner = { religion.group = religion_group:muslim }
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:isfahan.owner = { save_scope_as = bismarck_isfahan }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.231.a
+		ai_chance = { base = 40 }
+		add_prestige = prestige_severe_bonus
+		scope:bismarck_isfahan = { trigger_event_non_silently = { id = bismarck_georgia.232 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_georgia.231.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -4 }
+		set_variable = { name = bismarck_geo_mountains value = yes years = 5 }
+		scope:bismarck_isfahan = { trigger_event_non_silently = { id = bismarck_georgia.232 days = 15 } }
+		add_country_modifier = { modifier = bismarck_geo_empty_villages years = 5 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.231.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -8 }
+		add_diplomats = diplomats_mild_bonus
+		scope:bismarck_isfahan = { add_opinion = { target = root modifier = bismarck_geo_opinion_queens_gifts } }
+	}
+}
+
+bismarck_georgia.232 = { # The Hunt in Kakheti
+	type = country_event
+	title = bismarck_georgia.232.title
+	desc = bismarck_georgia.232.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.232.a
+		ai_chance = { base = 25 }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_really_hunted }
+		add_army_tradition = army_tradition_weak_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.234 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_georgia.232.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 8 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_silk_tribute } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.235 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_georgia.232.c
+		historical_option = yes
+		ai_chance = { base = 40 }
+		trigger = { NOT = { scope:bismarck_georgia = { has_variable = bismarck_geo_mountains } } }
+		change_gold_effect = { scale = 4 }
+		add_country_modifier = { modifier = bismarck_geo_kakhetian_exiles years = 30 mode = add_and_extend }
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_the_carts } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.233 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_georgia.232.d
+		ai_chance = { base = 40 }
+		trigger = { scope:bismarck_georgia = { has_variable = bismarck_geo_mountains } }
+		change_gold_effect = { scale = 3 }
+		add_army_tradition = army_tradition_weak_penalty
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_empty_houses } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.235 days = 15 } }
+	}
+}
+
+bismarck_georgia.233 = { # The Carts
+	type = country_event
+	title = bismarck_georgia.233.title
+	desc = bismarck_georgia.233.desc
+	outcome = negative
+	image = "gfx/interface/illustrations/event/backgrounds/special/devastation.dds"
+
+	trigger = {
+		exists = scope:bismarck_isfahan
+	}
+
+	option = {
+		name = bismarck_georgia.233.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -5 }
+		location:telavi = { change_prosperity = prosperity_extreme_penalty }
+		location:telavi = { change_development = development_mild_penalty }
+		location:telavi = { every_pop = { limit = { pop_type = pop_type:peasants } add_pop_size = { value = -4 } } }
+		add_country_modifier = { modifier = bismarck_geo_resettling_kakheti years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_casus_belli = { target = scope:bismarck_isfahan type = casus_belli:cb_war_from_event years = 25 }
+	}
+
+	option = {
+		name = bismarck_georgia.233.b
+		ai_chance = { base = 55 }
+		location:telavi = { change_prosperity = prosperity_extreme_penalty }
+		location:telavi = { change_development = development_mild_penalty }
+		location:telavi = { every_pop = { limit = { pop_type = pop_type:peasants } add_pop_size = { value = -4 } } }
+		add_country_modifier = { modifier = bismarck_geo_names_of_the_villages years = 30 mode = add_and_extend }
+		add_casus_belli = { target = scope:bismarck_isfahan type = casus_belli:cb_war_from_event years = 50 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+	}
+}
+
+bismarck_georgia.234 = { # He Really Did Go Hunting
+	type = country_event
+	title = bismarck_georgia.234.title
+	desc = bismarck_georgia.234.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_isfahan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.234.a
+		ai_chance = { base = 100 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_stability = stability_severe_bonus
+		add_country_modifier = { modifier = bismarck_geo_the_hunt years = 15 mode = add_and_extend }
+		add_opinion = { target = scope:bismarck_isfahan modifier = bismarck_geo_opinion_really_hunted }
+	}
+}
+
+bismarck_georgia.235 = { # A Tribute of Silk
+	type = country_event
+	title = bismarck_georgia.235.title
+	desc = bismarck_georgia.235.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_isfahan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.235.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		location:telavi = { change_prosperity = prosperity_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_georgia.235.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		location:telavi = { change_prosperity = prosperity_mild_penalty }
+		add_casus_belli = { target = scope:bismarck_isfahan type = casus_belli:cb_war_from_event years = 15 }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+}
+
+bismarck_georgia.241 = { # Queen Ketevan
+	type = country_event
+	title = bismarck_georgia.241.title
+	desc = bismarck_georgia.241.desc
+	outcome = negative
+	historical_info = bismarck_georgia.241.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1618.1.1
+		to = 1628.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:shiraz.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		religion = religion:orthodox
+		location:shiraz.owner = { religion.group = religion_group:muslim }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:crown_estate }
+		location:shiraz.owner = { save_scope_as = bismarck_shiraz }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.241.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -7 }
+		set_variable = { name = bismarck_geo_ketevan_ransom value = yes years = 3 }
+		scope:bismarck_shiraz = { trigger_event_non_silently = { id = bismarck_georgia.242 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_georgia.241.b
+		historical_option = yes
+		ai_chance = { base = 60 }
+		scope:bismarck_shiraz = { trigger_event_non_silently = { id = bismarck_georgia.242 days = 15 } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.242 = { # The Two Trays
+	type = country_event
+	title = bismarck_georgia.242.title
+	desc = bismarck_georgia.242.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:crown_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.242.a
+		ai_chance = { base = 40 }
+		add_prestige = prestige_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_ketevan_home }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.243 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.242.c
+		ai_chance = { base = 40 }
+		trigger = { scope:bismarck_georgia = { has_variable = bismarck_geo_ketevan_ransom } }
+		change_gold_effect = { scale = 8 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_ketevan_home } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.243 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.242.b
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_ketevan_martyr } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.244 days = 20 } }
+	}
+}
+
+bismarck_georgia.243 = { # She Has Brought Back Seeds
+	type = country_event
+	title = bismarck_georgia.243.title
+	desc = bismarck_georgia.243.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_shiraz
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.243.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = { modifier = bismarck_geo_ketevans_school years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.243.b
+		ai_chance = { base = 40 }
+		add_country_modifier = { modifier = bismarck_geo_ketevans_counsel years = 25 mode = add_and_extend }
+		add_diplomats = diplomats_severe_bonus
+	}
+}
+
+bismarck_georgia.244 = { # The Friars with the Spade
+	type = country_event
+	title = bismarck_georgia.244.title
+	desc = bismarck_georgia.244.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_shiraz
+		location:goa.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		location:goa.owner = { save_scope_as = bismarck_goa }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.244.a
+		ai_chance = { base = 60 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_extreme_bonus }
+		location:alaverdi = { add_location_modifier = { modifier = bismarck_geo_ketevans_shrine years = -1 mode = add_and_extend } }
+		location:alaverdi = {
+			create_art = {
+				key = bismarck_geo_relics_of_ketevan
+				quality = 95
+				type = work_of_art_type:holy_relic
+			}
+		}
+		add_country_modifier = { modifier = bismarck_geo_holy_ketevan years = 25 mode = add_and_extend }
+		add_casus_belli = { target = scope:bismarck_shiraz type = casus_belli:cb_war_from_event years = 20 }
+	}
+
+	option = {
+		name = bismarck_georgia.244.b
+		ai_chance = { base = 40 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_diplomats = diplomats_mild_bonus
+		add_casus_belli = { target = scope:bismarck_shiraz type = casus_belli:cb_war_from_event years = 20 }
+		add_country_modifier = { modifier = bismarck_geo_holy_ketevan years = 25 mode = add_and_extend }
+		scope:bismarck_goa = { trigger_event_non_silently = { id = bismarck_georgia.245 days = 40 } }
+	}
+}
+
+bismarck_georgia.245 = { # A Box Marked Pepper
+	type = country_event
+	title = bismarck_georgia.245.title
+	desc = bismarck_georgia.245.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.245.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_the_box }
+		change_gold_effect = { scale = -2 }
+	}
+
+	option = {
+		name = bismarck_georgia.245.b
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_kept_the_box } }
+	}
+}
+
+bismarck_georgia.251 = { # The First Printed Word
+	type = country_event
+	title = bismarck_georgia.251.title
+	desc = bismarck_georgia.251.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.251.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1624.1.1
+		to = 1636.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.251.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_severe_bonus
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_geo_opinion_first_type } }
+		add_country_modifier = { modifier = bismarck_geo_first_type years = 25 mode = add_and_extend }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_georgia.252 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_georgia.251.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -1 }
+		add_research_progress = research_progress_mild_bonus
+		add_country_modifier = { modifier = bismarck_geo_first_type years = 25 mode = add_and_extend }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_geo_opinion_stolen_type } }
+	}
+
+	option = {
+		name = bismarck_georgia.251.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_geo_opinion_no_soldiers }
+	}
+}
+
+bismarck_georgia.252 = { # A Dictionary for the Mission
+	type = country_event
+	title = bismarck_georgia.252.title
+	desc = bismarck_georgia.252.desc
+	outcome = positive
+	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.252.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_good_doctors }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.252.b
+		ai_chance = { base = 40 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_good_dictionary } }
+		add_research_progress = research_progress_weak_bonus
+	}
+}
+
+bismarck_georgia.261 = { # The Theatine's Sketchbook
+	type = country_event
+	title = bismarck_georgia.261.title
+	desc = bismarck_georgia.261.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.261.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1628.1.1
+		to = 1660.1.1
+		monthly_chance = 4
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_georgia.261.a
+		ai_chance = { base = 45 }
+		add_prestige = prestige_mild_bonus
+		location:kutaisi = {
+			create_art = {
+				key = bismarck_geo_castellis_album
+				quality = 75
+				type = work_of_art_type:painting
+			}
+		}
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = bismarck_georgia.261.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_country_modifier = { modifier = bismarck_geo_castellis_book years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.261.c
+		ai_chance = { base = 25 }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_geo_painted_shadows years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_georgia.271 = { # The Poet with a Crown
+	type = country_event
+	title = bismarck_georgia.271.title
+	desc = bismarck_georgia.271.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.271.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1625.1.1
+		to = 1658.1.1
+		monthly_chance = 5
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:crown_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.271.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		location:telavi = {
+			create_art = {
+				key = bismarck_geo_rose_and_nightingale
+				quality = 85
+				type = work_of_art_type:poem
+			}
+		}
+		add_country_modifier = { modifier = bismarck_geo_poets_crown years = 20 mode = add_and_extend }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.271.b
+		ai_chance = { base = 30 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.271.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		change_gold_effect = { scale = 2 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		if = { limit = { is_subject = yes } overlord = { save_scope_as = bismarck_overlord }
+			scope:bismarck_overlord = { add_opinion = { target = root modifier = bismarck_geo_opinion_insulting_verse } }
+		}
+	}
+}
+
+bismarck_georgia.272 = { # A King in Two Hats
+	type = country_event
+	title = bismarck_georgia.272.title
+	desc = bismarck_georgia.272.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.272.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1632.1.1
+		to = 1660.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		location:isfahan.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:crown_estate }
+		location:isfahan.owner = { save_scope_as = bismarck_isfahan }
+	}
+
+	option = {
+		name = bismarck_georgia.272.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_isfahan = { add_opinion = { target = root modifier = bismarck_geo_opinion_two_hats } }
+		add_country_modifier = { modifier = bismarck_geo_two_hats years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_georgia.272.b
+		ai_chance = { base = 35 }
+		add_country_modifier = { modifier = bismarck_geo_one_hat years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_isfahan = { add_opinion = { target = root modifier = bismarck_geo_opinion_one_hat } }
+	}
+
+	option = {
+		name = bismarck_georgia.272.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_georgia.281 = { # The Debts of the Holy Cross
+	type = country_event
+	title = bismarck_georgia.281.title
+	desc = bismarck_georgia.281.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.281.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1575.1.1
+		to = 1685.1.1
+		monthly_chance = 3
+	}
+
+	trigger = {
+		location:jerusalem.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		religion = religion:orthodox
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+		location:jerusalem.owner = { save_scope_as = bismarck_jerusalem }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.281.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -7 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_geo_monastery_of_the_cross years = 60 mode = add_and_extend }
+		scope:bismarck_jerusalem = { trigger_event_non_silently = { id = bismarck_georgia.282 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_georgia.281.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		location:mtskheta = { add_location_modifier = { modifier = bismarck_geo_books_of_jerusalem years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_georgia.281.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_prestige = prestige_mild_penalty
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_georgia.282 = { # The Georgians Pay Their Debts
+	type = country_event
+	title = bismarck_georgia.282.title
+	desc = bismarck_georgia.282.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.282.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_open_gate }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_georgia.282.b
+		ai_chance = { base = 35 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_open_gate } }
+	}
+
+	option = {
+		name = bismarck_georgia.282.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 5 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_new_toll } }
+	}
+}
+
+bismarck_georgia.301 = { # The Book of Laws
+	type = country_event
+	title = bismarck_georgia.301.title
+	desc = bismarck_georgia.301.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.301.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/legalism.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1700.1.1
+		to = 1716.1.1
+		monthly_chance = 9
+	}
+
+	immediate = {
+		create_character = {
+			first_name = name_vakhtang
+			dynasty = dynasty:bagrationi_dynasty
+			birth_date = 1675.9.15
+			adm = 95
+			dip = 75
+			mil = 45
+			estate = estate_type:nobles_estate
+			culture = culture:georgian_culture
+			religion = religion:orthodox
+			birth_location = location:tbilisi
+			save_scope_as = bismarck_vakhtang
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_georgia.301.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_vakhtang = { move_country = root }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		unlock_law_effect = { type = bismarck_geo_code }
+		custom_tooltip = bismarck_georgia.301.a.tt
+		add_country_modifier = { modifier = bismarck_geo_one_book years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.301.b
+		ai_chance = { base = 30 }
+		scope:bismarck_vakhtang = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		unlock_law_effect = { type = bismarck_geo_code }
+		custom_tooltip = bismarck_georgia.301.b.tt
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.301.c
+		ai_chance = { base = 25 }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		hidden_effect = { kill_character_silently = scope:bismarck_vakhtang }
+	}
+}
+
+bismarck_georgia.302 = { # The Knight in the Panther's Skin
+	type = country_event
+	title = bismarck_georgia.302.title
+	desc = bismarck_georgia.302.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.302.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1707.1.1
+		to = 1722.1.1
+		monthly_chance = 9
+	}
+
+	option = {
+		name = bismarck_georgia.302.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		location:tbilisi = {
+			create_art = {
+				key = bismarck_geo_knight_in_the_panthers_skin
+				quality = 100
+				type = work_of_art_type:poem
+			}
+		}
+		add_research_progress = research_progress_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_geo_press_of_tbilisi years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.302.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		location:tbilisi = {
+			create_art = {
+				key = bismarck_geo_knight_in_the_panthers_skin
+				quality = 100
+				type = work_of_art_type:poem
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_large_move_to_right }
+		add_country_modifier = { modifier = bismarck_geo_press_of_tbilisi years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.302.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_extreme_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+bismarck_georgia.311 = { # Waiting at Ganja
+	type = country_event
+	title = bismarck_georgia.311.title
+	desc = bismarck_georgia.311.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.311.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1719.1.1
+		to = 1726.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.311.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_georgia.312 days = 30 } }
+		custom_tooltip = bismarck_georgia.311.a.tt
+	}
+
+	option = {
+		name = bismarck_georgia.311.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_georgia.312 days = 30 } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_diplomats = diplomats_mild_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.311.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_geo_opinion_stood_up } }
+	}
+}
+
+bismarck_georgia.312 = { # An Appointment at Ganja
+	type = country_event
+	title = bismarck_georgia.312.title
+	desc = bismarck_georgia.312.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.312.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		create_alliance = { target = scope:bismarck_georgia }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_kept_appointment }
+		add_army_tradition = army_tradition_severe_bonus
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.313 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.312.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_sent_cannon } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.314 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.312.c
+		historical_option = yes
+		ai_chance = { base = 35 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_left_waiting } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.315 days = 60 } }
+	}
+}
+
+bismarck_georgia.313 = { # Dust on the Derbent Road
+	type = country_event
+	title = bismarck_georgia.313.title
+	desc = bismarck_georgia.313.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.313.a
+		ai_chance = { base = 100 }
+		add_prestige = prestige_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_geo_open_east years = 20 mode = add_and_extend }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_georgia.314 = { # Forty Cannon and a Note
+	type = country_event
+	title = bismarck_georgia.314.title
+	desc = bismarck_georgia.314.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.314.a
+		ai_chance = { base = 100 }
+		add_country_modifier = { modifier = bismarck_geo_apology_guns years = 25 mode = add_and_extend }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_georgia.315 = { # Two Months of Dust
+	type = country_event
+	title = bismarck_georgia.315.title
+	desc = bismarck_georgia.315.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.315.a
+		ai_chance = { base = 55 }
+		add_country_modifier = { modifier = bismarck_geo_never_wait years = 25 mode = add_and_extend }
+		add_prestige = prestige_mild_penalty
+		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_geo_opinion_two_months }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_georgia.315.b
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_stability = stability_severe_penalty
+		add_research_progress = research_progress_severe_bonus
+		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_geo_opinion_two_months }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_georgia.321 = { # Riders over the Snow Line
+	type = country_event
+	title = bismarck_georgia.321.title
+	desc = bismarck_georgia.321.desc
+	outcome = negative
+	historical_info = bismarck_georgia.321.historical_info
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		current_year >= 1690
+		current_year < 1800
+		NOT = { has_variable = bismarck_geo_lek_cd }
+		any_owned_location = { region = region:caucasus_region }
+		NOT = { owns = location:derbent }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		set_variable = { name = bismarck_geo_lek_cd value = yes years = 14 }
+		random_owned_location = {
+			limit = { region = region:caucasus_region NOT = { this = root.capital } }
+			save_scope_as = bismarck_raided
+		}
+	}
+
+	option = {
+		name = bismarck_georgia.321.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -4 }
+		scope:bismarck_raided = { change_prosperity = prosperity_mild_penalty }
+		scope:bismarck_raided = { add_location_modifier = { modifier = bismarck_geo_bell_towers years = 40 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.321.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		add_manpower = { value = root.monthly_manpower multiply = 4 }
+		add_country_modifier = { modifier = bismarck_geo_hired_lezgins years = 12 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+	}
+
+	option = {
+		name = bismarck_georgia.321.c
+		ai_chance = { base = 30 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_manpower = { value = root.monthly_manpower multiply = -2 }
+		scope:bismarck_raided = { change_prosperity = prosperity_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_left }
+	}
+}
+
+bismarck_georgia.331 = { # A Price on Every Child
+	type = country_event
+	title = bismarck_georgia.331.title
+	desc = bismarck_georgia.331.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.331.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1752.1.1
+		to = 1768.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		religion = religion:orthodox
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.331.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_geo_trade_ended years = 30 mode = add_and_extend }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_georgia.332 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.331.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -8 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_geo_contracts_bought years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.331.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 8 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_large_move_to_left }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_georgia.332 = { # An Interruption of Supply
+	type = country_event
+	title = bismarck_georgia.332.title
+	desc = bismarck_georgia.332.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.332.a
+		ai_chance = { base = 40 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_grandmother } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_georgia.332.b
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_casus_belli = { target = scope:bismarck_georgia type = casus_belli:cb_insulted_us years = 10 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_the_market } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.341 = { # The Bey Who Remembers
+	type = country_event
+	title = bismarck_georgia.341.title
+	desc = bismarck_georgia.341.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.341.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1755.1.1
+		to = 1778.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		location:cairo.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:cairo.owner = { save_scope_as = bismarck_cairo }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.341.a
+		ai_chance = { base = 45 }
+		scope:bismarck_cairo = { trigger_event_non_silently = { id = bismarck_georgia.342 days = 25 } }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.341.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_manpower = { value = root.monthly_manpower multiply = 5 }
+		add_country_modifier = { modifier = bismarck_geo_mamluk_homecoming years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.341.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_cairo = { add_opinion = { target = root modifier = bismarck_geo_opinion_priests_visit } }
+	}
+}
+
+bismarck_georgia.342 = { # A Pear from the Caucasus
+	type = country_event
+	title = bismarck_georgia.342.title
+	desc = bismarck_georgia.342.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.342.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		create_alliance = { target = scope:bismarck_georgia }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_pear_tree }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.343 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.342.b
+		ai_chance = { base = 40 }
+		transfer_yearly_gold = { value = 0.2 target = scope:bismarck_georgia }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_pear_tree } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.343 days = 20 } }
+	}
+}
+
+bismarck_georgia.343 = { # Letters by Way of Alexandria
+	type = country_event
+	title = bismarck_georgia.343.title
+	desc = bismarck_georgia.343.desc
+	outcome = positive
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_cairo
+	}
+
+	option = {
+		name = bismarck_georgia.343.a
+		ai_chance = { base = 100 }
+		add_country_modifier = { modifier = bismarck_geo_nile_and_caucasus years = 25 mode = add_and_extend }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.351 = { # The King of Songs
+	type = country_event
+	title = bismarck_georgia.351.title
+	desc = bismarck_georgia.351.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.351.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1744.1.1
+		to = 1772.1.1
+		monthly_chance = 5
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_geo_first_sayat
+			last_name = bismarck_geo_nova
+			birth_date = 1712.6.14
+			adm = 45
+			dip = 80
+			mil = 15
+			estate = estate_type:burghers_estate
+			culture = culture:armenian_culture
+			religion = religion:miaphysite
+			birth_location = location:tbilisi
+			save_scope_as = bismarck_sayat_nova
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_georgia.351.a
+		ai_chance = { base = 40 }
+		scope:bismarck_sayat_nova = { move_country = root }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_country_modifier = { modifier = bismarck_geo_king_of_songs years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_georgia.351.b
+		ai_chance = { base = 30 }
+		scope:bismarck_sayat_nova = { move_country = root }
+		add_diplomats = diplomats_severe_bonus
+		change_gold_effect = { scale = 2 }
+		add_country_modifier = { modifier = bismarck_geo_singing_envoy years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.351.c
+		historical_option = yes
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_mild_penalty
+		location:tbilisi = {
+			create_art = {
+				key = bismarck_geo_sayat_novas_songs
+				quality = 95
+				type = work_of_art_type:poem
+			}
+		}
+		hidden_effect = { kill_character_silently = scope:bismarck_sayat_nova }
+	}
+}
+
+bismarck_georgia.352 = { # A Month in the Saddle
+	type = country_event
+	title = bismarck_georgia.352.title
+	desc = bismarck_georgia.352.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.352.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1768.1.1
+		to = 1788.1.1
+		monthly_chance = 8
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.352.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_geo_morige years = 25 mode = add_and_extend }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.352.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		add_country_modifier = { modifier = bismarck_geo_morige_two_tents years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.352.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -7 }
+		add_country_modifier = { modifier = bismarck_geo_paid_guard years = 25 mode = add_and_extend }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_left }
+	}
+}
+
+bismarck_georgia.353 = { # The Doctor Who Made Gunpowder
+	type = country_event
+	title = bismarck_georgia.353.title
+	desc = bismarck_georgia.353.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.353.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/artillery_institution.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1774.1.1
+		to = 1786.1.1
+		monthly_chance = 8
+	}
+
+	immediate = {
+		create_character = {
+			first_name = bismarck_geo_first_jacob
+			last_name = bismarck_geo_reineggs
+			birth_date = 1744.11.28
+			adm = 80
+			dip = 75
+			mil = 35
+			estate = estate_type:burghers_estate
+			culture = culture:saxon
+			religion = religion:lutheran
+			save_scope_as = bismarck_reineggs
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_georgia.353.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_reineggs = { move_country = root }
+		change_gold_effect = { scale = -5 }
+		add_country_modifier = { modifier = bismarck_geo_reineggs_foundry years = 25 mode = add_and_extend }
+		add_research_progress = research_progress_mild_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.353.b
+		ai_chance = { base = 30 }
+		scope:bismarck_reineggs = { move_country = root }
+		change_gold_effect = { scale = 6 }
+		add_country_modifier = { modifier = bismarck_geo_reineggs_mines years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.353.c
+		ai_chance = { base = 25 }
+		add_spy_network = { target = location:moscow.owner value = 25 }
+		add_government_power = government_power_mild_bonus
+		add_country_modifier = { modifier = bismarck_geo_wrong_plans years = 15 mode = add_and_extend }
+		hidden_effect = { kill_character_silently = scope:bismarck_reineggs }
+	}
+}
+
+bismarck_georgia.361 = { # A General Named Totleben
+	type = country_event
+	title = bismarck_georgia.361.title
+	desc = bismarck_georgia.361.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.361.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1766.1.1
+		to = 1774.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		NOT = { location:constantinople.owner = root }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.361.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_georgia.362 days = 25 } }
+		change_gold_effect = { scale = -2 }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_georgia.361.b
+		ai_chance = { base = 50 }
+		trigger_event_silently = { id = bismarck_georgia.364 days = { 60 200 } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.362 = { # Four Thousand Men over the Mountains
+	type = country_event
+	title = bismarck_georgia.362.title
+	desc = bismarck_georgia.362.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.362.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		add_manpower = { value = root.monthly_manpower multiply = -3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_over_the_mountains }
+		create_alliance = { target = scope:bismarck_georgia }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.363 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_georgia.362.b
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_sent_totleben } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.364 days = 60 } }
+	}
+
+	option = {
+		name = bismarck_georgia.362.c
+		ai_chance = { base = 20 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_sent_icons } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.364 days = 60 } }
+	}
+}
+
+bismarck_georgia.363 = { # Guns on the Goat Track
+	type = country_event
+	title = bismarck_georgia.363.title
+	desc = bismarck_georgia.363.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.363.a
+		ai_chance = { base = 60 }
+		add_country_modifier = { modifier = bismarck_geo_guns_on_the_track years = 15 mode = add_and_extend }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.363.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_government_power = government_power_mild_bonus
+		add_country_modifier = { modifier = bismarck_geo_pass_and_smile years = 20 mode = add_and_extend }
+	}
+}
+
+bismarck_georgia.364 = { # Aspindza
+	type = country_event
+	title = bismarck_georgia.364.title
+	desc = bismarck_georgia.364.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_georgia.364.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		random_list = {
+			70 = {
+				custom_tooltip = bismarck_georgia.364.a.tt
+				add_prestige = prestige_extreme_bonus
+				add_army_tradition = army_tradition_extreme_bonus
+				change_gold_effect = { scale = 6 }
+				add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+				location:tbilisi = {
+					create_art = {
+						key = bismarck_geo_song_of_aspindza
+						quality = 80
+						type = work_of_art_type:poem
+					}
+				}
+			}
+			30 = {
+				custom_tooltip = bismarck_georgia.364.a.tt2
+				add_manpower = { value = root.monthly_manpower multiply = -5 }
+				add_prestige = prestige_mild_penalty
+				add_army_tradition = army_tradition_severe_bonus
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_georgia.364.b
+		ai_chance = { base = 35 }
+		add_army_tradition = army_tradition_mild_bonus
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = { modifier = bismarck_geo_the_gorge years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.364.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -6 }
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.371 = { # The Paper from Georgievsk
+	type = country_event
+	title = bismarck_georgia.371.title
+	desc = bismarck_georgia.371.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.371.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1778.1.1
+		to = 1790.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		is_subject = no
+	}
+
+	immediate = {
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.371.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_georgia.372 days = 20 } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		custom_tooltip = bismarck_georgia.371.a.tt
+	}
+
+	option = {
+		name = bismarck_georgia.371.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -3 }
+		add_diplomats = diplomats_mild_bonus
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_georgia.372 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.371.c
+		ai_chance = { base = 30 }
+		add_prestige = prestige_severe_bonus
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_geo_for_ever years = 25 mode = add_and_extend }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_geo_opinion_refused_paper } }
+	}
+}
+
+bismarck_georgia.372 = { # Thirteen Articles
+	type = country_event
+	title = bismarck_georgia.372.title
+	desc = bismarck_georgia.372.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.372.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		create_alliance = { target = scope:bismarck_georgia }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_geo_opinion_kept_treaty }
+		add_manpower = { value = root.monthly_manpower multiply = -2 }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.373 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.372.b
+		historical_option = yes
+		ai_chance = { base = 35 }
+		create_relation = { first = root second = scope:bismarck_georgia type = relation_type:guarantee years = 40 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_paper_treaty } }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.374 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_georgia.372.c
+		ai_chance = { base = 25 }
+		add_casus_belli = { target = scope:bismarck_georgia type = casus_belli:cb_war_from_event years = 10 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_refused_treaty } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.375 days = 20 } }
+	}
+}
+
+bismarck_georgia.373 = { # Four Regiments
+	type = country_event
+	title = bismarck_georgia.373.title
+	desc = bismarck_georgia.373.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.373.a
+		ai_chance = { base = 100 }
+		add_stability = stability_severe_bonus
+		add_country_modifier = { modifier = bismarck_geo_four_regiments years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.374 = { # Ribbons and Wax
+	type = country_event
+	title = bismarck_georgia.374.title
+	desc = bismarck_georgia.374.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.374.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = { modifier = bismarck_geo_framed_treaty years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = bismarck_georgia.374.b
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_diplomats = diplomats_mild_bonus
+		add_country_modifier = { modifier = bismarck_geo_word_of_an_empress years = 12 mode = add_and_extend }
+	}
+}
+
+bismarck_georgia.375 = { # They Will Take the Passes
+	type = country_event
+	title = bismarck_georgia.375.title
+	desc = bismarck_georgia.375.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.375.a
+		ai_chance = { base = 100 }
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = { modifier = bismarck_geo_walled_tracks years = 25 mode = add_and_extend }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_geo_opinion_note_on_passes }
+	}
+}
+
+bismarck_georgia.381 = { # Three Hundred from Aragvi
+	type = country_event
+	title = bismarck_georgia.381.title
+	desc = bismarck_georgia.381.desc
+	outcome = negative
+	historical_info = bismarck_georgia.381.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1793.1.1
+		to = 1799.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		location:isfahan.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:tbilisi
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		location:isfahan.owner = { save_scope_as = bismarck_isfahan }
+		save_scope_as = bismarck_georgia
+	}
+
+	option = {
+		name = bismarck_georgia.381.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_isfahan = { trigger_event_non_silently = { id = bismarck_georgia.382 days = 10 } }
+		add_army_tradition = army_tradition_extreme_bonus
+		add_country_modifier = { modifier = bismarck_geo_three_hundred years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.381.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -3 }
+		set_variable = { name = bismarck_geo_evacuated value = yes years = 5 }
+		scope:bismarck_isfahan = { trigger_event_non_silently = { id = bismarck_georgia.382 days = 10 } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.381.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_extreme_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		scope:bismarck_isfahan = { add_opinion = { target = root modifier = bismarck_geo_opinion_submission } }
+		scope:bismarck_isfahan = { change_gold_effect = { scale = 4 } }
+		change_gold_effect = { scale = -6 }
+		add_stability = stability_mild_penalty
+	}
+}
+
+bismarck_georgia.382 = { # The Baths of Tbilisi
+	type = country_event
+	title = bismarck_georgia.382.title
+	desc = bismarck_georgia.382.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_georgia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.382.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 3 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_spared_tbilisi } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.384 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_georgia.382.b
+		historical_option = yes
+		ai_chance = { base = 60 }
+		trigger = { NOT = { scope:bismarck_georgia = { has_variable = bismarck_geo_evacuated } } }
+		change_gold_effect = { scale = 9 }
+		add_prestige = prestige_mild_penalty
+		add_army_tradition = army_tradition_mild_bonus
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_burned_tbilisi } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.383 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_georgia.382.c
+		ai_chance = { base = 60 }
+		trigger = { scope:bismarck_georgia = { has_variable = bismarck_geo_evacuated } }
+		change_gold_effect = { scale = 4 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_burned_tbilisi } }
+		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.384 days = 10 } }
+	}
+}
+
+bismarck_georgia.383 = { # The Smoke over Krtsanisi
+	type = country_event
+	title = bismarck_georgia.383.title
+	desc = bismarck_georgia.383.desc
+	outcome = negative
+	image = "gfx/interface/illustrations/event/backgrounds/special/devastation.dds"
+
+	trigger = {
+		exists = scope:bismarck_isfahan
+	}
+
+	option = {
+		name = bismarck_georgia.383.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -6 }
+		location:tbilisi = { change_prosperity = prosperity_extreme_penalty }
+		location:tbilisi = { change_development = development_mild_penalty }
+		location:tbilisi = { add_location_modifier = { modifier = bismarck_geo_rebuild_tbilisi years = 30 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_casus_belli = { target = scope:bismarck_isfahan type = casus_belli:cb_war_from_event years = 25 }
+	}
+
+	option = {
+		name = bismarck_georgia.383.b
+		ai_chance = { base = 50 }
+		location:tbilisi = { change_prosperity = prosperity_extreme_penalty }
+		location:tbilisi = { change_development = development_mild_penalty }
+		add_country_modifier = { modifier = bismarck_geo_smoke_of_krtsanisi years = 20 mode = add_and_extend }
+		add_casus_belli = { target = scope:bismarck_isfahan type = casus_belli:cb_war_from_event years = 40 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.384 = { # The City Is Still There
+	type = country_event
+	title = bismarck_georgia.384.title
+	desc = bismarck_georgia.384.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_isfahan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.384.a
+		ai_chance = { base = 100 }
+		add_stability = stability_severe_bonus
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		location:tbilisi = { add_location_modifier = { modifier = bismarck_geo_spared_city years = 30 mode = add_and_extend } }
+	}
+}
+
+bismarck_georgia.391 = { # A House of Many Princes
+	type = country_event
+	title = bismarck_georgia.391.title
+	desc = bismarck_georgia.391.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.391.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/succession_crisis.dds"
+
+	dynamic_historical_event = {
+		tag = GEO
+		from = 1786.1.1
+		to = 1799.1.1
+		monthly_chance = 9
+	}
+
+	option = {
+		name = bismarck_georgia.391.a
+		ai_chance = { base = 45 }
+		add_stability = stability_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_severe_bonus
+		add_country_modifier = { modifier = bismarck_geo_the_capable_one years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.391.b
+		historical_option = yes
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_bonus
+		add_country_modifier = { modifier = bismarck_geo_turn_by_turn years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.391.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_mild_bonus
+		add_government_power = government_power_mild_bonus
+		add_diplomats = diplomats_mild_penalty
+		add_estate_satisfaction = { type = estate_type:crown_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_georgia.501 = { # A Throne in Isfahan
+	type = country_event
+	title = bismarck_georgia.501.title
+	desc = bismarck_georgia.501.desc
+	outcome = neutral
+	historical_info = bismarck_georgia.501.historical_info
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		owns = location:isfahan
+		NOT = { has_variable = bismarck_geo_isfahan_seen }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:crown_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		set_variable = { name = bismarck_geo_isfahan_seen value = yes }
+	}
+
+	option = {
+		name = bismarck_georgia.501.a
+		ai_chance = { base = 35 }
+		add_country_modifier = { modifier = bismarck_geo_robe_of_isfahan years = 60 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_extreme_bonus
+		unlock_government_reform_effect = { type = bismarck_geo_king_of_kings }
+		custom_tooltip = bismarck_georgia.501.a.tt
+	}
+
+	option = {
+		name = bismarck_georgia.501.b
+		ai_chance = { base = 35 }
+		add_country_modifier = { modifier = bismarck_geo_two_chanceries years = 60 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = -4 }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.501.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 15 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		location:isfahan = { change_prosperity = prosperity_extreme_penalty }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_geo_grandchildren years = 25 mode = add_and_extend }
+	}
+}
+
+bismarck_georgia.502 = { # The Villages in the Persian Hills
+	type = country_event
+	title = bismarck_georgia.502.title
+	desc = bismarck_georgia.502.desc
+	outcome = positive
+	historical_info = bismarck_georgia.502.historical_info
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		owns = location:fereydunshahr
+		NOT = { has_variable = bismarck_geo_fereydan_seen }
+		current_year >= 1616
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+		set_variable = { name = bismarck_geo_fereydan_seen value = yes }
+	}
+
+	option = {
+		name = bismarck_georgia.502.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -6 }
+		location:telavi = { change_prosperity = prosperity_severe_bonus }
+		add_manpower = { value = root.monthly_manpower multiply = 3 }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_geo_the_return years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.502.b
+		ai_chance = { base = 50 }
+		location:fereydunshahr = { add_location_modifier = { modifier = bismarck_geo_upper_kakheti years = -1 mode = add_and_extend } }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_geo_georgia_in_persia years = 25 mode = add_and_extend }
+	}
+}
+
+bismarck_georgia.503 = { # The City That Tamar Gave Away
+	type = country_event
+	title = bismarck_georgia.503.title
+	desc = bismarck_georgia.503.desc
+	outcome = positive
+	historical_info = bismarck_georgia.503.historical_info
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		owns = location:trebizond
+		NOT = { has_variable = bismarck_geo_trebizond_seen }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		set_variable = { name = bismarck_geo_trebizond_seen value = yes }
+	}
+
+	option = {
+		name = bismarck_georgia.503.a
+		ai_chance = { base = 45 }
+		add_prestige = prestige_extreme_bonus
+		add_country_modifier = { modifier = bismarck_geo_tamars_loan years = 60 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.503.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_navy_tradition = navy_tradition_extreme_bonus
+		change_societal_value = { type = land_vs_naval value = societal_value_large_move_to_right }
+		add_country_modifier = { modifier = bismarck_geo_pontic_fleet years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.503.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
+		add_country_modifier = { modifier = bismarck_geo_road_to_tabriz years = 25 mode = add_and_extend }
+	}
+}
+
+bismarck_georgia.504 = { # The Keys of the Sepulchre
+	type = country_event
+	title = bismarck_georgia.504.title
+	desc = bismarck_georgia.504.desc
+	outcome = positive
+	historical_info = bismarck_georgia.504.historical_info
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		owns = location:jerusalem
+		religion.group = religion_group:christian
+		NOT = { has_variable = bismarck_geo_jerusalem_seen }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		set_variable = { name = bismarck_geo_jerusalem_seen value = yes }
+	}
+
+	option = {
+		name = bismarck_georgia.504.a
+		ai_chance = { base = 45 }
+		add_country_modifier = { modifier = bismarck_geo_keepers_of_the_key years = 60 mode = add_and_extend }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_georgia.504.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		culture = { add_cultural_influence = cultural_influence_extreme_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		location:jerusalem = { add_location_modifier = { modifier = bismarck_geo_rustavelis_pillar years = -1 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_georgia.504.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_extreme_bonus }
+		add_country_modifier = { modifier = bismarck_geo_one_altar years = 30 mode = add_and_extend }
+	}
+}
+
+bismarck_georgia.511 = { # From Sea to Sea
+	type = country_event
+	title = bismarck_georgia.511.title
+	desc = bismarck_georgia.511.desc
+	outcome = positive
+	historical_info = bismarck_georgia.511.historical_info
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:crown_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_georgia.511.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -8 }
+		add_country_modifier = { modifier = bismarck_geo_second_golden_age years = 30 mode = add_and_extend }
+		culture = { add_cultural_influence = cultural_influence_extreme_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_extreme_bonus }
+	}
+
+	option = {
+		name = bismarck_georgia.511.b
+		ai_chance = { base = 35 }
+		add_country_modifier = { modifier = bismarck_geo_guards_of_the_realm years = 30 mode = add_and_extend }
+		add_army_tradition = army_tradition_extreme_bonus
+	}
+
+	option = {
+		name = bismarck_georgia.511.c
+		ai_chance = { base = 25 }
+		add_research_progress = research_progress_extreme_bonus
+		add_country_modifier = { modifier = bismarck_geo_schools_for_princes years = 30 mode = add_and_extend }
+		add_stability = stability_severe_bonus
+	}
+}
+
+bismarck_georgia.521 = { # The Pilgrims with Banners
+	type = country_event
+	title = bismarck_georgia.521.title
+	desc = bismarck_georgia.521.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		location:jerusalem.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+		location:jerusalem.owner = { save_scope_as = bismarck_jerusalem }
+	}
+
+	option = {
+		name = bismarck_georgia.521.a
+		ai_chance = { base = 55 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_geo_pilgrims_with_banners years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_georgia.521.b
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_geo_merchants_with_banners years = 20 mode = add_and_extend }
+	}
+}

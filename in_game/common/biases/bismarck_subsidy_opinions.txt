@@ -1,0 +1,5 @@
+﻿# Granted by bismarck_send_subsidy, scaled by the size of the gift.
+bismarck_subsidy_received = {
+	value = 10
+	yearly_decay = 2
+}

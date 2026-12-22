@@ -1,0 +1,21 @@
+﻿# Bismarck: the free imperial cities (docs/AGENT_GERMAN_FLAVOR.md)
+
+yearly_country_pulse = { on_actions = { bismarck_fic_yearly_pulse } }
+# Shared stories for any German city republic of the Empire. Each fires at most once per country.
+bismarck_fic_yearly_pulse = {
+	trigger = { bismarck_fic_is_city_republic = yes }
+	random_events = {
+		chance_to_happen = 14
+		100 = bismarck_fic.1
+		100 = bismarck_fic.2
+		100 = bismarck_fic.3
+		100 = bismarck_fic.4
+		100 = bismarck_fic.5
+		100 = bismarck_fic.7
+		100 = bismarck_fic.8
+		150 = bismarck_fic.9
+		200 = bismarck_fic.12
+		100 = bismarck_fic.13
+		100 = bismarck_fic.14
+	}
+}

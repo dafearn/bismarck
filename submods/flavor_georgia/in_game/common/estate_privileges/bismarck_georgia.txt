@@ -1,0 +1,34 @@
+﻿# Georgia flavor. See docs/AGENT_GEORGIA_FLAVOR.md.
+
+bismarck_geo_tavadi = {
+	estate = nobles_estate
+	potential = { has_or_had_tag = GEO }
+	country_modifier = {
+		army_heavy_cavalry_power = 0.05
+		global_defensive = 0.05
+		global_nobles_estate_power = 0.2
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+	}
+}
+
+bismarck_geo_free_highlanders = {
+	estate = peasants_estate
+	potential = { has_or_had_tag = GEO }
+	country_modifier = {
+		army_light_infantry_power = 0.05
+		global_hostile_attrition = 0.5
+		global_peasants_estate_power = 0.15
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction
+	}
+}
+
+bismarck_geo_mokalake = {
+	estate = burghers_estate
+	potential = { has_or_had_tag = GEO }
+	country_modifier = {
+		trade_income = 0.025
+		tolerance_heretic = 0.5
+		global_burghers_estate_power = 0.15
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
+	}
+}

@@ -20,6 +20,7 @@
 		}
 		visible = {
             is_ai = no
+            NOT = { this = scope:actor }
 		}
         enabled = {
 		}

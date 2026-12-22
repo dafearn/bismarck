@@ -1,0 +1,66 @@
+﻿# Granted by events in the Bohemia, Austria and Hungary flavor pack.
+bismarck_boh_letter_of_majesty = {
+	estate = nobles_estate
+	potential = {
+		has_variable = bismarck_boh_letter
+	}
+	country_modifier = {
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+		clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		global_nobles_estate_power = 0.4
+		tolerance_heretic = 2
+		monthly_towards_humanist = societal_value_monthly_move
+	}
+}
+
+bismarck_boh_saint_wenceslas_agreement = {
+	estate = burghers_estate
+	potential = {
+		has_variable = bismarck_boh_wenceslas_agreement
+	}
+	country_modifier = {
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+		global_burghers_estate_power = 0.4
+		legislative_efficiency = 0.1
+	}
+}
+
+bismarck_hun_golden_bull = {
+	estate = nobles_estate
+	potential = {
+		has_variable = bismarck_hun_laws_of_1351
+	}
+	country_modifier = {
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_nobles_estate_power = 0.5
+		global_levy_size_modifier = 0.1
+		monthly_towards_aristocracy = societal_value_monthly_move
+	}
+}
+
+bismarck_hun_hajdu_liberty = {
+	estate = peasants_estate
+	potential = {
+		has_variable = bismarck_hun_hajdu_settled
+	}
+	country_modifier = {
+		peasants_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_peasants_estate_power = 0.4
+		global_manpower_modifier = 0.05
+		monthly_towards_free_subjects = societal_value_monthly_move
+	}
+}
+
+bismarck_hab_bruck_libell = {
+	estate = nobles_estate
+	potential = {
+		has_variable = bismarck_hab_libell_granted
+	}
+	country_modifier = {
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_nobles_estate_power = 0.4
+		tolerance_heretic = 1
+	}
+}

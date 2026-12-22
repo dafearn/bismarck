@@ -1,0 +1,22 @@
+﻿{
+	"name": "Bismarck: Player Conflicts",
+	"id": "bismarck_conflict",
+	"version": "3.1.1",
+	"supported_game_version": "1.4.*",
+	"short_description": "Border incidents between player countries, and rising war exhaustion in player wars that drag on for years.",
+	"tags": [
+		"Diplomacy",
+		"Events",
+		"Gameplay"
+	],
+	"relationships": [
+		{
+			"rel_type": "dependency",
+			"id": "bismarck",
+			"display_name": "Bismarck multiplayer tweaks",
+			"resource_type": "mod",
+			"version": "*"
+		}
+	],
+	"game_custom_data": {}
+}

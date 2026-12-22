@@ -1,0 +1,43 @@
+﻿# When one player declares war on another, check it against the 6-month notice rule and tell
+# every player if it was broken. No penalty: what to do about it is up to the server.
+# scope:actor = attacker, scope:recipient = defender, scope:war = the war.
+on_war_declared = { on_actions = { bismarck_war_intent_check } }
+
+bismarck_war_intent_check = {
+	trigger = {
+		exists = scope:actor
+		exists = scope:recipient
+		scope:actor = { is_ai = no }
+		scope:recipient = { is_ai = no }
+	}
+	effect = {
+		scope:actor = { save_scope_as = bismarck_war_intent_actor }
+		scope:recipient = { save_scope_as = bismarck_war_intent_target }
+		if = {
+			limit = {
+				scope:actor = {
+					NOT = { is_target_in_variable_list = { name = bismarck_war_intents target = scope:recipient } }
+				}
+			}
+			every_country = {
+				limit = { is_ai = no }
+				trigger_event_non_silently = { id = bismarck_war_intent.4 }
+			}
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					is_target_in_variable_list = { name = bismarck_war_notice target = scope:recipient }
+				}
+			}
+			every_country = {
+				limit = { is_ai = no }
+				trigger_event_non_silently = { id = bismarck_war_intent.5 }
+			}
+		}
+		# One announcement covers one war.
+		scope:actor = {
+			bismarck_clear_war_intent = { TARGET = scope:recipient }
+		}
+	}
+}

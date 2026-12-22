@@ -1,0 +1,4654 @@
+﻿# Ruthenia (Kyiv and Ruthenia) flavor. Chains and event numbers are listed in docs/AGENT_RUTHENIA_FLAVOR.md.
+namespace = bismarck_ruthenia
+
+bismarck_ruthenia.101 = { # The Empty Chair of Kyiv
+	type = country_event
+	title = bismarck_ruthenia.101.title
+	desc = bismarck_ruthenia.101.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.101.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1338.1.1
+		to = 1362.1.1
+		monthly_chance = 4
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:kyiv
+		religion = religion:orthodox
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.101.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.102 days = 20 } }
+		custom_tooltip = bismarck_ruthenia.101.a.tt
+	}
+
+	option = {
+		name = bismarck_ruthenia.101.b
+		ai_chance = { base = 25 }
+		add_country_modifier = { modifier = bismarck_rut_own_metropolitan years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_rut_opinion_uncanonical }
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_uncanonical } }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_ruthenia.101.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_ruthenia.102 = { # The Kyivans at the Phanar
+	type = country_event
+	title = bismarck_ruthenia.102.title
+	desc = bismarck_ruthenia.102.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.102.a
+		ai_chance = { base = 45 }
+		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_chair_restored }
+		change_gold_effect = { scale = 2 }
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.103 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.102.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 5 }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.104 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.102.c
+		historical_option = yes
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.105 days = 20 } }
+	}
+}
+
+bismarck_ruthenia.103 = { # Bells for the Metropolitan
+	type = country_event
+	title = bismarck_ruthenia.103.title
+	desc = bismarck_ruthenia.103.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = name_theodore
+			birth_date = 1300.1.1
+			adm = 60
+			dip = 70
+			mil = 15
+			estate = estate_type:clergy_estate
+			culture = root.culture
+			religion = root.religion
+			birth_location = location:kyiv
+			save_scope_as = bismarck_metro
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.103.a
+		ai_chance = { base = 60 }
+		scope:bismarck_metro = { move_country = root }
+		add_country_modifier = { modifier = bismarck_rut_chair_restored years = 15 mode = add_and_extend }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_saint_sophia_roofed years = 40 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_ruthenia.103.b
+		ai_chance = { base = 40 }
+		scope:bismarck_metro = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		add_country_modifier = { modifier = bismarck_rut_chair_salaried years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+}
+
+bismarck_ruthenia.104 = { # The Price of a Metropolitan
+	type = country_event
+	title = bismarck_ruthenia.104.title
+	desc = bismarck_ruthenia.104.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.104.a
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -6 }
+		add_country_modifier = { modifier = bismarck_rut_chair_bought years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_rut_opinion_simony }
+	}
+
+	option = {
+		name = bismarck_ruthenia.104.b
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_rut_opinion_simony }
+		scope:bismarck_ottoman = { add_casus_belli = { target = root type = casus_belli:cb_insulted_us years = 1 } }
+		add_country_modifier = { modifier = bismarck_rut_refused_simony years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_ruthenia.105 = { # "Not at This Time"
+	type = country_event
+	title = bismarck_ruthenia.105.title
+	desc = bismarck_ruthenia.105.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.105.a
+		ai_chance = { base = 50 }
+		add_country_modifier = { modifier = bismarck_rut_own_metropolitan years = 15 mode = add_and_extend }
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_rut_opinion_refused_chair }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_ruthenia.105.b
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		add_diplomats = diplomats_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_ruthenia.111 = { # A Metropolitan in Chains
+	type = country_event
+	title = bismarck_ruthenia.111.title
+	desc = bismarck_ruthenia.111.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.111.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		from = 1378.1.1
+		to = 1396.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		create_character = {
+			first_name = bismarck_rut_first_dionysius
+			birth_date = 1330.1.1
+			adm = 55
+			dip = 75
+			mil = 20
+			estate = estate_type:clergy_estate
+			culture = culture:muscovite
+			religion = religion:orthodox
+			birth_location = location:moscow
+			save_scope_as = bismarck_dionysius
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.111.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		custom_tooltip = bismarck_ruthenia.111.a.tt
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_ruthenia.112 days = 15 } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_ruthenia.111.b
+		ai_chance = { base = 35 }
+		scope:bismarck_dionysius = { move_country = root }
+		add_country_modifier = { modifier = bismarck_rut_captive_metropolitan years = 15 mode = add_and_extend }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_kept_metropolitan } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		change_gold_effect = { scale = -2 }
+	}
+
+	option = {
+		name = bismarck_ruthenia.111.c
+		ai_chance = { base = 25 }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_freed_metropolitan } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_diplomats = diplomats_mild_bonus
+		hidden_effect = { kill_character_silently = scope:bismarck_dionysius }
+	}
+}
+
+bismarck_ruthenia.112 = { # Our Metropolitan Is in a Cell
+	type = country_event
+	title = bismarck_ruthenia.112.title
+	desc = bismarck_ruthenia.112.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+		exists = scope:bismarck_dionysius
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.112.a
+		ai_chance = { base = 40 }
+		transfer_yearly_gold = { value = 0.15 target = scope:bismarck_kyiv }
+		scope:bismarck_dionysius = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.113 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.112.b
+		ai_chance = { base = 35 }
+		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_insulted_us years = 10 }
+		add_opinion = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_jailer }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.114 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.112.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.115 days = 15 } }
+	}
+}
+
+bismarck_ruthenia.113 = { # The Ransom Arrives
+	type = country_event
+	title = bismarck_ruthenia.113.title
+	desc = bismarck_ruthenia.113.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+		exists = scope:bismarck_dionysius
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.113.a
+		ai_chance = { base = 60 }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_ransom_walls years = 25 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = bismarck_ruthenia.113.b
+		ai_chance = { base = 40 }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_saint_sophia_roofed years = 40 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+bismarck_ruthenia.114 = { # Moscow Swears an Oath
+	type = country_event
+	title = bismarck_ruthenia.114.title
+	desc = bismarck_ruthenia.114.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+		exists = scope:bismarck_dionysius
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.114.a
+		ai_chance = { base = 50 }
+		kill_character = { target = scope:bismarck_dionysius reason = fever }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_braced_walls years = 15 mode = add_and_extend } }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_ruthenia.114.b
+		ai_chance = { base = 50 }
+		scope:bismarck_dionysius = { move_country = scope:bismarck_moscow }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_freed_metropolitan } }
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+bismarck_ruthenia.115 = { # Nobody's Bishop
+	type = country_event
+	title = bismarck_ruthenia.115.title
+	desc = bismarck_ruthenia.115.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_moscow
+		exists = scope:bismarck_dionysius
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.115.a
+		ai_chance = { base = 60 }
+		scope:bismarck_dionysius = { move_country = root }
+		add_country_modifier = { modifier = bismarck_rut_captive_metropolitan years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_ruthenia.115.b
+		historical_option = yes
+		ai_chance = { base = 40 }
+		kill_character = { target = scope:bismarck_dionysius reason = fever }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_weak_bonus
+	}
+}
+
+bismarck_ruthenia.121 = { # The Baskak's Count
+	type = country_event
+	title = bismarck_ruthenia.121.title
+	desc = bismarck_ruthenia.121.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.121.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		from = 1339.1.1
+		to = 1360.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		overlord ?= { is_subject = no }
+		owns = location:kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		save_scope_as = bismarck_kyiv
+		overlord = { save_scope_as = bismarck_khan }
+	}
+
+	option = {
+		name = bismarck_ruthenia.121.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_honest_count } }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_weak_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.121.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 4 }
+		add_country_modifier = { modifier = bismarck_rut_false_tablets years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_khan = { trigger_event_non_silently = { id = bismarck_ruthenia.122 days = 60 } }
+		custom_tooltip = bismarck_ruthenia.121.b.tt
+	}
+
+	option = {
+		name = bismarck_ruthenia.121.c
+		ai_chance = { base = 20 }
+		add_country_modifier = { modifier = bismarck_rut_vanished_baskak years = 10 mode = add_and_extend }
+		scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_lost_baskak } }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		scope:bismarck_khan = { trigger_event_non_silently = { id = bismarck_ruthenia.122 days = 60 } }
+	}
+}
+
+bismarck_ruthenia.122 = { # The Kyivan Arithmetic
+	type = country_event
+	title = bismarck_ruthenia.122.title
+	desc = bismarck_ruthenia.122.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.122.a
+		ai_chance = { base = 50 }
+		scope:bismarck_kyiv = { transfer_yearly_gold = { value = 0.15 target = root } }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_tribute_riders } }
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.122.b
+		ai_chance = { base = 30 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_lenient_khan } }
+		add_prestige = prestige_weak_penalty
+	}
+
+	option = {
+		name = bismarck_ruthenia.122.c
+		ai_chance = { base = 20 }
+		add_government_power = government_power_weak_bonus
+		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_insulted_us years = 5 }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.123 days = 20 } }
+	}
+}
+
+bismarck_ruthenia.123 = { # A Summons to the Horde
+	type = country_event
+	title = bismarck_ruthenia.123.title
+	desc = bismarck_ruthenia.123.desc
+	outcome = negative
+	image = "gfx/interface/illustrations/disaster/horde_civil_war.dds"
+
+	trigger = {
+		exists = scope:bismarck_khan
+	}
+
+	option = {
+		name = bismarck_ruthenia.123.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -5 }
+		scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_honest_count } }
+		add_country_modifier = { modifier = bismarck_rut_yarlyk years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.123.b
+		ai_chance = { base = 30 }
+		scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_lost_baskak } }
+		add_stability = stability_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = bismarck_ruthenia.123.c
+		ai_chance = { base = 25 }
+		scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_lost_baskak } }
+		scope:bismarck_khan = { add_casus_belli = { target = root type = casus_belli:cb_disloyal_subject years = 5 } }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_large_move_to_left }
+	}
+}
+
+bismarck_ruthenia.131 = { # Horsemen on the Blue Waters
+	type = country_event
+	title = bismarck_ruthenia.131.title
+	desc = bismarck_ruthenia.131.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.131.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		from = 1355.1.1
+		to = 1370.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		location:vilnius.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:vilnius.owner = { save_scope_as = bismarck_vilnius }
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.131.a
+		ai_chance = { base = 45 }
+		custom_tooltip = bismarck_ruthenia.131.a.tt
+		scope:bismarck_vilnius = { trigger_event_non_silently = { id = bismarck_ruthenia.132 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.131.b
+		ai_chance = { base = 30 }
+		add_country_modifier = { modifier = bismarck_rut_blue_waters_alone years = 10 mode = add_and_extend }
+		if = { limit = { is_subject = yes } overlord = { save_scope_as = bismarck_khan }
+			add_casus_belli = { target = scope:bismarck_khan type = casus_belli:cb_independence_war years = 10 }
+		}
+		change_gold_effect = { scale = -4 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_ruthenia.131.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_ruthenia.132 = { # The Kyivan Offer
+	type = country_event
+	title = bismarck_ruthenia.132.title
+	desc = bismarck_ruthenia.132.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.132.a
+		ai_chance = { base = 45 }
+		create_alliance = { target = scope:bismarck_kyiv }
+		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_blue_waters }
+		add_army_tradition = army_tradition_weak_bonus
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.133 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.132.b
+		ai_chance = { base = 30 }
+		create_relation = { first = root second = scope:bismarck_kyiv type = relation_type:guarantee years = 15 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_blue_waters } }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.133 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.132.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_conquer_province province = location:kyiv.province years = 5 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.134 days = 10 } }
+	}
+}
+
+bismarck_ruthenia.133 = { # "Beyond the Fords"
+	type = country_event
+	title = bismarck_ruthenia.133.title
+	desc = bismarck_ruthenia.133.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_vilnius
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.133.a
+		ai_chance = { base = 100 }
+		add_country_modifier = { modifier = bismarck_rut_blue_waters years = 12 mode = add_and_extend }
+		if = { limit = { is_subject = yes } overlord = { save_scope_as = bismarck_khan }
+			add_casus_belli = { target = scope:bismarck_khan type = casus_belli:cb_independence_war years = 10 }
+		}
+		add_army_tradition = army_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_ruthenia.134 = { # The Guest Who Wants the House
+	type = country_event
+	title = bismarck_ruthenia.134.title
+	desc = bismarck_ruthenia.134.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_vilnius
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.134.a
+		ai_chance = { base = 50 }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_braced_walls years = 15 mode = add_and_extend } }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_ruthenia.134.b
+		ai_chance = { base = 50 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+		add_diplomats = diplomats_severe_bonus
+		if = { limit = { is_subject = yes } overlord = { save_scope_as = bismarck_khan }
+			scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_honest_count } }
+		}
+		else = {
+			change_gold_effect = { scale = -1 }
+		}
+	}
+}
+
+bismarck_ruthenia.135 = { # A Coin with Two Faces
+	type = country_event
+	title = bismarck_ruthenia.135.title
+	desc = bismarck_ruthenia.135.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.135.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		from = 1355.1.1
+		to = 1398.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		owns = location:kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.135.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = { modifier = bismarck_rut_own_coin years = 15 mode = add_and_extend }
+		if = { limit = { is_subject = yes } overlord = { save_scope_as = bismarck_khan }
+			scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_proud_coin } }
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.135.b
+		ai_chance = { base = 35 }
+		add_country_modifier = { modifier = bismarck_rut_khans_script years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+	}
+
+	option = {
+		name = bismarck_ruthenia.135.c
+		ai_chance = { base = 30 }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_rut_trident_coin years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_ruthenia.136 = { # The Khan at the Gate
+	type = country_event
+	title = bismarck_ruthenia.136.title
+	desc = bismarck_ruthenia.136.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.136.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/situation/horde_civil_war.dds"
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1394.1.1
+		to = 1402.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:vilnius.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:kyiv
+	}
+
+	immediate = {
+		location:vilnius.owner = { save_scope_as = bismarck_vilnius }
+		create_character = {
+			first_name = bismarck_rut_first_tokhtamysh
+			birth_date = 1342.1.1
+			adm = 45
+			dip = 55
+			mil = 80
+			estate = estate_type:nobles_estate
+			culture = culture:crimean
+			religion = religion:sunni
+			save_scope_as = bismarck_tokhtamysh
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.136.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_tokhtamysh = { move_country = root }
+		add_country_modifier = { modifier = bismarck_rut_khan_in_exile years = 8 mode = add_and_extend }
+		scope:bismarck_vilnius = { trigger_event_non_silently = { id = bismarck_ruthenia.137 days = 15 } }
+		trigger_event_silently = { id = bismarck_ruthenia.138 days = { 240 500 } }
+		custom_tooltip = bismarck_ruthenia.136.a.tt
+	}
+
+	option = {
+		name = bismarck_ruthenia.136.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 6 }
+		add_manpower = { value = root.monthly_manpower multiply = 3 }
+		add_prestige = prestige_mild_penalty
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_right }
+		hidden_effect = { kill_character_silently = scope:bismarck_tokhtamysh }
+	}
+
+	option = {
+		name = bismarck_ruthenia.136.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 8 }
+		add_prestige = prestige_severe_penalty
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		hidden_effect = { kill_character_silently = scope:bismarck_tokhtamysh }
+	}
+}
+
+bismarck_ruthenia.137 = { # A Throne on the Steppe
+	type = country_event
+	title = bismarck_ruthenia.137.title
+	desc = bismarck_ruthenia.137.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+		exists = scope:bismarck_tokhtamysh
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.137.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		create_alliance = { target = scope:bismarck_kyiv }
+		change_gold_effect = { scale = -4 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_rut_vorskla_banner years = 8 mode = add_and_extend }
+		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_khans_quarrel }
+	}
+
+	option = {
+		name = bismarck_ruthenia.137.b
+		ai_chance = { base = 35 }
+		transfer_yearly_gold = { value = 0.1 target = scope:bismarck_kyiv }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_khans_quarrel } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.137.c
+		ai_chance = { base = 20 }
+		add_opinion = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_reckless }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+	}
+}
+
+bismarck_ruthenia.138 = { # Edigu Comes for His Guest
+	type = country_event
+	title = bismarck_ruthenia.138.title
+	desc = bismarck_ruthenia.138.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		owns = location:kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.138.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -8 }
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_edigu_paid years = 10 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.138.b
+		ai_chance = { base = 35 }
+		random_list = {
+			50 = {
+				custom_tooltip = bismarck_ruthenia.138.b.tt
+				add_army_tradition = army_tradition_mild_bonus
+				add_prestige = prestige_mild_bonus
+				location:kyiv = { change_prosperity = prosperity_severe_penalty }
+			}
+			50 = {
+				custom_tooltip = bismarck_ruthenia.138.b.tt2
+				location:kyiv = { change_prosperity = prosperity_extreme_penalty }
+				location:kyiv = { change_development = development_mild_penalty }
+				add_stability = stability_mild_penalty
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.138.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_ruthenia.141 = { # A Cardinal Comes Home
+	type = country_event
+	title = bismarck_ruthenia.141.title
+	desc = bismarck_ruthenia.141.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.141.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1439.1.1
+		to = 1448.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		religion = religion:orthodox
+		owns = location:kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		create_character = {
+			first_name = name_isidore
+			birth_date = 1385.1.1
+			adm = 60
+			dip = 85
+			mil = 25
+			estate = estate_type:clergy_estate
+			culture = culture:greek_culture
+			religion = religion:orthodox
+			birth_location = location:constantinople
+			save_scope_as = bismarck_isidore
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.141.a
+		historical_option = yes
+		ai_chance = { base = 30 }
+		scope:bismarck_isidore = { move_country = root }
+		add_country_modifier = { modifier = bismarck_rut_florentine_union years = 15 mode = add_and_extend }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_rut_opinion_florentine } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_ruthenia.142 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.141.b
+		ai_chance = { base = 45 }
+		add_country_modifier = { modifier = bismarck_rut_refused_florence years = 15 mode = add_and_extend }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_rut_opinion_refused_florence } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		hidden_effect = { kill_character_silently = scope:bismarck_isidore }
+	}
+
+	option = {
+		name = bismarck_ruthenia.141.c
+		ai_chance = { base = 25 }
+		scope:bismarck_isidore = { move_country = root }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_ruthenia.142 = { # News from the Rus'
+	type = country_event
+	title = bismarck_ruthenia.142.title
+	desc = bismarck_ruthenia.142.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.142.a
+		ai_chance = { base = 50 }
+		transfer_yearly_gold = { value = 0.1 target = scope:bismarck_kyiv }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_papal_help } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.142.b
+		ai_chance = { base = 50 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_papal_letter } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+bismarck_ruthenia.146 = { # Novgorod Wants a Prince
+	type = country_event
+	title = bismarck_ruthenia.146.title
+	desc = bismarck_ruthenia.146.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.146.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1465.1.1
+		to = 1477.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:novgorod.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:kyiv
+		NOT = { location:novgorod.owner = location:moscow.owner }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:novgorod.owner = { save_scope_as = bismarck_novgorod }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.146.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		custom_tooltip = bismarck_ruthenia.146.a.tt
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_novgorod = { trigger_event_non_silently = { id = bismarck_ruthenia.147 days = 25 } }
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_ruthenia.148 days = 35 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.146.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 5 }
+		add_opinion = { target = scope:bismarck_novgorod modifier = bismarck_rut_opinion_haggled }
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_rut_opinion_haggled } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.146.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 5 }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_warned_moscow } }
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_rut_opinion_sold_out } }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_ruthenia.147 = { # The Prince from Kyiv
+	type = country_event
+	title = bismarck_ruthenia.147.title
+	desc = bismarck_ruthenia.147.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.147.a
+		ai_chance = { base = 50 }
+		create_alliance = { target = scope:bismarck_kyiv }
+		add_country_modifier = { modifier = bismarck_rut_kyivan_prince years = 10 mode = add_and_extend }
+		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_prince_of_novgorod }
+	}
+
+	option = {
+		name = bismarck_ruthenia.147.b
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_prince_of_novgorod } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_ruthenia.148 = { # A Kyivan in Novgorod
+	type = country_event
+	title = bismarck_ruthenia.148.title
+	desc = bismarck_ruthenia.148.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.148.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_insulted_us years = 5 }
+		add_opinion = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_novgorod_meddler }
+		add_government_power = government_power_weak_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.148.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_better_post } }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_ruthenia.151 = { # A Khan for Hire
+	type = country_event
+	title = bismarck_ruthenia.151.title
+	desc = bismarck_ruthenia.151.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.151.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1476.1.1
+		to = 1500.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:qirq_yer.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:kyiv
+		NOT = { location:moscow.owner = location:qirq_yer.owner }
+	}
+
+	immediate = {
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		location:qirq_yer.owner = { save_scope_as = bismarck_crimea }
+		location:moscow.owner = { trigger_event_non_silently = { id = bismarck_ruthenia.152 days = 20 } }
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.151.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		set_variable = { name = bismarck_rut_warned value = yes years = 4 }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_braced_walls years = 15 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.151.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -7 }
+		set_variable = { name = bismarck_rut_bribed value = yes years = 4 }
+		scope:bismarck_crimea = { add_opinion = { target = root modifier = bismarck_rut_opinion_outbid } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.151.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 1 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_ruthenia.152 = { # Falcons for the Khan
+	type = country_event
+	title = bismarck_ruthenia.152.title
+	desc = bismarck_ruthenia.152.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+		location:qirq_yer.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		location:qirq_yer.owner = { save_scope_as = bismarck_crimea }
+	}
+
+	option = {
+		name = bismarck_ruthenia.152.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		scope:bismarck_crimea = { trigger_event_non_silently = { id = bismarck_ruthenia.153 days = 20 } }
+		custom_tooltip = bismarck_ruthenia.152.a.tt
+	}
+
+	option = {
+		name = bismarck_ruthenia.152.b
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_no_wolves } }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+	}
+}
+
+bismarck_ruthenia.153 = { # The Price of Kyiv
+	type = country_event
+	title = bismarck_ruthenia.153.title
+	desc = bismarck_ruthenia.153.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.153.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		trigger = { NOT = { scope:bismarck_kyiv = { OR = { has_variable = bismarck_rut_warned has_variable = bismarck_rut_bribed } } } }
+		change_gold_effect = { scale = 8 }
+		add_army_tradition = army_tradition_weak_bonus
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_did_the_job } }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.154 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.153.b
+		ai_chance = { base = 30 }
+		trigger = { scope:bismarck_kyiv = { has_variable = bismarck_rut_warned } }
+		change_gold_effect = { scale = 3 }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.155 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.153.c
+		ai_chance = { base = 50 }
+		trigger = { scope:bismarck_kyiv = { has_variable = bismarck_rut_bribed } }
+		change_gold_effect = { scale = 5 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_did_not_come } }
+		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_rut_opinion_poor_falcons }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_took_the_falcons } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.153.d
+		ai_chance = { base = 25 }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_took_the_falcons } }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_ruthenia.154 = { # The Sack of Kyiv
+	type = country_event
+	title = bismarck_ruthenia.154.title
+	desc = bismarck_ruthenia.154.desc
+	outcome = negative
+	image = "gfx/interface/illustrations/event/backgrounds/special/devastation.dds"
+
+	trigger = {
+		exists = scope:bismarck_crimea
+		exists = scope:bismarck_moscow
+		owns = location:kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.154.a
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -6 }
+		location:kyiv = { change_prosperity = prosperity_extreme_penalty }
+		location:kyiv = { change_development = development_mild_penalty }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_sacked years = 15 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 15 }
+		add_casus_belli = { target = scope:bismarck_crimea type = casus_belli:cb_raiding_retaliation years = 15 }
+	}
+
+	option = {
+		name = bismarck_ruthenia.154.b
+		ai_chance = { base = 45 }
+		location:kyiv = { change_prosperity = prosperity_extreme_penalty }
+		location:kyiv = { change_development = development_mild_penalty }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_sacked years = 15 mode = add_and_extend } }
+		add_country_modifier = { modifier = bismarck_rut_the_chalice years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_rut_opinion_chalice }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 25 }
+		add_casus_belli = { target = scope:bismarck_crimea type = casus_belli:cb_raiding_retaliation years = 25 }
+	}
+}
+
+bismarck_ruthenia.155 = { # The Castle Was Awake
+	type = country_event
+	title = bismarck_ruthenia.155.title
+	desc = bismarck_ruthenia.155.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_crimea
+		exists = scope:bismarck_moscow
+		owns = location:kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.155.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
+		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_rut_opinion_paid_falcons }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 10 }
+		add_casus_belli = { target = scope:bismarck_crimea type = casus_belli:cb_raiding_retaliation years = 10 }
+	}
+
+	option = {
+		name = bismarck_ruthenia.155.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_ruthenia.161 = { # Townsmen with a Charter
+	type = country_event
+	title = bismarck_ruthenia.161.title
+	desc = bismarck_ruthenia.161.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.161.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1490.1.1
+		to = 1516.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		owns = location:kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.161.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_magdeburg years = -1 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_ruthenia.161.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_town_clock years = 30 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.161.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
+		add_government_power = government_power_weak_bonus
+	}
+}
+
+bismarck_ruthenia.201 = { # The Men from Cherkasy
+	type = country_event
+	title = bismarck_ruthenia.201.title
+	desc = bismarck_ruthenia.201.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.201.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1490.1.1
+		to = 1530.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		owns = location:cherkasy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:cossacks_estate }
+		create_character = {
+			first_name = bismarck_rut_first_ostafii
+			last_name = bismarck_rut_dashkevych
+			birth_date = 1470.1.1
+			adm = 45
+			dip = 55
+			mil = 85
+			estate = estate_type:nobles_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			birth_location = location:cherkasy
+			save_scope_as = bismarck_dashkevych
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.201.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_dashkevych = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		add_country_modifier = { modifier = bismarck_rut_cherkasy_men years = 15 mode = add_and_extend }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_ruthenia.201.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_government_power = government_power_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_first_register years = 15 mode = add_and_extend }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+		hidden_effect = { kill_character_silently = scope:bismarck_dashkevych }
+	}
+
+	option = {
+		name = bismarck_ruthenia.201.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 6 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_penalty }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+		hidden_effect = { kill_character_silently = scope:bismarck_dashkevych }
+	}
+}
+
+bismarck_ruthenia.202 = { # An Island Below the Rapids
+	type = country_event
+	title = bismarck_ruthenia.202.title
+	desc = bismarck_ruthenia.202.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.202.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1548.1.1
+		to = 1562.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		owns = location:cherkasy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_rut_first_dmytro
+			last_name = bismarck_rut_vyshnevetsky
+			birth_date = 1517.1.1
+			adm = 50
+			dip = 60
+			mil = 90
+			estate = estate_type:nobles_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			save_scope_as = bismarck_baida
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.202.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_baida = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = { modifier = bismarck_rut_khortytsia years = 15 mode = add_and_extend }
+		location:kichkas = { add_location_modifier = { modifier = bismarck_rut_island_fort years = -1 mode = add_and_extend } }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		trigger_event_silently = { id = bismarck_ruthenia.204 days = { 700 1500 } }
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.202.b
+		ai_chance = { base = 30 }
+		scope:bismarck_baida = { move_country = root }
+		change_gold_effect = { scale = -7 }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		location:kichkas = { add_location_modifier = { modifier = bismarck_rut_island_fort years = -1 mode = add_and_extend } }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+		add_government_power = government_power_weak_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.202.c
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_mild_bonus
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_penalty }
+		}
+		trigger_event_silently = { id = bismarck_ruthenia.203 days = { 200 400 } }
+		hidden_effect = { kill_character_silently = scope:bismarck_baida }
+	}
+}
+
+bismarck_ruthenia.203 = { # The Prince Takes His Sword Elsewhere
+	type = country_event
+	title = bismarck_ruthenia.203.title
+	desc = bismarck_ruthenia.203.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:nobles_estate }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		save_scope_as = bismarck_kyiv
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.203.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+		change_gold_effect = { scale = 2 }
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_ruthenia.205 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.203.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		add_country_modifier = { modifier = bismarck_rut_khortytsia years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_ruthenia.204 = { # Baida on the Hook
+	type = country_event
+	title = bismarck_ruthenia.204.title
+	desc = bismarck_ruthenia.204.desc
+	outcome = negative
+	historical_info = bismarck_ruthenia.204.historical_info
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:constantinople.owner = { religion.group = religion_group:muslim }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:peasants_estate }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.204.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -5 }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.206 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.204.b
+		historical_option = yes
+		ai_chance = { base = 55 }
+		add_country_modifier = { modifier = bismarck_rut_baida_song years = 15 mode = add_and_extend }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_rut_opinion_baida_hook }
+	}
+}
+
+bismarck_ruthenia.205 = { # A Prince from the Wild Fields
+	type = country_event
+	title = bismarck_ruthenia.205.title
+	desc = bismarck_ruthenia.205.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_rut_first_dmytro
+			last_name = bismarck_rut_vyshnevetsky
+			birth_date = 1517.1.1
+			adm = 50
+			dip = 60
+			mil = 90
+			estate = estate_type:nobles_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			save_scope_as = bismarck_baida_m
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.205.a
+		ai_chance = { base = 60 }
+		scope:bismarck_baida_m = { move_country = root }
+		change_gold_effect = { scale = -2 }
+		add_army_tradition = army_tradition_weak_bonus
+		add_opinion = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_lost_prince }
+	}
+
+	option = {
+		name = bismarck_ruthenia.205.b
+		ai_chance = { base = 40 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_returned_prince } }
+		add_army_tradition = army_tradition_weak_bonus
+		hidden_effect = { kill_character_silently = scope:bismarck_baida_m }
+	}
+}
+
+bismarck_ruthenia.206 = { # The Man on the Hook
+	type = country_event
+	title = bismarck_ruthenia.206.title
+	desc = bismarck_ruthenia.206.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.206.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 6 }
+		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_baida_freed }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.207 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.206.b
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_prestige = prestige_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_baida_hook } }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.208 days = 15 } }
+	}
+}
+
+bismarck_ruthenia.207 = { # Baida Comes Home
+	type = country_event
+	title = bismarck_ruthenia.207.title
+	desc = bismarck_ruthenia.207.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:cossacks_estate }
+		create_character = {
+			first_name = bismarck_rut_first_dmytro
+			last_name = bismarck_rut_vyshnevetsky
+			birth_date = 1517.1.1
+			adm = 50
+			dip = 60
+			mil = 92
+			estate = estate_type:nobles_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			save_scope_as = bismarck_baida_r
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.207.a
+		ai_chance = { base = 100 }
+		scope:bismarck_baida_r = { move_country = root }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		add_army_tradition = army_tradition_weak_bonus
+	}
+}
+
+bismarck_ruthenia.208 = { # Three Days on the Wall
+	type = country_event
+	title = bismarck_ruthenia.208.title
+	desc = bismarck_ruthenia.208.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.208.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_country_modifier = { modifier = bismarck_rut_baida_song years = 15 mode = add_and_extend }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		add_casus_belli = { target = scope:bismarck_ottoman type = casus_belli:cb_insulted_us years = 10 }
+	}
+
+	option = {
+		name = bismarck_ruthenia.208.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_casus_belli = { target = scope:bismarck_ottoman type = casus_belli:cb_war_from_event years = 5 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_left }
+	}
+}
+
+bismarck_ruthenia.211 = { # The Priest's Daughter from Rohatyn
+	type = country_event
+	title = bismarck_ruthenia.211.title
+	desc = bismarck_ruthenia.211.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.211.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1518.1.1
+		to = 1536.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:constantinople.owner = { religion.group = religion_group:muslim }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.211.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.212 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.211.b
+		historical_option = yes
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_manpower = { value = root.monthly_manpower multiply = 2 }
+		add_country_modifier = { modifier = bismarck_rut_ransom_brothers years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.211.c
+		ai_chance = { base = 25 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		location:rohatyn = { add_location_modifier = { modifier = bismarck_rut_watch_rohatyn years = 25 mode = add_and_extend } }
+	}
+}
+
+bismarck_ruthenia.212 = { # A Letter in Ruthenian
+	type = country_event
+	title = bismarck_ruthenia.212.title
+	desc = bismarck_ruthenia.212.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:crown_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.212.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_roxelana }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.213 days = 15 } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = bismarck_ruthenia.212.b
+		ai_chance = { base = 35 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_roxelana } }
+		add_spy_network = { target = scope:bismarck_kyiv value = 25 }
+		add_diplomats = diplomats_mild_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.212.c
+		ai_chance = { base = 25 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_cold_reply } }
+	}
+}
+
+bismarck_ruthenia.213 = { # "The Plum Tree Is Still Standing"
+	type = country_event
+	title = bismarck_ruthenia.213.title
+	desc = bismarck_ruthenia.213.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.213.a
+		ai_chance = { base = 50 }
+		add_country_modifier = { modifier = bismarck_rut_sapling years = 15 mode = add_and_extend }
+		location:rohatyn = { change_prosperity = prosperity_severe_bonus }
+		create_relation = { first = scope:bismarck_ottoman second = root type = relation_type:guarantee years = 10 }
+	}
+
+	option = {
+		name = bismarck_ruthenia.213.b
+		ai_chance = { base = 50 }
+		add_country_modifier = { modifier = bismarck_rut_sapling years = 15 mode = add_and_extend }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_ruthenia.221 = { # Seagulls on the Black Sea
+	type = country_event
+	title = bismarck_ruthenia.221.title
+	desc = bismarck_ruthenia.221.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.221.historical_info
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		country_has_estate = estate_type:cossacks_estate
+		current_year >= 1550
+		current_year < 1740
+		NOT = { has_variable = bismarck_rut_chaika_cd }
+		location:constantinople.owner = { religion.group = religion_group:muslim }
+		OR = { owns = location:kichkas owns = location:cherkasy owns = location:kodak owns = location:kyiv }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:cossacks_estate }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		save_scope_as = bismarck_kyiv
+		set_variable = { name = bismarck_rut_chaika_cd value = yes years = 12 }
+	}
+
+	option = {
+		name = bismarck_ruthenia.221.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		add_navy_tradition = navy_tradition_weak_bonus
+		change_gold_effect = { scale = 4 }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.222 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.221.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		add_prestige = prestige_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_sea_banner years = 8 mode = add_and_extend }
+		scope:bismarck_ottoman = { add_casus_belli = { target = root type = casus_belli:cb_raiding_retaliation years = 8 } }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.222 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.221.c
+		ai_chance = { base = 30 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_penalty }
+		}
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_burned_boats } }
+		add_government_power = government_power_weak_bonus
+	}
+}
+
+bismarck_ruthenia.222 = { # Reeds and Gunpowder
+	type = country_event
+	title = bismarck_ruthenia.222.title
+	desc = bismarck_ruthenia.222.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+		random_owned_location = {
+			limit = { is_coastal = yes }
+			save_scope_as = bismarck_raided_port
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.222.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_raided_port = { change_prosperity = prosperity_severe_penalty }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.223 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.222.b
+		ai_chance = { base = 30 }
+		scope:bismarck_raided_port = { change_prosperity = prosperity_mild_penalty }
+		change_gold_effect = { scale = -5 }
+		add_country_modifier = { modifier = bismarck_rut_coast_watch years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.222.c
+		ai_chance = { base = 25 }
+		scope:bismarck_raided_port = { change_prosperity = prosperity_severe_penalty }
+		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_raiding_retaliation years = 10 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_ruthenia.223 = { # Heads for the Sultan
+	type = country_event
+	title = bismarck_ruthenia.223.title
+	desc = bismarck_ruthenia.223.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.223.historical_info
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.223.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_penalty }
+		}
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_sent_heads } }
+		add_stability = stability_weak_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.223.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_paid_for_raid } }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.223.c
+		ai_chance = { base = 25 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
+		}
+		add_prestige = prestige_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_ottoman modifier = bismarck_rut_opinion_fish }
+		scope:bismarck_ottoman = { add_casus_belli = { target = root type = casus_belli:cb_raiding_retaliation years = 10 } }
+	}
+}
+
+bismarck_ruthenia.231 = { # The Harvest of the Steppe
+	type = country_event
+	title = bismarck_ruthenia.231.title
+	desc = bismarck_ruthenia.231.desc
+	outcome = negative
+	historical_info = bismarck_ruthenia.231.historical_info
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		location:qirq_yer.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		current_year >= 1460
+		current_year < 1770
+		NOT = { has_variable = bismarck_rut_raid_cd }
+		location:qirq_yer.owner = { religion.group = religion_group:muslim }
+		NOT = { is_allied_with = { target = location:qirq_yer.owner } }
+		any_owned_location = { region = region:ruthenia_region }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		location:qirq_yer.owner = { save_scope_as = bismarck_crimea }
+		save_scope_as = bismarck_kyiv
+		set_variable = { name = bismarck_rut_raid_cd value = yes years = 12 }
+		random_owned_location = {
+			limit = { region = region:ruthenia_region NOT = { this = root.capital } }
+			save_scope_as = bismarck_raided
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.231.a
+		ai_chance = { base = 40 }
+		add_army_tradition = army_tradition_weak_bonus
+		scope:bismarck_raided = { change_prosperity = prosperity_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = -2 }
+		add_casus_belli = { target = scope:bismarck_crimea type = casus_belli:cb_raiding_retaliation years = 10 }
+	}
+
+	option = {
+		name = bismarck_ruthenia.231.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_crimea = { trigger_event_non_silently = { id = bismarck_ruthenia.232 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.231.c
+		historical_option = yes
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		scope:bismarck_raided = { change_prosperity = prosperity_severe_penalty }
+		scope:bismarck_raided = { add_location_modifier = { modifier = bismarck_rut_watchtowers years = 30 mode = add_and_extend } }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+}
+
+bismarck_ruthenia.232 = { # Buyers at Kaffa
+	type = country_event
+	title = bismarck_ruthenia.232.title
+	desc = bismarck_ruthenia.232.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.232.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_ruthenia.232.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_let_go } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.232.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 8 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_took_silver } }
+		scope:bismarck_kyiv = { add_casus_belli = { target = root type = casus_belli:cb_raiding_retaliation years = 10 } }
+	}
+}
+
+bismarck_ruthenia.241 = { # The Hetman with a Book
+	type = country_event
+	title = bismarck_ruthenia.241.title
+	desc = bismarck_ruthenia.241.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.241.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1606.1.1
+		to = 1622.1.1
+		monthly_chance = 9
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:clergy_estate }
+		create_character = {
+			first_name = bismarck_rut_first_petro
+			last_name = bismarck_rut_sahaidachny
+			birth_date = 1582.1.1
+			adm = 70
+			dip = 65
+			mil = 95
+			estate = estate_type:cossacks_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			birth_location = location:lviv
+			save_scope_as = bismarck_sahaidachny
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.241.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_sahaidachny = { move_country = root }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_rut_host_brotherhood years = 15 mode = add_and_extend }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_brotherhood_school years = 40 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.241.b
+		ai_chance = { base = 30 }
+		scope:bismarck_sahaidachny = { move_country = root }
+		change_gold_effect = { scale = 6 }
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_army_tradition = army_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_kaffa_again years = 12 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.241.c
+		ai_chance = { base = 25 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_penalty }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_weak_bonus
+		hidden_effect = { kill_character_silently = scope:bismarck_sahaidachny }
+	}
+}
+
+bismarck_ruthenia.251 = { # A Letter to the Sultan
+	type = country_event
+	title = bismarck_ruthenia.251.title
+	desc = bismarck_ruthenia.251.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.251.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1660.1.1
+		to = 1690.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		country_has_estate = estate_type:cossacks_estate
+		location:constantinople.owner = { religion.group = religion_group:muslim }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:cossacks_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		create_character = {
+			first_name = bismarck_rut_first_ivan
+			last_name = bismarck_rut_sirko
+			birth_date = 1610.1.1
+			adm = 40
+			dip = 35
+			mil = 95
+			estate = estate_type:cossacks_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			save_scope_as = bismarck_sirko
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.251.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_sirko = { move_country = root }
+		add_prestige = prestige_severe_bonus
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
+		}
+		add_country_modifier = { modifier = bismarck_rut_cossack_letter years = 15 mode = add_and_extend }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.252 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.251.b
+		ai_chance = { base = 30 }
+		scope:bismarck_sirko = { move_country = root }
+		add_diplomats = diplomats_severe_bonus
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+		custom_tooltip = bismarck_ruthenia.251.b.tt
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_bland_letter } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.251.c
+		ai_chance = { base = 25 }
+		scope:bismarck_sirko = { move_country = root }
+		change_gold_effect = { scale = 5 }
+		add_prestige = prestige_weak_bonus
+		add_research_progress = research_progress_weak_bonus
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_the_letter } }
+	}
+}
+
+bismarck_ruthenia.252 = { # The Reply of the Zaporozhians
+	type = country_event
+	title = bismarck_ruthenia.252.title
+	desc = bismarck_ruthenia.252.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_ruthenia.252.a
+		ai_chance = { base = 45 }
+		add_prestige = prestige_weak_bonus
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_shared_joke }
+	}
+
+	option = {
+		name = bismarck_ruthenia.252.b
+		historical_option = yes
+		ai_chance = { base = 55 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_the_letter } }
+		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_insulted_us years = 10 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_weak_bonus
+	}
+}
+
+bismarck_ruthenia.301 = { # Four Lines of Greek
+	type = country_event
+	title = bismarck_ruthenia.301.title
+	desc = bismarck_ruthenia.301.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.301.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1574.1.1
+		to = 1590.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		religion = religion:orthodox
+	}
+
+	immediate = {
+		create_character = {
+			first_name = name_constantine
+			last_name = bismarck_rut_ostrozky
+			birth_date = 1526.2.2
+			adm = 80
+			dip = 75
+			mil = 55
+			estate = estate_type:nobles_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			birth_location = location:ostroh
+			save_scope_as = bismarck_ostrozky
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.301.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_ostrozky = { move_country = root }
+		change_gold_effect = { scale = -5 }
+		location:ostroh = {
+			create_art = {
+				key = bismarck_rut_ostroh_bible
+				quality = 90
+				type = work_of_art_type:scripture
+			}
+		}
+		add_research_progress = research_progress_weak_bonus
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_country_modifier = { modifier = bismarck_rut_ostroh_academy years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+	}
+
+	option = {
+		name = bismarck_ruthenia.301.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_ostrozky = { move_country = root }
+		add_country_modifier = { modifier = bismarck_rut_primers years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_ruthenia.301.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_weak_bonus
+		hidden_effect = { kill_character_silently = scope:bismarck_ostrozky }
+	}
+}
+
+bismarck_ruthenia.311 = { # Two Churches, One Altar
+	type = country_event
+	title = bismarck_ruthenia.311.title
+	desc = bismarck_ruthenia.311.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.311.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1590.1.1
+		to = 1604.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		religion = religion:orthodox
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.311.a
+		ai_chance = { base = 30 }
+		add_country_modifier = { modifier = bismarck_rut_union_of_brest years = 15 mode = add_and_extend }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_rut_opinion_union_brest } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_penalty }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_ruthenia.312 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.311.b
+		ai_chance = { base = 40 }
+		add_country_modifier = { modifier = bismarck_rut_shield_of_orthodoxy years = 15 mode = add_and_extend }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_rut_opinion_refused_brest } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_ruthenia.311.c
+		ai_chance = { base = 30 }
+		add_stability = stability_mild_penalty
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_large_move_to_right }
+		add_country_modifier = { modifier = bismarck_rut_two_altars years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_ruthenia.312 = { # The Bishops of the East
+	type = country_event
+	title = bismarck_ruthenia.312.title
+	desc = bismarck_ruthenia.312.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.312.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_greek_college } }
+		scope:bismarck_kyiv = { add_research_progress = research_progress_weak_bonus }
+	}
+
+	option = {
+		name = bismarck_ruthenia.312.b
+		ai_chance = { base = 45 }
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_papal_letter } }
+	}
+}
+
+bismarck_ruthenia.321 = { # Peter Mohyla's Workmen
+	type = country_event
+	title = bismarck_ruthenia.321.title
+	desc = bismarck_ruthenia.321.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.321.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1633.1.1
+		to = 1650.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		owns = location:kyiv
+		religion = religion:orthodox
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+		create_character = {
+			first_name = name_peter
+			last_name = bismarck_rut_mohyla
+			birth_date = 1596.12.21
+			adm = 90
+			dip = 80
+			mil = 20
+			estate = estate_type:clergy_estate
+			culture = root.culture
+			religion = religion:orthodox
+			birth_location = location:kyiv
+			save_scope_as = bismarck_mohyla
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.321.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_mohyla = { move_country = root }
+		change_gold_effect = { scale = -5 }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_mohylas_sophia years = -1 mode = add_and_extend } }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
+		location:kyiv = {
+			create_art = {
+				key = bismarck_rut_relics_of_volodymyr
+				quality = 90
+				type = work_of_art_type:holy_relic
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.321.b
+		ai_chance = { base = 35 }
+		scope:bismarck_mohyla = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		add_country_modifier = { modifier = bismarck_rut_orthodox_confession years = 15 mode = add_and_extend }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.321.c
+		ai_chance = { base = 25 }
+		scope:bismarck_mohyla = { move_country = root }
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_large_move_to_right }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_ruthenia.331 = { # The Frenchman's Map
+	type = country_event
+	title = bismarck_ruthenia.331.title
+	desc = bismarck_ruthenia.331.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.331.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1630.1.1
+		to = 1650.1.1
+		monthly_chance = 6
+	}
+
+	immediate = {
+		create_character = {
+			first_name = bismarck_rut_first_guillaume
+			last_name = bismarck_rut_le_vasseur_de_beauplan
+			birth_date = 1600.1.1
+			adm = 75
+			dip = 30
+			mil = 70
+			estate = estate_type:burghers_estate
+			culture = culture:norman
+			religion = religion:catholic
+			save_scope_as = bismarck_beauplan
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.331.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -5 }
+		location:kodak = { add_location_modifier = { modifier = bismarck_rut_kodak years = -1 mode = add_and_extend } }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_penalty }
+		}
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		hidden_effect = { kill_character_silently = scope:bismarck_beauplan }
+	}
+
+	option = {
+		name = bismarck_ruthenia.331.b
+		ai_chance = { base = 40 }
+		scope:bismarck_beauplan = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_mild_bonus
+		add_research_progress = research_progress_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_beauplans_map years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.331.c
+		ai_chance = { base = 25 }
+		scope:bismarck_beauplan = { move_country = root }
+		change_gold_effect = { scale = -2 }
+		add_army_tradition = army_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_french_engineer years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_ruthenia.401 = { # The Burned Mill at Subotiv
+	type = country_event
+	title = bismarck_ruthenia.401.title
+	desc = bismarck_ruthenia.401.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.401.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1638.1.1
+		to = 1652.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		country_has_estate = estate_type:cossacks_estate
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		create_character = {
+			first_name = name_bogdan
+			last_name = bismarck_rut_khmelnytsky
+			birth_date = 1595.12.27
+			adm = 80
+			dip = 85
+			mil = 90
+			estate = estate_type:cossacks_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			birth_location = location:cherkasy
+			save_scope_as = bismarck_khmelnytsky
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.401.a
+		ai_chance = { base = 30 }
+		scope:bismarck_khmelnytsky = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_justice_done years = 15 mode = add_and_extend }
+		trigger_event_silently = { id = bismarck_ruthenia.402 days = { 300 700 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.401.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+		trigger_event_silently = { id = bismarck_ruthenia.403 days = { 200 500 } }
+		hidden_effect = { kill_character_silently = scope:bismarck_khmelnytsky }
+	}
+
+	option = {
+		name = bismarck_ruthenia.401.c
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		trigger_event_silently = { id = bismarck_ruthenia.403 days = { 120 300 } }
+		custom_tooltip = bismarck_ruthenia.401.c.tt
+		hidden_effect = { kill_character_silently = scope:bismarck_khmelnytsky }
+	}
+}
+
+bismarck_ruthenia.402 = { # Bohdan at Court
+	type = country_event
+	title = bismarck_ruthenia.402.title
+	desc = bismarck_ruthenia.402.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.402.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -5 }
+		add_country_modifier = { modifier = bismarck_rut_forty_thousand years = 15 mode = add_and_extend }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		set_variable = { name = bismarck_rut_hetmanate value = yes }
+	}
+
+	option = {
+		name = bismarck_ruthenia.402.b
+		ai_chance = { base = 35 }
+		add_diplomats = diplomats_severe_bonus
+		add_country_modifier = { modifier = bismarck_rut_bohdans_embassy years = 15 mode = add_and_extend }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.402.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = { modifier = bismarck_rut_twenty_thousand years = 15 mode = add_and_extend }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+bismarck_ruthenia.403 = { # The Rising of the Host
+	type = country_event
+	title = bismarck_ruthenia.403.title
+	desc = bismarck_ruthenia.403.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		country_has_estate = estate_type:cossacks_estate
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:peasants_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		create_character = {
+			first_name = name_bogdan
+			last_name = bismarck_rut_khmelnytsky
+			birth_date = 1595.12.27
+			adm = 80
+			dip = 85
+			mil = 90
+			estate = estate_type:cossacks_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			birth_location = location:cherkasy
+			save_scope_as = bismarck_bohdan
+			create_in_limbo = yes
+		}
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_ruthenia.403.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_bohdan = { move_country = root }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		set_variable = { name = bismarck_rut_hetmanate value = yes }
+		add_country_modifier = { modifier = bismarck_rut_zboriv years = 15 mode = add_and_extend }
+		unlock_government_reform_effect = { type = bismarck_rut_hetmanate }
+		custom_tooltip = bismarck_ruthenia.403.a.tt
+	}
+
+	option = {
+		name = bismarck_ruthenia.403.b
+		ai_chance = { base = 35 }
+		trigger = { is_ai = no }
+		create_rebel = {
+			category = estate
+			estate = cossacks_estate
+			name = bismarck_rut_khmelnytsky_rising
+			save_scope_as = bismarck_rut_khmelnytsky_rising_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_rut_khmelnytsky_rising_scope }
+			scope:bismarck_rut_khmelnytsky_rising_scope = { add_rebel_progress = 0.6 }
+		}
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_penalty }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_army_tradition = army_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_crown_army years = 8 mode = add_and_extend }
+		hidden_effect = { kill_character_silently = scope:bismarck_bohdan }
+	}
+
+	option = {
+		name = bismarck_ruthenia.403.c
+		ai_chance = { base = 25 }
+		trigger = { government_type = government_type:monarchy }
+		scope:bismarck_bohdan = { move_country = root }
+		set_new_ruler = scope:bismarck_bohdan
+		set_variable = { name = bismarck_rut_hetmanate value = yes }
+		unlock_government_reform_effect = { type = bismarck_rut_hetmanate }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_stability = stability_severe_penalty
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_rut_batko_bohdan years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_ruthenia.404 = { # The Embassies at Chyhyryn
+	type = country_event
+	title = bismarck_ruthenia.404.title
+	desc = bismarck_ruthenia.404.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.404.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1649.1.1
+		to = 1668.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:krakow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		is_subject = no
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		location:krakow.owner = { save_scope_as = bismarck_krakow }
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.404.a
+		historical_option = yes
+		ai_chance = { base = 30 }
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_ruthenia.405 days = 15 } }
+		add_opinion = { target = scope:bismarck_krakow modifier = bismarck_rut_opinion_chose_moscow }
+		scope:bismarck_krakow = { add_opinion = { target = root modifier = bismarck_rut_opinion_chose_another } }
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_chose_another } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.404.b
+		ai_chance = { base = 25 }
+		scope:bismarck_krakow = { trigger_event_non_silently = { id = bismarck_ruthenia.405 days = 15 } }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_chose_another } }
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_chose_another } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.404.c
+		ai_chance = { base = 25 }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.405 days = 15 } }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_chose_another } }
+		scope:bismarck_krakow = { add_opinion = { target = root modifier = bismarck_rut_opinion_chose_another } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_ruthenia.404.d
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -4 }
+		add_diplomats = diplomats_severe_bonus
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = { modifier = bismarck_rut_three_embassies years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_ruthenia.405 = { # The Hetman's Envoys
+	type = country_event
+	title = bismarck_ruthenia.405.title
+	desc = bismarck_ruthenia.405.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.405.a
+		ai_chance = { base = 40 }
+		create_alliance = { target = scope:bismarck_kyiv }
+		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_sworn_both }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.406 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.405.b
+		ai_chance = { base = 35 }
+		create_relation = { first = root second = scope:bismarck_kyiv type = relation_type:guarantee years = 25 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_our_word } }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.406 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.405.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_conquer_province province = location:kyiv.province years = 15 }
+		add_government_power = government_power_weak_bonus
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_no_oath } }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.407 days = 15 } }
+	}
+}
+
+bismarck_ruthenia.406 = { # The Oath Is Returned
+	type = country_event
+	title = bismarck_ruthenia.406.title
+	desc = bismarck_ruthenia.406.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.406.a
+		ai_chance = { base = 100 }
+		add_country_modifier = { modifier = bismarck_rut_the_oath years = 15 mode = add_and_extend }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+bismarck_ruthenia.407 = { # "The Tsar Does Not Swear"
+	type = country_event
+	title = bismarck_ruthenia.407.title
+	desc = bismarck_ruthenia.407.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.407.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_rut_no_masters years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.407.b
+		ai_chance = { base = 50 }
+		add_government_power = government_power_weak_bonus
+		add_diplomats = diplomats_mild_bonus
+		location:kyiv = {
+			create_art = {
+				key = bismarck_rut_pereiaslav_articles
+				quality = 60
+				type = work_of_art_type:treatise
+			}
+		}
+	}
+}
+
+bismarck_ruthenia.411 = { # Two Banks, Two Hetmans
+	type = country_event
+	title = bismarck_ruthenia.411.title
+	desc = bismarck_ruthenia.411.desc
+	outcome = negative
+	historical_info = bismarck_ruthenia.411.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/time_of_troubles.dds"
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1657.1.1
+		to = 1687.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		country_has_estate = estate_type:cossacks_estate
+		OR = { stability < 25 estate_satisfaction:cossacks_estate < 0.45 has_variable = bismarck_rut_hetmanate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.411.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		add_stability = stability_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_two_banks years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.411.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		create_rebel = {
+			category = estate
+			estate = nobles_estate
+			name = bismarck_rut_right_bank
+			save_scope_as = bismarck_rut_right_bank_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_rut_right_bank_scope }
+			scope:bismarck_rut_right_bank_scope = { add_rebel_progress = 0.35 }
+		}
+		add_government_power = government_power_mild_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.411.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		add_stability = stability_severe_penalty
+		location:chyhyryn = { change_prosperity = prosperity_extreme_penalty }
+		location:cherkasy = { change_prosperity = prosperity_severe_penalty }
+		location:poltava = { change_prosperity = prosperity_severe_penalty }
+		add_country_modifier = { modifier = bismarck_rut_the_ruin years = 15 mode = add_and_extend }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+	}
+}
+
+bismarck_ruthenia.421 = { # The Builder Hetman
+	type = country_event
+	title = bismarck_ruthenia.421.title
+	desc = bismarck_ruthenia.421.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.421.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1685.1.1
+		to = 1704.1.1
+		monthly_chance = 8
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		create_character = {
+			first_name = bismarck_rut_first_ivan
+			last_name = bismarck_rut_mazepa
+			birth_date = 1639.3.30
+			adm = 85
+			dip = 90
+			mil = 60
+			estate = estate_type:nobles_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			birth_location = location:bila_tserkva
+			save_scope_as = bismarck_mazepa
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.421.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_mazepa = { move_country = root }
+		change_gold_effect = { scale = -6 }
+		add_country_modifier = { modifier = bismarck_rut_cossack_baroque years = 15 mode = add_and_extend }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_golden_domes years = -1 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.421.b
+		ai_chance = { base = 30 }
+		scope:bismarck_mazepa = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		add_research_progress = research_progress_mild_bonus
+		add_country_modifier = { modifier = bismarck_rut_mazepas_academy years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_ruthenia.421.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 10 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		add_government_power = government_power_weak_bonus
+		hidden_effect = { kill_character_silently = scope:bismarck_mazepa }
+	}
+}
+
+bismarck_ruthenia.422 = { # Mazepa's Cipher
+	type = country_event
+	title = bismarck_ruthenia.422.title
+	desc = bismarck_ruthenia.422.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.422.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1704.1.1
+		to = 1712.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:stockholm.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		NOT = { location:moscow.owner = location:stockholm.owner }
+	}
+
+	immediate = {
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		location:stockholm.owner = { save_scope_as = bismarck_sweden }
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.422.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_ruthenia.423 days = 20 } }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		custom_tooltip = bismarck_ruthenia.422.a.tt
+	}
+
+	option = {
+		name = bismarck_ruthenia.422.b
+		ai_chance = { base = 35 }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_gave_monk } }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_rut_opinion_bad_cipher }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_rut_opinion_sold_monk } }
+		change_gold_effect = { scale = 6 }
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {
+		name = bismarck_ruthenia.422.c
+		ai_chance = { base = 25 }
+		add_stability = stability_weak_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_ruthenia.423 = { # The Monk with the Lining
+	type = country_event
+	title = bismarck_ruthenia.423.title
+	desc = bismarck_ruthenia.423.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+		exists = scope:bismarck_moscow
+	}
+
+	option = {
+		name = bismarck_ruthenia.423.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		create_alliance = { target = scope:bismarck_kyiv }
+		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_cipher_friends }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 5 }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.424 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.423.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -4 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_cipher_friends } }
+		scope:bismarck_kyiv = { add_manpower = { value = scope:bismarck_kyiv.monthly_manpower multiply = 5 } }
+		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.425 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.423.c
+		ai_chance = { base = 20 }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_cold_monk } }
+	}
+}
+
+bismarck_ruthenia.424 = { # Bread, Salt and Swedes
+	type = country_event
+	title = bismarck_ruthenia.424.title
+	desc = bismarck_ruthenia.424.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.424.a
+		ai_chance = { base = 60 }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 5 }
+		add_country_modifier = { modifier = bismarck_rut_poltava_gamble years = 6 mode = add_and_extend }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_anathema } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_ruthenia.424.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 5 }
+		add_country_modifier = { modifier = bismarck_rut_full_granaries years = 8 mode = add_and_extend }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_ruthenia.425 = { # Officers with Cold Eyes
+	type = country_event
+	title = bismarck_ruthenia.425.title
+	desc = bismarck_ruthenia.425.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+		exists = scope:bismarck_moscow
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.425.a
+		ai_chance = { base = 100 }
+		add_country_modifier = { modifier = bismarck_rut_carolean_drill years = 15 mode = add_and_extend }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_weak_penalty }
+		}
+		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_left }
+	}
+}
+
+bismarck_ruthenia.431 = { # Pacts and Constitutions
+	type = country_event
+	title = bismarck_ruthenia.431.title
+	desc = bismarck_ruthenia.431.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.431.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1708.1.1
+		to = 1725.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		current_year >= 1708
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		create_character = {
+			first_name = bismarck_rut_first_pylyp
+			last_name = bismarck_rut_orlyk
+			birth_date = 1672.10.21
+			adm = 90
+			dip = 80
+			mil = 40
+			estate = estate_type:nobles_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			save_scope_as = bismarck_orlyk
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.431.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_orlyk = { move_country = root }
+		unlock_government_reform_effect = { type = bismarck_rut_constitution }
+		custom_tooltip = bismarck_ruthenia.431.a.tt
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:crown_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_large_move_to_right }
+		add_prestige = prestige_mild_bonus
+		location:kyiv = {
+			create_art = {
+				key = bismarck_rut_orlyk_constitution
+				quality = 95
+				type = work_of_art_type:treatise
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.431.b
+		ai_chance = { base = 35 }
+		scope:bismarck_orlyk = { move_country = root }
+		change_gold_effect = { scale = 5 }
+		add_government_power = government_power_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_public_purse years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.431.c
+		ai_chance = { base = 25 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_large_move_to_left }
+		add_government_power = government_power_mild_bonus
+		hidden_effect = { kill_character_silently = scope:bismarck_orlyk }
+	}
+}
+
+bismarck_ruthenia.441 = { # The Last Hetman's Opera
+	type = country_event
+	title = bismarck_ruthenia.441.title
+	desc = bismarck_ruthenia.441.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.441.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1750.1.1
+		to = 1764.1.1
+		monthly_chance = 9
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		create_character = {
+			first_name = bismarck_rut_first_kyrylo
+			last_name = bismarck_rut_rozumovsky
+			birth_date = 1728.3.29
+			adm = 75
+			dip = 80
+			mil = 35
+			estate = estate_type:nobles_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			save_scope_as = bismarck_rozumovsky
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.441.a
+		ai_chance = { base = 40 }
+		scope:bismarck_rozumovsky = { move_country = root }
+		change_gold_effect = { scale = -6 }
+		add_research_progress = research_progress_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_country_modifier = { modifier = bismarck_rut_dnieper_opera years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.441.b
+		historical_option = yes
+		ai_chance = { base = 30 }
+		scope:bismarck_rozumovsky = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = { modifier = bismarck_rut_rozumovskys_courts years = 15 mode = add_and_extend }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.441.c
+		ai_chance = { base = 30 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		hidden_effect = { kill_character_silently = scope:bismarck_rozumovsky }
+	}
+}
+
+bismarck_ruthenia.451 = { # The World Tried to Catch Me
+	type = country_event
+	title = bismarck_ruthenia.451.title
+	desc = bismarck_ruthenia.451.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.451.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1752.1.1
+		to = 1792.1.1
+		monthly_chance = 4
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		create_character = {
+			first_name = name_gregory
+			last_name = bismarck_rut_skovoroda
+			birth_date = 1722.12.3
+			adm = 80
+			dip = 65
+			mil = 5
+			estate = estate_type:clergy_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			birth_location = location:lubny
+			save_scope_as = bismarck_skovoroda
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.451.a
+		ai_chance = { base = 45 }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_rut_skovoroda years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		hidden_effect = { kill_character_silently = scope:bismarck_skovoroda }
+	}
+
+	option = {
+		name = bismarck_ruthenia.451.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		location:kyiv = {
+			create_art = {
+				key = bismarck_rut_garden_of_divine_songs
+				quality = 85
+				type = work_of_art_type:poem
+			}
+		}
+		add_research_progress = research_progress_weak_bonus
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
+		hidden_effect = { kill_character_silently = scope:bismarck_skovoroda }
+	}
+
+	option = {
+		name = bismarck_ruthenia.451.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		custom_tooltip = bismarck_ruthenia.451.c.tt
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		hidden_effect = { kill_character_silently = scope:bismarck_skovoroda }
+	}
+}
+
+bismarck_ruthenia.461 = { # The Blessed Knives
+	type = country_event
+	title = bismarck_ruthenia.461.title
+	desc = bismarck_ruthenia.461.desc
+	outcome = negative
+	historical_info = bismarck_ruthenia.461.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1734.1.1
+		to = 1770.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		owns = location:uman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.461.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_walls_of_uman years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.461.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_large_move_to_right }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_rut_dues_abolished years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.461.c
+		historical_option = yes
+		ai_chance = { base = 20 }
+		location:uman = { change_prosperity = prosperity_extreme_penalty }
+		location:uman = { change_development = development_severe_penalty }
+		location:uman = { every_pop = { limit = { pop_type = pop_type:burghers } add_pop_size = { value = -0.5 } } }
+		add_stability = stability_severe_penalty
+		add_prestige = prestige_severe_penalty
+		add_country_modifier = { modifier = bismarck_rut_shame_of_uman years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_ruthenia.471 = { # The Last Sich
+	type = country_event
+	title = bismarck_ruthenia.471.title
+	desc = bismarck_ruthenia.471.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.471.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1764.1.1
+		to = 1785.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		country_has_estate = estate_type:cossacks_estate
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:cossacks_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		create_character = {
+			first_name = name_peter
+			last_name = bismarck_rut_kalnyshevsky
+			birth_date = 1690.1.1
+			adm = 60
+			dip = 50
+			mil = 60
+			estate = estate_type:cossacks_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			save_scope_as = bismarck_kalnyshevsky
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.471.a
+		ai_chance = { base = 40 }
+		scope:bismarck_kalnyshevsky = { move_country = root }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_rut_eternal_sich years = 60 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.471.b
+		ai_chance = { base = 30 }
+		scope:bismarck_kalnyshevsky = { move_country = root }
+		change_gold_effect = { scale = -8 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+		add_country_modifier = { modifier = bismarck_rut_host_regiments years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.471.c
+		historical_option = yes
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 8 }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_penalty }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_left }
+		add_country_modifier = { modifier = bismarck_rut_plowed_steppe years = 15 mode = add_and_extend }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.472 days = 40 } }
+		custom_tooltip = bismarck_ruthenia.471.c.tt
+		hidden_effect = { kill_character_silently = scope:bismarck_kalnyshevsky }
+	}
+}
+
+bismarck_ruthenia.472 = { # A Sich on the Danube
+	type = country_event
+	title = bismarck_ruthenia.472.title
+	desc = bismarck_ruthenia.472.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.472.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_manpower = { value = root.monthly_manpower multiply = 4 }
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_danubian_sich years = 15 mode = add_and_extend }
+		add_opinion = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_exiled_host }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_harbored_host } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.472.b
+		ai_chance = { base = 40 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_no_host } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+bismarck_ruthenia.481 = { # Aeneas Was a Lively Lad
+	type = country_event
+	title = bismarck_ruthenia.481.title
+	desc = bismarck_ruthenia.481.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.481.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1788.1.1
+		to = 1820.1.1
+		monthly_chance = 7
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = bismarck_rut_first_ivan
+			last_name = bismarck_rut_kotliarevsky
+			birth_date = 1769.9.9
+			adm = 75
+			dip = 60
+			mil = 45
+			estate = estate_type:burghers_estate
+			culture = culture:ruthenian
+			religion = religion:orthodox
+			birth_location = location:poltava
+			save_scope_as = bismarck_kotliarevsky
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.481.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_kotliarevsky = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		location:poltava = {
+			create_art = {
+				key = bismarck_rut_eneida
+				quality = 95
+				type = work_of_art_type:poem
+			}
+		}
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_country_modifier = { modifier = bismarck_rut_peoples_tongue years = 60 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_ruthenia.481.b
+		ai_chance = { base = 30 }
+		scope:bismarck_kotliarevsky = { move_country = root }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.481.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+		hidden_effect = { kill_character_silently = scope:bismarck_kotliarevsky }
+	}
+}
+
+bismarck_ruthenia.501 = { # The Lords of the Caves
+	type = country_event
+	title = bismarck_ruthenia.501.title
+	desc = bismarck_ruthenia.501.desc
+	outcome = negative
+	historical_info = bismarck_ruthenia.501.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/situation/black_death.dds"
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1347.1.1
+		to = 1353.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		owns = location:kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.501.a
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_closed_gates years = 6 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.501.b
+		historical_option = yes
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_open_gates years = 4 mode = add_and_extend } }
+		add_country_modifier = { modifier = bismarck_rut_lords_of_the_caves years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.501.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_closed_gates years = 6 mode = add_and_extend } }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+	}
+}
+
+bismarck_ruthenia.502 = { # The Salt Road
+	type = country_event
+	title = bismarck_ruthenia.502.title
+	desc = bismarck_ruthenia.502.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.502.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1560.1.1
+		to = 1700.1.1
+		monthly_chance = 2
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.502.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_rut_chumak_road years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.502.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 5 }
+		add_country_modifier = { modifier = bismarck_rut_one_toll years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.502.c
+		ai_chance = { base = 25 }
+		add_country_modifier = { modifier = bismarck_rut_wagon_fort years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_ruthenia.503 = { # The Blind Men's Brotherhood
+	type = country_event
+	title = bismarck_ruthenia.503.title
+	desc = bismarck_ruthenia.503.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.503.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = KIE
+		tag = UKR
+		from = 1600.1.1
+		to = 1760.1.1
+		monthly_chance = 2
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.503.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
+		}
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
+		add_country_modifier = { modifier = bismarck_rut_kobzars years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.503.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_mild_bonus
+		add_government_power = government_power_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	option = {
+		name = bismarck_ruthenia.503.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+	}
+}
+
+bismarck_ruthenia.601 = { # The Crown of Rus'
+	type = country_event
+	title = bismarck_ruthenia.601.title
+	desc = bismarck_ruthenia.601.desc
+	outcome = neutral
+	historical_info = bismarck_ruthenia.601.historical_info
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		save_scope_as = bismarck_kyiv
+	}
+
+	option = {
+		name = bismarck_ruthenia.601.a
+		ai_chance = { base = 25 }
+		if = {
+			limit = { country_rank_level < 3 }
+			set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		}
+		unlock_government_reform_effect = { type = bismarck_rut_crown }
+		set_variable = { name = bismarck_rut_crowned value = yes }
+		add_country_modifier = { modifier = bismarck_rut_crown_latin years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_ruthenia.602 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.601.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = { country_rank_level < 3 }
+			set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		}
+		unlock_government_reform_effect = { type = bismarck_rut_crown }
+		set_variable = { name = bismarck_rut_crowned value = yes }
+		add_country_modifier = { modifier = bismarck_rut_crown_greek years = 20 mode = add_and_extend }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_patriarch_crown } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.601.c
+		ai_chance = { base = 35 }
+		if = {
+			limit = { country_rank_level < 3 }
+			set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		}
+		unlock_government_reform_effect = { type = bismarck_rut_crown }
+		set_variable = { name = bismarck_rut_crowned value = yes }
+		add_country_modifier = { modifier = bismarck_rut_crown_own years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_ruthenia.602 = { # A Second Crown for the Rus'
+	type = country_event
+	title = bismarck_ruthenia.602.title
+	desc = bismarck_ruthenia.602.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.602.a
+		ai_chance = { base = 45 }
+		transfer_yearly_gold = { value = 0.15 target = scope:bismarck_kyiv }
+		create_relation = { first = root second = scope:bismarck_kyiv type = relation_type:guarantee years = 20 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_papal_help } }
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.602.b
+		historical_option = yes
+		ai_chance = { base = 55 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_changed_subject } }
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+bismarck_ruthenia.611 = { # What Shall We Be?
+	type = country_event
+	title = bismarck_ruthenia.611.title
+	desc = bismarck_ruthenia.611.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/legalism.dds"
+
+	immediate = {
+		set_variable = { name = bismarck_rut_banner value = yes }
+	}
+
+	option = {
+		name = bismarck_ruthenia.611.a
+		ai_chance = { base = 35 }
+		add_country_modifier = { modifier = bismarck_rut_idea_kingdom years = 60 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+		}
+		add_government_power = government_power_severe_bonus
+	}
+
+	option = {
+		name = bismarck_ruthenia.611.b
+		ai_chance = { base = 35 }
+		add_country_modifier = { modifier = bismarck_rut_idea_host years = 60 mode = add_and_extend }
+		if = {
+			limit = { country_has_estate = estate_type:cossacks_estate }
+			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_army_tradition = army_tradition_mild_bonus
+		unlock_government_reform_effect = { type = bismarck_rut_hetmanate }
+		custom_tooltip = bismarck_ruthenia.611.b.tt
+	}
+
+	option = {
+		name = bismarck_ruthenia.611.c
+		ai_chance = { base = 30 }
+		add_country_modifier = { modifier = bismarck_rut_idea_schools years = 60 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_research_progress = research_progress_severe_bonus
+	}
+}
+
+bismarck_ruthenia.621 = { # Students for Kyiv
+	type = country_event
+	title = bismarck_ruthenia.621.title
+	desc = bismarck_ruthenia.621.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_kyiv
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_ruthenia.621.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_weak_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_students }
+	}
+
+	option = {
+		name = bismarck_ruthenia.621.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		add_spy_network = { target = scope:bismarck_kyiv value = 25 }
+		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_students } }
+	}
+
+	option = {
+		name = bismarck_ruthenia.621.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+	}
+}
+
+bismarck_ruthenia.631 = { # The Hussars from the Mountains
+	type = country_event
+	title = bismarck_ruthenia.631.title
+	desc = bismarck_ruthenia.631.desc
+	outcome = positive
+	historical_info = bismarck_ruthenia.631.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = UKR
+		tag = KIE
+		from = 1736.1.1
+		to = 1762.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		location:tbilisi.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		location:tbilisi.owner = { save_scope_as = bismarck_georgia }
+		create_character = {
+			first_name = bismarck_rut_first_davit
+			last_name = bismarck_rut_guramishvili
+			birth_date = 1705.1.1
+			adm = 65
+			dip = 60
+			mil = 65
+			estate = estate_type:nobles_estate
+			culture = culture:georgian_culture
+			religion = religion:orthodox
+			birth_location = location:gori
+			save_scope_as = bismarck_guramishvili
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.631.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_guramishvili = { move_country = root }
+		location:myrhorod = { add_location_modifier = { modifier = bismarck_rut_georgian_hussars years = 50 mode = add_and_extend } }
+		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_rut_opinion_hussars }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
+		location:myrhorod = {
+			create_art = {
+				key = bismarck_rut_davitiani
+				quality = 90
+				type = work_of_art_type:poem
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_ruthenia.631.b
+		ai_chance = { base = 30 }
+		scope:bismarck_guramishvili = { move_country = root }
+		add_army_tradition = army_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_mountain_hussars years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_ruthenia.631.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_rut_opinion_hussars_home } }
+		add_prestige = prestige_weak_bonus
+		hidden_effect = { kill_character_silently = scope:bismarck_guramishvili }
+	}
+}

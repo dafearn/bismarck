@@ -1,0 +1,155 @@
+﻿# Blinking highlight for diplomatic alerts that come from another player (issue #8).
+# See docs/AGENT_PLAYER_DIPLO_ALERTS.md.
+#
+# This redefines two small vanilla templates from in_game/gui/alertmanager.gui instead of
+# replacing that 8,000-line file. In vanilla only the "diplo_alert" and "call_ally_alert"
+# banners use green_diplo_icon, and only "call_ally_alert" uses
+# call_ally_alert_action_provider, so nothing else changes. Everything above each
+# "# Bismarck" line is vanilla 1.4.7. If a patch changes either template, copy it again.
+
+# Bismarck (issue #8): blinking red overlay, pulsing halo and popup sound for
+# diplomatic alerts whose counterpart country is controlled by a human.
+# Pulled in by green_diplo_icon below. Everything is click-through
+# (alwaystransparent) so the vanilla banner keeps its click actions and tooltip.
+template bismarck_player_diplo_highlight {
+	widget = {
+		name = "bismarck_player_diplo_highlight"
+		block "bismarck_player_diplo_highlight_visible" {
+			visible = "[DiploAlert.GetCountry.HasHumanController]"
+		}
+		size = { 100% 100% }
+		parentanchor = center
+		alwaystransparent = yes
+		allow_outside = yes
+
+		# Plays once each time the highlight becomes visible.
+		state = {
+			name = _show
+			start_sound = { soundeffect = "UI_popup_show" }
+			start_sound = { soundeffect = "UI_popup_country_message" }
+		}
+
+		# Red banner fading in and out over the green one.
+		icon = {
+			name = "bismarck_player_diplo_blink"
+			size = { 100% 100% }
+			parentanchor = center
+			alwaystransparent = yes
+			texture = "gfx/interface/alerts/alert_red.dds"
+			spriteType = Corneredstretched
+			spriteborder_top = 47
+			spriteborder_bottom = 25
+			texture_density = 4
+			alpha = 0
+
+			state = {
+				name = bismarck_blink_start
+				next = bismarck_blink_on
+				trigger_on_create = yes
+
+				alpha = 0
+			}
+
+			state = {
+				name = bismarck_blink_on
+				next = bismarck_blink_off
+
+				duration = 0.45
+				alpha = 1
+				using = Animation_Curve_Default
+			}
+
+			state = {
+				name = bismarck_blink_off
+				next = bismarck_blink_on
+
+				duration = 0.45
+				alpha = 0
+				using = Animation_Curve_Default
+			}
+		}
+
+		# Halo around the banner.
+		widget = {
+			name = "bismarck_player_diplo_halo"
+			size = { 100% 100% }
+			parentanchor = center
+			alwaystransparent = yes
+			allow_outside = yes
+
+			# Same values as vanilla template tutorial_highlight_widget_bg (tutorial_highlight.gui),
+			# inlined so this file does not depend on the load order of that template.
+			background = {
+				texture = "gfx/interface/component_effects/effect_tutorial_highlight.dds"
+				spriteType = Corneredtiled
+				spriteborder = { 30 30 }
+				margin = { 10 10 }
+			}
+
+			state = {
+				name = bismarck_halo_start
+				next = bismarck_halo_on
+				trigger_on_create = yes
+
+				alpha = 0
+			}
+
+			state = {
+				name = bismarck_halo_on
+				next = bismarck_halo_off
+
+				duration = 0.45
+				alpha = 1
+				using = Animation_Curve_Default
+			}
+
+			state = {
+				name = bismarck_halo_off
+				next = bismarck_halo_on
+
+				duration = 0.45
+				alpha = 0.2
+				using = Animation_Curve_Default
+			}
+		}
+	}
+}
+
+template green_diplo_icon {
+	textcontext = "ALERT_PRIORITY_GREEN"
+	texture = "gfx/interface/alerts/dip_green.dds"
+	spriteType = Corneredstretched
+	spriteborder_top = 55
+	spriteborder_bottom = 16
+	texture_density = 4
+	using = snd_UI_hover_alert
+
+	# Bismarck: highlight offers and requests sent by a human-controlled country.
+	using = bismarck_player_diplo_highlight
+}
+
+template call_ally_alert_action_provider {
+	enabled = "[CallAllyAlert.IsEnabled]"
+
+	action_tooltip = {
+		click_type = left
+		click_mode = confirm
+		enabled = "[CallAllyAlert.IsCallAllyEnabled]"
+		title = "[CallAllyAlert.GetCallAllyTitle]"
+		description = "[CallAllyAlert.GetCallAllyDescription]"
+		on_action_with_params = "[CallAllyAlert.OnCallAlly]"
+	}
+
+	action_tooltip = {
+		click_type = right
+		click_mode = single
+		enabled = "[CallAllyAlert.IsHideAlertEnabled]"
+		title = "[CallAllyAlert.GetHideAlertTitle]"
+		on_action_with_params = "[CallAllyAlert.OnHideAlert]"
+	}
+
+	# Bismarck: calls to arms have their own data context, so read the sender from there.
+	blockoverride "bismarck_player_diplo_highlight_visible" {
+		visible = "[CallAllyAlert.GetCountry.HasHumanController]"
+	}
+}

@@ -1,0 +1,91 @@
+﻿# Sicily
+bismarck_sic_three_arms = {
+	unique = yes
+	government = monarchy
+	content_priority = 700
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_sic_three_arms }
+	}
+	country_modifier = {
+		parliament_base_support = 0.05
+		global_estate_target_satisfaction = small_permanent_target_satisfaction
+		tax_income_efficiency = medium_tax_income_efficiency_bonus
+		legislative_efficiency = 0.05
+	}
+	years = 2
+}
+
+
+# Savoy
+bismarck_sav_statuta_sabaudiae = {
+	unique = yes
+	government = monarchy
+	content_priority = 700
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_sav_statuta_sabaudiae }
+	}
+	country_modifier = {
+		mountains_proximity_impact = -0.2
+		global_max_control = 0.025
+		country_cabinet_efficiency = 0.05
+		legislative_efficiency = 0.1
+	}
+	years = 2
+}
+
+
+# Ferrara and Modena
+bismarck_fer_double_investiture = {
+	unique = yes
+	content_priority = 700
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_fer_double_investiture }
+	}
+	allow = {
+		is_subject = no
+	}
+	country_modifier = {
+		diplomatic_capacity = 1
+		monthly_diplomats = 0.1
+		monthly_prestige = monthly_prestige_mild_bonus
+		clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+		global_max_control = 0.025
+	}
+	years = 2
+}
+
+
+# Mantua
+bismarck_man_armed_marquisate = {
+	unique = yes
+	content_priority = 700
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_man_armed_marquisate }
+	}
+	country_modifier = {
+		monthly_army_tradition = 0.1
+		army_heavy_cavalry_power = 0.1
+		monthly_prestige = monthly_prestige_mild_bonus
+		mercenary_maintenance_efficiency = 0.15
+		global_defensive = 0.1
+	}
+	years = 2
+}
+
+
+# Urbino
+bismarck_urb_captains_state = {
+	unique = yes
+	content_priority = 700
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_urb_captains_state }
+	}
+	country_modifier = {
+		monthly_army_tradition = 0.05
+		land_morale_modifier = 0.05
+		mercenary_maintenance_efficiency = 0.2
+		peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+		global_levy_size_modifier = 0.1
+	}
+	years = 2
+}

@@ -1,0 +1,1006 @@
+﻿# Georgia flavor modifiers. See docs/AGENT_GEORGIA_FLAVOR.md.
+
+bismarck_geo_mountain_law = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.02
+	stability_decay = -0.00025
+	global_peasants_estate_power = 0.05
+}
+
+bismarck_geo_law_of_blood = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.15
+	local_monthly_control = 0.001
+}
+
+bismarck_geo_pass_castle = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+	local_max_control = 0.1
+}
+
+bismarck_geo_highland_guard = {
+	game_data = {
+		category = country
+	}
+
+	army_light_infantry_power = 0.1
+	levy_combat_efficiency_modifier = 0.05
+}
+
+bismarck_geo_law_of_blood_none = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = -0.1
+}
+
+bismarck_geo_supra = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 1
+	global_wine_output_modifier = 0.1
+	cultural_influence_modifier = 0.05
+}
+
+bismarck_geo_kakhetian_vines = {
+	game_data = {
+		category = country
+	}
+
+	global_wine_output_modifier = 0.25
+	trade_income = 0.05
+}
+
+bismarck_geo_svan_towers = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.4
+	local_cultural_influence = 0.1
+}
+
+bismarck_geo_treasure_home = {
+	game_data = {
+		category = location
+	}
+
+	local_cultural_influence = 0.15
+	local_migration_attraction = 0.1
+}
+
+bismarck_geo_hearth_silver = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_prosperity = 0.001
+	global_monthly_development = 0.002
+	global_defensive = 0.1
+	global_build_buildings_efficiency = 0.1
+}
+
+bismarck_geo_great_cathedral = {
+	game_data = {
+		category = location
+	}
+
+	local_cultural_influence = 0.2
+	local_migration_attraction = 0.1
+}
+
+bismarck_geo_ten_free_years = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.001
+	global_monthly_prosperity = 0.001
+	peasants_estate_max_tax = -0.1
+}
+
+bismarck_geo_walls_first = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.2
+	global_garrison_size_modifier = 0.2
+	fort_maintenance_efficiency = 0.1
+}
+
+bismarck_geo_georgian_horse = {
+	game_data = {
+		category = country
+	}
+
+	army_heavy_cavalry_power = 0.15
+	land_morale_modifier = 0.1
+	global_defensive = 0.1
+}
+
+bismarck_geo_imperial_kin = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.15
+	monthly_legitimacy = 0.05
+	diplomatic_reputation = 1
+}
+
+bismarck_geo_roman_powder = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.1
+	siege_ability = 0.1
+	land_morale_modifier = 0.05
+}
+
+bismarck_geo_alone_again = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+	global_defensive = 0.05
+	monthly_towards_inward = 0.1
+}
+
+bismarck_geo_nearer_friends = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_heathen = 1
+	diplomatic_reputation = 1
+}
+
+bismarck_geo_atabag_humbled = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.02
+	global_nobles_estate_power = -0.1
+	monthly_towards_centralization = 0.1
+}
+
+bismarck_geo_atabag_reconciled = {
+	game_data = {
+		category = country
+	}
+
+	nobles_estate_max_tax = -0.025
+	global_manpower_modifier = 0.1
+	stability_decay = -0.00025
+}
+
+bismarck_geo_one_crown = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.1
+	land_morale_modifier = 0.05
+	global_max_control = 0.02
+	monthly_towards_centralization = 0.1
+}
+
+bismarck_geo_three_courts = {
+	game_data = {
+		category = country
+	}
+
+	stability_decay = -0.00025
+	global_manpower_modifier = 0.1
+	global_crown_estate_power = -0.1
+	cultural_tradition_modifier = 0.1
+}
+
+bismarck_geo_three_kingdoms = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = -0.15
+	monthly_prestige = -0.1
+	global_nobles_estate_power = 0.2
+}
+
+bismarck_geo_granada_guns = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.05
+	siege_ability = 0.1
+}
+
+bismarck_geo_race_to_the_city = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.1
+}
+
+bismarck_geo_orange_tree = {
+	game_data = {
+		category = location
+	}
+
+	local_cultural_influence = 0.05
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_geo_between_empires = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 1
+	spy_network_construction = 0.15
+	global_defensive = 0.1
+}
+
+bismarck_geo_the_blot = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.1
+	diplomatic_reputation = 1
+	monthly_prestige = 0.05
+}
+
+bismarck_geo_dig_the_line = {
+	game_data = {
+		category = country
+	}
+
+	global_hostile_attrition = 1.5
+	global_defensive = 0.15
+	land_morale_modifier = 0.05
+}
+
+bismarck_geo_mad_simon = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.1
+	siege_ability = 0.1
+	monthly_towards_belligerent = 0.1
+}
+
+bismarck_geo_simons_gate = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.2
+}
+
+bismarck_geo_simons_drawings = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.15
+	fort_maintenance_efficiency = 0.1
+	global_garrison_size_modifier = 0.1
+}
+
+bismarck_geo_walnut_letters = {
+	game_data = {
+		category = country
+	}
+
+	spy_network_construction = 0.2
+	diplomatic_reputation = 1
+}
+
+bismarck_geo_returned_ghulams = {
+	game_data = {
+		category = country
+	}
+
+	discipline = 0.05
+	army_artillery_power = 0.05
+}
+
+bismarck_geo_empty_villages = {
+	game_data = {
+		category = country
+	}
+
+	global_hostile_attrition = 3
+	global_defensive = 0.2
+	tax_income_efficiency = -0.1
+}
+
+bismarck_geo_kakhetian_exiles = {
+	game_data = {
+		category = country
+	}
+
+	global_silk_output_modifier = 0.2
+	global_manpower_modifier = 0.1
+	global_population_growth = 0.0003
+}
+
+bismarck_geo_resettling_kakheti = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0008
+	global_migration_speed_modifier = 0.25
+}
+
+bismarck_geo_names_of_the_villages = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.1
+	global_manpower_modifier = 0.15
+	monthly_towards_belligerent = 0.1
+	levy_combat_efficiency_modifier = 0.1
+}
+
+bismarck_geo_the_hunt = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_prosperity = 0.001
+	diplomatic_reputation = 1
+}
+
+bismarck_geo_ketevans_school = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_literacy = 0.01
+	cultural_influence_modifier = 0.1
+	tolerance_heathen = 1
+}
+
+bismarck_geo_ketevans_counsel = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 2
+	stability_decay = -0.00025
+}
+
+bismarck_geo_ketevans_shrine = {
+	game_data = {
+		category = location
+	}
+
+	local_cultural_influence = 0.2
+	local_migration_attraction = 0.15
+}
+
+bismarck_geo_holy_ketevan = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_own = 2
+	land_morale_modifier = 0.05
+	monthly_religious_influence = 0.1
+}
+
+bismarck_geo_first_type = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_literacy = 0.01
+	cultural_influence_modifier = 0.1
+	tolerance_heretic = 1
+}
+
+bismarck_geo_castellis_book = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.05
+	spy_network_construction = 0.1
+}
+
+bismarck_geo_painted_shadows = {
+	game_data = {
+		category = country
+	}
+
+	artist_monthly_start_chance = 0.1
+	cultural_influence_modifier = 0.05
+}
+
+bismarck_geo_poets_crown = {
+	game_data = {
+		category = country
+	}
+
+	cultural_influence_modifier = 0.15
+	monthly_prestige = 0.1
+	artist_monthly_start_chance = 0.05
+}
+
+bismarck_geo_two_hats = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_heathen = 2
+	global_monthly_prosperity = 0.001
+	trade_income = 0.05
+	land_morale_modifier = -0.05
+}
+
+bismarck_geo_one_hat = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_own = 1
+	land_morale_modifier = 0.05
+	monthly_religious_influence = 0.1
+}
+
+bismarck_geo_monastery_of_the_cross = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_own = 1
+	monthly_prestige = 0.1
+	monthly_religious_influence = 0.05
+}
+
+bismarck_geo_books_of_jerusalem = {
+	game_data = {
+		category = location
+	}
+
+	local_cultural_influence = 0.15
+	local_monthly_literacy = 0.01
+}
+
+bismarck_geo_one_book = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.02
+	stability_decay = -0.00025
+	tax_income_efficiency = 0.05
+}
+
+bismarck_geo_press_of_tbilisi = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_literacy = 0.015
+	cultural_influence_modifier = 0.15
+}
+
+bismarck_geo_open_east = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.1
+	land_morale_modifier = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_geo_apology_guns = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.1
+	siege_ability = 0.1
+}
+
+bismarck_geo_never_wait = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.1
+	land_morale_modifier = 0.05
+	monthly_towards_inward = 0.1
+	research_speed_modifier = 0.025
+}
+
+bismarck_geo_bell_towers = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.2
+	local_monthly_control = 0.001
+}
+
+bismarck_geo_hired_lezgins = {
+	game_data = {
+		category = country
+	}
+
+	army_light_infantry_power = 0.1
+	army_light_cavalry_power = 0.05
+}
+
+bismarck_geo_trade_ended = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0006
+	monthly_towards_free_subjects = 0.1
+	global_manpower_modifier = 0.1
+	tolerance_own = 1
+}
+
+bismarck_geo_contracts_bought = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0004
+}
+
+bismarck_geo_mamluk_homecoming = {
+	game_data = {
+		category = country
+	}
+
+	army_heavy_cavalry_power = 0.1
+	discipline = 0.025
+	tolerance_heathen = 1
+}
+
+bismarck_geo_nile_and_caucasus = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+	diplomatic_reputation = 1
+	army_heavy_cavalry_power = 0.05
+}
+
+bismarck_geo_king_of_songs = {
+	game_data = {
+		category = country
+	}
+
+	cultural_influence_modifier = 0.15
+	tolerance_heretic = 1
+	tolerance_heathen = 1
+	artist_monthly_start_chance = 0.05
+}
+
+bismarck_geo_singing_envoy = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 1
+	cultural_influence_modifier = 0.05
+}
+
+bismarck_geo_morige = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.2
+	global_defensive = 0.1
+	army_maintenance_efficiency = 0.1
+	monthly_towards_quantity = 0.1
+}
+
+bismarck_geo_morige_two_tents = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.1
+	global_defensive = 0.05
+}
+
+bismarck_geo_paid_guard = {
+	game_data = {
+		category = country
+	}
+
+	discipline = 0.05
+	monthly_towards_quality = 0.1
+}
+
+bismarck_geo_reineggs_foundry = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.15
+	global_cannons_output_modifier = 0.2
+	siege_ability = 0.05
+}
+
+bismarck_geo_reineggs_mines = {
+	game_data = {
+		category = country
+	}
+
+	global_silver_output_modifier = 0.2
+	global_copper_output_modifier = 0.2
+}
+
+bismarck_geo_wrong_plans = {
+	game_data = {
+		category = country
+	}
+
+	spy_network_construction = 0.15
+	global_defensive = 0.05
+}
+
+bismarck_geo_guns_on_the_track = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.1
+	land_morale_modifier = 0.1
+}
+
+bismarck_geo_pass_and_smile = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.1
+	diplomatic_reputation = 1
+}
+
+bismarck_geo_the_gorge = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.15
+	global_hostile_attrition = 1
+}
+
+bismarck_geo_for_ever = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.1
+	global_manpower_modifier = 0.1
+	land_morale_modifier = 0.05
+}
+
+bismarck_geo_four_regiments = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.15
+	discipline = 0.025
+	global_monthly_prosperity = 0.001
+}
+
+bismarck_geo_framed_treaty = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.05
+	global_defensive = 0.1
+}
+
+bismarck_geo_word_of_an_empress = {
+	game_data = {
+		category = country
+	}
+
+	army_maintenance_efficiency = 0.1
+	diplomatic_reputation = 1
+}
+
+bismarck_geo_walled_tracks = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.2
+	global_hostile_attrition = 1
+}
+
+bismarck_geo_three_hundred = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.1
+	monthly_prestige = 0.1
+	army_light_infantry_power = 0.1
+}
+
+bismarck_geo_rebuild_tbilisi = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_development = 0.005
+	local_build_buildings_efficiency = 0.2
+	local_migration_attraction = 0.2
+}
+
+bismarck_geo_smoke_of_krtsanisi = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.2
+	discipline = 0.025
+	monthly_towards_belligerent = 0.1
+}
+
+bismarck_geo_spared_city = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+	local_migration_attraction = 0.15
+}
+
+bismarck_geo_the_capable_one = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.1
+	country_cabinet_efficiency = 0.1
+	monthly_towards_centralization = 0.1
+}
+
+bismarck_geo_turn_by_turn = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = -0.1
+	global_nobles_estate_power = 0.1
+	global_max_control = -0.05
+}
+
+bismarck_geo_robe_of_isfahan = {
+	game_data = {
+		category = country
+	}
+
+	global_integration_speed_modifier = 0.25
+	tolerance_heathen = 2
+	country_cabinet_efficiency = 0.1
+	monthly_towards_outward = 0.1
+}
+
+bismarck_geo_two_chanceries = {
+	game_data = {
+		category = country
+	}
+
+	global_integration_speed_modifier = 0.1
+	tolerance_heathen = 1
+	tolerance_own = 1
+	diplomatic_reputation = 1
+}
+
+bismarck_geo_grandchildren = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+	global_separatism = 0.1
+}
+
+bismarck_geo_the_return = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0004
+	tolerance_heathen = 1
+	cultural_influence_modifier = 0.1
+}
+
+bismarck_geo_upper_kakheti = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.25
+	local_monthly_development = 0.0025
+	local_cultural_influence = 0.2
+}
+
+bismarck_geo_georgia_in_persia = {
+	game_data = {
+		category = country
+	}
+
+	global_integration_speed_modifier = 0.1
+	tolerance_heathen = 1
+}
+
+bismarck_geo_tamars_loan = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.1
+	monthly_prestige = 0.1
+	global_integration_speed_modifier = 0.1
+}
+
+bismarck_geo_pontic_fleet = {
+	game_data = {
+		category = country
+	}
+
+	navy_galley_power = 0.1
+	global_sailors_modifier = 0.25
+	trade_sea_efficiency = 0.1
+}
+
+bismarck_geo_road_to_tabriz = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.1
+	trade_land_efficiency = 0.1
+	global_merchant_capacity_modifier = 0.1
+}
+
+bismarck_geo_keepers_of_the_key = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_heretic = 2
+	tolerance_heathen = 1
+	monthly_prestige = 0.15
+	diplomatic_reputation = 1
+}
+
+bismarck_geo_rustavelis_pillar = {
+	game_data = {
+		category = location
+	}
+
+	local_cultural_influence = 0.3
+	local_migration_attraction = 0.1
+}
+
+bismarck_geo_one_altar = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_own = 2
+	tolerance_heretic = -1
+	global_heretic_pop_conversion_speed_modifier = 0.2
+	diplomatic_reputation = -1
+}
+
+bismarck_geo_second_golden_age = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_development = 0.003
+	cultural_influence_modifier = 0.25
+	artist_monthly_start_chance = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_geo_guards_of_the_realm = {
+	game_data = {
+		category = country
+	}
+
+	discipline = 0.05
+	global_manpower_modifier = 0.1
+	army_heavy_cavalry_power = 0.1
+}
+
+bismarck_geo_schools_for_princes = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+	global_monthly_literacy = 0.015
+	country_cabinet_efficiency = 0.05
+}
+
+bismarck_geo_pilgrims_with_banners = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_own = 1
+	monthly_religious_influence = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_geo_merchants_with_banners = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.1
+	global_merchant_capacity_modifier = 0.05
+}
+
+bismarck_geo_bailiffs = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.02
+	global_crown_estate_power = 0.1
+	global_nobles_estate_power = -0.1
+}
+
+bismarck_geo_bought_back = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0004
+	tolerance_own = 1
+}
+
+bismarck_geo_tamars_banner = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+	monthly_towards_belligerent = 0.05
+}

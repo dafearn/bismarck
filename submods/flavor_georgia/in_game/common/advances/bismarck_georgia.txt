@@ -1,0 +1,51 @@
+﻿# Georgia flavor. See docs/AGENT_GEORGIA_FLAVOR.md.
+
+bismarck_geo_vine_and_cross = {
+	age = age_1_traditions
+	icon = agriculture_advance
+	potential = { has_or_had_tag = GEO }
+	global_wine_output_modifier = 0.15
+	tolerance_own = 0.5
+}
+
+bismarck_geo_monaspa = {
+	age = age_2_renaissance
+	icon = teu_teutonic_heavy_cavalry
+	potential = { has_or_had_tag = GEO }
+	unlock_unit = bismarck_geo_a_monaspa
+	army_heavy_cavalry_power = 0.05
+}
+
+bismarck_geo_round_letters = {
+	age = age_3_discovery
+	icon = library_advance
+	potential = { has_or_had_tag = GEO }
+	global_monthly_literacy = 0.01
+	cultural_influence_modifier = 0.05
+}
+
+bismarck_geo_between_two_empires = {
+	age = age_4_reformation
+	icon = students_of_foreign_courts
+	potential = { has_or_had_tag = GEO }
+	diplomatic_reputation = 1
+	spy_network_construction = 0.15
+	global_hostile_attrition = 0.5
+}
+
+bismarck_geo_house_of_many_faiths = {
+	age = age_5_absolutism
+	icon = cosmopolitan_court
+	potential = { has_or_had_tag = GEO }
+	tolerance_heathen = 1
+	tolerance_heretic = 1
+	global_integration_speed_modifier = 0.1
+}
+
+bismarck_geo_month_in_the_saddle = {
+	age = age_6_revolutions
+	icon = mounted_people
+	potential = { has_or_had_tag = GEO }
+	global_manpower_modifier = 0.15
+	army_maintenance_efficiency = 0.05
+}

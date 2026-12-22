@@ -1,0 +1,21 @@
+﻿{
+	"name": "Bismarck: Court and Dynasty",
+	"id": "bismarck_court",
+	"version": "3.1.1",
+	"supported_game_version": "1.4.*",
+	"short_description": "Found a new ruling house, and Court and Country no longer hits every player at the same time.",
+	"tags": [
+		"Characters",
+		"Gameplay"
+	],
+	"relationships": [
+		{
+			"rel_type": "dependency",
+			"id": "bismarck",
+			"display_name": "Bismarck multiplayer tweaks",
+			"resource_type": "mod",
+			"version": "*"
+		}
+	],
+	"game_custom_data": {}
+}

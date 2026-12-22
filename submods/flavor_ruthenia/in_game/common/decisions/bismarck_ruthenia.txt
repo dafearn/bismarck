@@ -1,0 +1,231 @@
+﻿# Ruthenia flavor. See docs/AGENT_RUTHENIA_FLAVOR.md.
+
+bismarck_rut_crown_decision = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_rut_crown_decision.historical_info
+	only_once = yes
+
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+		government_type = government_type:monarchy
+	}
+
+	allow = {
+		owns = location:kyiv
+		is_subject = no
+		at_war = no
+		num_locations >= 40
+		legitimacy >= 60
+		prestige >= 30
+		location:rome.owner ?= { NOT = { this = root } }
+		location:constantinople.owner ?= { NOT = { this = root } }
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = { 10 = interior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate } }
+
+	option = {
+		name = bismarck_rut_crown_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			custom_tooltip = bismarck_rut_crown_decision.tt
+			trigger_event_non_silently = { id = bismarck_ruthenia.601 }
+		}
+	}
+}
+
+bismarck_rut_found_sich = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_rut_found_sich.historical_info
+	only_once = yes
+
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+	}
+
+	allow = {
+		owns = location:kichkas
+		current_year >= 1450
+		gold >= 100
+		country_has_estate = estate_type:cossacks_estate
+	}
+
+	ai_will_do = { value = 50 }
+
+	illustration_tags = { 10 = exterior 10 = armed }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:cossacks_estate } }
+
+	option = {
+		name = bismarck_rut_found_sich.a
+		ai_chance = { value = 60 }
+		effect = {
+			change_gold_effect = { scale = -4 }
+			if = {
+				limit = { country_has_estate = estate_type:cossacks_estate }
+				add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
+			}
+			location:kichkas = { add_location_modifier = { modifier = bismarck_rut_sich years = -1 mode = add_and_extend } }
+			add_country_modifier = { modifier = bismarck_rut_sich_founded years = 15 mode = add_and_extend }
+		}
+	}
+	option = {
+		name = bismarck_rut_found_sich.b
+		ai_chance = { value = 40 }
+		effect = {
+			change_gold_effect = { scale = -6 }
+			if = {
+				limit = { country_has_estate = estate_type:cossacks_estate }
+				add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+			}
+			add_government_power = government_power_mild_bonus
+			location:kichkas = { add_location_modifier = { modifier = bismarck_rut_crown_sich years = -1 mode = add_and_extend } }
+		}
+	}
+}
+
+bismarck_rut_gather_lands = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_rut_gather_lands.historical_info
+
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+	}
+
+	allow = {
+		owns = location:kyiv
+		is_subject = no
+		stability >= 10
+		custom_tooltip = {
+			text = bismarck_rut_gather_lands.cd
+			NOT = { has_variable = bismarck_rut_gather_cd }
+		}
+		custom_tooltip = {
+			text = bismarck_rut_gather_lands.nb
+			any_neighbor_country = {
+				NOT = { is_allied_with = { target = root } }
+				any_owned_location = { region = region:ruthenia_region }
+			}
+		}
+	}
+
+	ai_will_do = { value = 50 }
+
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate } }
+
+	option = {
+		name = bismarck_rut_gather_lands.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_rut_gather_cd value = yes years = 20 }
+			change_gold_effect = { scale = -2 }
+			custom_tooltip = bismarck_rut_gather_lands.tt
+			hidden_effect = {
+				every_neighbor_country = {
+					limit = {
+						NOT = { is_allied_with = { target = root } }
+						any_owned_location = { region = region:ruthenia_region }
+					}
+					save_scope_as = bismarck_holder
+					random_owned_location = {
+						limit = { region = region:ruthenia_region }
+						province = { save_scope_as = bismarck_claimed_province }
+					}
+					scope:bismarck_holder = { add_opinion = { target = root modifier = bismarck_rut_opinion_gathering } }
+					root = { add_casus_belli = { target = scope:bismarck_holder type = casus_belli:cb_conquer_province province = scope:bismarck_claimed_province years = 15 } }
+				}
+			}
+			add_country_modifier = { modifier = bismarck_rut_gathering years = 15 mode = add_and_extend }
+		}
+	}
+}
+
+bismarck_rut_open_academy = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_rut_open_academy.historical_info
+	only_once = yes
+
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+		religion = religion:orthodox
+	}
+
+	allow = {
+		owns = location:kyiv
+		current_year >= 1600
+		gold >= 150
+	}
+
+	ai_will_do = { value = 50 }
+
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate } }
+
+	option = {
+		name = bismarck_rut_open_academy.a
+		ai_chance = { value = 100 }
+		effect = {
+			change_gold_effect = { scale = -5 }
+			add_country_modifier = { modifier = bismarck_rut_academy_open years = 20 mode = add_and_extend }
+			location:kyiv = { add_location_modifier = { modifier = bismarck_rut_students_everywhere years = 60 mode = add_and_extend } }
+			custom_tooltip = bismarck_rut_open_academy.tt
+			save_scope_as = bismarck_kyiv
+			hidden_effect = {
+				every_country = {
+					limit = {
+						religion = religion:orthodox
+						is_subject = no
+						NOT = { this = root }
+					}
+					trigger_event_non_silently = { id = bismarck_ruthenia.621 days = 30 }
+				}
+			}
+		}
+	}
+}
+
+bismarck_rut_call_the_host = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+		country_has_estate = estate_type:cossacks_estate
+	}
+
+	allow = {
+		at_war = yes
+		owns = location:kyiv
+		estate_satisfaction:cossacks_estate >= 0.5
+		custom_tooltip = {
+			text = bismarck_rut_call_the_host.cd
+			NOT = { has_variable = bismarck_rut_host_cd }
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = { 10 = exterior 10 = armed }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:cossacks_estate background = estate_type:cossacks_estate } }
+
+	option = {
+		name = bismarck_rut_call_the_host.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_rut_host_cd value = yes years = 20 }
+			if = {
+				limit = { country_has_estate = estate_type:cossacks_estate }
+				add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
+			}
+			location:kyiv = {
+				create_sub_unit_of_category = sub_unit_category:army_light_cavalry
+				create_sub_unit_of_category = sub_unit_category:army_light_cavalry
+				create_sub_unit_of_category = sub_unit_category:army_light_cavalry
+				create_sub_unit_of_category = sub_unit_category:army_light_cavalry
+			}
+			add_manpower = { value = root.monthly_manpower multiply = 3 }
+			add_country_modifier = { modifier = bismarck_rut_host_called years = 3 mode = add_and_extend }
+		}
+	}
+}

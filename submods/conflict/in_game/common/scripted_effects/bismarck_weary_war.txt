@@ -1,0 +1,8 @@
+﻿# War scope: send EVENT to every player fighting in this war.
+bismarck_announce_weary_war = {
+	save_scope_as = bismarck_weary_war
+	every_war_participant = {
+		limit = { is_ai = no }
+		trigger_event_non_silently = { id = $EVENT$ }
+	}
+}

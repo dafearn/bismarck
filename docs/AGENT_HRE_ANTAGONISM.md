@@ -15,6 +15,11 @@ vanilla labels and tooltips. The vanilla action still unlocks through
 Deflating Tensions. Human HRE members remain eligible for the early action
 after researching that advance.
 
+The file is a whole-file override, so it must be compared with vanilla after
+every game update. It was last synced to **1.4.10** on December 22, 2026:
+rebel countries can no longer join the Empire, and the Guelph departure check
+has a tooltip. That sync has not been run in EU5.
+
 ## Verification
 
 The user tested the installed `bismarck_tweaks` mod before Git recovery.

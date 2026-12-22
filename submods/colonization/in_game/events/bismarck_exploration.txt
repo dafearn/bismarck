@@ -1,0 +1,76 @@
+﻿# Bismarck exploration hazard. See docs/AGENT_COLONIZATION_PACING.md.
+# root = exploration. Monthly chance comes from bismarck_exploration_hazard in
+# submods/colonization/in_game/common/on_action/bismarck_exploration.txt.
+namespace = bismarck_exploration
+
+bismarck_exploration.1 = { # Lost at sea
+	type = exploration_event
+	title = bismarck_exploration.1.title
+	desc = bismarck_exploration.1.desc
+	outcome = negative
+
+	trigger = {
+		area = { is_area_sea = yes }
+		exists = leader
+	}
+
+	immediate = {
+		leader ?= { save_scope_as = target_explorer }
+		area = { save_scope_as = target_area }
+	}
+
+	option = { # The sea has claimed them
+		name = bismarck_exploration.1.a
+		# Kill while the exploration (the event root) still exists, then cancel it.
+		kill_character = scope:target_explorer
+		owner = {
+			add_prestige = prestige_weak_penalty
+			cancel_area_exploration = scope:target_area
+			random_list = {
+				30 = { trigger_event_non_silently = { id = bismarck_exploration.2 days = 700 } }
+				70 = { }
+			}
+		}
+	}
+
+	option = { # A skilled captain limps back to port
+		name = bismarck_exploration.1.b
+		trigger = {
+			scope:target_explorer ?= { mil > 60 }
+		}
+		change_exploration_progress = {
+			value = exploration_monthly_progress
+			multiply = -4
+		}
+		owner = {
+			add_gold = { value = ROOT.exploration_monthly_cost multiply = -3 }
+		}
+	}
+}
+
+# root = country, scope:target_area = the sea area the lost voyage was charting.
+bismarck_exploration.2 = { # The survivor
+	type = country_event
+	title = bismarck_exploration.2.title
+	desc = bismarck_exploration.2.desc
+	outcome = positive
+	image = "gfx/interface/illustrations/institutions/new_world.dds"
+
+	trigger = {
+		exists = scope:target_area
+	}
+
+	option = { # Copy his charts
+		name = bismarck_exploration.2.a
+		ai_chance = { base = 70 }
+		discover_area = scope:target_area
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = { # A pension and a bed
+		name = bismarck_exploration.2.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -1 }
+		add_navy_tradition = navy_tradition_mild_bonus
+	}
+}

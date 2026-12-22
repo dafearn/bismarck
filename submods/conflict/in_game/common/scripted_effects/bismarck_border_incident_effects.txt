@@ -1,0 +1,131 @@
+﻿# Border incidents between player countries. See docs/AGENT_BORDER_INCIDENTS.md.
+# Each side of a feud keeps the other in the variable list bismarck_border_feuds.
+
+# Country scope: remember a feud with OTHER, on both sides, for 10 years.
+bismarck_border_incident_start_feud = {
+	hidden_effect = {
+		save_scope_as = bismarck_incident_feud_side
+		$OTHER$ = { save_scope_as = bismarck_incident_feud_other }
+		if = {
+			limit = {
+				NOT = { bismarck_border_incident_has_feud_with = { OTHER = scope:bismarck_incident_feud_other } }
+			}
+			add_to_variable_list = {
+				name = bismarck_border_feuds
+				target = scope:bismarck_incident_feud_other
+				years = 10
+			}
+		}
+		scope:bismarck_incident_feud_other = {
+			if = {
+				limit = {
+					NOT = { bismarck_border_incident_has_feud_with = { OTHER = scope:bismarck_incident_feud_side } }
+				}
+				add_to_variable_list = {
+					name = bismarck_border_feuds
+					target = scope:bismarck_incident_feud_side
+					years = 10
+				}
+			}
+		}
+	}
+}
+
+# Country scope: forget the feud with OTHER, on both sides.
+bismarck_border_incident_end_feud = {
+	hidden_effect = {
+		save_scope_as = bismarck_incident_feud_side
+		$OTHER$ = { save_scope_as = bismarck_incident_feud_other }
+		if = {
+			limit = {
+				bismarck_border_incident_has_feud_with = { OTHER = scope:bismarck_incident_feud_other }
+			}
+			remove_list_variable = {
+				name = bismarck_border_feuds
+				target = scope:bismarck_incident_feud_other
+			}
+		}
+		scope:bismarck_incident_feud_other = {
+			if = {
+				limit = {
+					bismarck_border_incident_has_feud_with = { OTHER = scope:bismarck_incident_feud_side }
+				}
+				remove_list_variable = {
+					name = bismarck_border_feuds
+					target = scope:bismarck_incident_feud_side
+				}
+			}
+		}
+	}
+}
+
+# Country scope: gain a Border Feud casus belli AGAINST a country. A second quarrel with
+# the same country within 10 years gives a longer one.
+bismarck_border_incident_claim_feud = {
+	if = {
+		limit = { bismarck_border_incident_has_feud_with = { OTHER = $AGAINST$ } }
+		add_casus_belli = {
+			target = $AGAINST$
+			type = casus_belli:cb_border_war
+			years = 5
+		}
+	}
+	else = {
+		add_casus_belli = {
+			target = $AGAINST$
+			type = casus_belli:cb_border_war
+			years = 2
+		}
+	}
+	bismarck_border_incident_start_feud = { OTHER = $AGAINST$ }
+}
+
+# Instigator scope, scope:bismarck_incident_rival saved: what was the clash about?
+bismarck_border_incident_pick_cause = {
+	random_list = {
+		30 = {
+			set_variable = { name = bismarck_border_incident_cause value = 1 }
+		}
+		20 = {
+			set_variable = { name = bismarck_border_incident_cause value = 2 }
+		}
+		20 = {
+			set_variable = { name = bismarck_border_incident_cause value = 3 }
+		}
+		20 = {
+			set_variable = { name = bismarck_border_incident_cause value = 4 }
+		}
+		30 = {
+			trigger = { NOT = { religion = scope:bismarck_incident_rival.religion } }
+			set_variable = { name = bismarck_border_incident_cause value = 5 }
+		}
+		30 = {
+			trigger = {
+				NOT = { current_age = age_1_traditions }
+				NOT = { current_age = age_2_renaissance }
+			}
+			set_variable = { name = bismarck_border_incident_cause value = 6 }
+		}
+		200 = {
+			trigger = { bismarck_border_incident_has_feud_with = { OTHER = scope:bismarck_incident_rival } }
+			set_variable = { name = bismarck_border_incident_cause value = 7 }
+		}
+	}
+}
+
+# Arbiter scope, _winner and _loser saved.
+bismarck_border_incident_give_ruling = {
+	scope:bismarck_incident_winner = {
+		add_opinion = {
+			target = scope:bismarck_incident_arbiter
+			modifier = bismarck_border_incident_ruled_for_us
+		}
+	}
+	scope:bismarck_incident_loser = {
+		add_opinion = {
+			target = scope:bismarck_incident_arbiter
+			modifier = bismarck_border_incident_ruled_against_us
+		}
+		trigger_event_non_silently = bismarck_border_incident.17
+	}
+}

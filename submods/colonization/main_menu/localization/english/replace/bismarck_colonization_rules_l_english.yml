@@ -1,0 +1,3 @@
+﻿l_english:
+ setting_western_colonisation_only: "Historical Colonizers"
+ setting_western_colonisation_only_desc: "Only AI [countries|e] with a [capital|e] in [ShowContinentName('europe')] will [colonize|e], and larger realms with no colonial past, such as Hungary, Bohemia or Venice, stay at home. Human players are never limited."

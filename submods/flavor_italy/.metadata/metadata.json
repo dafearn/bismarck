@@ -1,0 +1,21 @@
+﻿{
+	"name": "Bismarck: Flavor - Italian Minors",
+	"id": "bismarck_flavor_italy",
+	"version": "3.1.1",
+	"supported_game_version": "1.4.*",
+	"short_description": "Events, reforms, privileges and decisions for Sicily, Savoy, Ferrara, Mantua and Urbino.",
+	"tags": [
+		"Events",
+		"Historical"
+	],
+	"relationships": [
+		{
+			"rel_type": "dependency",
+			"id": "bismarck",
+			"display_name": "Bismarck multiplayer tweaks",
+			"resource_type": "mod",
+			"version": "*"
+		}
+	],
+	"game_custom_data": {}
+}

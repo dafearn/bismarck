@@ -1,0 +1,491 @@
+﻿# Bismarck: Dithmarschen, the peasant republic (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_dit_bolted_door = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.15
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_dit_archbishops_peace = {
+	game_data = {
+		category = country
+	}
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+	selling_efficiency = small_selling_efficiency_bonus
+}
+
+bismarck_dit_dyke_law = {
+	game_data = {
+		category = country
+	}
+	global_peasants_food_consumption = -0.05
+	global_monthly_food_modifier = monthly_food_productivity_mild_bonus
+	monthly_towards_communalism = societal_value_monthly_move
+}
+
+bismarck_dit_dyke_reeves = {
+	game_data = {
+		category = country
+	}
+	global_build_buildings_efficiency = 0.1
+	monthly_towards_centralization = societal_value_minor_monthly_move
+}
+
+bismarck_dit_drowned_marsh = {
+	game_data = {
+		decaying = yes
+		category = location
+	}
+	local_monthly_food_modifier = monthly_food_productivity_severe_penalty
+	local_monthly_prosperity = -0.002
+}
+
+bismarck_dit_great_dyke = {
+	game_data = {
+		category = location
+	}
+	local_population_capacity_modifier = 0.25
+	local_monthly_food_modifier = monthly_food_productivity_severe_bonus
+	local_monthly_development = 0.005
+}
+
+bismarck_dit_open_sluices = {
+	game_data = {
+		category = location
+	}
+	local_defensive = 0.5
+	local_hostile_attrition = 4
+	local_supply_limit_modifier = -0.5
+	local_monthly_food_modifier = monthly_food_productivity_severe_penalty
+}
+
+bismarck_dit_clan_feud = {
+	game_data = {
+		category = country
+	}
+	monthly_republican_tradition = -0.1
+	legislative_efficiency = -0.1
+	monthly_army_tradition = 0.1
+}
+
+bismarck_dit_blood_price = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+	stability_investment = small_stability_investment
+}
+
+bismarck_dit_hamme_memory = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.1
+	monthly_army_tradition = 0.2
+}
+
+bismarck_dit_ruined_castle = {
+	game_data = {
+		category = country
+	}
+	siege_ability = 0.1
+	global_nobles_estate_power = -0.1
+}
+
+bismarck_dit_leaderless_duchy = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = -0.1
+	land_morale_modifier = -0.1
+}
+
+bismarck_dit_wary_duke = {
+	game_data = {
+		category = country
+	}
+	siege_ability = 0.1
+	discipline = 0.025
+}
+
+bismarck_dit_papal_protection = {
+	game_data = {
+		category = country
+	}
+	antagonism_received_modifier = -0.1
+	diplomatic_reputation = diplomatic_reputation_weak_bonus
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_dit_every_man_a_pike = {
+	game_data = {
+		category = country
+	}
+	global_levy_size_modifier = 0.25
+	levy_combat_efficiency_modifier = 0.1
+	peasants_estate_max_tax = -0.05
+}
+
+bismarck_dit_black_guard_hired = {
+	game_data = {
+		category = country
+	}
+	mercenary_maintenance_efficiency = 0.25
+	land_morale_modifier = 0.1
+	discipline = 0.05
+}
+
+bismarck_dit_isebrands_works = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.33
+	global_hostile_attrition = 2
+	land_morale_modifier = 0.1
+	army_movement_speed = -0.1
+}
+
+bismarck_dit_peasant_comes = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.15
+	levy_combat_efficiency_modifier = 0.15
+	monthly_prestige = 0.25
+}
+
+bismarck_dit_armour_sold = {
+	game_data = {
+		category = country
+	}
+	army_heavy_infantry_build_cost_modifier = -0.15
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+	selling_efficiency = small_selling_efficiency_bonus
+}
+
+bismarck_dit_shattered_chivalry = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = -0.1
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+	monthly_war_exhaustion = 0.05
+}
+
+bismarck_dit_maid_in_arms = {
+	game_data = {
+		category = country
+	}
+	global_levy_size_modifier = 0.15
+	global_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_dit_vow_kept = {
+	game_data = {
+		category = country
+	}
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+	tolerance_own = 1
+	global_monthly_literacy = 0.01
+}
+
+bismarck_dit_heide_ashes = {
+	game_data = {
+		category = country
+	}
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+	national_lutheranism_movement_resistance_modifier = 0.25
+}
+
+bismarck_dit_open_pulpit = {
+	game_data = {
+		category = country
+	}
+	research_speed_modifier = 0.05
+	tolerance_heretic = 2
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+}
+
+bismarck_dit_superintendents = {
+	game_data = {
+		category = country
+	}
+	global_pop_conversion_speed_modifier = 0.2
+	global_monthly_literacy = 0.03
+	tolerance_own = 1
+}
+
+bismarck_dit_free_congregations = {
+	game_data = {
+		category = country
+	}
+	tolerance_heretic = 2
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+	monthly_towards_humanist = societal_value_minor_monthly_move
+}
+
+bismarck_dit_one_law = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.002
+	country_cabinet_efficiency = 0.1
+	legislative_efficiency = 0.1
+}
+
+bismarck_dit_oaths_stand = {
+	game_data = {
+		category = country
+	}
+	global_manpower_modifier = 0.15
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_dit_swyns_memory = {
+	game_data = {
+		category = country
+	}
+	monthly_republican_tradition = 0.1
+	stability_investment = standard_stability_investment
+}
+
+bismarck_dit_sea_wolf = {
+	game_data = {
+		category = country
+	}
+	can_hire_privateers = yes
+	privateer_maintenance_cost_modifier = -0.2
+	monthly_navy_tradition = 0.2
+	diplomatic_reputation = diplomatic_reputation_weak_penalty
+}
+
+bismarck_dit_rantzaus_plan = {
+	game_data = {
+		category = country
+	}
+	siege_ability = 0.2
+	land_morale_modifier = 0.1
+	army_movement_speed = 0.1
+}
+
+bismarck_dit_last_stand = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.25
+	global_levy_size_modifier = 0.33
+	land_morale_modifier = 0.1
+}
+
+bismarck_dit_new_parishes = {
+	game_data = {
+		category = country
+	}
+	global_integration_speed_modifier = 0.25
+	global_peasants_estate_power = 0.1
+	monthly_towards_decentralization = societal_value_monthly_move
+}
+
+bismarck_dit_bailiwicks = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.003
+	tax_income_efficiency = medium_tax_income_efficiency_bonus
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_dit_sworn_neighbours = {
+	game_data = {
+		category = country
+	}
+	antagonism_received_modifier = -0.1
+	subject_loyalty = 15
+	diplomatic_capacity = 1
+}
+
+bismarck_dit_lords_at_the_plough = {
+	game_data = {
+		category = country
+	}
+	global_nobles_estate_power = -0.25
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+}
+
+bismarck_dit_hired_knights = {
+	game_data = {
+		category = country
+	}
+	army_heavy_cavalry_power = 0.1
+	discipline = 0.025
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_dit_delegates = {
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = 0.15
+	parliament_base_support = 0.15
+	monthly_republican_tradition = 0.1
+}
+
+bismarck_dit_open_field = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_target_satisfaction = large_permanent_target_satisfaction
+	legislative_efficiency = -0.15
+	global_levy_size_modifier = 0.1
+}
+
+bismarck_dit_regents_for_life = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.003
+	global_crown_estate_power = 0.1
+	monthly_republican_tradition = -0.05
+}
+
+bismarck_dit_tyrants_grave = {
+	game_data = {
+		category = country
+	}
+	monthly_republican_tradition = 0.2
+	global_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_dit_peasant_king = {
+	game_data = {
+		category = country
+	}
+	global_crown_estate_power = 0.2
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+	nobles_estate_target_satisfaction = large_permanent_target_satisfaction_penalty
+	diplomatic_reputation = diplomatic_reputation_mild_penalty
+}
+
+bismarck_dit_silver_buttons = {
+	game_data = {
+		category = country
+	}
+	global_burghers_estate_power = 0.1
+	selling_efficiency = medium_selling_efficiency_bonus
+	monthly_towards_plutocracy = societal_value_monthly_move
+}
+
+bismarck_dit_plain_dress = {
+	game_data = {
+		category = country
+	}
+	estate_enrichment = -0.1
+	monthly_republican_tradition = 0.1
+}
+
+bismarck_dit_shore_right = {
+	game_data = {
+		category = country
+	}
+	monthly_gold_income = 2
+	diplomatic_reputation = diplomatic_reputation_weak_penalty
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_dit_hamburg_grain = {
+	game_data = {
+		category = country
+	}
+	export_efficiency = medium_trade_efficiency_bonus
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_dit_marsh_grain = {
+	game_data = {
+		category = country
+	}
+	global_pop_food_consumption = -0.05
+	import_efficiency = small_trade_efficiency_bonus
+}
+
+bismarck_dit_bundschuh_banner = {
+	game_data = {
+		category = country
+	}
+	global_manpower_modifier = 0.2
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+	diplomatic_reputation = diplomatic_reputation_mild_penalty
+}
+
+bismarck_dit_dithmarscher_drill = {
+	game_data = {
+		category = country
+	}
+	levy_combat_efficiency_modifier = 0.1
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_dit_village_courts = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_target_satisfaction = large_permanent_target_satisfaction
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+	peasants_estate_max_tax = -0.05
+}
+
+bismarck_dit_preachers_hanged = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_dit_league_of_princes = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.05
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+	levy_recovery_modifier = 0.2
+}
+
+bismarck_dit_freed_serfs = {
+	game_data = {
+		category = country
+	}
+	global_peasant_enfranchisment = 0.15
+	global_nobles_estate_power = -0.25
+	rural_migration_attraction = 0.25
+	monthly_towards_free_subjects = societal_value_monthly_move
+}
+
+bismarck_dit_chronicle = {
+	game_data = {
+		category = country
+	}
+	cultural_tradition_modifier = 0.15
+	monthly_republican_tradition = 0.05
+}
+
+bismarck_dit_niebuhrs_maps = {
+	game_data = {
+		category = country
+	}
+	research_speed_modifier = 0.1
+	cultural_influence_modifier = 0.1
+}
+
+bismarck_dit_elder_sister = {
+	game_data = {
+		category = country
+	}
+	monthly_republican_tradition = 0.2
+	cultural_influence_modifier = 0.25
+	global_manpower_modifier = 0.1
+}

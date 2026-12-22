@@ -1,0 +1,30 @@
+﻿# Players asked to escape generated dynasty names (often whole province keys) without
+# free-text input, which script cannot take. The decision only opens the choice event;
+# the event checks each option again, because the ruler can change while it is open.
+bismarck_found_new_house = {
+ decision_category = other_decisions
+ potential = {
+  is_ai = no
+  has_ruler_in_country = yes
+  ruler ?= { has_dynasty = yes }
+ }
+ allow = {
+  has_ruler_in_country = yes
+  ruler ?= {
+   has_dynasty = yes
+   NOT = { has_variable = bismarck_founded_house }
+  }
+  prestige >= 10
+ }
+ ai_will_do = { value = 0 }
+ option = {
+  name = bismarck_found_new_house.a
+  ai_chance = { value = 0 }
+  effect = {
+   custom_tooltip = bismarck_found_new_house_effect_tt
+   hidden_effect = {
+    trigger_event_non_silently = { id = bismarck_house.1 }
+   }
+  }
+ }
+}

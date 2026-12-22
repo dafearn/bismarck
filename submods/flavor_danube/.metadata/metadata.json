@@ -1,0 +1,21 @@
+﻿{
+	"name": "Bismarck: Flavor - Bohemia, Hungary and Austria",
+	"id": "bismarck_flavor_danube",
+	"version": "3.1.1",
+	"supported_game_version": "1.4.*",
+	"short_description": "Events, reforms and privileges for Bohemia, Hungary and Austria.",
+	"tags": [
+		"Events",
+		"Historical"
+	],
+	"relationships": [
+		{
+			"rel_type": "dependency",
+			"id": "bismarck",
+			"display_name": "Bismarck multiplayer tweaks",
+			"resource_type": "mod",
+			"version": "*"
+		}
+	],
+	"game_custom_data": {}
+}

@@ -1,0 +1,45 @@
+﻿# Bismarck: helpers for the German flavor packs (docs/AGENT_GERMAN_FLAVOR.md)
+
+# A member of the Empire holding the free city status. Scope: country.
+bismarck_is_free_imperial_city = {
+	exists = international_organization:hre
+	has_special_status_in_international_organization = {
+		type = special_status:free_city
+		international_organization = international_organization:hre
+	}
+}
+
+# Free cities whose capital lies in Swabia: the Count of Württemberg's natural enemies.
+bismarck_wur_is_swabian_city = {
+	bismarck_is_free_imperial_city = yes
+	capital ?= { area = area:swabia_area }
+}
+
+# The city stories go on after a free city has grown past one location and lost its status,
+# as long as it stays a republic inside the Empire.
+bismarck_fic_is_city_republic = {
+	government_type = government_type:republic
+	is_member_of_international_organization = international_organization:hre
+	OR = {
+		bismarck_is_free_imperial_city = yes
+		has_or_had_tag = NUR
+		has_or_had_tag = AGC
+		has_or_had_tag = FRN
+		has_or_had_tag = ULM
+		has_or_had_tag = AAC
+		has_or_had_tag = SFC
+		has_or_had_tag = LUB
+		has_or_had_tag = HAM
+		has_or_had_tag = KNZ
+	}
+}
+
+# The prince-bishops and prince-abbots of the Empire.
+bismarck_pb_is_prince_bishop = {
+	government_type = government_type:theocracy
+	is_member_of_international_organization = international_organization:hre
+	OR = {
+		religion = religion:catholic
+		religion = religion:lutheran
+	}
+}

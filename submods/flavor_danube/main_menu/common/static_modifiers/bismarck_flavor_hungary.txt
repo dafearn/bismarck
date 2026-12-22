@@ -1,0 +1,518 @@
+﻿# Bismarck flavor pack: Hungary.
+
+bismarck_hun_one_liberty = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.06
+	global_levy_size_modifier = 0.1
+	stability_investment = small_stability_investment
+}
+
+bismarck_hun_free_land = {
+	game_data = {
+		category = country
+	}
+	tax_income_efficiency = 0.05
+	burghers_estate_target_satisfaction = 0.03
+	global_production_efficiency = 0.025
+}
+
+bismarck_hun_queen_and_consort = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.1
+	diplomatic_reputation = 2
+	nobles_estate_target_satisfaction = -0.03
+}
+
+bismarck_hun_king_mary = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.15
+	global_crown_estate_power = 0.05
+	nobles_estate_target_satisfaction = -0.05
+}
+
+bismarck_hun_strong_door = {
+	game_data = {
+		category = country
+	}
+	global_crown_estate_power = 0.05
+	diplomatic_reputation = -1
+	nobles_estate_target_satisfaction = -0.03
+}
+
+bismarck_hun_border_castles = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.15
+	monthly_army_tradition = 0.02
+}
+
+bismarck_hun_western_knights = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.1
+	army_heavy_cavalry_power = 0.1
+	discipline = -0.02
+}
+
+bismarck_hun_league_of_barons = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.06
+	stability_investment = standard_stability_investment
+	global_crown_estate_power = -0.05
+}
+
+bismarck_hun_no_crown = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = -0.1
+	monthly_prestige = -0.05
+	clergy_estate_target_satisfaction = -0.02
+}
+
+bismarck_hab_holds_the_crown = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.1
+	diplomatic_reputation = 2
+}
+
+bismarck_hab_succession_clause = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.05
+	diplomatic_reputation = 2
+}
+
+bismarck_hun_crown_returned = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.1
+	stability_investment = standard_stability_investment
+	monthly_prestige = 0.1
+}
+
+bismarck_hun_mercy_on_the_scaffold = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.05
+	nobles_estate_target_satisfaction = 0.05
+	peasants_estate_target_satisfaction = 0.03
+}
+
+bismarck_hun_raven_king = {
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = 0.1
+	monthly_prestige = 0.15
+	tax_income_efficiency = 0.05
+	nobles_estate_target_satisfaction = -0.05
+}
+
+bismarck_hun_matthias_the_just = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_target_satisfaction = 0.08
+	stability_investment = standard_stability_investment
+	nobles_estate_target_satisfaction = -0.03
+}
+
+bismarck_hun_renaissance_court = {
+	game_data = {
+		category = country
+	}
+	cultural_influence_modifier = 0.1
+	research_speed_modifier = 0.05
+	monthly_prestige = 0.15
+	court_spending_efficiency = -0.05
+}
+
+bismarck_hun_the_impalers_chair = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 2
+	monthly_prestige = 0.1
+}
+
+bismarck_hun_barons_peace = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.08
+	stability_investment = small_stability_investment
+	global_manpower_modifier = -0.1
+	global_defensive = -0.1
+}
+
+bismarck_hun_black_army_abroad = {
+	game_data = {
+		category = country
+	}
+	discipline = 0.04
+	siege_ability = 0.05
+	land_morale_modifier = 0.05
+}
+
+bismarck_hun_rakos_resolution = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.06
+	monthly_legitimacy = 0.05
+	diplomatic_reputation = -1
+	monthly_towards_inward = societal_value_monthly_move
+}
+
+bismarck_hun_word_is_kept = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 2
+	nobles_estate_target_satisfaction = -0.03
+}
+
+bismarck_hun_fugger_boycott = {
+	game_data = {
+		category = country
+	}
+	trade_income = -0.1
+	burghers_estate_target_satisfaction = -0.05
+}
+
+bismarck_hun_mohacs_now = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.15
+	discipline = 0.03
+	monthly_war_exhaustion = 0.05
+}
+
+bismarck_hun_scorched_plain = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.2
+	tax_income_efficiency = -0.1
+	peasants_estate_target_satisfaction = -0.05
+}
+
+bismarck_hun_national_king = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.08
+	peasants_estate_target_satisfaction = 0.03
+	monthly_legitimacy = -0.05
+}
+
+bismarck_hun_the_friars_balance = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 2
+	tax_income_efficiency = 0.05
+	spy_network_construction = 0.1
+}
+
+bismarck_hun_eger_holds = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.15
+	land_morale_modifier = 0.05
+}
+
+bismarck_hun_szigetvar = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.08
+	monthly_army_tradition = 0.03
+	monthly_prestige = 0.1
+}
+
+bismarck_hun_four_churches = {
+	game_data = {
+		category = country
+	}
+	tolerance_heretic = 1.5
+	stability_investment = standard_stability_investment
+	clergy_estate_target_satisfaction = 0.02
+}
+
+bismarck_hun_law_reaches_castles = {
+	game_data = {
+		category = country
+	}
+	global_crown_estate_power = 0.08
+	peasants_estate_target_satisfaction = 0.05
+	nobles_estate_target_satisfaction = -0.05
+}
+
+bismarck_hun_do_not_harm = {
+	game_data = {
+		category = country
+	}
+	monthly_army_tradition = 0.03
+	global_manpower_modifier = 0.1
+	cultural_tradition_modifier = 0.1
+}
+
+bismarck_hun_nobody_believed_the_boar = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = -0.06
+	global_crown_estate_power = 0.05
+}
+
+bismarck_hun_the_martyrs = {
+	game_data = {
+		category = country
+	}
+	global_crown_estate_power = 0.12
+	nobles_estate_target_satisfaction = -0.08
+	monthly_towards_absolutism = societal_value_monthly_move
+}
+
+bismarck_hun_schwabenzug = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = 0.0015
+	global_raw_material_output = 0.05
+}
+
+bismarck_hun_sons_of_the_hills = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = 0.001
+	peasants_estate_target_satisfaction = 0.04
+}
+
+bismarck_hun_great_estates = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.06
+	tax_income_efficiency = 0.03
+	global_population_growth = 0.0003
+}
+
+bismarck_hun_patriarchs_people = {
+	game_data = {
+		category = country
+	}
+	tolerance_heathen = 1
+	tolerance_heretic = 1
+	global_manpower_modifier = 0.1
+	global_defensive = 0.1
+}
+
+bismarck_hun_peace_of_szatmar = {
+	game_data = {
+		category = country
+	}
+	stability_investment = 0.05
+	nobles_estate_target_satisfaction = 0.06
+	peasants_estate_target_satisfaction = 0.03
+}
+
+bismarck_hun_hussar_instructors = {
+	game_data = {
+		category = country
+	}
+	army_light_cavalry_power = 0.15
+	monthly_army_tradition = 0.02
+}
+
+bismarck_hun_vitam_et_sanguinem = {
+	game_data = {
+		category = country
+	}
+	global_manpower_modifier = 0.3
+	global_levy_size_modifier = 0.25
+	land_morale_modifier = 0.05
+}
+
+bismarck_hun_the_turk = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.2
+	diplomatic_reputation = 2
+}
+
+bismarck_hun_speaking_machine = {
+	game_data = {
+		category = country
+	}
+	research_speed_modifier = 0.08
+	monthly_towards_innovative = societal_value_monthly_move
+}
+
+bismarck_hun_wine_diplomacy = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 2
+	monthly_prestige = 0.1
+}
+
+bismarck_hun_music_in_the_swamp = {
+	game_data = {
+		category = country
+	}
+	cultural_influence_modifier = 0.1
+	cultural_tradition_modifier = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_hun_language_renewal = {
+	game_data = {
+		category = country
+	}
+	cultural_tradition_modifier = 0.15
+	cultural_influence_modifier = 0.1
+	nobles_estate_target_satisfaction = 0.05
+}
+
+bismarck_hun_german_ledgers = {
+	game_data = {
+		category = country
+	}
+	tax_income_efficiency = 0.1
+	country_cabinet_efficiency = 0.05
+	nobles_estate_target_satisfaction = -0.08
+}
+
+bismarck_hun_grandmothers_tongue = {
+	game_data = {
+		category = country
+	}
+	stability_investment = 0.05
+	accepted_culture_maintenance_cost_modifier = -0.1
+}
+
+bismarck_hun_the_kings_fear = {
+	game_data = {
+		category = country
+	}
+	global_crown_estate_power = 0.08
+	nobles_estate_target_satisfaction = -0.05
+}
+
+bismarck_hun_robe_with_tulips = {
+	game_data = {
+		category = country
+	}
+	stability_investment = standard_stability_investment
+	tax_income_efficiency = 0.05
+	monthly_prestige = -0.05
+}
+
+bismarck_hun_corvina = {
+	game_data = {
+		category = location
+	}
+	local_monthly_literacy = 0.05
+	local_cultural_influence = 0.2
+	local_institution_growth_modifier = 0.2
+}
+
+bismarck_hun_copper_cellar = {
+	game_data = {
+		category = location
+	}
+	local_raw_material_output = 0.3
+	local_monthly_development = 0.03
+}
+
+bismarck_hun_voivodes_court = {
+	game_data = {
+		category = location
+	}
+	local_monthly_development = 0.03
+	local_cultural_influence = 0.1
+	local_max_control = -0.05
+}
+
+bismarck_hun_stars_of_eger = {
+	game_data = {
+		category = location
+	}
+	local_defensive = 0.4
+	local_max_control = 0.1
+	local_cultural_tradition = 0.1
+}
+
+bismarck_hun_hajdu_town = {
+	game_data = {
+		category = location
+	}
+	local_manpower_modifier = 0.25
+	local_max_control = 0.05
+	local_population_growth = 0.0005
+}
+
+bismarck_hun_siege_of_sziget = {
+	game_data = {
+		category = location
+	}
+	local_cultural_influence = 0.1
+	local_cultural_tradition = 0.1
+}
+
+bismarck_hun_new_village = {
+	game_data = {
+		category = location
+	}
+	local_population_growth = 0.002
+	local_migration_attraction = 0.5
+	local_raw_material_output = 0.1
+}
+
+bismarck_hun_tokaj_cellars = {
+	game_data = {
+		category = location
+	}
+	local_raw_material_output = 0.25
+	local_monthly_prosperity = 0.002
+	local_trade_center_power = 0.1
+}
+
+bismarck_hun_tokaj_classified = {
+	game_data = {
+		category = location
+	}
+	local_raw_material_output = 0.15
+	local_monthly_development = 0.03
+	local_monthly_prosperity = 0.003
+}
+
+bismarck_hun_survivor = {
+	game_data = {
+		category = character
+	}
+	monthly_legitimacy = 0.03
+	monthly_army_tradition = 0.02
+}

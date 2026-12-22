@@ -1,0 +1,124 @@
+﻿# The server rules require a player war to be announced 6 in-game months ahead.
+# This puts the announcement in the game. The actor keeps two variable lists of targets:
+#   bismarck_war_intents   announced in the last 2 years
+#   bismarck_war_notice    announced in the last 6 months, so the notice is still running
+# A war is properly announced when the target is in the first list and not in the second.
+# on_action/bismarck_war_intent.txt reads them when a war starts. Nothing here blocks a war.
+bismarck_announce_war_intent = {
+	type = diplomacy
+	category = CATEGORY_HOSTILE_ACTIONS
+
+	ai_tick = never
+	block_when_at_war = no
+
+	potential = {
+		scope:actor = {
+			is_ai = no
+		}
+	}
+	allow = {
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		column = {
+			data = name
+		}
+		visible = {
+			NOT = { this = scope:actor }
+			NOT = { is_at_war_with = scope:actor }
+			NOT = {
+				scope:actor = {
+					is_target_in_variable_list = {
+						name = bismarck_war_intents
+						target = root
+					}
+				}
+			}
+		}
+	}
+
+	accept = {
+		value = 1000
+	}
+
+	effect = {
+		scope:actor = {
+			add_to_variable_list = {
+				name = bismarck_war_intents
+				target = scope:recipient
+				months = 24
+			}
+			add_to_variable_list = {
+				name = bismarck_war_notice
+				target = scope:recipient
+				months = 6
+			}
+			save_scope_as = bismarck_war_intent_actor
+		}
+		scope:recipient = { save_scope_as = bismarck_war_intent_target }
+		every_country = {
+			limit = { is_ai = no }
+			trigger_event_non_silently = { id = bismarck_war_intent.1 }
+		}
+		# Tell both sides when the notice has run out (just past the 6-month list entry).
+		scope:actor = {
+			trigger_event_non_silently = { id = bismarck_war_intent.2 days = 185 }
+		}
+		scope:recipient = {
+			trigger_event_non_silently = { id = bismarck_war_intent.2 days = 185 }
+		}
+	}
+}
+
+# Call it off, for example after a settlement. Every player hears that too.
+bismarck_withdraw_war_intent = {
+	type = diplomacy
+	category = CATEGORY_FRIENDLY_ACTIONS
+
+	ai_tick = never
+	block_when_at_war = no
+
+	potential = {
+		scope:actor = {
+			is_ai = no
+			has_variable_list = bismarck_war_intents
+		}
+	}
+	allow = {
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		column = {
+			data = name
+		}
+		visible = {
+			NOT = { this = scope:actor }
+			NOT = { is_at_war_with = scope:actor }
+			scope:actor = {
+				is_target_in_variable_list = {
+					name = bismarck_war_intents
+					target = root
+				}
+			}
+		}
+	}
+
+	# No accept block: calling off a threat needs no consent.
+	effect = {
+		scope:actor = {
+			bismarck_clear_war_intent = { TARGET = scope:recipient }
+			save_scope_as = bismarck_war_intent_actor
+		}
+		scope:recipient = { save_scope_as = bismarck_war_intent_target }
+		every_country = {
+			limit = { is_ai = no }
+			trigger_event_non_silently = { id = bismarck_war_intent.3 }
+		}
+	}
+}
