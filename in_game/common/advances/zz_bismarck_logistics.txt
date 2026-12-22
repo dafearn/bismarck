@@ -1,0 +1,22 @@
+﻿# Bismarck logistics curve: each age's supply depot advance also lowers army
+# food consumption by 5%. Vanilla already gives -10% in the Age of Reformation
+# (military_administration), so the cumulative total is -5% Renaissance,
+# -10% Discovery, -20% Reformation, -25% Absolutism, -30% Revolutions.
+# Vanilla has no food_consumption_modifier in these advances, so INJECT only
+# adds a field.
+
+INJECT:supply_depot_advance_age_2_renaissance = {
+	food_consumption_modifier = -0.05
+}
+
+INJECT:supply_depot_advance_age_3_discovery = {
+	food_consumption_modifier = -0.05
+}
+
+INJECT:supply_depot_advance_age_5_absolutism = {
+	food_consumption_modifier = -0.05
+}
+
+INJECT:supply_depot_advance_age_6_revolutions = {
+	food_consumption_modifier = -0.05
+}
