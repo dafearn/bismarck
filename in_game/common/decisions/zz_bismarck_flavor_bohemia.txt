@@ -1,0 +1,40 @@
+﻿REPLACE:boh_bohemian_commonwealth_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	tags = { BOH }
+
+	potential = {
+		current_age_or_later = {
+			age = age_5_absolutism
+		}
+	}
+
+	allow = {
+		country_rank = country_rank:rank_empire
+		at_war = no
+		government_type = government_type:monarchy
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = boh_bohemian_commonwealth_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_legitimacy = legitimacy_mild_bonus
+			change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_right }
+			set_variable = bohemian_commonwealth_variable
+			add_reform = government_reform:bohemian_commonwealth_reform
+		}
+	}
+}
