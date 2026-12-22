@@ -1,0 +1,21 @@
+﻿{
+	"name": "Bismarck: Flavor - Netherlands",
+	"id": "bismarck_flavor_netherlands",
+	"version": "3.1.1",
+	"supported_game_version": "1.4.*",
+	"short_description": "Events, decisions, reforms and laws for Holland and the Netherlands.",
+	"tags": [
+		"Events",
+		"Historical"
+	],
+	"relationships": [
+		{
+			"rel_type": "dependency",
+			"id": "bismarck",
+			"display_name": "Bismarck multiplayer tweaks",
+			"resource_type": "mod",
+			"version": "*"
+		}
+	],
+	"game_custom_data": {}
+}

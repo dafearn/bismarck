@@ -1,0 +1,41 @@
+﻿# Netherlands flavor. See docs/AGENT_NETHERLANDS_FLAVOR.md.
+
+bismarck_ned_water_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		OR = { has_or_had_tag = HOL has_or_had_tag = NED }
+	}
+
+	bismarck_ned_water_boards = {
+		country_modifier = {
+			global_monthly_prosperity = 0.0005
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_decentralization = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate }
+		years = 2
+	}
+
+	bismarck_ned_water_investors = {
+		country_modifier = {
+			global_monthly_food_modifier = 0.025
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_plutocracy = societal_value_monthly_move
+		}
+		estate_preferences = { burghers_estate }
+		years = 2
+	}
+
+	bismarck_ned_water_state = {
+		country_modifier = {
+			global_defensive = 0.05
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_centralization = societal_value_monthly_move
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+}

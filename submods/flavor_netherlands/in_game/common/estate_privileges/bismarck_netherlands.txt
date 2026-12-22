@@ -1,0 +1,15 @@
+﻿# Netherlands flavor. See docs/AGENT_NETHERLANDS_FLAVOR.md.
+
+bismarck_ned_great_fishery = {
+	estate = burghers_estate
+	potential = {
+		OR = { has_or_had_tag = HOL has_or_had_tag = NED }
+		has_unlocked_estate_privilege_trigger = { type = bismarck_ned_great_fishery }
+	}
+	country_modifier = {
+		global_fish_output_modifier = 0.1
+		global_sailors_modifier = 0.05
+		global_burghers_estate_power = 0.05
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
+	}
+}

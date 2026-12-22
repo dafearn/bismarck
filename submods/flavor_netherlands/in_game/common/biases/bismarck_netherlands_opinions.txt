@@ -1,0 +1,126 @@
+﻿# Netherlands flavor opinions. See docs/AGENT_NETHERLANDS_FLAVOR.md.
+
+bismarck_ned_opinion_kept_distance = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_herring_licence = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_herring_quarrel = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_first_barrel = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_open_river = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_closed_river = {
+	value = -75
+	yearly_decay = 2
+}
+
+bismarck_ned_opinion_painted_ships = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_ned_opinion_stolen_brig = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_kettle_paid = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_new_kettle = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_coast_raids = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_sold_plan = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_silver_fleet = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_ned_opinion_stayed_hand = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_amboyna = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_ned_opinion_closed_theater = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_widows_paid = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_widows_apology = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_ned_opinion_offered_terms = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_barrier = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_ned_opinion_barrier_no = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_recalled_governor = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_first_salute = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_ned_opinion_searched_ships = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_ned_opinion_bought_tea = {
+	value = 25
+	yearly_decay = 1
+}

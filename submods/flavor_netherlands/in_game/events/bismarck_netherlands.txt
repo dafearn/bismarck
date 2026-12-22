@@ -1,0 +1,2693 @@
+﻿# Netherlands flavor. Chains and event numbers are listed in docs/AGENT_NETHERLANDS_FLAVOR.md.
+namespace = bismarck_netherlands
+
+bismarck_netherlands.101 = { # The Night of Saint Elizabeth
+	type = country_event
+	title = bismarck_netherlands.101.title
+	desc = bismarck_netherlands.101.desc
+	outcome = negative
+	historical_info = bismarck_netherlands.101.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1421.1.1
+		to = 1440.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:dordrecht
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.101.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		location:dordrecht = { add_location_modifier = { modifier = bismarck_ned_new_dikes years = 40 mode = add_and_extend } }
+		trigger_event_silently = { id = bismarck_netherlands.102 days = { 1500 2600 } }
+		set_variable = { name = bismarck_ned_waard_drained value = yes }
+	}
+
+	option = {
+		name = bismarck_netherlands.101.b
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		location:dordrecht = { change_prosperity = prosperity_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		location:dordrecht = { add_location_modifier = { modifier = bismarck_ned_island_city years = 40 mode = add_and_extend } }
+		trigger_event_silently = { id = bismarck_netherlands.102 days = { 1500 2600 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.101.c
+		ai_chance = { base = 15 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		location:dordrecht = { change_prosperity = prosperity_mild_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_netherlands.102 = { # What the Water Kept
+	type = country_event
+	title = bismarck_netherlands.102.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = bismarck_ned_waard_drained }
+				desc = bismarck_netherlands.102.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_netherlands.102.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.102.a
+		ai_chance = { base = 50 }
+		trigger = { has_variable = bismarck_ned_waard_drained }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.102.b
+		ai_chance = { base = 50 }
+		trigger = { has_variable = bismarck_ned_waard_drained }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.102.c
+		historical_option = yes
+		ai_chance = { base = 60 }
+		trigger = { NOT = { has_variable = bismarck_ned_waard_drained } }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_netherlands.102.d
+		ai_chance = { base = 40 }
+		trigger = { NOT = { has_variable = bismarck_ned_waard_drained } }
+		add_government_power = government_power_mild_bonus
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_netherlands.111 = { # Bread and Cheese on the Banners
+	type = country_event
+	title = bismarck_netherlands.111.title
+	desc = bismarck_netherlands.111.desc
+	outcome = negative
+	historical_info = bismarck_netherlands.111.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1489.1.1
+		to = 1500.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		owns = location:alkmaar
+		owns = location:hoorn
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.111.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.111.b
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		add_government_power = government_power_mild_bonus
+		location:alkmaar = { add_location_modifier = { modifier = bismarck_ned_broken_gates years = 25 mode = add_and_extend } }
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_ned_bread_folk
+			save_scope_as = bismarck_ned_bread_folk_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_ned_bread_folk_scope }
+			scope:bismarck_ned_bread_folk_scope = { add_rebel_progress = 0.25 }
+		}
+	}
+
+	option = {
+		name = bismarck_netherlands.111.c
+		ai_chance = { base = 15 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		location:hoorn = { change_prosperity = prosperity_severe_penalty }
+		location:leiden = { change_prosperity = prosperity_mild_penalty }
+	}
+}
+
+bismarck_netherlands.121 = { # A Small Knife from Biervliet
+	type = country_event
+	title = bismarck_netherlands.121.title
+	desc = bismarck_netherlands.121.desc
+	outcome = positive
+	historical_info = bismarck_netherlands.121.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1375.1.1
+		to = 1420.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.121.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		unlock_estate_privilege_effect = { type = bismarck_ned_great_fishery }
+		add_country_modifier = { modifier = bismarck_ned_good_barrel years = 30 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_netherlands.121.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_ned_herring_school years = 30 mode = add_and_extend }
+		change_societal_value = { type = land_vs_naval value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.121.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 4 }
+		add_inflation = inflation_weak_penalty
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+	}
+}
+
+bismarck_netherlands.122 = { # Three Miles off Another Man's Coast
+	type = country_event
+	title = bismarck_netherlands.122.title
+	desc = bismarck_netherlands.122.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.122.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1605.1.1
+		to = 1640.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		location:edinburgh.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		location:edinburgh.owner = { save_scope_as = bismarck_edinburgh }
+		save_scope_as = bismarck_holland
+	}
+
+	option = {
+		name = bismarck_netherlands.122.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_ned_herring_convoy years = 20 mode = add_and_extend }
+		scope:bismarck_edinburgh = { trigger_event_non_silently = { id = bismarck_netherlands.123 days = 15 } }
+		set_variable = { name = bismarck_ned_herring_defiance value = yes years = 20 }
+	}
+
+	option = {
+		name = bismarck_netherlands.122.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_edinburgh = { trigger_event_non_silently = { id = bismarck_netherlands.123 days = 15 } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	option = {
+		name = bismarck_netherlands.122.c
+		ai_chance = { base = 20 }
+		add_opinion_mutual_effect = { target = scope:bismarck_edinburgh modifier = bismarck_ned_opinion_kept_distance }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_netherlands.123 = { # The Lanterns off Shetland
+	type = country_event
+	title = bismarck_netherlands.123.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_holland ?= { has_variable = bismarck_ned_herring_defiance } }
+				desc = bismarck_netherlands.123.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_netherlands.123.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_holland
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.123.a
+		ai_chance = { base = 40 }
+		trigger = { scope:bismarck_holland ?= { NOT = { has_variable = bismarck_ned_herring_defiance } } }
+		change_gold_effect = { scale = 4 }
+		add_opinion_mutual_effect = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_herring_licence }
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_netherlands.124 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.123.b
+		ai_chance = { base = 35 }
+		add_prestige = prestige_mild_bonus
+		change_societal_value = { type = land_vs_naval value = societal_value_move_to_right }
+		add_casus_belli = { target = scope:bismarck_holland type = casus_belli:cb_trade_conflict years = 10 }
+		scope:bismarck_holland = { add_opinion = { target = root modifier = bismarck_ned_opinion_herring_quarrel } }
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_netherlands.125 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.123.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_holland = { add_opinion = { target = root modifier = bismarck_ned_opinion_herring_licence } }
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_netherlands.124 days = 15 } }
+	}
+}
+
+bismarck_netherlands.124 = { # A Licence with a Seal on It
+	type = country_event
+	title = bismarck_netherlands.124.title
+	desc = bismarck_netherlands.124.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_edinburgh
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.124.a
+		ai_chance = { base = 60 }
+		add_opinion_mutual_effect = { target = scope:bismarck_edinburgh modifier = bismarck_ned_opinion_first_barrel }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_netherlands.124.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 4 }
+		add_country_modifier = { modifier = bismarck_ned_crowded_grounds years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_netherlands.125 = { # Frigates among the Nets
+	type = country_event
+	title = bismarck_netherlands.125.title
+	desc = bismarck_netherlands.125.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_edinburgh
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.125.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		change_societal_value = { type = land_vs_naval value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.125.b
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_research_progress = research_progress_mild_bonus
+		add_diplomats = diplomats_mild_bonus
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.125.c
+		ai_chance = { base = 20 }
+		add_casus_belli = { target = scope:bismarck_edinburgh type = casus_belli:cb_trade_conflict years = 10 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_netherlands.131 = { # The Cargo at Middelburg
+	type = country_event
+	title = bismarck_netherlands.131.title
+	desc = bismarck_netherlands.131.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.131.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1592.1.1
+		to = 1604.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:middelburg
+		religion.group = religion_group:christian
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.131.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_ned_free_soil years = 30 mode = add_and_extend }
+		set_variable = { name = bismarck_ned_free_soil value = yes }
+		trigger_event_silently = { id = bismarck_netherlands.132 days = { 3000 5000 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.131.b
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 1 }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_netherlands.131.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_penalty }
+		add_country_modifier = { modifier = bismarck_ned_guinea_houses years = 30 mode = add_and_extend }
+	}
+}
+
+bismarck_netherlands.132 = { # The Company Asks a Question
+	type = country_event
+	title = bismarck_netherlands.132.title
+	desc = bismarck_netherlands.132.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.132.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_ned_no_such_cargo years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_netherlands.132.b
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_penalty }
+		add_country_modifier = { modifier = bismarck_ned_guinea_houses years = 30 mode = add_and_extend }
+	}
+}
+
+bismarck_netherlands.141 = { # The Key to Another Man's River
+	type = country_event
+	title = bismarck_netherlands.141.title
+	desc = bismarck_netherlands.141.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.141.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1575.1.1
+		to = 1648.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		location:antwerp.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:middelburg
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:antwerp.owner = { save_scope_as = bismarck_antwerp }
+		save_scope_as = bismarck_holland
+	}
+
+	option = {
+		name = bismarck_netherlands.141.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		set_variable = { name = bismarck_ned_scheldt_closed value = yes }
+		add_country_modifier = { modifier = bismarck_ned_closed_scheldt years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		scope:bismarck_antwerp = { trigger_event_non_silently = { id = bismarck_netherlands.142 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.141.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 4 }
+		set_variable = { name = bismarck_ned_scheldt_toll value = yes years = 60 }
+		scope:bismarck_antwerp = { trigger_event_non_silently = { id = bismarck_netherlands.142 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.141.c
+		ai_chance = { base = 20 }
+		add_opinion_mutual_effect = { target = scope:bismarck_antwerp modifier = bismarck_ned_opinion_open_river }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_netherlands.142 = { # Grass on the Quays
+	type = country_event
+	title = bismarck_netherlands.142.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_holland ?= { has_variable = bismarck_ned_scheldt_closed } }
+				desc = bismarck_netherlands.142.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_netherlands.142.desc.2
+			}
+		}
+	}
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_holland
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.142.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_casus_belli = { target = scope:bismarck_holland type = casus_belli:cb_trade_conflict years = 25 }
+		add_opinion = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_closed_river }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		location:antwerp = { change_prosperity = prosperity_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_netherlands.142.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -5 }
+		add_diplomats = diplomats_weak_penalty
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_netherlands.143 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.142.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -8 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		location:antwerp = { add_location_modifier = { modifier = bismarck_ned_bruges_canal years = 40 mode = add_and_extend } }
+		add_prestige = prestige_mild_bonus
+		add_opinion = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_closed_river }
+	}
+}
+
+bismarck_netherlands.143 = { # An Envelope from Antwerp
+	type = country_event
+	title = bismarck_netherlands.143.title
+	desc = bismarck_netherlands.143.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_antwerp
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.143.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 6 }
+		remove_variable = bismarck_ned_scheldt_closed
+		add_opinion_mutual_effect = { target = scope:bismarck_antwerp modifier = bismarck_ned_opinion_painted_ships }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.143.b
+		historical_option = yes
+		ai_chance = { base = 55 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		set_variable = { name = bismarck_ned_scheldt_closed value = yes }
+		scope:bismarck_antwerp = { add_opinion = { target = root modifier = bismarck_ned_opinion_closed_river } }
+	}
+}
+
+bismarck_netherlands.145 = { # The Kettle War
+	type = country_event
+	title = bismarck_netherlands.145.title
+	desc = bismarck_netherlands.145.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.145.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1775.1.1
+		to = 1795.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:antwerp.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_variable = bismarck_ned_scheldt_closed
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:antwerp.owner = { save_scope_as = bismarck_antwerp }
+		save_scope_as = bismarck_holland
+	}
+
+	option = {
+		name = bismarck_netherlands.145.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_netherlands.145.a.tt
+		add_prestige = prestige_mild_bonus
+		add_navy_tradition = navy_tradition_weak_bonus
+		scope:bismarck_antwerp = { trigger_event_non_silently = { id = bismarck_netherlands.146 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.145.b
+		ai_chance = { base = 30 }
+		remove_variable = bismarck_ned_scheldt_closed
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+		add_opinion_mutual_effect = { target = scope:bismarck_antwerp modifier = bismarck_ned_opinion_open_river }
+		add_research_progress = research_progress_mild_bonus
+	}
+
+	option = {
+		name = bismarck_netherlands.145.c
+		ai_chance = { base = 20 }
+		add_diplomats = diplomats_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_antwerp = { add_opinion = { target = root modifier = bismarck_ned_opinion_stolen_brig } }
+	}
+}
+
+bismarck_netherlands.146 = { # One Dead Kettle
+	type = country_event
+	title = bismarck_netherlands.146.title
+	desc = bismarck_netherlands.146.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_holland
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.146.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 6 }
+		add_prestige = prestige_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_kettle_paid }
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_netherlands.147 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.146.b
+		ai_chance = { base = 30 }
+		add_casus_belli = { target = scope:bismarck_holland type = casus_belli:cb_insulted_us years = 10 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		add_opinion = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_closed_river }
+	}
+
+	option = {
+		name = bismarck_netherlands.146.c
+		ai_chance = { base = 20 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_netherlands.147 = { # The Price of Soup
+	type = country_event
+	title = bismarck_netherlands.147.title
+	desc = bismarck_netherlands.147.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_antwerp
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.147.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_netherlands.147.b
+		ai_chance = { base = 40 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_antwerp = { add_opinion = { target = root modifier = bismarck_ned_opinion_new_kettle } }
+	}
+}
+
+bismarck_netherlands.201 = { # The Storm of Images
+	type = country_event
+	title = bismarck_netherlands.201.title
+	desc = bismarck_netherlands.201.desc
+	outcome = negative
+	historical_info = bismarck_netherlands.201.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1562.1.1
+		to = 1580.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		religion = religion:catholic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.201.a
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_ned_shared_churches years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_netherlands.201.b
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		create_rebel = {
+			category = estate
+			estate = burghers_estate
+			name = bismarck_ned_hammermen
+			save_scope_as = bismarck_ned_hammermen_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_ned_hammermen_scope }
+			scope:bismarck_ned_hammermen_scope = { add_rebel_progress = 0.25 }
+		}
+	}
+
+	option = {
+		name = bismarck_netherlands.201.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_netherlands.203 = { # The Sea Is an Ally
+	type = country_event
+	title = bismarck_netherlands.203.title
+	desc = bismarck_netherlands.203.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.203.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1568.1.1
+		to = 1660.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		at_war = yes
+		owns = location:leiden
+		war_exhaustion >= 2
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.203.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		location:leiden = { change_prosperity = prosperity_extreme_penalty }
+		location:rotterdam = { change_prosperity = prosperity_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = { modifier = bismarck_ned_drowned_land years = 5 mode = add_and_extend }
+		trigger_event_silently = { id = bismarck_netherlands.204 days = { 200 500 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.203.b
+		ai_chance = { base = 30 }
+		add_manpower = { value = root.monthly_manpower multiply = 2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+		add_war_exhaustion = war_exhaustion_weak_penalty
+	}
+
+	option = {
+		name = bismarck_netherlands.203.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_severe_penalty
+		add_war_exhaustion = war_exhaustion_severe_bonus
+	}
+}
+
+bismarck_netherlands.204 = { # Herring and White Bread
+	type = country_event
+	title = bismarck_netherlands.204.title
+	desc = bismarck_netherlands.204.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.204.a
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		change_gold_effect = { scale = -4 }
+		location:leiden = { change_prosperity = prosperity_extreme_bonus }
+	}
+
+	option = {
+		name = bismarck_netherlands.204.b
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_research_progress = research_progress_severe_bonus
+		add_country_modifier = { modifier = bismarck_ned_third_october years = 25 mode = add_and_extend }
+		location:leiden = { add_location_modifier = { modifier = bismarck_ned_steadfast years = 50 mode = add_and_extend } }
+	}
+}
+
+bismarck_netherlands.211 = { # The Advocate and the Prince
+	type = country_event
+	title = bismarck_netherlands.211.title
+	desc = bismarck_netherlands.211.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.211.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1609.1.1
+		to = 1625.1.1
+		monthly_chance = 12
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		create_character = {
+			first_name = bismarck_ned_first_johan
+			last_name = bismarck_ned_van_oldenbarnevelt
+			birth_date = 1547.9.14
+			adm = 92
+			dip = 88
+			mil = 20
+			estate = estate_type:burghers_estate
+			culture = culture:low_franconian
+			birth_location = location:amersfoort
+			save_scope_as = bismarck_oldenbarnevelt
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_netherlands.211.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		trigger_event_silently = { id = bismarck_netherlands.212 days = { 60 150 } }
+		set_variable = { name = bismarck_ned_advocate_held value = yes years = 5 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_netherlands.211.b
+		ai_chance = { base = 35 }
+		scope:bismarck_oldenbarnevelt = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_weak_penalty
+		add_diplomats = diplomats_mild_bonus
+	}
+
+	option = {
+		name = bismarck_netherlands.211.c
+		ai_chance = { base = 30 }
+		scope:bismarck_oldenbarnevelt = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_army_tradition = army_tradition_severe_penalty
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_ned_advocates_peace years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_netherlands.212 = { # A Small Stick on the Scaffold
+	type = country_event
+	title = bismarck_netherlands.212.title
+	desc = bismarck_netherlands.212.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.212.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		kill_character = { target = scope:bismarck_oldenbarnevelt reason = beheading }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_ned_one_sword years = 20 mode = add_and_extend }
+		trigger_event_silently = { id = bismarck_netherlands.213 days = { 900 1500 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.212.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_netherlands.212.c
+		ai_chance = { base = 25 }
+		scope:bismarck_oldenbarnevelt = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_penalty
+	}
+}
+
+bismarck_netherlands.213 = { # The Advocate's Sons
+	type = country_event
+	title = bismarck_netherlands.213.title
+	desc = bismarck_netherlands.213.desc
+	outcome = negative
+	historical_info = bismarck_netherlands.213.historical_info
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.213.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_netherlands.213.b
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_netherlands.221 = { # Where the Silver Sleeps
+	type = country_event
+	title = bismarck_netherlands.221.title
+	desc = bismarck_netherlands.221.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.221.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1580.1.1
+		to = 1660.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		has_ports = yes
+		navy_size >= 15
+		location:sevilla.owner ?= {
+			NOT = { this = root }
+			OR = { is_at_war_with = root is_rival_of = root }
+			any_owned_location = { continent = continent:america }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		create_character = {
+			first_name = bismarck_ned_first_piet
+			last_name = bismarck_ned_hein
+			birth_date = 1577.11.25
+			adm = 55
+			dip = 45
+			mil = 88
+			estate = estate_type:burghers_estate
+			culture = culture:low_franconian
+			birth_location = location:rotterdam
+			save_scope_as = bismarck_hein
+			create_in_limbo = yes
+		}
+		location:sevilla.owner = { save_scope_as = bismarck_spain }
+		save_scope_as = bismarck_holland
+	}
+
+	option = {
+		name = bismarck_netherlands.221.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		scope:bismarck_hein = { move_country = root }
+		custom_tooltip = bismarck_netherlands.221.a.tt
+		hidden_effect = {
+			random_list = {
+				50 = { trigger_event_non_silently = { id = bismarck_netherlands.222 days = { 120 260 } } }
+				50 = { trigger_event_non_silently = { id = bismarck_netherlands.223 days = { 120 260 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_netherlands.221.b
+		ai_chance = { base = 30 }
+		scope:bismarck_hein = { move_country = root }
+		add_navy_tradition = navy_tradition_severe_bonus
+		change_societal_value = { type = land_vs_naval value = societal_value_move_to_right }
+		scope:bismarck_spain = { add_opinion = { target = root modifier = bismarck_ned_opinion_coast_raids } }
+	}
+
+	option = {
+		name = bismarck_netherlands.221.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 5 }
+		scope:bismarck_spain = { add_opinion = { target = root modifier = bismarck_ned_opinion_sold_plan } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		hidden_effect = { kill_character_silently = scope:bismarck_hein }
+	}
+}
+
+bismarck_netherlands.222 = { # The Bay of Matanzas
+	type = country_event
+	title = bismarck_netherlands.222.title
+	desc = bismarck_netherlands.222.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_spain
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.222.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
+		add_prestige = prestige_severe_bonus
+		add_inflation = inflation_weak_penalty
+		scope:bismarck_spain = { trigger_event_non_silently = { id = bismarck_netherlands.224 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.222.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 8 }
+		add_manpower = { value = root.monthly_manpower multiply = 2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_severe_bonus
+		scope:bismarck_spain = { trigger_event_non_silently = { id = bismarck_netherlands.224 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.222.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 4 }
+		add_navy_tradition = navy_tradition_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_severe_bonus
+		scope:bismarck_spain = { trigger_event_non_silently = { id = bismarck_netherlands.224 days = 20 } }
+	}
+}
+
+bismarck_netherlands.223 = { # An Empty Horizon
+	type = country_event
+	title = bismarck_netherlands.223.title
+	desc = bismarck_netherlands.223.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_spain
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.223.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 1 }
+		add_navy_tradition = navy_tradition_mild_bonus
+	}
+
+	option = {
+		name = bismarck_netherlands.223.b
+		ai_chance = { base = 40 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_netherlands.224 = { # The Fleet Did Not Come
+	type = country_event
+	title = bismarck_netherlands.224.title
+	desc = bismarck_netherlands.224.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_holland
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.224.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -5 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_opinion = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_silver_fleet }
+	}
+
+	option = {
+		name = bismarck_netherlands.224.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -7 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_country_modifier = { modifier = bismarck_ned_guarded_silver years = 20 mode = add_and_extend }
+		add_opinion = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_silver_fleet }
+	}
+}
+
+bismarck_netherlands.231 = { # The Wreck of the Batavia
+	type = country_event
+	title = bismarck_netherlands.231.title
+	desc = bismarck_netherlands.231.desc
+	outcome = negative
+	historical_info = bismarck_netherlands.231.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1625.1.1
+		to = 1645.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.231.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_weak_bonus
+		add_country_modifier = { modifier = bismarck_ned_company_law years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_netherlands.231.b
+		ai_chance = { base = 35 }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.231.c
+		ai_chance = { base = 20 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_ned_unknown_southland years = 20 mode = add_and_extend }
+	}
+}
+
+bismarck_netherlands.241 = { # Ten Englishmen in Amboyna
+	type = country_event
+	title = bismarck_netherlands.241.title
+	desc = bismarck_netherlands.241.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.241.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1615.1.1
+		to = 1640.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+		save_scope_as = bismarck_holland
+	}
+
+	option = {
+		name = bismarck_netherlands.241.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_ned_spice_monopoly years = 20 mode = add_and_extend }
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_netherlands.242 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.241.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_ned_opinion_stayed_hand }
+	}
+
+	option = {
+		name = bismarck_netherlands.241.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -1 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_ned_opinion_stayed_hand }
+	}
+}
+
+bismarck_netherlands.242 = { # A Woodcut of the Water Torture
+	type = country_event
+	title = bismarck_netherlands.242.title
+	desc = bismarck_netherlands.242.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_holland
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.242.a
+		ai_chance = { base = 40 }
+		add_diplomats = diplomats_weak_penalty
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_netherlands.243 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.242.b
+		historical_option = yes
+		ai_chance = { base = 30 }
+		add_opinion = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_amboyna }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		add_casus_belli = { target = scope:bismarck_holland type = casus_belli:cb_trade_conflict years = 25 }
+	}
+
+	option = {
+		name = bismarck_netherlands.242.c
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		scope:bismarck_holland = { add_opinion = { target = root modifier = bismarck_ned_opinion_closed_theater } }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_netherlands.243 = { # A Bill for Ten Merchants
+	type = country_event
+	title = bismarck_netherlands.243.title
+	desc = bismarck_netherlands.243.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_london
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.243.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_london = { add_opinion = { target = root modifier = bismarck_ned_opinion_widows_paid } }
+	}
+
+	option = {
+		name = bismarck_netherlands.243.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		add_prestige = prestige_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_ned_opinion_widows_apology }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_netherlands.243.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_london = { add_opinion = { target = root modifier = bismarck_ned_opinion_amboyna } }
+		scope:bismarck_london = { add_casus_belli = { target = root type = casus_belli:cb_insulted_us years = 15 } }
+	}
+}
+
+bismarck_netherlands.251 = { # The Chain across the Medway
+	type = country_event
+	title = bismarck_netherlands.251.title
+	desc = bismarck_netherlands.251.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.251.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1650.1.1
+		to = 1700.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_ports = yes
+		navy_size >= 20
+		location:rochester.owner ?= { is_at_war_with = root }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_ned_first_michiel
+			last_name = bismarck_ned_de_ruyter
+			birth_date = 1607.3.24
+			adm = 60
+			dip = 70
+			mil = 95
+			estate = estate_type:burghers_estate
+			culture = culture:low_franconian
+			birth_location = location:middelburg
+			save_scope_as = bismarck_ruyter
+			create_in_limbo = yes
+		}
+		location:rochester.owner = { save_scope_as = bismarck_england }
+		save_scope_as = bismarck_holland
+	}
+
+	option = {
+		name = bismarck_netherlands.251.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		scope:bismarck_ruyter = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		custom_tooltip = bismarck_netherlands.251.a.tt
+		hidden_effect = {
+			random_list = {
+				65 = { trigger_event_non_silently = { id = bismarck_netherlands.252 days = { 15 40 } } }
+				35 = { trigger_event_non_silently = { id = bismarck_netherlands.253 days = { 15 40 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_netherlands.251.b
+		ai_chance = { base = 40 }
+		scope:bismarck_ruyter = { move_country = root }
+		change_gold_effect = { scale = 3 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		scope:bismarck_england = { add_war_exhaustion = war_exhaustion_weak_penalty }
+	}
+}
+
+bismarck_netherlands.252 = { # The Royal Charles
+	type = country_event
+	title = bismarck_netherlands.252.title
+	desc = bismarck_netherlands.252.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_england
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.252.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_prestige = prestige_extreme_bonus
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		location:rotterdam = {
+			create_art = {
+				key = bismarck_ned_royal_charles
+				quality = 70
+				type = work_of_art_type:statue
+			}
+		}
+		scope:bismarck_england = { trigger_event_non_silently = { id = bismarck_netherlands.254 days = 5 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.252.b
+		ai_chance = { base = 50 }
+		add_prestige = prestige_severe_bonus
+		add_diplomats = diplomats_mild_bonus
+		add_war_exhaustion = war_exhaustion_severe_bonus
+		add_opinion = { target = scope:bismarck_england modifier = bismarck_ned_opinion_offered_terms }
+		scope:bismarck_england = { trigger_event_non_silently = { id = bismarck_netherlands.254 days = 5 } }
+	}
+}
+
+bismarck_netherlands.253 = { # Low Water
+	type = country_event
+	title = bismarck_netherlands.253.title
+	desc = bismarck_netherlands.253.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_england
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.253.a
+		ai_chance = { base = 60 }
+		add_navy_tradition = navy_tradition_mild_penalty
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = bismarck_netherlands.253.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_mild_penalty
+		add_navy_tradition = navy_tradition_mild_bonus
+	}
+}
+
+bismarck_netherlands.254 = { # A Fire in the Medway
+	type = country_event
+	title = bismarck_netherlands.254.title
+	desc = bismarck_netherlands.254.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_holland
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.254.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -6 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_war_exhaustion = war_exhaustion_mild_penalty
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_netherlands.254.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		add_prestige = prestige_severe_penalty
+		add_war_exhaustion = war_exhaustion_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_netherlands.261 = { # The Child of State
+	type = country_event
+	title = bismarck_netherlands.261.title
+	desc = bismarck_netherlands.261.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.261.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1655.1.1
+		to = 1672.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		OR = {
+			government_type = government_type:republic
+			has_variable = bismarck_ned_true_freedom
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_ned_first_willem
+			last_name = bismarck_ned_van_oranje
+			birth_date = 1650.11.14
+			adm = 60
+			dip = 85
+			mil = 80
+			estate = estate_type:nobles_estate
+			culture = culture:low_franconian
+			birth_location = location:the_hague
+			save_scope_as = bismarck_orange
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_netherlands.261.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -1 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		trigger_event_silently = { id = bismarck_netherlands.262 days = { 1500 2600 } }
+		set_variable = { name = bismarck_ned_orange_pupil value = yes }
+	}
+
+	option = {
+		name = bismarck_netherlands.261.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
+		kill_character = { target = scope:bismarck_orange reason = vanished }
+	}
+
+	option = {
+		name = bismarck_netherlands.261.c
+		ai_chance = { base = 25 }
+		scope:bismarck_orange = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+}
+
+bismarck_netherlands.262 = { # Orange Ribbons
+	type = country_event
+	title = bismarck_netherlands.262.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { at_war = yes }
+				desc = bismarck_netherlands.262.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_netherlands.262.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.262.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		scope:bismarck_orange = { move_country = root }
+		add_army_tradition = army_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_mild_bonus
+		add_country_modifier = { modifier = bismarck_ned_last_ditch years = 20 mode = add_and_extend }
+		remove_variable = bismarck_ned_true_freedom
+	}
+
+	option = {
+		name = bismarck_netherlands.262.b
+		ai_chance = { base = 45 }
+		kill_character = { target = scope:bismarck_orange reason = vanished }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_stability = stability_mild_penalty
+		add_country_modifier = { modifier = bismarck_ned_regents_hold years = 20 mode = add_and_extend }
+	}
+}
+
+bismarck_netherlands.271 = { # A Wall Made of Other People's Towns
+	type = country_event
+	title = bismarck_netherlands.271.title
+	desc = bismarck_netherlands.271.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.271.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1690.1.1
+		to = 1720.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		location:brussels.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		location:brussels.owner = { save_scope_as = bismarck_brussels }
+		save_scope_as = bismarck_holland
+	}
+
+	option = {
+		name = bismarck_netherlands.271.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_diplomats = diplomats_weak_penalty
+		scope:bismarck_brussels = { trigger_event_non_silently = { id = bismarck_netherlands.272 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.271.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		set_variable = { name = bismarck_ned_barrier_paid value = yes years = 5 }
+		scope:bismarck_brussels = { trigger_event_non_silently = { id = bismarck_netherlands.272 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.271.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -5 }
+		add_country_modifier = { modifier = bismarck_ned_own_walls years = 20 mode = add_and_extend }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+	}
+}
+
+bismarck_netherlands.272 = { # Guests with Cannon
+	type = country_event
+	title = bismarck_netherlands.272.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_holland ?= { has_variable = bismarck_ned_barrier_paid } }
+				desc = bismarck_netherlands.272.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_netherlands.272.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_holland
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.272.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_country_modifier = { modifier = bismarck_ned_barrier_host years = 20 mode = add_and_extend }
+		add_opinion_mutual_effect = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_barrier }
+		add_prestige = prestige_mild_penalty
+		add_diplomats = diplomats_mild_bonus
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_netherlands.273 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.272.b
+		ai_chance = { base = 25 }
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_netherlands.274 days = 15 } }
+		set_variable = { name = bismarck_ned_asked_for_river value = yes years = 5 }
+	}
+
+	option = {
+		name = bismarck_netherlands.272.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_holland = { add_opinion = { target = root modifier = bismarck_ned_opinion_barrier_no } }
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_netherlands.274 days = 15 } }
+	}
+}
+
+bismarck_netherlands.273 = { # The Garrison Grows Tulips
+	type = country_event
+	title = bismarck_netherlands.273.title
+	desc = bismarck_netherlands.273.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_brussels
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.273.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_ned_barrier years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_netherlands.273.b
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_ned_barrier_asleep years = 25 mode = add_and_extend }
+	}
+}
+
+bismarck_netherlands.274 = { # No Room at the Fortress
+	type = country_event
+	title = bismarck_netherlands.274.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_brussels ?= { has_variable = bismarck_ned_asked_for_river } }
+				desc = bismarck_netherlands.274.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_netherlands.274.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_brussels
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.274.a
+		ai_chance = { base = 40 }
+		trigger = { AND = { scope:bismarck_brussels ?= { has_variable = bismarck_ned_asked_for_river } has_variable = bismarck_ned_scheldt_closed } }
+		remove_variable = bismarck_ned_scheldt_closed
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = { modifier = bismarck_ned_barrier years = 20 mode = add_and_extend }
+		add_opinion_mutual_effect = { target = scope:bismarck_brussels modifier = bismarck_ned_opinion_barrier }
+	}
+
+	option = {
+		name = bismarck_netherlands.274.b
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -3 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.274.c
+		ai_chance = { base = 20 }
+		scope:bismarck_brussels = { add_opinion = { target = root modifier = bismarck_ned_opinion_barrier_no } }
+		add_spy_network = { target = scope:bismarck_brussels value = 15 }
+	}
+}
+
+bismarck_netherlands.281 = { # The Great Mirror of Folly
+	type = country_event
+	title = bismarck_netherlands.281.title
+	desc = bismarck_netherlands.281.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.281.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1718.1.1
+		to = 1724.1.1
+		monthly_chance = 20
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.281.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		add_country_modifier = { modifier = bismarck_ned_cold_heads years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_netherlands.281.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 7 }
+		add_inflation = inflation_severe_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+	}
+
+	option = {
+		name = bismarck_netherlands.281.c
+		ai_chance = { base = 25 }
+		custom_tooltip = bismarck_netherlands.281.c.tt
+		hidden_effect = {
+			random_list = {
+				35 = { trigger_event_non_silently = { id = bismarck_netherlands.282 days = { 60 120 } } }
+				65 = { trigger_event_non_silently = { id = bismarck_netherlands.283 days = { 60 120 } } }
+			}
+		}
+	}
+}
+
+bismarck_netherlands.282 = { # Sold on a Wednesday
+	type = country_event
+	title = bismarck_netherlands.282.title
+	desc = bismarck_netherlands.282.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.282.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 9 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_netherlands.282.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_netherlands.283 = { # Wind
+	type = country_event
+	title = bismarck_netherlands.283.title
+	desc = bismarck_netherlands.283.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.283.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -7 }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+	}
+
+	option = {
+		name = bismarck_netherlands.283.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -6 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_netherlands.285 = { # The Worm in the Dike
+	type = country_event
+	title = bismarck_netherlands.285.title
+	desc = bismarck_netherlands.285.desc
+	outcome = negative
+	historical_info = bismarck_netherlands.285.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1730.1.1
+		to = 1736.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		owns = location:hoorn
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.285.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -9 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_ned_stone_dikes years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_netherlands.285.b
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -8 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_ned_stone_dikes years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_netherlands.285.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = { modifier = bismarck_ned_hollow_dikes years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_netherlands.287 = { # The House of the Tax Farmer
+	type = country_event
+	title = bismarck_netherlands.287.title
+	desc = bismarck_netherlands.287.desc
+	outcome = negative
+	historical_info = bismarck_netherlands.287.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1742.1.1
+		to = 1752.1.1
+		monthly_chance = 14
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.287.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_ned_own_collectors years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_netherlands.287.b
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 4 }
+		add_stability = stability_mild_penalty
+	}
+
+	option = {
+		name = bismarck_netherlands.287.c
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		add_stability = stability_weak_penalty
+	}
+}
+
+bismarck_netherlands.291 = { # The Governor Returns a Salute
+	type = country_event
+	title = bismarck_netherlands.291.title
+	desc = bismarck_netherlands.291.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.291.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1774.1.1
+		to = 1786.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+		save_scope_as = bismarck_holland
+	}
+
+	option = {
+		name = bismarck_netherlands.291.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 7 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_netherlands.292 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.291.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_ned_opinion_recalled_governor }
+	}
+
+	option = {
+		name = bismarck_netherlands.291.c
+		ai_chance = { base = 20 }
+		add_prestige = prestige_severe_bonus
+		change_gold_effect = { scale = 4 }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		set_variable = { name = bismarck_ned_recognized_flag value = yes years = 10 }
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_netherlands.292 days = 20 } }
+	}
+}
+
+bismarck_netherlands.292 = { # Very Heavy Tea
+	type = country_event
+	title = bismarck_netherlands.292.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_holland ?= { has_variable = bismarck_ned_recognized_flag } }
+				desc = bismarck_netherlands.292.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_netherlands.292.desc.2
+			}
+		}
+	}
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_holland
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.292.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_casus_belli = { target = scope:bismarck_holland type = casus_belli:cb_trade_conflict years = 10 }
+		add_opinion = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_first_salute }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_netherlands.292.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 2 }
+		scope:bismarck_holland = { add_opinion = { target = root modifier = bismarck_ned_opinion_searched_ships } }
+		add_opinion = { target = scope:bismarck_holland modifier = bismarck_ned_opinion_first_salute }
+		add_navy_tradition = navy_tradition_mild_bonus
+		scope:bismarck_holland = { trigger_event_non_silently = { id = bismarck_netherlands.293 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_netherlands.292.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -6 }
+		add_diplomats = diplomats_mild_bonus
+		scope:bismarck_holland = { add_opinion = { target = root modifier = bismarck_ned_opinion_bought_tea } }
+	}
+}
+
+bismarck_netherlands.293 = { # The Right to Search
+	type = country_event
+	title = bismarck_netherlands.293.title
+	desc = bismarck_netherlands.293.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_london
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.293.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -7 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_prestige = prestige_mild_bonus
+		change_societal_value = { type = land_vs_naval value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.293.b
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 2 }
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_netherlands.301 = { # Blue on White
+	type = country_event
+	title = bismarck_netherlands.301.title
+	desc = bismarck_netherlands.301.desc
+	outcome = positive
+	historical_info = bismarck_netherlands.301.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1645.1.1
+		to = 1680.1.1
+		monthly_chance = 9
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.301.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_ned_delft_blue years = 25 mode = add_and_extend }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.301.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 5 }
+		culture = { add_cultural_influence = cultural_influence_weak_penalty }
+		culture = { add_cultural_tradition = cultural_tradition_weak_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+	}
+}
+
+bismarck_netherlands.302 = { # A Painting for the Baker
+	type = country_event
+	title = bismarck_netherlands.302.title
+	desc = bismarck_netherlands.302.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.302.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1660.1.1
+		to = 1680.1.1
+		monthly_chance = 9
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = bismarck_ned_first_johannes
+			last_name = bismarck_ned_vermeer
+			birth_date = 1632.10.31
+			adm = 30
+			dip = 40
+			mil = 5
+			estate = estate_type:burghers_estate
+			culture = culture:low_franconian
+			birth_location = location:the_hague
+			artist = painter
+			save_scope_as = bismarck_vermeer
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_netherlands.302.a
+		ai_chance = { base = 50 }
+		scope:bismarck_vermeer = { move_country = root }
+		change_gold_effect = { scale = -2 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		location:the_hague = {
+			create_art = {
+				artist = scope:bismarck_vermeer
+				key = bismarck_ned_pouring_milk
+				quality = 95
+				type = work_of_art_type:painting
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_netherlands.302.b
+		historical_option = yes
+		ai_chance = { base = 50 }
+		location:the_hague = {
+			create_art = {
+				artist = scope:bismarck_vermeer
+				key = bismarck_ned_pouring_milk
+				quality = 95
+				type = work_of_art_type:painting
+			}
+		}
+		kill_character = { target = scope:bismarck_vermeer reason = fever }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+bismarck_netherlands.303 = { # Mrs. Merian and the Caterpillars
+	type = country_event
+	title = bismarck_netherlands.303.title
+	desc = bismarck_netherlands.303.desc
+	outcome = neutral
+	historical_info = bismarck_netherlands.303.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = HOL
+		tag = NED
+		from = 1694.1.1
+		to = 1706.1.1
+		monthly_chance = 14
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = bismarck_ned_first_maria_sibylla
+			last_name = bismarck_ned_merian
+			birth_date = 1647.4.2
+			adm = 65
+			dip = 50
+			mil = 10
+			estate = estate_type:burghers_estate
+			culture = culture:low_franconian
+			female = yes
+			artist = painter
+			save_scope_as = bismarck_merian
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_netherlands.303.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_research_progress = research_progress_severe_bonus
+		add_prestige = prestige_mild_bonus
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		location:amsterdam = {
+			create_art = {
+				artist = scope:bismarck_merian
+				key = bismarck_ned_suriname_insects
+				quality = 80
+				type = work_of_art_type:miniature_painting
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_netherlands.303.b
+		ai_chance = { base = 40 }
+		add_research_progress = research_progress_mild_bonus
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_netherlands.401 = { # The Road Has Become a Lake
+	type = country_event
+	title = bismarck_netherlands.401.title
+	desc = bismarck_netherlands.401.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_holland
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_netherlands.401.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		add_army_tradition = army_tradition_weak_bonus
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_netherlands.401.b
+		ai_chance = { base = 35 }
+		add_manpower = { value = root.monthly_manpower multiply = -1 }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_netherlands.401.c
+		ai_chance = { base = 25 }
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		add_prestige = prestige_mild_penalty
+		add_diplomats = diplomats_mild_bonus
+	}
+}
