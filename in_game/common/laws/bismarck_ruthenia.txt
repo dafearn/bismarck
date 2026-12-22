@@ -1,0 +1,85 @@
+﻿# Ruthenia flavor. See docs/AGENT_RUTHENIA_FLAVOR.md.
+
+bismarck_rut_host_law = {
+	unique = yes
+	law_category = military
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+		country_has_estate = estate_type:cossacks_estate
+	}
+
+	bismarck_rut_host_free = {
+		country_modifier = {
+			army_light_cavalry_power = 0.1
+			global_levy_size_modifier = 0.15
+			cossacks_estate_target_satisfaction = medium_permanent_target_satisfaction
+			global_cossacks_estate_power = 0.1
+			monthly_towards_decentralization = societal_value_monthly_move
+		}
+		estate_preferences = { cossacks_estate peasants_estate }
+		years = 2
+	}
+
+	bismarck_rut_host_register = {
+		country_modifier = {
+			discipline = 0.05
+			global_manpower_modifier = 0.05
+			cossacks_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_quality = societal_value_monthly_move
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+
+	bismarck_rut_host_regiments = {
+		country_modifier = {
+			global_manpower_modifier = 0.15
+			global_max_control = 0.025
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_centralization = societal_value_monthly_move
+		}
+		estate_preferences = { burghers_estate }
+		years = 2
+	}
+}
+
+bismarck_rut_see_law = {
+	unique = yes
+	law_category = religious
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+		religion.group = religion_group:christian
+	}
+
+	bismarck_rut_see_patriarch = {
+		country_modifier = {
+			tolerance_own = 1
+			monthly_religious_influence = 0.05
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+		}
+		estate_preferences = { clergy_estate }
+		years = 2
+	}
+
+	bismarck_rut_see_own = {
+		country_modifier = {
+			cultural_influence_modifier = 0.1
+			monthly_prestige = 0.05
+			global_clergy_estate_power = 0.1
+			monthly_towards_inward = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate }
+		years = 2
+	}
+
+	bismarck_rut_see_toleration = {
+		country_modifier = {
+			tolerance_heretic = 2
+			diplomatic_reputation = 1
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_humanist = societal_value_monthly_move
+		}
+		estate_preferences = { nobles_estate burghers_estate }
+		years = 2
+	}
+}
