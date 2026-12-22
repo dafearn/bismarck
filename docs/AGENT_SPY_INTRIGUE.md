@@ -21,6 +21,14 @@ Covert Actions > Steal Work of Art: pick a country, then one of its works, then 
 - Exposure (failed, caught or traced): victim gets -50 opinion, -20 trust, +30 antagonism towards the thief and a 10-year `cb_bismarck_stolen_treasure` (war goal `humiliate`); the thief's other neighbors get +10 antagonism; the thief loses `prestige_severe_penalty`.
 - Not usable against countries at war with us (looting covers that) or our own subjects. AI never uses it (interaction `ai_tick = never`, expedition `ai = no`), and the expedition type only appears while the interaction is launching it. Vanilla's default target message is suppressed so the victim is told only through our events.
 
+### Getting stolen art back
+
+Added December 22, 2026. When a theft is traced, the work remembers who it was taken from (`bismarck_art_stolen_from`, a variable on the work of art). The memory stays with the work if a third country steals it from the thief without being traced.
+
+- **Peace term, Return Stolen Art:** offered when the loser holds works known to be stolen from the winner. All of them go back to the winner's capital, and the winner gains `prestige_mild_bonus`. Costs 10 war score, or 5 in a war fought with the Stolen Treasure casus belli.
+- **Diplomatic action, Return Stolen Art** (human only): the thief gives everything back without a war. This removes the -50 opinion and the casus belli and adds +15 opinion. The trust and antagonism hits stay.
+- Untraced thefts can't be demanded back. The victim has no proof, and the peace screen doesn't reveal the thief.
+
 ### Purge Foreign Agents (Decisions > Government)
 
 - Human players only. Needs at least one foreign spy network in us (any country with `spy_network` in us above 0, built actively or not) and gold of 6 months' income (minimum 50).
@@ -30,6 +38,8 @@ Covert Actions > Steal Work of Art: pick a country, then one of its works, then 
 
 - `in_game/common/country_interactions/bismarck_steal_work_of_art.txt`
 - `in_game/common/expedition_types/bismarck_art_heist.txt`
+- `in_game/common/country_interactions/bismarck_return_stolen_art.txt`
+- `in_game/common/peace_treaties/bismarck_return_stolen_art_treaty.txt`
 - `in_game/common/decisions/bismarck_purge_foreign_agents.txt`
 - `in_game/common/script_values/bismarck_intrigue_values.txt`
 - `in_game/common/scripted_triggers/bismarck_intrigue_triggers.txt`
@@ -43,6 +53,8 @@ Covert Actions > Steal Work of Art: pick a country, then one of its works, then 
 All are new files; no vanilla definitions are overridden, so there is no vanilla baseline commit. Patterns were taken from vanilla `request_work_of_art_purchase`, `assassinate_character`, `incite_desertion` `military_access`, and the expedition types `cartographic_survey`, `grand_tour` and `circumnavigation` (variables and monthly_change), plus the 1.4.10 expedition_types readme.
 
 ## Validation
+
+**Getting stolen art back (December 22, 2026) has not been run in EU5.** Checksums for that revision are unknown. It was checked statically against the 1.4.10 script docs. Check in game that a variable on a work of art persists through a save and load, that the peace term appears only after a traced theft, and that the work moves to the winner's capital.
 
 - Static: written against a vanilla script mirror (HLJSXK/eu5-modding-base, beta branch) and the 1.4.10 modding digests, then checked against the installed EU5 1.4.10 files on David's PC (all triggers, effects, artist_work types, `humiliate`, `stability_mild_penalty`, `prestige_severe_penalty`, `add_antagonism` form). Vanilla 1.4.10 moves art with the scripted effect `move_art_and_owner`, which is `move_art` + `set_art_owner`, as used here.
 
@@ -98,7 +110,7 @@ Partial run, superseded by the heist rebuild. Checksum debug ON `945e`. Purge cu
 - Purge iterates every country (once, when taken); its allow check also scans every country while the decision is shown.
 - Vanilla `share_maps_with_player` / `share_all_maps_with_player` (from upstream) log the same missing message-type error; not fixed here.
 - "Recently stolen" is tracked in a global variable list keyed by the work of art; whether work-of-art scopes are accepted as variable-list targets needs runtime confirmation.
-- No peace term to return stolen art; the Stolen Treasure CB uses the generic humiliate war goal.
+- The Stolen Treasure CB still uses the generic humiliate war goal; the return of the art is a separate peace term.
 
 ### Runtime test 5 (batch UI test with the e37a154 heist), 2026-12-17
 

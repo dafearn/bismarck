@@ -48,3 +48,10 @@ bismarck_has_art_theft_spy_network = {
 		}
 	}
 }
+
+# Root is a work of art: was it stolen from OWNER, and is that known?
+bismarck_art_was_stolen_from = {
+	is_art_destroyed = no
+	has_variable = bismarck_art_stolen_from
+	var:bismarck_art_stolen_from = $OWNER$
+}

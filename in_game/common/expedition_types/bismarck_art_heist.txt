@@ -166,7 +166,11 @@ bismarck_art_heist_expedition = {
 		if = {
 			limit = { scope:expedition = { has_variable = bismarck_heist_has_loot } }
 			scope:bismarck_stolen_art = {
-				move_art = root.capital
+				# A peace treaty may have handed it back while the agent was on the road.
+				if = {
+					limit = { owner ?= root }
+					move_art = root.capital
+				}
 			}
 			scope:expedition = {
 				random = {

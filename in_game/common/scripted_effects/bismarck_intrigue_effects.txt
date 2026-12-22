@@ -15,6 +15,14 @@ bismarck_art_heist_save_scopes = {
 bismarck_art_heist_take_loot_effect = {
 	scope:bismarck_stolen_art = {
 		set_art_owner = scope:bismarck_art_thief
+		# Its rightful owner just took it back: there is nothing left to demand.
+		if = {
+			limit = {
+				has_variable = bismarck_art_stolen_from
+				var:bismarck_art_stolen_from = scope:bismarck_art_thief
+			}
+			remove_variable = bismarck_art_stolen_from
+		}
 	}
 	add_to_global_variable_list = {
 		name = bismarck_recently_stolen_art
@@ -113,6 +121,13 @@ bismarck_art_theft_exposed_effect = {
 
 bismarck_art_theft_traced_effect = {
 	bismarck_art_theft_exposed_effect = yes
+	# Everyone now knows whose it is, so it can be demanded back.
+	scope:bismarck_stolen_art = {
+		set_variable = {
+			name = bismarck_art_stolen_from
+			value = scope:bismarck_art_victim
+		}
+	}
 	scope:bismarck_art_victim = {
 		trigger_event_non_silently = { id = bismarck_intrigue.1 }
 	}
@@ -128,5 +143,17 @@ bismarck_art_theft_failed_effect = {
 	}
 	scope:bismarck_art_thief = {
 		trigger_event_non_silently = { id = bismarck_intrigue.6 }
+	}
+}
+
+# Give every traced stolen work HOLDER has from OWNER back to OWNER.
+bismarck_return_stolen_art = {
+	$HOLDER$ = {
+		every_work_of_art_in_country = {
+			limit = { bismarck_art_was_stolen_from = { OWNER = $OWNER$ } }
+			remove_variable = bismarck_art_stolen_from
+			set_art_owner = $OWNER$
+			move_art = $OWNER$.capital
+		}
 	}
 }
