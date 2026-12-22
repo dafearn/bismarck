@@ -1,0 +1,57 @@
+﻿# Bismarck intrigue triggers.
+
+# Root is a work of art. Buildings and intangibles cannot be carried off (the same
+# types war looting cannot capture), nor can imperial or sacred regalia.
+bismarck_art_is_unstealable = {
+	OR = {
+		work_of_art_type = work_of_art_type:mansion
+		work_of_art_type = work_of_art_type:monument
+		work_of_art_type = work_of_art_type:palace
+		work_of_art_type = work_of_art_type:temple_tower
+		work_of_art_type = work_of_art_type:treatise
+		work_of_art_type = work_of_art_type:oral_traditions
+		work_of_art_is_imperial_regalia = yes
+	}
+}
+
+# Root is a work of art.
+bismarck_art_recently_stolen = {
+	is_target_in_global_variable_list = {
+		name = bismarck_recently_stolen_art
+		target = this
+	}
+}
+
+# Used inside scope:actor while ROOT is the candidate work of art. Spy networks
+# against a foreign subject are built in its overlord, as for assassinations.
+bismarck_has_art_theft_spy_network = {
+	trigger_if = {
+		limit = {
+			scope:recipient = {
+				is_subject = yes
+				NOT = { is_subject_of = scope:actor }
+			}
+		}
+		spy_network = {
+			target = scope:recipient.overlord
+			value >= {
+				value = ROOT.bismarck_art_theft_spy_cost
+			}
+		}
+	}
+	trigger_else = {
+		spy_network = {
+			target = scope:recipient
+			value >= {
+				value = ROOT.bismarck_art_theft_spy_cost
+			}
+		}
+	}
+}
+
+# Root is a work of art: was it stolen from OWNER, and is that known?
+bismarck_art_was_stolen_from = {
+	is_art_destroyed = no
+	has_variable = bismarck_art_stolen_from
+	var:bismarck_art_stolen_from = $OWNER$
+}

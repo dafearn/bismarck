@@ -1,0 +1,159 @@
+﻿# Bismarck intrigue effects. Expect scope:bismarck_art_thief, scope:bismarck_art_victim
+# and scope:bismarck_stolen_art to be saved by the caller.
+
+# Country scope (the thief), inside an Art Heist expedition hook.
+bismarck_art_heist_save_scopes = {
+	save_scope_as = bismarck_art_thief
+	scope:expedition = {
+		var:bismarck_heist_victim = { save_scope_as = bismarck_art_victim }
+		var:bismarck_heist_art = { save_scope_as = bismarck_stolen_art }
+	}
+}
+
+# The agents have the work at the victim's capital. Ownership moves now; the work itself
+# reaches our capital only if they make it home (on_end).
+bismarck_art_heist_take_loot_effect = {
+	scope:bismarck_stolen_art = {
+		set_art_owner = scope:bismarck_art_thief
+		# Its rightful owner just took it back: there is nothing left to demand.
+		if = {
+			limit = {
+				has_variable = bismarck_art_stolen_from
+				var:bismarck_art_stolen_from = scope:bismarck_art_thief
+			}
+			remove_variable = bismarck_art_stolen_from
+		}
+	}
+	add_to_global_variable_list = {
+		name = bismarck_recently_stolen_art
+		target = scope:bismarck_stolen_art
+		years = 10
+	}
+	scope:expedition = {
+		set_variable = { name = bismarck_heist_has_loot value = yes }
+	}
+	scope:bismarck_art_victim = {
+		trigger_event_non_silently = { id = bismarck_intrigue.2 }
+	}
+	scope:bismarck_art_thief = {
+		trigger_event_non_silently = { id = bismarck_intrigue.13 }
+	}
+}
+
+# Country scope (the thief), from the heist's on_monthly while stalled at the victim's
+# capital. Expects the heist scopes saved.
+bismarck_art_heist_attempt_effect = {
+	if = {
+		limit = {
+			# The work must still be in the victim's hands.
+			scope:bismarck_stolen_art = {
+				is_art_destroyed = no
+				owner ?= scope:bismarck_art_victim
+			}
+		}
+		scope:expedition = {
+			random = {
+				chance = { value = bismarck_art_heist_success_chance }
+				save_scope_as = bismarck_art_theft_succeeded
+			}
+		}
+		if = {
+			limit = { exists = scope:bismarck_art_theft_succeeded }
+			bismarck_art_heist_take_loot_effect = yes
+		}
+		else = {
+			scope:expedition = {
+				set_variable = { name = bismarck_heist_exposed value = yes }
+			}
+			fail_expedition = scope:expedition
+		}
+	}
+	else = {
+		# The work was moved, sold or destroyed: come home quietly.
+		scope:expedition = { remove_variable = bismarck_heist_at_target }
+		resume_expedition = scope:expedition
+		trigger_event_non_silently = { id = bismarck_intrigue.11 }
+	}
+}
+
+# Caught on the way home with the loot: the work has already been handed back by on_fail.
+bismarck_art_heist_caught_with_loot_effect = {
+	bismarck_art_theft_exposed_effect = yes
+	scope:bismarck_art_victim = {
+		trigger_event_non_silently = { id = bismarck_intrigue.7 }
+	}
+	scope:bismarck_art_thief = {
+		trigger_event_non_silently = { id = bismarck_intrigue.8 }
+	}
+}
+
+# Shared consequences whenever the thief is exposed (failed or traced theft).
+bismarck_art_theft_exposed_effect = {
+	scope:bismarck_art_victim = {
+		add_opinion = {
+			modifier = opinion_bismarck_stole_our_art
+			target = scope:bismarck_art_thief
+		}
+		add_trust_equilibrium = {
+			modifier = trust_bismarck_stole_our_art
+			target = scope:bismarck_art_thief
+		}
+		add_antagonism = {
+			modifier = antagonism_bismarck_art_theft
+			target = scope:bismarck_art_thief
+		}
+		add_casus_belli = {
+			target = scope:bismarck_art_thief
+			type = casus_belli:cb_bismarck_stolen_treasure
+		}
+	}
+	scope:bismarck_art_thief = {
+		add_prestige = prestige_severe_penalty
+		every_neighbor_country = {
+			limit = { NOT = { this = scope:bismarck_art_victim } }
+			add_antagonism = {
+				modifier = antagonism_bismarck_art_theft_neighbor
+				target = scope:bismarck_art_thief
+			}
+		}
+	}
+}
+
+bismarck_art_theft_traced_effect = {
+	bismarck_art_theft_exposed_effect = yes
+	# Everyone now knows whose it is, so it can be demanded back.
+	scope:bismarck_stolen_art = {
+		set_variable = {
+			name = bismarck_art_stolen_from
+			value = scope:bismarck_art_victim
+		}
+	}
+	scope:bismarck_art_victim = {
+		trigger_event_non_silently = { id = bismarck_intrigue.1 }
+	}
+	scope:bismarck_art_thief = {
+		trigger_event_non_silently = { id = bismarck_intrigue.3 }
+	}
+}
+
+bismarck_art_theft_failed_effect = {
+	bismarck_art_theft_exposed_effect = yes
+	scope:bismarck_art_victim = {
+		trigger_event_non_silently = { id = bismarck_intrigue.5 }
+	}
+	scope:bismarck_art_thief = {
+		trigger_event_non_silently = { id = bismarck_intrigue.6 }
+	}
+}
+
+# Give every traced stolen work HOLDER has from OWNER back to OWNER.
+bismarck_return_stolen_art = {
+	$HOLDER$ = {
+		every_work_of_art_in_country = {
+			limit = { bismarck_art_was_stolen_from = { OWNER = $OWNER$ } }
+			remove_variable = bismarck_art_stolen_from
+			set_art_owner = $OWNER$
+			move_art = $OWNER$.capital
+		}
+	}
+}
