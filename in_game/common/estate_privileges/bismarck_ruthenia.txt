@@ -1,0 +1,42 @@
+﻿# Ruthenia flavor. See docs/AGENT_RUTHENIA_FLAVOR.md.
+
+bismarck_rut_brotherhoods = {
+	estate = burghers_estate
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+	}
+	country_modifier = {
+		global_monthly_literacy = 0.01
+		tolerance_own = 1
+		global_burghers_estate_power = 0.1
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+	}
+}
+
+bismarck_rut_stauropegion = {
+	estate = clergy_estate
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+		religion = religion:orthodox
+	}
+	country_modifier = {
+		monthly_religious_influence = 0.1
+		cultural_influence_modifier = 0.05
+		global_clergy_estate_power = 0.15
+		clergy_estate_target_satisfaction = medium_privilege_target_satisfaction
+	}
+}
+
+bismarck_rut_winter_camp = {
+	estate = cossacks_estate
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+	}
+	country_modifier = {
+		land_morale_modifier = 0.05
+		navy_galley_power = 0.1
+		global_cossacks_estate_power = 0.2
+		global_max_control = -0.025
+		cossacks_estate_target_satisfaction = large_privilege_target_satisfaction
+	}
+}

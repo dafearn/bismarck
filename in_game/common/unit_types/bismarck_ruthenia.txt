@@ -1,0 +1,15 @@
+﻿# Ruthenia flavor. See docs/AGENT_RUTHENIA_FLAVOR.md.
+
+bismarck_rut_a_registered_cossacks = {
+	copy_from = a_age_4_reformation_light_cavalry
+	is_special = yes
+	upgrades_to = a_hussars
+	buildable = yes
+	country_potential = {
+		has_unlocked_unit_trigger = { type = bismarck_rut_a_registered_cossacks }
+	}
+	strength_damage_done = 0.15
+	morale_damage_done = 0.1
+
+	gfx_tags = { medium_tag }
+}
