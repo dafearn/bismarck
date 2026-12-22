@@ -1,0 +1,20 @@
+﻿# Bismarck: Württemberg, the counts against the cities (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_wur_landschaft = {
+	age = age_2_renaissance
+	unique = yes
+	government = monarchy
+	potential = {
+		has_or_had_tag = WUR
+		has_unlocked_government_reform_trigger = { type = bismarck_wur_landschaft }
+	}
+	country_modifier = {
+		tax_income_efficiency = large_tax_income_efficiency_bonus
+		burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+		peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+		parliament_base_support = 0.15
+		global_crown_estate_power = -0.1
+		peasants_estate_can_participate_in_parliament = yes
+	}
+	years = 2
+}

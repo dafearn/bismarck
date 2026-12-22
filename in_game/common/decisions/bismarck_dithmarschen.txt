@@ -1,0 +1,210 @@
+﻿# Bismarck: Dithmarschen, the peasant republic (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_dit_open_the_sluices = { #Open the Sluices
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = DIT
+	}
+
+	allow = {
+		at_war = yes
+		any_owned_location = {
+			is_coastal = yes
+			NOT = { has_location_modifier = bismarck_dit_open_sluices }
+		}
+		custom_tooltip = {
+			text = bismarck_dit_open_the_sluices.tt
+			NOT = { has_variable = bismarck_dit_sluices_cooldown }
+		}
+	}
+
+	ai_will_do = {
+		value = 50
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_dit_open_the_sluices.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_dit_sluices_cooldown value = yes years = 10 }
+			every_owned_location = {
+				limit = { is_coastal = yes }
+				add_location_modifier = { modifier = bismarck_dit_open_sluices years = 2 mode = add_and_extend }
+				change_prosperity = prosperity_mild_penalty
+			}
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+		}
+	}
+}
+
+bismarck_dit_great_dyke_decision = { #Build the Great Sea Dyke
+	decision_category = country_specific_decisions
+	historical_info = bismarck_dit_great_dyke_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = DIT
+	}
+
+	allow = {
+		current_age_or_later = { age = age_2_renaissance }
+		owns = location:heide
+		gold > 200
+		stability > 0
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_dit_great_dyke_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			change_gold_effect = { scale = -4 }
+			location:heide = {
+				add_location_modifier = { modifier = bismarck_dit_great_dyke years = 300 mode = add_and_extend }
+				change_development = development_severe_bonus
+			}
+			location:heide = { change_building_level_in_location = { building = building_type:polders value = 2 } }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+			add_prestige = prestige_mild_bonus
+		}
+	}
+
+	option = {
+		name = bismarck_dit_great_dyke_decision.b
+		ai_chance = { value = 0 }
+		effect = {
+			change_gold_effect = { scale = 1 }
+			location:heide = {
+				add_location_modifier = { modifier = bismarck_dit_great_dyke years = 40 mode = add_and_extend }
+				change_development = development_mild_bonus
+			}
+			c:HOL ?= {
+				add_opinion_mutual_effect = { target = root modifier = bismarck_dit_shore_treaty }
+			}
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		}
+	}
+}
+
+bismarck_dit_send_the_preachers = { #Send the Preachers of the Marsh
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = DIT
+		NOT = { government_type = government_type:monarchy }
+	}
+
+	allow = {
+		is_subject = no
+		"estate_satisfaction(estate_type:peasants_estate)" > 0.5
+		any_neighbor_country = {
+			government_type = government_type:monarchy
+		}
+		custom_tooltip = {
+			text = bismarck_dit_send_the_preachers.tt
+			NOT = { has_variable = bismarck_dit_preachers_cooldown }
+		}
+	}
+
+	ai_will_do = {
+		value = 5
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_dit_send_the_preachers.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_dit_preachers_cooldown value = yes years = 25 }
+			change_gold_effect = { scale = -1 }
+			add_country_modifier = { modifier = bismarck_dit_bundschuh_banner years = 10 mode = add_and_extend }
+			every_neighbor_country = {
+				limit = { government_type = government_type:monarchy }
+				trigger_event_non_silently = { id = bismarck_dit.50 days = { 10 90 } }
+			}
+			custom_tooltip = bismarck_dit_send_the_preachers.a.tt
+		}
+	}
+}
+
+bismarck_dit_no_man_owns_another = { #No Man Owns Another
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = DIT
+	}
+
+	allow = {
+		num_locations >= 15
+		country_has_estate = estate_type:nobles_estate
+		stability > 0
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = angry
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_dit_no_man_owns_another.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_country_modifier = { modifier = bismarck_dit_freed_serfs years = 60 mode = add_and_extend }
+			change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_ultimate_move_to_right }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_ultimate_penalty }
+			add_stability = stability_severe_penalty
+			add_prestige = prestige_severe_bonus
+		}
+	}
+
+	option = {
+		name = bismarck_dit_no_man_owns_another.b
+		ai_chance = { value = 0 }
+		effect = {
+			change_gold_effect = { scale = 5 }
+			add_republican_tradition = republican_tradition_severe_penalty
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		}
+	}
+}
