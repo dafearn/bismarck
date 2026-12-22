@@ -50,6 +50,7 @@ Beyond the event files and their `main_menu/localization/english/<namespace>_l_e
 | `in_game/common/scripted_effects/bismarck_colonial_flavor_effects.txt`, `scripted_triggers/bismarck_colonial_flavor_triggers.txt` | Shared logic |
 | `in_game/common/biases/bismarck_colonial_opinions.txt` | Opinion modifiers |
 | `main_menu/common/static_modifiers/bismarck_colonial_flavor.txt` | Country and location modifiers |
+| `main_menu/gui/messagetypes/bismarck_treaty_port_messagetypes.txt` | Log messages the engine expects for each new interaction |
 | `main_menu/localization/english/bismarck_colonial_flavor_l_english.yml`, `bismarck_treaty_ports_l_english.yml`, `bismarck_colonial_names_l_english.yml` | Their text |
 
 All of it is wholly new code, so there is no vanilla baseline. Vanilla scripts were read from the HLJSXK/eu5-modding-base mirror at `b62f249b` (December 11, 2026).

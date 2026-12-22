@@ -4,7 +4,6 @@ bismarck_negotiate_treaty_port = {
 	type = diplomacy
 	category = CATEGORY_INFLUENCE_ACTIONS
 	ai_tick = never
-	show_message = no
 	show_message_to_target = no
 
 	potential = {
@@ -135,7 +134,6 @@ bismarck_demand_treaty_port = {
 	type = diplomacy
 	category = CATEGORY_INFLUENCE_ACTIONS
 	ai_tick = never
-	show_message = no
 	show_message_to_target = no
 
 	potential = {
