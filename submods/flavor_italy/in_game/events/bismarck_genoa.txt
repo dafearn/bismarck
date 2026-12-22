@@ -1,0 +1,3590 @@
+﻿# Genoa flavor. Chains and event numbers are listed in docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+namespace = bismarck_genoa
+
+bismarck_genoa.101 = { # The Doge's Last Banquet
+	type = country_event
+	title = bismarck_genoa.101.title
+	desc = bismarck_genoa.101.desc
+	outcome = negative
+	historical_info = bismarck_genoa.101.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/coup_attempt.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1350.1.1
+		to = 1372.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+	}
+
+	option = {
+		name = bismarck_genoa.101.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_stability = stability_mild_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_penalty
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {
+		name = bismarck_genoa.101.b
+		ai_chance = { base = 35 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_stability = stability_mild_penalty
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_genoa.101.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_gen_the_taster years = 20 mode = add_and_extend }
+	}
+}
+
+bismarck_genoa.111 = { # Who Holds the Reins
+	type = country_event
+	title = bismarck_genoa.111.title
+	desc = bismarck_genoa.111.desc
+	outcome = negative
+	historical_info = bismarck_genoa.111.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1368.1.1
+		to = 1382.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		location:famagusta.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:famagusta.owner = { save_scope_as = bismarck_cyprus }
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.111.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_casus_belli = { target = scope:bismarck_cyprus type = casus_belli:cb_conquer_enemy years = 15 }
+		set_variable = { name = bismarck_gen_cyprus_shares value = yes years = 30 }
+		scope:bismarck_cyprus = { trigger_event_non_silently = { id = bismarck_genoa.112 days = 25 } }
+	}
+
+	option = {
+		name = bismarck_genoa.111.b
+		ai_chance = { base = 35 }
+		add_diplomats = diplomats_mild_bonus
+		set_variable = { name = bismarck_gen_cyprus_bill value = yes years = 30 }
+		scope:bismarck_cyprus = { trigger_event_non_silently = { id = bismarck_genoa.112 days = 25 } }
+	}
+
+	option = {
+		name = bismarck_genoa.111.c
+		ai_chance = { base = 20 }
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_genoa.112 = { # The Bill for a Bread Roll
+	type = country_event
+	title = bismarck_genoa.112.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_genoa ?= { has_variable = bismarck_gen_cyprus_shares } }
+				desc = bismarck_genoa.112.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_genoa.112.desc.2
+			}
+		}
+	}
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.112.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_genoa months = 5 }
+		add_prestige = prestige_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_roll_paid }
+	}
+
+	option = {
+		name = bismarck_genoa.112.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -3 }
+		add_country_modifier = { modifier = bismarck_gen_famagusta_walls years = 15 mode = add_and_extend }
+		add_opinion = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_coronation }
+	}
+
+	option = {
+		name = bismarck_genoa.112.c
+		ai_chance = { base = 20 }
+		add_country_modifier = { modifier = bismarck_gen_genoese_quarter years = 20 mode = add_and_extend }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_both_reins }
+	}
+}
+
+bismarck_genoa.121 = { # A Republic Looking for a Master
+	type = country_event
+	title = bismarck_genoa.121.title
+	desc = bismarck_genoa.121.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.121.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1390.1.1
+		to = 1430.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:milano.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		is_subject = no
+		stability < 25
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:paris.owner = { save_scope_as = bismarck_france }
+		location:milano.owner = { save_scope_as = bismarck_milan }
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.121.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		set_variable = { name = bismarck_gen_keys_away value = yes years = 15 }
+		add_prestige = prestige_severe_penalty
+		add_stability = stability_severe_bonus
+		scope:bismarck_france = { trigger_event_non_silently = { id = bismarck_genoa.122 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_genoa.121.b
+		ai_chance = { base = 30 }
+		set_variable = { name = bismarck_gen_keys_away value = yes years = 15 }
+		add_prestige = prestige_severe_penalty
+		add_stability = stability_severe_bonus
+		scope:bismarck_milan = { trigger_event_non_silently = { id = bismarck_genoa.122 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_genoa.121.c
+		ai_chance = { base = 35 }
+		add_prestige = prestige_severe_bonus
+		add_stability = stability_mild_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_genoa.122 = { # The Keys of Genoa
+	type = country_event
+	title = bismarck_genoa.122.title
+	desc = bismarck_genoa.122.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.122.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_severe_bonus
+		set_variable = { name = bismarck_gen_holds_keys value = yes years = 15 }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_lordship }
+		add_country_modifier = { modifier = bismarck_gen_lord_of_genoa years = 12 mode = add_and_extend }
+		save_scope_as = bismarck_genoa_lord
+		scope:bismarck_genoa = { trigger_event_non_silently = { id = bismarck_genoa.123 days = 1500 } }
+	}
+
+	option = {
+		name = bismarck_genoa.122.b
+		ai_chance = { base = 30 }
+		add_prestige = prestige_mild_bonus
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_absent_lord }
+	}
+
+	option = {
+		name = bismarck_genoa.122.c
+		ai_chance = { base = 25 }
+		add_stability = stability_weak_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_keys_back }
+	}
+}
+
+bismarck_genoa.123 = { # Closing the Gates behind Him
+	type = country_event
+	title = bismarck_genoa.123.title
+	desc = bismarck_genoa.123.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa_lord
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.123.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_stability = stability_mild_penalty
+		scope:bismarck_genoa_lord = { add_opinion = { target = root modifier = bismarck_gen_opinion_gates_closed } }
+	}
+
+	option = {
+		name = bismarck_genoa.123.b
+		ai_chance = { base = 50 }
+		add_stability = stability_mild_bonus
+		add_government_power = government_power_mild_bonus
+		add_prestige = prestige_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa_lord modifier = bismarck_gen_opinion_gates_open }
+	}
+}
+
+bismarck_genoa.131 = { # Two Kings in One Net
+	type = country_event
+	title = bismarck_genoa.131.title
+	desc = bismarck_genoa.131.desc
+	outcome = positive
+	historical_info = bismarck_genoa.131.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1425.1.1
+		to = 1445.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		location:barcelona.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:naples.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:milano.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:barcelona.owner = { save_scope_as = bismarck_aragon }
+		location:naples.owner = { save_scope_as = bismarck_naples }
+		location:milano.owner = { save_scope_as = bismarck_milan }
+		create_character = {
+			first_name = bismarck_gen_first_biagio
+			last_name = bismarck_gen_assereto
+			birth_date = 1383.1.1
+			adm = 60
+			dip = 55
+			mil = 86
+			estate = estate_type:burghers_estate
+			culture = culture:ligurian
+			birth_location = location:genoa
+			save_scope_as = bismarck_assereto
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.131.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_assereto = { move_country = root }
+		change_gold_effect = { scale = 9 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_prestige = prestige_severe_bonus
+		add_opinion = { target = scope:bismarck_aragon modifier = bismarck_gen_opinion_ponza }
+		scope:bismarck_aragon = { trigger_event_non_silently = { id = bismarck_genoa.132 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_genoa.131.b
+		ai_chance = { base = 30 }
+		scope:bismarck_assereto = { move_country = root }
+		add_prestige = prestige_extreme_bonus
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_aragon modifier = bismarck_gen_opinion_let_go }
+	}
+
+	option = {
+		name = bismarck_genoa.131.c
+		ai_chance = { base = 30 }
+		scope:bismarck_assereto = { move_country = root }
+		add_navy_tradition = navy_tradition_mild_bonus
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_gen_opinion_lent_lords }
+		scope:bismarck_milan = { trigger_event_non_silently = { id = bismarck_genoa.133 days = 20 } }
+	}
+}
+
+bismarck_genoa.132 = { # An Inventory of Barons
+	type = country_event
+	title = bismarck_genoa.132.title
+	desc = bismarck_genoa.132.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.132.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_genoa months = 6 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {
+		name = bismarck_genoa.132.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_casus_belli = { target = scope:bismarck_genoa type = casus_belli:cb_humiliate years = 12 }
+	}
+}
+
+bismarck_genoa.133 = { # Charming Prisoners
+	type = country_event
+	title = bismarck_genoa.133.title
+	desc = bismarck_genoa.133.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.133.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_extreme_bonus
+		add_diplomats = diplomats_severe_bonus
+		scope:bismarck_genoa = { add_opinion = { target = root modifier = bismarck_gen_opinion_freed_lords } }
+	}
+
+	option = {
+		name = bismarck_genoa.133.b
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = 7 }
+		add_prestige = prestige_mild_penalty
+		add_diplomats = diplomats_mild_penalty
+	}
+}
+
+bismarck_genoa.141 = { # The Cargo from the Black Sea
+	type = country_event
+	title = bismarck_genoa.141.title
+	desc = bismarck_genoa.141.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.141.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1350.1.1
+		to = 1450.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		location:cairo.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		location:cairo.owner = { save_scope_as = bismarck_cairo }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.141.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 8 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_left }
+		add_opinion_mutual_effect = { target = scope:bismarck_cairo modifier = bismarck_gen_opinion_steppe_boys }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_gen_opinion_forbidden_trade } }
+		scope:bismarck_cairo = { trigger_event_non_silently = { id = bismarck_genoa.142 days = 25 } }
+	}
+
+	option = {
+		name = bismarck_genoa.141.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_gen_opinion_obeyed } }
+		scope:bismarck_cairo = { add_opinion = { target = root modifier = bismarck_gen_opinion_trade_ended } }
+	}
+
+	option = {
+		name = bismarck_genoa.141.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_penalty }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_genoa.142 = { # Boys Who Will Command
+	type = country_event
+	title = bismarck_genoa.142.title
+	desc = bismarck_genoa.142.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.142.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -3 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_spice_roof }
+	}
+
+	option = {
+		name = bismarck_genoa.142.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_genoa.151 = { # A Contract against the Sea
+	type = country_event
+	title = bismarck_genoa.151.title
+	desc = bismarck_genoa.151.desc
+	outcome = positive
+	historical_info = bismarck_genoa.151.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1340.1.1
+		to = 1420.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.151.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_gen_sea_loans years = 30 mode = add_and_extend }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_genoa.151.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		change_gold_effect = { scale = 2 }
+	}
+
+	option = {
+		name = bismarck_genoa.151.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_genoa.161 = { # The Emerald Dish
+	type = country_event
+	title = bismarck_genoa.161.title
+	desc = bismarck_genoa.161.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.161.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1470.1.1
+		to = 1530.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.161.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		location:genoa = {
+			create_art = {
+				key = bismarck_gen_sacred_dish
+				quality = 90
+				type = work_of_art_type:holy_relic
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.161.b
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_research_progress = research_progress_mild_bonus
+		custom_tooltip = bismarck_genoa.161.b.tt
+	}
+
+	option = {
+		name = bismarck_genoa.161.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 9 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_penalty }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_penalty }
+	}
+}
+
+bismarck_genoa.171 = { # The Lady of the Great Hospital
+	type = country_event
+	title = bismarck_genoa.171.title
+	desc = bismarck_genoa.171.desc
+	outcome = positive
+	historical_info = bismarck_genoa.171.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1475.1.1
+		to = 1512.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = bismarck_gen_first_caterinetta
+			last_name = bismarck_gen_fieschi
+			birth_date = 1447.4.5
+			adm = 86
+			dip = 60
+			mil = 5
+			estate = estate_type:nobles_estate
+			culture = culture:ligurian
+			birth_location = location:genoa
+			female = yes
+			save_scope_as = bismarck_caterina
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.171.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_caterina = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		location:genoa = { add_location_modifier = { modifier = bismarck_gen_pammatone years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_genoa.171.b
+		ai_chance = { base = 25 }
+		scope:bismarck_caterina = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_prestige = prestige_severe_bonus
+		custom_tooltip = bismarck_genoa.171.b.tt
+		hidden_effect = {
+			random_list = {
+				80 = { trigger_event_non_silently = { id = bismarck_genoa.172 days = { 20 60 } } }
+				20 = { trigger_event_non_silently = { id = bismarck_genoa.173 days = { 20 60 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.171.c
+		ai_chance = { base = 30 }
+		kill_character = { target = scope:bismarck_caterina reason = vanished }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+bismarck_genoa.172 = { # They Came Home
+	type = country_event
+	title = bismarck_genoa.172.title
+	desc = bismarck_genoa.172.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.172.a
+		ai_chance = { base = 100 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_stability = stability_mild_bonus
+		add_country_modifier = { modifier = bismarck_gen_divine_love years = 30 mode = add_and_extend }
+	}
+}
+
+bismarck_genoa.173 = { # A Row of Good Coats
+	type = country_event
+	title = bismarck_genoa.173.title
+	desc = bismarck_genoa.173.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.173.a
+		ai_chance = { base = 100 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_genoa.181 = { # A Letter That Never Arrived
+	type = country_event
+	title = bismarck_genoa.181.title
+	desc = bismarck_genoa.181.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.181.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/age_events/christopher_columbus.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1498.1.1
+		to = 1512.1.1
+		monthly_chance = 22
+	}
+
+	trigger = {
+		location:madrid.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		location:madrid.owner = { save_scope_as = bismarck_madrid }
+	}
+
+	option = {
+		name = bismarck_genoa.181.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_diplomats = diplomats_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		location:genoa = {
+			create_art = {
+				key = bismarck_gen_admirals_letter
+				quality = 70
+				type = work_of_art_type:chronicle
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.181.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 5 }
+		scope:bismarck_madrid = { add_opinion = { target = root modifier = bismarck_gen_opinion_accountant } }
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_genoa.181.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_genoa.191 = { # The Silk Dyer Who Was Doge
+	type = country_event
+	title = bismarck_genoa.191.title
+	desc = bismarck_genoa.191.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.191.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/internal_order.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1500.1.1
+		to = 1512.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		create_character = {
+			first_name = bismarck_gen_first_paolo
+			last_name = bismarck_gen_da_novi
+			birth_date = 1440.1.1
+			adm = 62
+			dip = 48
+			mil = 40
+			estate = estate_type:burghers_estate
+			culture = culture:ligurian
+			birth_location = location:genoa
+			save_scope_as = bismarck_paolo
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.191.a
+		ai_chance = { base = 35 }
+		scope:bismarck_paolo = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
+		set_variable = { name = bismarck_gen_dyer_doge value = yes years = 20 }
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_genoa.192 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_genoa.191.b
+		historical_option = yes
+		ai_chance = { base = 40 }
+		kill_character = { target = scope:bismarck_paolo reason = beheading }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_gen_opinion_dyer_given }
+	}
+
+	option = {
+		name = bismarck_genoa.191.c
+		ai_chance = { base = 25 }
+		scope:bismarck_paolo = { move_country = root }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_genoa.192 = { # A Dyer in the Palace
+	type = country_event
+	title = bismarck_genoa.192.title
+	desc = bismarck_genoa.192.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.192.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_prestige = prestige_mild_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		add_casus_belli = { target = scope:bismarck_genoa type = casus_belli:cb_humiliate years = 10 }
+	}
+
+	option = {
+		name = bismarck_genoa.192.b
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -1 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_blue_silk }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_genoa.201 = { # Dragut at the Oar
+	type = country_event
+	title = bismarck_genoa.201.title
+	desc = bismarck_genoa.201.desc
+	outcome = positive
+	historical_info = bismarck_genoa.201.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1530.1.1
+		to = 1560.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:tunis.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		location:tunis.owner = { save_scope_as = bismarck_tunis }
+		create_character = {
+			first_name = bismarck_gen_first_turgut
+			last_name = bismarck_gen_reis
+			birth_date = 1485.1.1
+			adm = 60
+			dip = 60
+			mil = 96
+			estate = estate_type:burghers_estate
+			culture = culture:turkish_culture
+			save_scope_as = bismarck_dragut
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.201.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		kill_character = { target = scope:bismarck_dragut reason = vanished }
+		change_gold_effect = { scale = 7 }
+		add_opinion_mutual_effect = { target = scope:bismarck_ottoman modifier = bismarck_gen_opinion_dragut_sold }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		location:bastia = { add_location_modifier = { modifier = bismarck_gen_corsair_coast years = 15 mode = add_and_extend } }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_genoa.202 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_genoa.201.b
+		ai_chance = { base = 30 }
+		kill_character = { target = scope:bismarck_dragut reason = vanished }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_gen_opinion_dragut_kept }
+		location:savona = { change_prosperity = prosperity_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_genoa.201.c
+		ai_chance = { base = 25 }
+		scope:bismarck_dragut = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_gen_opinion_dragut_hired }
+	}
+}
+
+bismarck_genoa.202 = { # Four Years on the Third Bench
+	type = country_event
+	title = bismarck_genoa.202.title
+	desc = bismarck_genoa.202.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.202.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_extreme_bonus
+		add_country_modifier = { modifier = bismarck_gen_dragut_returns years = 12 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_genoa.202.b
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_research_progress = research_progress_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_teacher }
+	}
+}
+
+bismarck_genoa.211 = { # Coral for the Bey
+	type = country_event
+	title = bismarck_genoa.211.title
+	desc = bismarck_genoa.211.desc
+	outcome = positive
+	historical_info = bismarck_genoa.211.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1540.1.1
+		to = 1600.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		location:tunis.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		location:tunis.owner = { save_scope_as = bismarck_tunis }
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.211.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		set_variable = { name = bismarck_gen_tabarka_lease value = yes years = 220 }
+		add_opinion_mutual_effect = { target = scope:bismarck_tunis modifier = bismarck_gen_opinion_coral_rent }
+		add_country_modifier = { modifier = bismarck_gen_red_coral years = 60 mode = add_and_extend }
+		scope:bismarck_tunis = { trigger_event_non_silently = { id = bismarck_genoa.212 days = 30 } }
+		trigger_event_silently = { id = bismarck_genoa.213 days = { 50000 70000 } }
+	}
+
+	option = {
+		name = bismarck_genoa.211.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		scope:bismarck_tunis = { add_opinion = { target = root modifier = bismarck_gen_opinion_fort_on_rock } }
+		add_country_modifier = { modifier = bismarck_gen_red_coral years = 60 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_genoa.211.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		change_societal_value = { type = land_vs_naval value = societal_value_move_to_left }
+	}
+}
+
+bismarck_genoa.212 = { # Infidels Growing Basil
+	type = country_event
+	title = bismarck_genoa.212.title
+	desc = bismarck_genoa.212.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.212.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 4 }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_good_tenants }
+	}
+
+	option = {
+		name = bismarck_genoa.212.b
+		ai_chance = { base = 40 }
+		add_diplomats = diplomats_mild_bonus
+		change_gold_effect = { scale = 2 }
+	}
+}
+
+bismarck_genoa.213 = { # Two Hundred Years on a Rock
+	type = country_event
+	title = bismarck_genoa.213.title
+	desc = bismarck_genoa.213.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		has_variable = bismarck_gen_tabarka_lease
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.213.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -5 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		location:calvi = { change_prosperity = prosperity_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_genoa.213.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_genoa.213.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+	}
+}
+
+bismarck_genoa.221 = { # Night of the Plank
+	type = country_event
+	title = bismarck_genoa.221.title
+	desc = bismarck_genoa.221.desc
+	outcome = negative
+	historical_info = bismarck_genoa.221.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/coup_attempt.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1540.1.1
+		to = 1552.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		create_character = {
+			first_name = bismarck_gen_first_gian_luigi
+			last_name = bismarck_gen_fieschi
+			birth_date = 1522.1.1
+			adm = 55
+			dip = 78
+			mil = 70
+			estate = estate_type:nobles_estate
+			culture = culture:ligurian
+			birth_location = location:genoa
+			save_scope_as = bismarck_fieschi
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.221.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		kill_character = { target = scope:bismarck_fieschi reason = drowning_river }
+		change_gold_effect = { scale = 7 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_severe_bonus
+		add_prestige = prestige_severe_penalty
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		add_opinion = { target = scope:bismarck_paris modifier = bismarck_gen_opinion_fieschi_money }
+	}
+
+	option = {
+		name = bismarck_genoa.221.b
+		ai_chance = { base = 30 }
+		kill_character = { target = scope:bismarck_fieschi reason = drowning_river }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_stability = stability_mild_bonus
+		add_government_power = government_power_mild_penalty
+	}
+
+	option = {
+		name = bismarck_genoa.221.c
+		ai_chance = { base = 30 }
+		scope:bismarck_fieschi = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_penalty
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+	}
+}
+
+bismarck_genoa.231 = { # Old Houses, New Houses
+	type = country_event
+	title = bismarck_genoa.231.title
+	desc = bismarck_genoa.231.desc
+	outcome = negative
+	historical_info = bismarck_genoa.231.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/unruly_estate.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1570.1.1
+		to = 1580.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		location:madrid.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		location:madrid.owner = { save_scope_as = bismarck_madrid }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+	}
+
+	option = {
+		name = bismarck_genoa.231.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_stability = stability_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_madrid modifier = bismarck_gen_opinion_mediated }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_gen_opinion_mediated }
+		add_country_modifier = { modifier = bismarck_gen_new_laws years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_genoa.231.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		change_gold_effect = { scale = -4 }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
+		scope:bismarck_madrid = { add_opinion = { target = root modifier = bismarck_gen_opinion_bankers_out } }
+	}
+
+	option = {
+		name = bismarck_genoa.231.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		change_gold_effect = { scale = 5 }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
+		create_rebel = {
+			category = estate
+			estate = burghers_estate
+			name = bismarck_gen_san_pietro
+			save_scope_as = bismarck_gen_san_pietro_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_gen_san_pietro_scope }
+			scope:bismarck_gen_san_pietro_scope = { add_rebel_progress = 0.25 }
+		}
+	}
+}
+
+bismarck_genoa.241 = { # A Palace Drawn from a Hat
+	type = country_event
+	title = bismarck_genoa.241.title
+	desc = bismarck_genoa.241.desc
+	outcome = positive
+	historical_info = bismarck_genoa.241.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1576.1.1
+		to = 1622.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:antwerp.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		owns = location:genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:antwerp.owner = { save_scope_as = bismarck_antwerp }
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.241.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_gold_effect = { scale = 2 }
+		location:genoa = {
+			create_art = {
+				key = bismarck_gen_rolli_street
+				quality = 90
+				type = work_of_art_type:palace
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.241.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_antwerp = { trigger_event_non_silently = { id = bismarck_genoa.242 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_genoa.241.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_genoa.242 = { # How They Live in Genoa
+	type = country_event
+	title = bismarck_genoa.242.title
+	desc = bismarck_genoa.242.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.242.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -1 }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_palace_book }
+	}
+
+	option = {
+		name = bismarck_genoa.242.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_palace_book }
+	}
+}
+
+bismarck_genoa.251 = { # The King Has Suspended Payment
+	type = country_event
+	title = bismarck_genoa.251.title
+	desc = bismarck_genoa.251.desc
+	outcome = negative
+	historical_info = bismarck_genoa.251.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1555.1.1
+		to = 1630.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:madrid.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		gold > 50
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:madrid.owner = { save_scope_as = bismarck_madrid }
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.251.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_madrid months = 5 }
+		add_opinion_mutual_effect = { target = scope:bismarck_madrid modifier = bismarck_gen_opinion_new_loan }
+		set_variable = { name = bismarck_gen_lent_spain value = yes years = 30 }
+		scope:bismarck_madrid = { trigger_event_non_silently = { id = bismarck_genoa.252 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_genoa.251.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_madrid = { add_opinion = { target = root modifier = bismarck_gen_opinion_books_closed } }
+		add_opinion = { target = scope:bismarck_madrid modifier = bismarck_gen_opinion_suspended }
+		scope:bismarck_madrid = { trigger_event_non_silently = { id = bismarck_genoa.253 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_genoa.251.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -7 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_genoa.252 = { # Sixteen in the Hundred
+	type = country_event
+	title = bismarck_genoa.252.title
+	desc = bismarck_genoa.252.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.252.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		set_variable = { name = bismarck_gen_owes_genoa value = yes years = 30 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		scope:bismarck_genoa = { trigger_event_non_silently = { id = bismarck_genoa.254 days = 1500 } }
+	}
+
+	option = {
+		name = bismarck_genoa.252.b
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_salt_and_titles }
+		add_country_modifier = { modifier = bismarck_gen_genoese_farms years = 20 mode = add_and_extend }
+		scope:bismarck_genoa = { trigger_event_non_silently = { id = bismarck_genoa.255 days = 200 } }
+	}
+}
+
+bismarck_genoa.253 = { # No Ink in Genoa
+	type = country_event
+	title = bismarck_genoa.253.title
+	desc = bismarck_genoa.253.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.253.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_genoa months = 4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_ink_found }
+	}
+
+	option = {
+		name = bismarck_genoa.253.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_genoa = { add_opinion = { target = root modifier = bismarck_gen_opinion_other_bankers } }
+	}
+
+	option = {
+		name = bismarck_genoa.253.c
+		ai_chance = { base = 20 }
+		add_army_tradition = army_tradition_severe_penalty
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		add_prestige = prestige_severe_penalty
+	}
+}
+
+bismarck_genoa.254 = { # Next Year's Silver
+	type = country_event
+	title = bismarck_genoa.254.title
+	desc = bismarck_genoa.254.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_madrid
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.254.a
+		ai_chance = { base = 100 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		scope:bismarck_madrid = { trigger_event_non_silently = { id = bismarck_genoa.256 days = 10 } }
+	}
+}
+
+bismarck_genoa.255 = { # Paid in Salt
+	type = country_event
+	title = bismarck_genoa.255.title
+	desc = bismarck_genoa.255.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_madrid
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.255.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_genoa.255.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 8 }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_genoa.256 = { # A Man with a Wheelbarrow
+	type = country_event
+	title = bismarck_genoa.256.title
+	desc = bismarck_genoa.256.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.256.a
+		ai_chance = { base = 45 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_genoa months = 8 }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_paid_debt }
+		add_diplomats = diplomats_mild_bonus
+	}
+
+	option = {
+		name = bismarck_genoa.256.b
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = 3 }
+		add_prestige = prestige_mild_penalty
+		add_opinion = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_suspended }
+		scope:bismarck_genoa = { add_opinion = { target = root modifier = bismarck_gen_opinion_wheelbarrow } }
+		scope:bismarck_genoa = { trigger_event_non_silently = { id = bismarck_genoa.257 days = 15 } }
+	}
+}
+
+bismarck_genoa.257 = { # An Empty Wheelbarrow
+	type = country_event
+	title = bismarck_genoa.257.title
+	desc = bismarck_genoa.257.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_madrid
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.257.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -3 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_madrid modifier = bismarck_gen_opinion_again }
+	}
+
+	option = {
+		name = bismarck_genoa.257.b
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		add_casus_belli = { target = scope:bismarck_madrid type = casus_belli:cb_insulted_us years = 8 }
+	}
+}
+
+bismarck_genoa.261 = { # Nine Thousand Men at His Own Expense
+	type = country_event
+	title = bismarck_genoa.261.title
+	desc = bismarck_genoa.261.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.261.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1600.1.1
+		to = 1626.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		location:madrid.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:amsterdam.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:madrid.owner = { save_scope_as = bismarck_madrid }
+		location:amsterdam.owner = { save_scope_as = bismarck_amsterdam }
+		create_character = {
+			first_name = bismarck_gen_first_ambrogio
+			last_name = bismarck_gen_spinola
+			birth_date = 1569.1.1
+			adm = 78
+			dip = 84
+			mil = 97
+			estate = estate_type:nobles_estate
+			culture = culture:ligurian
+			birth_location = location:genoa
+			save_scope_as = bismarck_spinola
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.261.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		kill_character = { target = scope:bismarck_spinola reason = vanished }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_madrid modifier = bismarck_gen_opinion_spinola_sent }
+		set_variable = { name = bismarck_gen_spinola_abroad value = yes years = 40 }
+		scope:bismarck_madrid = { trigger_event_non_silently = { id = bismarck_genoa.262 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_genoa.261.b
+		ai_chance = { base = 40 }
+		scope:bismarck_spinola = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		add_army_tradition = army_tradition_severe_bonus
+		scope:bismarck_madrid = { add_opinion = { target = root modifier = bismarck_gen_opinion_spinola_kept } }
+	}
+
+	option = {
+		name = bismarck_genoa.261.c
+		ai_chance = { base = 20 }
+		kill_character = { target = scope:bismarck_spinola reason = vanished }
+		change_gold_effect = { scale = 6 }
+		add_prestige = prestige_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_amsterdam modifier = bismarck_gen_opinion_stayed_home }
+	}
+}
+
+bismarck_genoa.262 = { # A Banker Goes to War
+	type = country_event
+	title = bismarck_genoa.262.title
+	desc = bismarck_genoa.262.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		create_character = {
+			first_name = bismarck_gen_first_ambrogio
+			last_name = bismarck_gen_spinola
+			birth_date = 1569.1.1
+			adm = 78
+			dip = 84
+			mil = 97
+			estate = estate_type:nobles_estate
+			culture = culture:ligurian
+			birth_location = location:genoa
+			save_scope_as = bismarck_marquis
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.262.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		scope:bismarck_marquis = { move_country = root }
+		add_army_tradition = army_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_manpower = { value = root.monthly_manpower multiply = 3 }
+		scope:bismarck_genoa = { trigger_event_non_silently = { id = bismarck_genoa.263 days = 2500 } }
+	}
+
+	option = {
+		name = bismarck_genoa.262.b
+		ai_chance = { base = 45 }
+		scope:bismarck_marquis = { move_country = root }
+		change_gold_effect = { scale = -5 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_paid_marquis }
+	}
+}
+
+bismarck_genoa.263 = { # The Marquis Would Like His Money
+	type = country_event
+	title = bismarck_genoa.263.title
+	desc = bismarck_genoa.263.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_madrid
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.263.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_genoa.263.b
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_opinion = { target = scope:bismarck_madrid modifier = bismarck_gen_opinion_unpaid_marquis }
+	}
+}
+
+bismarck_genoa.271 = { # The Column of Infamy
+	type = country_event
+	title = bismarck_genoa.271.title
+	desc = bismarck_genoa.271.desc
+	outcome = negative
+	historical_info = bismarck_genoa.271.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1625.1.1
+		to = 1632.1.1
+		monthly_chance = 35
+	}
+
+	trigger = {
+		location:turin.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		location:turin.owner = { save_scope_as = bismarck_savoy }
+		create_character = {
+			first_name = bismarck_gen_first_giulio_cesare
+			last_name = bismarck_gen_vachero
+			birth_date = 1586.1.1
+			adm = 45
+			dip = 60
+			mil = 66
+			estate = estate_type:burghers_estate
+			culture = culture:ligurian
+			save_scope_as = bismarck_vachero
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.271.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		kill_character = { target = scope:bismarck_vachero reason = beheading }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_opinion = { target = scope:bismarck_savoy modifier = bismarck_gen_opinion_vachero }
+		add_casus_belli = { target = scope:bismarck_savoy type = casus_belli:cb_humiliate years = 10 }
+		location:genoa = {
+			create_art = {
+				key = bismarck_gen_infamy_column
+				quality = 30
+				type = work_of_art_type:monument
+			}
+		}
+		scope:bismarck_savoy = { trigger_event_non_silently = { id = bismarck_genoa.272 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_genoa.271.b
+		ai_chance = { base = 30 }
+		kill_character = { target = scope:bismarck_vachero reason = beheading }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
+		add_opinion = { target = scope:bismarck_savoy modifier = bismarck_gen_opinion_vachero }
+	}
+
+	option = {
+		name = bismarck_genoa.271.c
+		ai_chance = { base = 25 }
+		scope:bismarck_vachero = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_penalty
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_genoa.272 = { # One of Ours, Perhaps
+	type = country_event
+	title = bismarck_genoa.272.title
+	desc = bismarck_genoa.272.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.272.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_prestige = prestige_severe_penalty
+		add_government_power = government_power_mild_bonus
+		scope:bismarck_genoa = { add_opinion = { target = root modifier = bismarck_gen_opinion_hostages } }
+		add_casus_belli = { target = scope:bismarck_genoa type = casus_belli:cb_insulted_us years = 8 }
+	}
+
+	option = {
+		name = bismarck_genoa.272.b
+		ai_chance = { base = 50 }
+		add_diplomats = diplomats_mild_bonus
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_genoa.281 = { # A Queen for the Republic
+	type = country_event
+	title = bismarck_genoa.281.title
+	desc = bismarck_genoa.281.desc
+	outcome = positive
+	historical_info = bismarck_genoa.281.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1630.1.1
+		to = 1645.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		religion = religion:catholic
+		government_type = government_type:republic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.281.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_gen_queen_of_genoa years = 40 mode = add_and_extend }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_genoa.282 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_genoa.281.b
+		ai_chance = { base = 40 }
+		add_diplomats = diplomats_mild_bonus
+		change_gold_effect = { scale = 2 }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_genoa.282 = { # A Kingdom of Merchants
+	type = country_event
+	title = bismarck_genoa.282.title
+	desc = bismarck_genoa.282.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.282.a
+		ai_chance = { base = 50 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_royal_chair }
+	}
+
+	option = {
+		name = bismarck_genoa.282.b
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_genoa = { add_opinion = { target = root modifier = bismarck_gen_opinion_no_arms } }
+	}
+}
+
+bismarck_genoa.291 = { # Ninety Names in an Urn
+	type = country_event
+	title = bismarck_genoa.291.title
+	desc = bismarck_genoa.291.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.291.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1590.1.1
+		to = 1650.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+		government_type = government_type:republic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.291.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 7 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_gen_senators_lotto years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_genoa.291.b
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
+		add_government_power = government_power_mild_penalty
+	}
+
+	option = {
+		name = bismarck_genoa.291.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_genoa.301 = { # Sixty Thousand Graves
+	type = country_event
+	title = bismarck_genoa.301.title
+	desc = bismarck_genoa.301.desc
+	outcome = negative
+	historical_info = bismarck_genoa.301.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/situation/black_death.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1656.1.1
+		to = 1658.1.1
+		monthly_chance = 60
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+		owns = location:genoa
+	}
+
+	option = {
+		name = bismarck_genoa.301.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -4 }
+		location:genoa = { change_prosperity = prosperity_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		location:genoa = { add_location_modifier = { modifier = bismarck_gen_albergo years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_genoa.301.b
+		ai_chance = { base = 35 }
+		location:genoa = { change_prosperity = prosperity_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_genoa.301.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -8 }
+		location:genoa = { change_prosperity = prosperity_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_genoa.311 = { # Murder on the Exchange
+	type = country_event
+	title = bismarck_genoa.311.title
+	desc = bismarck_genoa.311.desc
+	outcome = negative
+	historical_info = bismarck_genoa.311.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1678.1.1
+		to = 1690.1.1
+		monthly_chance = 22
+	}
+
+	trigger = {
+		location:venice.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		location:venice.owner = { save_scope_as = bismarck_venice }
+		create_character = {
+			first_name = bismarck_gen_first_alessandro
+			last_name = bismarck_gen_stradella
+			birth_date = 1643.7.3
+			adm = 15
+			dip = 70
+			mil = 25
+			estate = estate_type:burghers_estate
+			culture = culture:emilian
+			artist = composer
+			save_scope_as = bismarck_stradella
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.311.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		kill_character = { target = scope:bismarck_stradella reason = assassination }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_government_power = government_power_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		location:genoa = {
+			create_art = {
+				key = bismarck_gen_stradella_oratorio
+				quality = 80
+				type = work_of_art_type:play
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.311.b
+		ai_chance = { base = 35 }
+		scope:bismarck_stradella = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_genoa.311.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_stradella reason = vanished }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+bismarck_genoa.321 = { # Thirteen Thousand Bombs
+	type = country_event
+	title = bismarck_genoa.321.title
+	desc = bismarck_genoa.321.desc
+	outcome = negative
+	historical_info = bismarck_genoa.321.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/devastation.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1682.1.1
+		to = 1688.1.1
+		monthly_chance = 45
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:madrid.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		owns = location:genoa
+		has_ports = yes
+	}
+
+	immediate = {
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		location:madrid.owner = { save_scope_as = bismarck_madrid }
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.321.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -5 }
+		location:genoa = { change_prosperity = prosperity_extreme_penalty }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		set_variable = { name = bismarck_gen_bombarded value = yes years = 30 }
+		add_opinion = { target = scope:bismarck_paris modifier = bismarck_gen_opinion_the_bombs }
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_genoa.322 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_genoa.321.b
+		ai_chance = { base = 35 }
+		add_prestige = prestige_extreme_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_gen_opinion_saluted }
+	}
+
+	option = {
+		name = bismarck_genoa.321.c
+		ai_chance = { base = 20 }
+		add_opinion_mutual_effect = { target = scope:bismarck_madrid modifier = bismarck_gen_opinion_called_on }
+		location:genoa = { change_prosperity = prosperity_severe_penalty }
+		add_prestige = prestige_mild_bonus
+		set_variable = { name = bismarck_gen_bombarded value = yes years = 30 }
+		add_opinion = { target = scope:bismarck_paris modifier = bismarck_gen_opinion_the_bombs }
+		scope:bismarck_madrid = { trigger_event_non_silently = { id = bismarck_genoa.323 days = 10 } }
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_genoa.322 days = 60 } }
+	}
+}
+
+bismarck_genoa.322 = { # What Would Be a Suitable Apology
+	type = country_event
+	title = bismarck_genoa.322.title
+	desc = bismarck_genoa.322.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.322.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		add_prestige = prestige_severe_bonus
+		add_diplomats = diplomats_mild_penalty
+		scope:bismarck_genoa = { add_opinion = { target = root modifier = bismarck_gen_opinion_come_and_bow } }
+		scope:bismarck_genoa = { trigger_event_non_silently = { id = bismarck_genoa.324 days = 60 } }
+	}
+
+	option = {
+		name = bismarck_genoa.322.b
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_diplomats = diplomats_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_sent_masons }
+	}
+}
+
+bismarck_genoa.323 = { # They Are Asking for the Fleet
+	type = country_event
+	title = bismarck_genoa.323.title
+	desc = bismarck_genoa.323.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.323.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_sailed }
+	}
+
+	option = {
+		name = bismarck_genoa.323.b
+		historical_option = yes
+		ai_chance = { base = 55 }
+		add_prestige = prestige_mild_penalty
+		add_manpower = { value = root.monthly_manpower multiply = -1 }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_sympathy }
+	}
+}
+
+bismarck_genoa.324 = { # To See Myself Here
+	type = country_event
+	title = bismarck_genoa.324.title
+	desc = bismarck_genoa.324.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_paris
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.324.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_mild_penalty
+		add_diplomats = diplomats_severe_bonus
+		location:genoa = { change_prosperity = prosperity_severe_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_gen_opinion_doge_visit }
+	}
+
+	option = {
+		name = bismarck_genoa.324.b
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		add_casus_belli = { target = scope:bismarck_paris type = casus_belli:cb_humiliate years = 15 }
+	}
+}
+
+bismarck_genoa.331 = { # King Theodore the First
+	type = country_event
+	title = bismarck_genoa.331.title
+	desc = bismarck_genoa.331.desc
+	outcome = negative
+	historical_info = bismarck_genoa.331.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1733.1.1
+		to = 1742.1.1
+		monthly_chance = 35
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:tunis.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		owns = location:bastia
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+		location:tunis.owner = { save_scope_as = bismarck_tunis }
+		create_character = {
+			first_name = bismarck_gen_first_theodor
+			last_name = bismarck_gen_von_neuhoff
+			birth_date = 1694.8.25
+			adm = 40
+			dip = 88
+			mil = 35
+			estate = estate_type:nobles_estate
+			culture = culture:westphalian
+			save_scope_as = bismarck_theodor
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.331.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_diplomats = diplomats_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		kill_character = { target = scope:bismarck_theodor reason = vanished }
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_gen_theodore
+			save_scope_as = bismarck_gen_theodore_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_gen_theodore_scope }
+			scope:bismarck_gen_theodore_scope = { add_rebel_progress = 0.2 }
+		}
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_genoa.332 days = 200 } }
+	}
+
+	option = {
+		name = bismarck_genoa.331.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		kill_character = { target = scope:bismarck_theodor reason = assassination }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_gen_theodore_angry
+			save_scope_as = bismarck_gen_theodore_angry_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_gen_theodore_angry_scope }
+			scope:bismarck_gen_theodore_angry_scope = { add_rebel_progress = 0.35 }
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.331.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_theodor reason = vanished }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		location:bastia = { add_location_modifier = { modifier = bismarck_gen_corsican_justice years = 40 mode = add_and_extend } }
+		location:corte = { add_location_modifier = { modifier = bismarck_gen_corsican_justice years = 40 mode = add_and_extend } }
+	}
+}
+
+bismarck_genoa.332 = { # A King in the Debtors' Prison
+	type = country_event
+	title = bismarck_genoa.332.title
+	desc = bismarck_genoa.332.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.332.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_genoa = { add_opinion = { target = root modifier = bismarck_gen_opinion_registered_corsica } }
+	}
+
+	option = {
+		name = bismarck_genoa.332.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_diplomats = diplomats_mild_penalty
+		scope:bismarck_genoa = { add_opinion = { target = root modifier = bismarck_gen_opinion_sent_theodore } }
+		add_casus_belli = { target = scope:bismarck_genoa type = casus_belli:cb_humiliate years = 6 }
+		scope:bismarck_genoa = { trigger_event_non_silently = { id = bismarck_genoa.333 days = 60 } }
+	}
+}
+
+bismarck_genoa.333 = { # The Slippers Are Back
+	type = country_event
+	title = bismarck_genoa.333.title
+	desc = bismarck_genoa.333.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_london
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.333.a
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_genoa.333.b
+		ai_chance = { base = 45 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		change_gold_effect = { scale = -2 }
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_gen_theodore_back
+			save_scope_as = bismarck_gen_theodore_back_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_gen_theodore_back_scope }
+			scope:bismarck_gen_theodore_back_scope = { add_rebel_progress = 0.25 }
+		}
+	}
+}
+
+bismarck_genoa.341 = { # Shall I Begin?
+	type = country_event
+	title = bismarck_genoa.341.title
+	desc = bismarck_genoa.341.desc
+	outcome = negative
+	historical_info = bismarck_genoa.341.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/revolutionary_chaos.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1743.1.1
+		to = 1750.1.1
+		monthly_chance = 40
+	}
+
+	trigger = {
+		location:vienna.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		owns = location:genoa
+	}
+
+	immediate = {
+		location:vienna.owner = { save_scope_as = bismarck_vienna }
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.341.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_stability = stability_mild_penalty
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_prestige = prestige_extreme_bonus
+		location:genoa = { change_prosperity = prosperity_mild_penalty }
+		add_opinion = { target = scope:bismarck_vienna modifier = bismarck_gen_opinion_portoria }
+		add_country_modifier = { modifier = bismarck_gen_portoria years = 15 mode = add_and_extend }
+		scope:bismarck_vienna = { trigger_event_non_silently = { id = bismarck_genoa.342 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_genoa.341.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_vienna modifier = bismarck_gen_opinion_mortar_moved }
+	}
+
+	option = {
+		name = bismarck_genoa.341.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		add_opinion = { target = scope:bismarck_vienna modifier = bismarck_gen_opinion_portoria }
+		scope:bismarck_vienna = { trigger_event_non_silently = { id = bismarck_genoa.342 days = 15 } }
+	}
+}
+
+bismarck_genoa.342 = { # Beaten by Porters
+	type = country_event
+	title = bismarck_genoa.342.title
+	desc = bismarck_genoa.342.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.342.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_casus_belli = { target = scope:bismarck_genoa type = casus_belli:cb_humiliate years = 10 }
+	}
+
+	option = {
+		name = bismarck_genoa.342.b
+		ai_chance = { base = 50 }
+		add_prestige = prestige_severe_penalty
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_let_it_rest }
+	}
+}
+
+bismarck_genoa.351 = { # The Cannon
+	type = country_event
+	title = bismarck_genoa.351.title
+	desc = bismarck_genoa.351.desc
+	outcome = positive
+	historical_info = bismarck_genoa.351.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1780.1.1
+		to = 1836.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		create_character = {
+			first_name = bismarck_gen_first_niccolo
+			last_name = bismarck_gen_paganini
+			birth_date = 1782.10.27
+			adm = 25
+			dip = 70
+			mil = 5
+			estate = estate_type:burghers_estate
+			culture = culture:ligurian
+			birth_location = location:genoa
+			artist = composer
+			save_scope_as = bismarck_paganini
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.351.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_paganini = { move_country = root }
+		add_prestige = prestige_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		location:genoa = {
+			create_art = {
+				key = bismarck_gen_the_cannon
+				quality = 92
+				type = work_of_art_type:statue
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_genoa.351.b
+		ai_chance = { base = 30 }
+		scope:bismarck_paganini = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_genoa.351.c
+		ai_chance = { base = 25 }
+		scope:bismarck_paganini = { move_country = root }
+		change_gold_effect = { scale = -1 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_genoa.361 = { # The Book in the Square
+	type = country_event
+	title = bismarck_genoa.361.title
+	desc = bismarck_genoa.361.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.361.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/revolutionary_chaos.dds"
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1794.1.1
+		to = 1810.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		government_type = government_type:republic
+	}
+
+	immediate = {
+		location:paris.owner = { save_scope_as = bismarck_paris }
+	}
+
+	option = {
+		name = bismarck_genoa.361.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_gen_opinion_fraternal }
+		add_stability = stability_mild_penalty
+		add_country_modifier = { modifier = bismarck_gen_no_more_names years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_genoa.361.b
+		ai_chance = { base = 30 }
+		add_government_power = government_power_severe_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_prestige = prestige_mild_bonus
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_genoa.361.c
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+		scope:bismarck_paris = { add_opinion = { target = root modifier = bismarck_gen_opinion_druggist } }
+	}
+}
+
+bismarck_genoa.371 = { # Bread Made of Starch, Cocoa and Bran
+	type = country_event
+	title = bismarck_genoa.371.title
+	desc = bismarck_genoa.371.desc
+	outcome = negative
+	historical_info = bismarck_genoa.371.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1796.1.1
+		to = 1812.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+		at_war = yes
+		owns = location:genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.371.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		location:genoa = { change_prosperity = prosperity_severe_penalty }
+		add_army_tradition = army_tradition_severe_bonus
+		add_country_modifier = { modifier = bismarck_gen_one_more_week years = 5 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_genoa.371.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_diplomats = diplomats_mild_bonus
+		add_war_exhaustion = war_exhaustion_mild_penalty
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_genoa.371.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		location:genoa = { change_prosperity = prosperity_mild_penalty }
+	}
+}
+
+bismarck_genoa.381 = { # Blue Cloth for Sailors
+	type = country_event
+	title = bismarck_genoa.381.title
+	desc = bismarck_genoa.381.desc
+	outcome = positive
+	historical_info = bismarck_genoa.381.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1500.1.1
+		to = 1650.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+	}
+
+	option = {
+		name = bismarck_genoa.381.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_gen_opinion_blue_cloth }
+		location:genoa = { add_location_modifier = { modifier = bismarck_gen_blue_cloth years = 40 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_genoa.381.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -2 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = land_vs_naval value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_genoa.381.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_genoa.391 = { # The Keeper of the Lantern
+	type = country_event
+	title = bismarck_genoa.391.title
+	desc = bismarck_genoa.391.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.391.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1435.1.1
+		to = 1470.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.391.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_gen_lantern years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_genoa.391.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_weak_penalty
+	}
+
+	option = {
+		name = bismarck_genoa.391.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_prestige = prestige_severe_bonus
+		add_navy_tradition = navy_tradition_mild_bonus
+		location:genoa = {
+			create_art = {
+				key = bismarck_gen_the_lantern
+				quality = 80
+				type = work_of_art_type:monument
+			}
+		}
+	}
+}
+
+bismarck_genoa.401 = { # Boats behind the Mole
+	type = country_event
+	title = bismarck_genoa.401.title
+	desc = bismarck_genoa.401.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.401.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1595.1.1
+		to = 1670.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		location:livorno.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		has_ports = yes
+		owns = location:genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:livorno.owner = { save_scope_as = bismarck_florence }
+	}
+
+	option = {
+		name = bismarck_genoa.401.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_gen_free_port years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_genoa.401.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_gen_open_harbor years = 40 mode = add_and_extend }
+		scope:bismarck_florence = { add_opinion = { target = root modifier = bismarck_gen_opinion_open_harbor } }
+	}
+
+	option = {
+		name = bismarck_genoa.401.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 7 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		location:genoa = { change_prosperity = prosperity_mild_penalty }
+	}
+}
+
+bismarck_genoa.411 = { # Two Conspirators, One Bank
+	type = country_event
+	title = bismarck_genoa.411.title
+	desc = bismarck_genoa.411.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.411.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1405.1.1
+		to = 1500.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.411.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 8 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_mild_penalty
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
+		location:bastia = { add_location_modifier = { modifier = bismarck_gen_bank_rule years = 40 mode = add_and_extend } }
+		location:ajaccio = { add_location_modifier = { modifier = bismarck_gen_bank_rule years = 40 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_genoa.411.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_penalty }
+		add_government_power = government_power_severe_bonus
+		change_gold_effect = { scale = 3 }
+	}
+
+	option = {
+		name = bismarck_genoa.411.c
+		ai_chance = { base = 30 }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
+		add_government_power = government_power_severe_penalty
+		custom_tooltip = bismarck_genoa.411.c.tt
+	}
+}
+
+bismarck_genoa.421 = { # Fifty-Three Oarsmen Short
+	type = country_event
+	title = bismarck_genoa.421.title
+	desc = bismarck_genoa.421.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.421.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1480.1.1
+		to = 1680.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.421.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_gold_effect = { scale = 2 }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_genoa.421.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_navy_tradition = navy_tradition_mild_bonus
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_genoa.421.c
+		ai_chance = { base = 25 }
+		add_navy_tradition = navy_tradition_mild_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
+	}
+}
+
+bismarck_genoa.431 = { # A Fair with No Goods
+	type = country_event
+	title = bismarck_genoa.431.title
+	desc = bismarck_genoa.431.desc
+	outcome = positive
+	historical_info = bismarck_genoa.431.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1560.1.1
+		to = 1625.1.1
+		monthly_chance = 11
+	}
+
+	trigger = {
+		location:lyon.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:parma.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:lyon.owner = { save_scope_as = bismarck_lyon }
+		location:parma.owner = { save_scope_as = bismarck_parma }
+		save_scope_as = bismarck_genoa
+	}
+
+	option = {
+		name = bismarck_genoa.431.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_parma modifier = bismarck_gen_opinion_quiet_town }
+		scope:bismarck_lyon = { add_opinion = { target = root modifier = bismarck_gen_opinion_left_lyon } }
+		add_country_modifier = { modifier = bismarck_gen_paper_fairs years = 40 mode = add_and_extend }
+		scope:bismarck_parma = { trigger_event_non_silently = { id = bismarck_genoa.432 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_genoa.431.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 4 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_genoa.431.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_right }
+	}
+}
+
+bismarck_genoa.432 = { # Quiet Guests
+	type = country_event
+	title = bismarck_genoa.432.title
+	desc = bismarck_genoa.432.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.432.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_genoa modifier = bismarck_gen_opinion_quiet_town }
+		location:piacenza = { change_prosperity = prosperity_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_genoa.432.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 5 }
+		scope:bismarck_genoa = { add_opinion = { target = root modifier = bismarck_gen_opinion_innkeeper } }
+	}
+}
+
+bismarck_genoa.441 = { # Clause Nine
+	type = country_event
+	title = bismarck_genoa.441.title
+	desc = bismarck_genoa.441.desc
+	outcome = neutral
+	historical_info = bismarck_genoa.441.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1580.1.1
+		to = 1700.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		has_or_had_tag = GEN
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_genoa.441.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_diplomats = diplomats_mild_bonus
+	}
+
+	option = {
+		name = bismarck_genoa.441.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_weak_bonus
+	}
+
+	option = {
+		name = bismarck_genoa.441.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_genoa.451 = { # The Wall on the Mountains
+	type = country_event
+	title = bismarck_genoa.451.title
+	desc = bismarck_genoa.451.desc
+	outcome = positive
+	historical_info = bismarck_genoa.451.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = GEN
+		tag = ITA
+		from = 1624.1.1
+		to = 1640.1.1
+		monthly_chance = 22
+	}
+
+	trigger = {
+		location:turin.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = GEN
+		owns = location:genoa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		location:turin.owner = { save_scope_as = bismarck_savoy }
+	}
+
+	option = {
+		name = bismarck_genoa.451.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_mild_bonus
+		location:genoa = { add_location_modifier = { modifier = bismarck_gen_new_walls years = 80 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_genoa.451.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		location:genoa = { add_location_modifier = { modifier = bismarck_gen_new_walls years = 80 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_genoa.451.c
+		ai_chance = { base = 25 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_savoy months = 4 }
+		add_opinion_mutual_effect = { target = scope:bismarck_savoy modifier = bismarck_gen_opinion_understanding }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}

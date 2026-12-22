@@ -1,0 +1,26 @@
+﻿# Naples flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_nap_coastal_towers = {
+	age = age_4_reformation
+	icon = a_fortified_border
+	potential = { has_or_had_tag = NAP NOT = { has_or_had_tag = TWS } NOT = { has_or_had_tag = ITA } }
+	global_defensive = 0.1
+	global_sailors_modifier = 0.05
+}
+
+bismarck_nap_baroque_capital = {
+	age = age_5_absolutism
+	icon = embellish_baroque_art
+	potential = { has_or_had_tag = NAP NOT = { has_or_had_tag = TWS } NOT = { has_or_had_tag = ITA } }
+	cultural_tradition_modifier = 0.1
+	cultural_influence_modifier = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_nap_civil_economy_school = {
+	age = age_6_revolutions
+	icon = enlightenment_advance
+	potential = { has_or_had_tag = NAP NOT = { has_or_had_tag = TWS } NOT = { has_or_had_tag = ITA } }
+	research_speed_modifier = 0.05
+	global_production_efficiency = 0.05
+}

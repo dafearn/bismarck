@@ -1,0 +1,15 @@
+﻿# Genoa flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_gen_compere = {
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = GEN
+		NOT = { has_or_had_tag = ITA }
+	}
+	country_modifier = {
+		burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+		global_burghers_estate_power = 0.05
+
+		tax_income_efficiency = -0.025
+	}
+}

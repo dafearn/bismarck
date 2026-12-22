@@ -1,0 +1,38 @@
+﻿# Genoa flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_gen_rolli_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		has_or_had_tag = GEN
+		NOT = { has_or_had_tag = ITA }
+	}
+
+	bismarck_gen_rolli_lots = {
+		country_modifier = {
+			monthly_prestige = 0.1
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		}
+		estate_preferences = { burghers_estate }
+		years = 2
+	}
+
+	bismarck_gen_rolli_honor = {
+		country_modifier = {
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_aristocracy = societal_value_monthly_move
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+
+	bismarck_gen_rolli_state = {
+		country_modifier = {
+			diplomatic_reputation = 0.25
+			tax_income_efficiency = -0.025
+			monthly_towards_centralization = societal_value_monthly_move
+		}
+		estate_preferences = { clergy_estate }
+		years = 2
+	}
+}

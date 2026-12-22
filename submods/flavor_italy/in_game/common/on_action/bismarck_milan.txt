@@ -1,0 +1,12 @@
+﻿# Milan flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+yearly_country_pulse = { on_actions = { bismarck_mlo_italy_pulse } }
+
+bismarck_mlo_italy_pulse = {
+	trigger = {
+		tag = ITA
+		has_or_had_tag = MLO
+		NOT = { has_variable = bismarck_mlo_italian_crown }
+	}
+	events = { bismarck_milan.601 }
+}

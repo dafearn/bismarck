@@ -1,0 +1,161 @@
+﻿# Naples flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_nap_sheep_road = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_nap_sheep_road.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = NAP
+		current_year >= 1400
+	}
+
+	allow = {
+		owns = location:foggia
+		owns = location:aquila
+		owns = location:lucera
+		at_war = no
+		stability >= 0
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = exterior 10 = regular }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate } }
+
+	option = {
+		name = bismarck_nap_sheep_road.a
+		ai_chance = { value = 60 }
+		effect = {
+			change_gold_effect = { scale = 5 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+			location:foggia = { add_location_modifier = { modifier = bismarck_nap_sheep_office years = 60 mode = add_and_extend } }
+			location:lucera = { add_location_modifier = { modifier = bismarck_nap_sheep_office years = 60 mode = add_and_extend } }
+			location:aquila = { add_location_modifier = { modifier = bismarck_nap_green_roads years = 60 mode = add_and_extend } }
+			change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		}
+	}
+	option = {
+		name = bismarck_nap_sheep_road.b
+		ai_chance = { value = 40 }
+		effect = {
+			change_gold_effect = { scale = -3 }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			location:foggia = { add_location_modifier = { modifier = bismarck_nap_ploughed_plain years = 60 mode = add_and_extend } }
+			location:lucera = { add_location_modifier = { modifier = bismarck_nap_ploughed_plain years = 60 mode = add_and_extend } }
+			change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		}
+	}
+}
+
+bismarck_nap_court_of_the_barons = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_nap_court_of_the_barons.historical_info
+
+	potential = {
+		has_or_had_tag = NAP
+		government_type = government_type:monarchy
+	}
+
+	allow = {
+		owns = location:naples
+		at_war = no
+		has_ruler = yes
+		custom_tooltip = {
+			text = bismarck_nap_court_of_the_barons.cd
+			NOT = { has_variable = bismarck_nap_barons_summoned }
+		}
+	}
+
+	ai_will_do = { value = 40 }
+
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate } }
+
+	option = {
+		name = bismarck_nap_court_of_the_barons.a
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_nap_barons_summoned value = yes years = 25 }
+			change_gold_effect = { scale = 7 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+			add_government_power = government_power_mild_penalty
+			change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+			change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_left }
+		}
+	}
+	option = {
+		name = bismarck_nap_court_of_the_barons.b
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_nap_barons_summoned value = yes years = 25 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+			add_government_power = government_power_severe_bonus
+			change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		}
+	}
+	option = {
+		name = bismarck_nap_court_of_the_barons.c
+		ai_chance = { value = 20 }
+		effect = {
+			set_variable = { name = bismarck_nap_barons_summoned value = yes years = 25 }
+			change_gold_effect = { scale = -4 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+			add_prestige = prestige_mild_bonus
+		}
+	}
+}
+
+bismarck_nap_grand_tour = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_nap_grand_tour.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = NAP
+		has_variable = bismarck_nap_buried_city
+	}
+
+	allow = {
+		owns = location:naples
+		at_war = no
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = exterior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate } }
+
+	option = {
+		name = bismarck_nap_grand_tour.a
+		ai_chance = { value = 60 }
+		effect = {
+			change_gold_effect = { scale = -3 }
+			add_prestige = prestige_severe_bonus
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+			location:naples = { add_location_modifier = { modifier = bismarck_nap_grand_tourists years = 40 mode = add_and_extend } }
+			custom_tooltip = bismarck_nap_grand_tour.tt
+			hidden_effect = {
+				save_scope_as = bismarck_naples
+				every_known_country = {
+					limit = { this != root is_subject = no country_rank_level >= 2 capital ?= { continent = continent:europe } }
+					trigger_event_non_silently = { id = bismarck_naples.401 days = { 10 60 } }
+				}
+			}
+		}
+	}
+	option = {
+		name = bismarck_nap_grand_tour.b
+		ai_chance = { value = 40 }
+		effect = {
+			change_gold_effect = { scale = -4 }
+			add_research_progress = research_progress_mild_bonus
+			culture = { add_cultural_influence = cultural_influence_severe_bonus }
+			culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		}
+	}
+}
