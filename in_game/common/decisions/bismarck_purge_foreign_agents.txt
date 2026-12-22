@@ -1,0 +1,89 @@
+﻿# Bismarck intrigue: counter-espionage. Cuts every foreign spy network in us, whether
+# or not it is still being built (every_spy_network_built_in_us only covers active builders).
+bismarck_purge_foreign_agents = {
+	decision_category = government_decisions
+
+	potential = {
+		is_ai = no
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = bismarck_purge_foreign_agents_has_spies_tt
+			any_country = {
+				NOT = { this = root }
+				OR = {
+					spy_network = {
+						target = root
+						value > 0
+					}
+					any_expedition = {
+						expedition_type = expedition_type:bismarck_art_heist_expedition
+						var:bismarck_heist_victim ?= root
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = bismarck_purge_foreign_agents_cooldown_tt
+			NOT = { has_variable = bismarck_purge_foreign_agents_cooldown }
+		}
+		gold >= bismarck_purge_foreign_agents_cost
+	}
+
+	ai_will_do = { value = 0 }
+
+	option = {
+		name = bismarck_purge_foreign_agents.a
+		ai_chance = { value = 0 }
+		effect = {
+			add_gold = {
+				value = bismarck_purge_foreign_agents_cost
+				multiply = -1
+			}
+			add_stability = stability_mild_penalty
+			custom_tooltip = bismarck_purge_foreign_agents_effect_tt
+			custom_tooltip = bismarck_purge_foreign_agents_heist_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOT = { this = root }
+						spy_network = {
+							target = root
+							value > 0
+						}
+					}
+					add_spy_network = {
+						target = root
+						value = {
+							value = bismarck_purge_foreign_agents_network_loss
+							multiply = -1
+						}
+					}
+				}
+				# Foil every Art Heist in progress against us; the agents are caught.
+				every_country = {
+					limit = {
+						any_expedition = {
+							expedition_type = expedition_type:bismarck_art_heist_expedition
+							var:bismarck_heist_victim ?= root
+						}
+					}
+					every_expedition = {
+						limit = {
+							expedition_type = expedition_type:bismarck_art_heist_expedition
+							var:bismarck_heist_victim ?= root
+						}
+						set_variable = { name = bismarck_heist_exposed value = yes }
+						fail_expedition = this
+					}
+				}
+				set_variable = {
+					name = bismarck_purge_foreign_agents_cooldown
+					value = yes
+					years = 5
+				}
+			}
+		}
+	}
+}

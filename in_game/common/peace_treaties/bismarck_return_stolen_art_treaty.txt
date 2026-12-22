@@ -1,0 +1,46 @@
+﻿# Peace treaty: the loser hands back every work of art its agents were caught stealing
+# from the winner. Half price in a war fought over the theft.
+bismarck_return_stolen_art_treaty = {
+	potential = {
+		scope:loser = {
+			any_work_of_art_in_country = {
+				bismarck_art_was_stolen_from = { OWNER = scope:winner }
+			}
+		}
+	}
+
+	allow = {
+	}
+
+	cost = {
+		add = {
+			desc = "DIPLOREASON_BASE"
+			value = 10
+		}
+		if = {
+			limit = {
+				exists = scope:war
+				scope:war ?= {
+					has_casus_belli = yes
+					casus_belli = casus_belli:cb_bismarck_stolen_treasure
+				}
+			}
+			multiply = {
+				desc = "DIPLOREASON_USED_CASUSBELLI"
+				value = 0.5
+			}
+		}
+	}
+
+	effect = {
+		bismarck_return_stolen_art = { HOLDER = scope:loser OWNER = scope:winner }
+		scope:winner = { add_prestige = prestige_mild_bonus }
+	}
+
+	ai_desire = {
+		add = {
+			desc = "BASE"
+			value = 20
+		}
+	}
+}

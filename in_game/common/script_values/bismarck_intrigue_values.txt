@@ -1,0 +1,148 @@
+﻿# Bismarck intrigue: spy network costs and odds for the Art Heist and agent purges.
+
+# Root is a work of art. Spy network needed and spent in the victim.
+bismarck_art_theft_spy_cost = {
+	value = 40
+	if = {
+		limit = {
+			OR = {
+				art_is_priceless = yes
+				art_quality >= 70
+			}
+		}
+		value = 100
+	}
+	else_if = {
+		limit = { art_quality >= 40 }
+		value = 70
+	}
+}
+
+# Root is a work of art. Gold paid in bribes at launch, win or lose: half the sale price.
+bismarck_art_theft_bribe_cost = {
+	value = art_price
+	multiply = 0.5
+	min = 25
+}
+
+# Root is a work of art. Base chance (percent) the heist succeeds at the victim's capital,
+# before Secrecy and the agent's diplomacy are applied.
+bismarck_art_theft_success_chance = {
+	value = 70
+	if = {
+		limit = {
+			OR = {
+				art_is_priceless = yes
+				art_quality >= 70
+			}
+		}
+		value = 25
+	}
+	else_if = {
+		limit = { art_quality >= 40 }
+		value = 45
+	}
+}
+
+# Root is a work of art. Base chance (percent) a successful heist is traced to the thief,
+# before remaining Secrecy is applied.
+bismarck_art_theft_trace_chance = {
+	value = 40
+	if = {
+		limit = {
+			OR = {
+				art_is_priceless = yes
+				art_quality >= 70
+			}
+		}
+		value = 80
+	}
+	else_if = {
+		limit = { art_quality >= 40 }
+		value = 60
+	}
+}
+
+# Root is a work of art. Monthly Secrecy loss (6 / 9 / 12 by tier, +2 / +4 for the victim's
+# spy network in the thief). Measured travel Paris-Valladolid is about a month each way, so a
+# nearby heist takes about 5 months (3 at the target); distant ones risk running out. Bigger prizes are guarded better, and a
+# victim with a spy network in the thief spots the agents sooner.
+# Expects scope:bismarck_art_thief and scope:bismarck_art_victim.
+bismarck_art_heist_secrecy_drain = {
+	value = 6
+	if = {
+		limit = {
+			OR = {
+				art_is_priceless = yes
+				art_quality >= 70
+			}
+		}
+		value = 12
+	}
+	else_if = {
+		limit = { art_quality >= 40 }
+		value = 9
+	}
+	if = {
+		limit = {
+			scope:bismarck_art_victim = {
+				spy_network = {
+					target = scope:bismarck_art_thief
+					value >= 25
+				}
+			}
+		}
+		add = 2
+	}
+	if = {
+		limit = {
+			scope:bismarck_art_victim = {
+				spy_network = {
+					target = scope:bismarck_art_thief
+					value >= 50
+				}
+			}
+		}
+		add = 2
+	}
+}
+
+# Root is the heist expedition. Base odds, +/-10 for Secrecy above/below 50,
+# + the agent's diplomacy / 10.
+bismarck_art_heist_success_chance = {
+	value = var:bismarck_heist_base_success
+	add = {
+		value = var:bismarck_heist_secrecy
+		subtract = 50
+		divide = 5
+	}
+	if = {
+		limit = { exists = expedition_leader }
+		add = {
+			value = expedition_leader.dip
+			divide = 10
+		}
+	}
+	min = 5
+	max = 95
+}
+
+# Root is the heist expedition. Base odds minus a quarter of the remaining Secrecy.
+bismarck_art_heist_trace_chance = {
+	value = var:bismarck_heist_base_trace
+	subtract = {
+		value = var:bismarck_heist_secrecy
+		divide = 4
+	}
+	min = 10
+	max = 95
+}
+
+# Root is the country purging foreign agents.
+bismarck_purge_foreign_agents_cost = {
+	value = monthly_income_total
+	multiply = 6
+	min = 50
+}
+
+bismarck_purge_foreign_agents_network_loss = 30

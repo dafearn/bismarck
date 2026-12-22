@@ -1,0 +1,189 @@
+﻿# Bismarck intrigue: launch an Art Heist against another country's work of art.
+# Picks the victim, the work and the agent, pays the costs, then starts the
+# bismarck_art_heist_expedition, which plays the heist out over the following months.
+# Modelled on vanilla request_work_of_art_purchase (target selection),
+# assassinate_character (spy network spending, including foreign subjects) and
+# pilgrimage (starting an expedition from an action).
+bismarck_steal_work_of_art = {
+	type = diplomacy
+	category = CATEGORY_COVERT_ACTIONS
+
+	ai_tick = never
+	block_when_at_war = no
+	show_message_to_target = no
+
+	potential = {
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = bismarck_steal_art_cooldown_tt
+			scope:actor = {
+				NOT = { has_variable = bismarck_art_theft_cooldown }
+			}
+		}
+		custom_tooltip = {
+			text = bismarck_steal_art_heist_running_tt
+			scope:actor = {
+				NOT = {
+					any_expedition = {
+						expedition_type = expedition_type:bismarck_art_heist_expedition
+					}
+				}
+			}
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		default_sort = will
+		column = {
+			data = country_diplomacy_info_covert
+		}
+		visible = {
+			NOT = { this = scope:actor }
+			any_work_of_art_in_country = {
+				is_art_destroyed = no
+			}
+		}
+		enabled = {
+			custom_tooltip = {
+				text = bismarck_steal_art_not_at_war_tt
+				NOT = { is_at_war_with = scope:actor }
+			}
+			custom_tooltip = {
+				text = bismarck_steal_art_not_own_subject_tt
+				NOT = { is_subject_of = scope:actor }
+			}
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = work_of_art
+		source = recipient
+		target_flag = target
+		name = "bismarck_steal_art_select_art"
+		none_available_msg_key = "bismarck_steal_art_no_art"
+		column = {
+			data = name
+		}
+		visible = {
+			is_art_destroyed = no
+		}
+		enabled = {
+			custom_tooltip = {
+				text = bismarck_steal_art_unstealable_tt
+				NOT = { bismarck_art_is_unstealable = yes }
+			}
+			custom_tooltip = {
+				text = bismarck_steal_art_recently_stolen_tt
+				NOT = { bismarck_art_recently_stolen = yes }
+			}
+			scope:actor = {
+				custom_tooltip = {
+					text = bismarck_steal_art_spy_network_tt
+					bismarck_has_art_theft_spy_network = yes
+				}
+				custom_tooltip = {
+					text = bismarck_steal_art_bribe_tt
+					gold >= ROOT.bismarck_art_theft_bribe_cost
+				}
+			}
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = character
+		source = actor
+		target_flag = bismarck_heist_agent
+		name = "bismarck_steal_art_select_agent"
+		none_available_msg_key = "bismarck_steal_art_no_agent"
+		column = {
+			data = character_info
+		}
+		visible = {
+			is_adult = yes
+			is_ruler = no
+			is_heir = no
+			is_consort = no
+			is_expedition_leader = no
+			has_exploration = no
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:target
+				exists = scope:bismarck_heist_agent
+			}
+			scope:actor = { save_scope_as = bismarck_art_thief }
+			scope:recipient = { save_scope_as = bismarck_art_victim }
+			scope:target = { save_scope_as = bismarck_stolen_art }
+
+			# Spend the spy network.
+			scope:actor = {
+				if = {
+					limit = {
+						scope:recipient = {
+							is_subject = yes
+							NOT = { is_subject_of = scope:actor }
+						}
+					}
+					add_spy_network = {
+						target = scope:recipient.overlord
+						value = {
+							value = scope:target.bismarck_art_theft_spy_cost
+							multiply = -1
+						}
+					}
+				}
+				else = {
+					add_spy_network = {
+						target = scope:recipient
+						value = {
+							value = scope:target.bismarck_art_theft_spy_cost
+							multiply = -1
+						}
+					}
+				}
+			}
+
+			# Pay the bribes and start the country-wide cooldown, win or lose.
+			scope:actor = {
+				add_gold = {
+					value = scope:target.bismarck_art_theft_bribe_cost
+					multiply = -1
+				}
+				set_variable = {
+					name = bismarck_art_theft_cooldown
+					value = yes
+					years = 10
+				}
+			}
+
+			custom_tooltip = bismarck_steal_art_heist_tt
+			custom_tooltip = bismarck_steal_art_odds_tt
+			hidden_effect = {
+				scope:actor = {
+					set_variable = { name = bismarck_heist_launching value = yes }
+					set_variable = { name = bismarck_heist_victim_pending value = scope:recipient }
+					set_variable = { name = bismarck_heist_art_pending value = scope:target }
+					start_expedition = {
+						type = expedition_type:bismarck_art_heist_expedition
+						leader = scope:bismarck_heist_agent
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = bismarck_steal_art_generic_tt
+		}
+	}
+
+	ai_will_do = {
+		add = -100
+	}
+}
