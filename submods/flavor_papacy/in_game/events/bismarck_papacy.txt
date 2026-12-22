@@ -1,0 +1,2821 @@
+﻿# Papal States flavor. Chains and event numbers are listed in docs/AGENT_PAPACY_FLAVOR.md.
+namespace = bismarck_papacy
+
+bismarck_papacy.101 = { # The Notary Who Could Read the Stones
+	type = country_event
+	title = bismarck_papacy.101.title
+	desc = bismarck_papacy.101.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.101.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1343.1.1
+		to = 1354.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_pap_first_cola
+			last_name = bismarck_pap_di_rienzo
+			birth_date = 1313.5.1
+			adm = 75
+			dip = 82
+			mil = 30
+			estate = estate_type:burghers_estate
+			culture = culture:median
+			birth_location = location:rome
+			save_scope_as = bismarck_cola
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_papacy.101.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		change_gold_effect = { scale = 2 }
+		trigger_event_silently = { id = bismarck_papacy.102 days = { 200 400 } }
+	}
+
+	option = {
+		name = bismarck_papacy.101.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		change_papal_authority = { value = 2 }
+		hidden_effect = { kill_character_silently = scope:bismarck_cola }
+	}
+
+	option = {
+		name = bismarck_papacy.101.c
+		ai_chance = { base = 25 }
+		scope:bismarck_cola = { move_country = root }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_papacy.102 = { # The Tribune Takes a Bath
+	type = country_event
+	title = bismarck_papacy.102.title
+	desc = bismarck_papacy.102.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.102.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		kill_character = { target = scope:bismarck_cola reason = hanged_by_mob }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_weak_penalty
+	}
+
+	option = {
+		name = bismarck_papacy.102.b
+		ai_chance = { base = 30 }
+		scope:bismarck_cola = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+	}
+
+	option = {
+		name = bismarck_papacy.102.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_cola reason = vanished }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		location:rome = { add_location_modifier = { modifier = bismarck_pap_broken_towers years = 30 mode = add_and_extend } }
+	}
+}
+
+bismarck_papacy.111 = { # The Legate's Grain
+	type = country_event
+	title = bismarck_papacy.111.title
+	desc = bismarck_papacy.111.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.111.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1368.1.1
+		to = 1382.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:florence.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		location:florence.owner = { save_scope_as = bismarck_florence }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.111.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 2 }
+		scope:bismarck_florence = { add_opinion = { target = root modifier = bismarck_pap_opinion_no_grain } }
+		scope:bismarck_florence = { trigger_event_non_silently = { id = bismarck_papacy.112 days = 20 } }
+		set_variable = { name = bismarck_pap_hungry_florence value = yes years = 5 }
+	}
+
+	option = {
+		name = bismarck_papacy.111.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_florence modifier = bismarck_pap_opinion_sold_grain }
+	}
+
+	option = {
+		name = bismarck_papacy.111.c
+		ai_chance = { base = 15 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_severe_bonus
+		add_government_power = government_power_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_florence modifier = bismarck_pap_opinion_sold_grain }
+		change_papal_authority = { value = 2 }
+	}
+}
+
+bismarck_papacy.112 = { # The Eight
+	type = country_event
+	title = bismarck_papacy.112.title
+	desc = bismarck_papacy.112.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.112.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_casus_belli = { target = scope:bismarck_rome type = casus_belli:cb_war_from_event years = 5 }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.113 days = 25 } }
+	}
+
+	option = {
+		name = bismarck_papacy.112.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_no_grain }
+	}
+
+	option = {
+		name = bismarck_papacy.112.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_spy_network = { target = scope:bismarck_rome value = 25 }
+	}
+}
+
+bismarck_papacy.113 = { # One Word on a Red Banner
+	type = country_event
+	title = bismarck_papacy.113.title
+	desc = bismarck_papacy.113.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_florence
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.113.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_papal_authority = { value = 3 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_opinion = { target = scope:bismarck_florence modifier = bismarck_pap_opinion_red_banners }
+		scope:bismarck_florence = { change_gold_effect = { scale = -4 } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		trigger_event_silently = { id = bismarck_papacy.114 days = { 100 250 } }
+	}
+
+	option = {
+		name = bismarck_papacy.113.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_penalty
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_papacy.113.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_florence modifier = bismarck_pap_opinion_peace_of_tivoli }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_papacy.114 = { # The Cardinal at Cesena
+	type = country_event
+	title = bismarck_papacy.114.title
+	desc = bismarck_papacy.114.desc
+	outcome = negative
+	historical_info = bismarck_papacy.114.historical_info
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = bismarck_pap_first_john
+			last_name = bismarck_pap_hawkwood
+			birth_date = 1323.1.1
+			adm = 40
+			dip = 55
+			mil = 90
+			estate = estate_type:nobles_estate
+			culture = culture:english
+			save_scope_as = bismarck_hawkwood
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_papacy.114.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_government_power = government_power_severe_penalty
+		add_prestige = prestige_severe_penalty
+		subtract_papal_authority = { value = 4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		add_stability = stability_mild_bonus
+		location:cesena = { change_prosperity = prosperity_extreme_penalty }
+		hidden_effect = { kill_character_silently = scope:bismarck_hawkwood }
+	}
+
+	option = {
+		name = bismarck_papacy.114.b
+		ai_chance = { base = 40 }
+		scope:bismarck_hawkwood = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_severe_bonus
+		change_papal_authority = { value = 2 }
+	}
+
+	option = {
+		name = bismarck_papacy.114.c
+		ai_chance = { base = 20 }
+		scope:bismarck_hawkwood = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+}
+
+bismarck_papacy.121 = { # Letters from a Dyer's Daughter
+	type = country_event
+	title = bismarck_papacy.121.title
+	desc = bismarck_papacy.121.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.121.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1371.1.1
+		to = 1380.1.1
+		monthly_chance = 18
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = bismarck_pap_first_caterina
+			last_name = bismarck_pap_benincasa
+			birth_date = 1347.3.25
+			adm = 40
+			dip = 90
+			mil = 5
+			estate = estate_type:clergy_estate
+			culture = culture:tuscan
+			female = yes
+			save_scope_as = bismarck_caterina
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_papacy.121.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_caterina = { move_country = root }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_papal_authority = { value = 3 }
+	}
+
+	option = {
+		name = bismarck_papacy.121.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_papacy.121.c
+		ai_chance = { base = 25 }
+		scope:bismarck_caterina = { move_country = root }
+		add_diplomats = diplomats_severe_bonus
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_papacy.131 = { # A Purple Cloak and a Golden Chain
+	type = country_event
+	title = bismarck_papacy.131.title
+	desc = bismarck_papacy.131.desc
+	outcome = negative
+	historical_info = bismarck_papacy.131.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1447.1.1
+		to = 1460.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		create_character = {
+			first_name = bismarck_pap_first_stefano
+			last_name = bismarck_pap_porcari
+			birth_date = 1400.1.1
+			adm = 55
+			dip = 68
+			mil = 45
+			estate = estate_type:nobles_estate
+			culture = culture:median
+			birth_location = location:rome
+			save_scope_as = bismarck_porcari
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_papacy.131.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		kill_character = { target = scope:bismarck_porcari reason = execution }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_papacy.131.b
+		ai_chance = { base = 30 }
+		kill_character = { target = scope:bismarck_porcari reason = vanished }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_papacy.131.c
+		ai_chance = { base = 20 }
+		scope:bismarck_porcari = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_penalty
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+	}
+}
+
+bismarck_papacy.141 = { # "I Bring You a Victory over the Turk"
+	type = country_event
+	title = bismarck_papacy.141.title
+	desc = bismarck_papacy.141.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.141.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1458.1.1
+		to = 1475.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:florence.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:civitavecchia
+		location:constantinople.owner = { religion.group = religion_group:muslim }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+		location:florence.owner = { save_scope_as = bismarck_florence }
+		create_character = {
+			first_name = bismarck_pap_first_giovanni
+			last_name = bismarck_pap_da_castro
+			birth_date = 1410.1.1
+			adm = 80
+			dip = 65
+			mil = 15
+			estate = estate_type:burghers_estate
+			culture = culture:median
+			save_scope_as = bismarck_castro
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.141.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_castro = { move_country = root }
+		change_gold_effect = { scale = 6 }
+		location:civitavecchia = { add_location_modifier = { modifier = bismarck_pap_tolfa_mines years = 40 mode = add_and_extend } }
+		scope:bismarck_florence = { trigger_event_non_silently = { id = bismarck_papacy.142 days = 20 } }
+		trigger_event_silently = { id = bismarck_papacy.143 days = { 700 1300 } }
+	}
+
+	option = {
+		name = bismarck_papacy.141.b
+		ai_chance = { base = 30 }
+		scope:bismarck_castro = { move_country = root }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		location:civitavecchia = { add_location_modifier = { modifier = bismarck_pap_tolfa_mines years = 40 mode = add_and_extend } }
+		trigger_event_silently = { id = bismarck_papacy.143 days = { 700 1300 } }
+	}
+
+	option = {
+		name = bismarck_papacy.141.c
+		ai_chance = { base = 25 }
+		scope:bismarck_castro = { move_country = root }
+		change_gold_effect = { scale = 9 }
+		subtract_papal_authority = { value = 3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		location:civitavecchia = { add_location_modifier = { modifier = bismarck_pap_tolfa_mines years = 40 mode = add_and_extend } }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+		trigger_event_silently = { id = bismarck_papacy.143 days = { 400 900 } }
+	}
+}
+
+bismarck_papacy.142 = { # The Pope's Bankers
+	type = country_event
+	title = bismarck_papacy.142.title
+	desc = bismarck_papacy.142.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.142.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_alum_contract }
+	}
+
+	option = {
+		name = bismarck_papacy.142.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_weak_bonus
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_alum_declined } }
+	}
+}
+
+bismarck_papacy.143 = { # Cheaper from the Infidel
+	type = country_event
+	title = bismarck_papacy.143.title
+	desc = bismarck_papacy.143.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.143.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_papal_authority = { value = 2 }
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_papacy.144 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_papacy.143.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_pap_opinion_cheap_alum }
+	}
+
+	option = {
+		name = bismarck_papacy.143.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 5 }
+		subtract_papal_authority = { value = 3 }
+		add_government_power = government_power_mild_penalty
+	}
+}
+
+bismarck_papacy.144 = { # A Legate with a Price List
+	type = country_event
+	title = bismarck_papacy.144.title
+	desc = bismarck_papacy.144.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.144.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_diplomats = diplomats_weak_bonus
+	}
+
+	option = {
+		name = bismarck_papacy.144.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -4 }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_bought_alum }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_papacy.144.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_turkish_alum } }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+	}
+}
+
+bismarck_papacy.151 = { # The Old Man at Ancona
+	type = country_event
+	title = bismarck_papacy.151.title
+	desc = bismarck_papacy.151.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.151.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1455.1.1
+		to = 1470.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:venice.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:rome
+		at_war = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		location:venice.owner = { save_scope_as = bismarck_venice }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.151.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_government_power = government_power_severe_bonus
+		add_prestige = prestige_severe_bonus
+		change_gold_effect = { scale = -4 }
+		change_papal_authority = { value = 4 }
+		scope:bismarck_venice = { trigger_event_non_silently = { id = bismarck_papacy.152 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_papacy.151.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 7 }
+		add_government_power = government_power_mild_penalty
+		subtract_papal_authority = { value = 3 }
+	}
+
+	option = {
+		name = bismarck_papacy.151.c
+		ai_chance = { base = 20 }
+		add_research_progress = research_progress_mild_bonus
+		add_diplomats = diplomats_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_papacy.152 = { # The Galleys Are Being Painted
+	type = country_event
+	title = bismarck_papacy.152.title
+	desc = bismarck_papacy.152.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.152.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_prestige = prestige_mild_bonus
+		set_variable = { name = bismarck_pap_slow_galleys value = yes years = 3 }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.153 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_papacy.152.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_prestige = prestige_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_crusading_doge }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.153 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_papacy.152.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 2 }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_candied_fruit } }
+	}
+}
+
+bismarck_papacy.153 = { # Sails at the Window
+	type = country_event
+	title = bismarck_papacy.153.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_venice ?= { has_variable = bismarck_pap_slow_galleys } }
+				desc = bismarck_papacy.153.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_papacy.153.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_venice
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.153.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		trigger = { scope:bismarck_venice ?= { has_variable = bismarck_pap_slow_galleys } }
+		add_stability = stability_mild_bonus
+		change_gold_effect = { scale = 3 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_papacy.153.b
+		ai_chance = { base = 50 }
+		trigger = { scope:bismarck_venice ?= { has_variable = bismarck_pap_slow_galleys } }
+		change_gold_effect = { scale = -5 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_prestige = prestige_severe_bonus
+		change_papal_authority = { value = 3 }
+	}
+
+	option = {
+		name = bismarck_papacy.153.c
+		ai_chance = { base = 100 }
+		trigger = { scope:bismarck_venice ?= { NOT = { has_variable = bismarck_pap_slow_galleys } } }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_prestige = prestige_severe_bonus
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		change_papal_authority = { value = 4 }
+		add_country_modifier = { modifier = bismarck_pap_pope_at_sea years = 10 mode = add_and_extend }
+	}
+}
+
+bismarck_papacy.161 = { # The Sultan's Brother
+	type = country_event
+	title = bismarck_papacy.161.title
+	desc = bismarck_papacy.161.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.161.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1481.1.1
+		to = 1498.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:rome
+		location:constantinople.owner = { religion.group = religion_group:muslim }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		create_character = {
+			first_name = bismarck_pap_first_djem
+			last_name = bismarck_pap_osmanoglu
+			birth_date = 1459.12.22
+			adm = 50
+			dip = 75
+			mil = 60
+			estate = estate_type:nobles_estate
+			culture = culture:turkish_culture
+			religion = religion:sunni
+			save_scope_as = bismarck_djem
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.161.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_djem = { move_country = root }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_papacy.162 days = 20 } }
+		add_government_power = government_power_mild_penalty
+		set_variable = { name = bismarck_pap_djem_here value = yes years = 14 }
+		trigger_event_silently = { id = bismarck_papacy.165 days = { 900 1800 } }
+	}
+
+	option = {
+		name = bismarck_papacy.161.b
+		ai_chance = { base = 25 }
+		scope:bismarck_djem = { move_country = root }
+		change_gold_effect = { scale = -6 }
+		change_papal_authority = { value = 3 }
+		add_casus_belli = { target = scope:bismarck_ottoman type = casus_belli:cb_claim_throne years = 10 }
+		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_pap_opinion_djem_army }
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_pap_opinion_djem_army } }
+	}
+
+	option = {
+		name = bismarck_papacy.161.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+bismarck_papacy.162 = { # My Brother's Keeper
+	type = country_event
+	title = bismarck_papacy.162.title
+	desc = bismarck_papacy.162.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.162.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -6 }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_djem_pension }
+		add_stability = stability_mild_bonus
+		set_variable = { name = bismarck_pap_sent_lance value = yes years = 5 }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.163 days = 25 } }
+	}
+
+	option = {
+		name = bismarck_papacy.162.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		add_government_power = government_power_mild_bonus
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.164 days = 25 } }
+	}
+
+	option = {
+		name = bismarck_papacy.162.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_mild_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		add_casus_belli = { target = scope:bismarck_rome type = casus_belli:cb_insulted_us years = 10 }
+	}
+}
+
+bismarck_papacy.163 = { # The Lance in the Suitcase
+	type = country_event
+	title = bismarck_papacy.163.title
+	desc = bismarck_papacy.163.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.163.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 7 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		location:rome = {
+			create_art = {
+				key = bismarck_pap_holy_lance
+				quality = 90
+				type = work_of_art_type:holy_relic
+			}
+		}
+		add_government_power = government_power_mild_penalty
+	}
+
+	option = {
+		name = bismarck_papacy.163.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_papacy.164 = { # An Offer for the Body
+	type = country_event
+	title = bismarck_papacy.164.title
+	desc = bismarck_papacy.164.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.164.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_government_power = government_power_mild_bonus
+		add_prestige = prestige_mild_bonus
+		change_gold_effect = { scale = -1 }
+	}
+
+	option = {
+		name = bismarck_papacy.164.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 12 }
+		kill_character = { target = scope:bismarck_djem reason = fever }
+		remove_variable = bismarck_pap_djem_here
+		add_government_power = government_power_extreme_penalty
+		add_prestige = prestige_severe_penalty
+		subtract_papal_authority = { value = 5 }
+	}
+
+	option = {
+		name = bismarck_papacy.164.c
+		ai_chance = { base = 25 }
+		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_pap_opinion_printed_letter } }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		change_papal_authority = { value = 3 }
+	}
+}
+
+bismarck_papacy.165 = { # A King Asks to Borrow a Turk
+	type = country_event
+	title = bismarck_papacy.165.title
+	desc = bismarck_papacy.165.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_variable = bismarck_pap_djem_here
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.165.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 5 }
+		kill_character = { target = scope:bismarck_djem reason = fever }
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_pap_opinion_lent_prince }
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_papacy.166 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_papacy.165.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 2 }
+		scope:bismarck_paris = { add_opinion = { target = root modifier = bismarck_pap_opinion_kept_prince } }
+	}
+
+	option = {
+		name = bismarck_papacy.165.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_djem reason = vanished }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		change_papal_authority = { value = 1 }
+	}
+}
+
+bismarck_papacy.166 = { # A Prince, Slightly Used
+	type = country_event
+	title = bismarck_papacy.166.title
+	desc = bismarck_papacy.166.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.166.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 5 }
+		add_government_power = government_power_weak_penalty
+	}
+
+	option = {
+		name = bismarck_papacy.166.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -1 }
+		add_prestige = prestige_mild_bonus
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_bad_prince }
+	}
+}
+
+bismarck_papacy.171 = { # The Holy Father Buys a Helmet
+	type = country_event
+	title = bismarck_papacy.171.title
+	desc = bismarck_papacy.171.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.171.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1500.1.1
+		to = 1520.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		at_war = yes
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_papacy.171.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_army_tradition = army_tradition_extreme_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 2 }
+		subtract_papal_authority = { value = 3 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_war_exhaustion = war_exhaustion_weak_bonus
+		trigger_event_silently = { id = bismarck_papacy.172 days = { 150 400 } }
+	}
+
+	option = {
+		name = bismarck_papacy.171.b
+		ai_chance = { base = 50 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		change_papal_authority = { value = 2 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_weak_penalty
+	}
+}
+
+bismarck_papacy.172 = { # Saint Peter Does Not Recognize the Uniform
+	type = country_event
+	title = bismarck_papacy.172.title
+	desc = bismarck_papacy.172.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.172.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		subtract_papal_authority = { value = 1 }
+	}
+
+	option = {
+		name = bismarck_papacy.172.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_papacy.172.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		change_papal_authority = { value = 2 }
+		add_research_progress = research_progress_weak_penalty
+	}
+}
+
+bismarck_papacy.181 = { # A List of Every Dangerous Book
+	type = country_event
+	title = bismarck_papacy.181.title
+	desc = bismarck_papacy.181.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.181.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1552.1.1
+		to = 1572.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:venice.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+		location:venice.owner = { save_scope_as = bismarck_venice }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.181.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		change_papal_authority = { value = 4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_research_progress = research_progress_severe_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+		scope:bismarck_venice = { trigger_event_non_silently = { id = bismarck_papacy.182 days = 20 } }
+		add_country_modifier = { modifier = bismarck_pap_strict_index years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_papacy.181.b
+		ai_chance = { base = 35 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		change_papal_authority = { value = 1 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+		scope:bismarck_venice = { trigger_event_non_silently = { id = bismarck_papacy.182 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_papacy.181.c
+		ai_chance = { base = 20 }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		change_gold_effect = { scale = -2 }
+	}
+}
+
+bismarck_papacy.182 = { # The Printers' Quarter
+	type = country_event
+	title = bismarck_papacy.182.title
+	desc = bismarck_papacy.182.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.182.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	option = {
+		name = bismarck_papacy.182.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_obeyed_index }
+	}
+
+	option = {
+		name = bismarck_papacy.182.c
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_research_progress = research_progress_mild_bonus
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_refused_index } }
+	}
+}
+
+bismarck_papacy.191 = { # More Heads than Melons
+	type = country_event
+	title = bismarck_papacy.191.title
+	desc = bismarck_papacy.191.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.191.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1578.1.1
+		to = 1595.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.191.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = -2 }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_pap_quiet_roads years = 12 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_papacy.191.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -1 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_mild_bonus
+		add_prestige = prestige_mild_penalty
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+	}
+
+	option = {
+		name = bismarck_papacy.191.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_weak_bonus
+	}
+}
+
+bismarck_papacy.201 = { # The Duke's Mortgage
+	type = country_event
+	title = bismarck_papacy.201.title
+	desc = bismarck_papacy.201.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.201.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1636.1.1
+		to = 1652.1.1
+		monthly_chance = 13
+	}
+
+	trigger = {
+		location:parma.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:viterbo
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		location:parma.owner = { save_scope_as = bismarck_parma }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.201.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		scope:bismarck_parma = { add_opinion = { target = root modifier = bismarck_pap_opinion_castro_seized } }
+		scope:bismarck_parma = { trigger_event_non_silently = { id = bismarck_papacy.202 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_papacy.201.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_parma modifier = bismarck_pap_opinion_loan_extended }
+	}
+
+	option = {
+		name = bismarck_papacy.201.c
+		ai_chance = { base = 20 }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_papacy.202 = { # The Bailiffs Have Cannon
+	type = country_event
+	title = bismarck_papacy.202.title
+	desc = bismarck_papacy.202.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.202.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_prestige = prestige_mild_bonus
+		add_casus_belli = { target = scope:bismarck_rome type = casus_belli:cb_war_from_event years = 10 }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.203 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_papacy.202.b
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_castro_seized }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_papacy.202.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -6 }
+		culture = { add_cultural_influence = cultural_influence_mild_penalty }
+		culture = { add_cultural_tradition = cultural_tradition_mild_penalty }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.204 days = 20 } }
+	}
+}
+
+bismarck_papacy.203 = { # Horsemen at Lake Trasimeno
+	type = country_event
+	title = bismarck_papacy.203.title
+	desc = bismarck_papacy.203.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_parma
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.203.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_prestige = prestige_mild_penalty
+		change_gold_effect = { scale = -2 }
+		add_opinion_mutual_effect = { target = scope:bismarck_parma modifier = bismarck_pap_opinion_peace_of_ferrara }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_papacy.203.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_manpower = { value = root.monthly_manpower multiply = 3 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_casus_belli = { target = scope:bismarck_parma type = casus_belli:cb_war_from_event years = 10 }
+	}
+
+	option = {
+		name = bismarck_papacy.203.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_penalty
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		location:viterbo = {
+			create_art = {
+				key = bismarck_pap_qui_fu_castro
+				quality = 40
+				type = work_of_art_type:monument
+			}
+		}
+		scope:bismarck_parma = { add_opinion = { target = root modifier = bismarck_pap_opinion_razed_castro } }
+	}
+}
+
+bismarck_papacy.204 = { # The Duke Has Paid
+	type = country_event
+	title = bismarck_papacy.204.title
+	desc = bismarck_papacy.204.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_parma
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.204.a
+		ai_chance = { base = 60 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_parma modifier = bismarck_pap_opinion_paid_in_full }
+	}
+
+	option = {
+		name = bismarck_papacy.204.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 4 }
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_parma = { add_opinion = { target = root modifier = bismarck_pap_opinion_surely_interest } }
+	}
+}
+
+bismarck_papacy.211 = { # The Lady at the Top of the Stairs
+	type = country_event
+	title = bismarck_papacy.211.title
+	desc = bismarck_papacy.211.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.211.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1642.1.1
+		to = 1658.1.1
+		monthly_chance = 13
+	}
+
+	trigger = {
+		owns = location:rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		create_character = {
+			first_name = bismarck_pap_first_olimpia
+			last_name = bismarck_pap_maidalchini
+			birth_date = 1591.5.26
+			adm = 88
+			dip = 86
+			mil = 10
+			estate = estate_type:nobles_estate
+			culture = culture:median
+			female = yes
+			birth_location = location:viterbo
+			save_scope_as = bismarck_olimpia
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_papacy.211.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_olimpia = { move_country = root }
+		change_gold_effect = { scale = 9 }
+		subtract_papal_authority = { value = 4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_penalty
+		add_country_modifier = { modifier = bismarck_pap_popess years = 8 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_papacy.211.b
+		ai_chance = { base = 30 }
+		kill_character = { target = scope:bismarck_olimpia reason = vanished }
+		change_papal_authority = { value = 3 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = -2 }
+	}
+
+	option = {
+		name = bismarck_papacy.211.c
+		ai_chance = { base = 25 }
+		scope:bismarck_olimpia = { move_country = root }
+		change_gold_effect = { scale = 3 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_papacy.221 = { # Every Chalice for Vienna
+	type = country_event
+	title = bismarck_papacy.221.title
+	desc = bismarck_papacy.221.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.221.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1672.1.1
+		to = 1690.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:vienna.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+			religion = religion:catholic
+			is_at_war_with = location:constantinople.owner
+		}
+		location:constantinople.owner = { religion.group = religion_group:muslim }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		save_scope_as = bismarck_rome
+		location:vienna.owner = { save_scope_as = bismarck_vienna }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.221.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -8 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		change_papal_authority = { value = 5 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		scope:bismarck_vienna = { trigger_event_non_silently = { id = bismarck_papacy.222 days = 15 } }
+		if = {
+			limit = { location:krakow.owner ?= { NOT = { this = root } NOT = { this = scope:bismarck_vienna } NOT = { is_at_war_with = root } religion.group = religion_group:christian } }
+			location:krakow.owner = { save_scope_as = bismarck_krakow }
+			scope:bismarck_krakow = { trigger_event_non_silently = { id = bismarck_papacy.223 days = 15 } }
+		}
+	}
+
+	option = {
+		name = bismarck_papacy.221.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 2 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		scope:bismarck_vienna = { add_opinion = { target = root modifier = bismarck_pap_opinion_papal_loan } }
+	}
+
+	option = {
+		name = bismarck_papacy.221.c
+		ai_chance = { base = 20 }
+		add_government_power = government_power_severe_penalty
+		subtract_papal_authority = { value = 5 }
+		change_gold_effect = { scale = 1 }
+	}
+}
+
+bismarck_papacy.222 = { # Wagons from Rome
+	type = country_event
+	title = bismarck_papacy.222.title
+	desc = bismarck_papacy.222.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.222.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 7 }
+		add_manpower = { value = root.monthly_manpower multiply = 2 }
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_vienna_wagons }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_war_exhaustion = war_exhaustion_weak_bonus
+	}
+
+	option = {
+		name = bismarck_papacy.222.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 7 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_no_thanks } }
+	}
+}
+
+bismarck_papacy.223 = { # Come and See and Conquer
+	type = country_event
+	title = bismarck_papacy.223.title
+	desc = bismarck_papacy.223.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.223.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 4 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_prestige = prestige_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_vienna modifier = bismarck_pap_opinion_rode_for_vienna }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_blessed_sword }
+		add_casus_belli = { target = location:constantinople.owner type = casus_belli:cb_crusade years = 10 }
+	}
+
+	option = {
+		name = bismarck_papacy.223.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 2 }
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_blessed_sword }
+		scope:bismarck_vienna = { add_opinion = { target = root modifier = bismarck_pap_opinion_stayed_home } }
+	}
+}
+
+bismarck_papacy.231 = { # The King over the Water
+	type = country_event
+	title = bismarck_papacy.231.title
+	desc = bismarck_papacy.231.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.231.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1701.1.1
+		to = 1722.1.1
+		monthly_chance = 11
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:rome
+		location:london.owner = { religion.group = religion_group:christian NOT = { religion = religion:catholic } }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+		create_character = {
+			first_name = bismarck_pap_first_james_francis
+			dynasty = dynasty:stewart_dynasty
+			birth_date = 1688.6.10
+			adm = 45
+			dip = 50
+			mil = 45
+			estate = estate_type:nobles_estate
+			culture = culture:english
+			religion = religion:catholic
+			save_scope_as = bismarck_pretender
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.231.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_pretender = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		change_papal_authority = { value = 3 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_papacy.232 days = 25 } }
+	}
+
+	option = {
+		name = bismarck_papacy.231.b
+		ai_chance = { base = 25 }
+		scope:bismarck_pretender = { move_country = root }
+		change_gold_effect = { scale = -1 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	option = {
+		name = bismarck_papacy.231.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_pretender reason = vanished }
+		change_gold_effect = { scale = 6 }
+		subtract_papal_authority = { value = 3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_pap_opinion_sent_away }
+	}
+}
+
+bismarck_papacy.232 = { # Soup for a King Who Is Not
+	type = country_event
+	title = bismarck_papacy.232.title
+	desc = bismarck_papacy.232.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.232.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -1 }
+		add_spy_network = { target = scope:bismarck_rome value = 30 }
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_pretender }
+	}
+
+	option = {
+		name = bismarck_papacy.232.b
+		ai_chance = { base = 30 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_fleet_letter } }
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_pretender }
+		add_casus_belli = { target = scope:bismarck_rome type = casus_belli:cb_insulted_us years = 10 }
+	}
+
+	option = {
+		name = bismarck_papacy.232.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_papacy.241 = { # Ninety Numbers and a Fountain
+	type = country_event
+	title = bismarck_papacy.241.title
+	desc = bismarck_papacy.241.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.241.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1726.1.1
+		to = 1740.1.1
+		monthly_chance = 15
+	}
+
+	trigger = {
+		owns = location:rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.241.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 5 }
+		subtract_papal_authority = { value = 2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		location:rome = {
+			create_art = {
+				key = bismarck_pap_trevi
+				quality = 85
+				type = work_of_art_type:monument
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_papacy.241.b
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_government_power = government_power_mild_bonus
+		change_gold_effect = { scale = -1 }
+	}
+
+	option = {
+		name = bismarck_papacy.241.c
+		ai_chance = { base = 25 }
+		change_papal_authority = { value = 3 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_papacy.251 = { # The Lady Doctor of Bologna
+	type = country_event
+	title = bismarck_papacy.251.title
+	desc = bismarck_papacy.251.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.251.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1728.1.1
+		to = 1745.1.1
+		monthly_chance = 15
+	}
+
+	trigger = {
+		owns = location:bologna
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+		create_character = {
+			first_name = bismarck_pap_first_laura
+			last_name = bismarck_pap_bassi
+			birth_date = 1711.10.29
+			adm = 90
+			dip = 66
+			mil = 5
+			estate = estate_type:burghers_estate
+			culture = culture:emilian
+			female = yes
+			birth_location = location:bologna
+			artist = scientist
+			save_scope_as = bismarck_bassi
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_papacy.251.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_bassi = { move_country = root }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_severe_bonus
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_papacy.251.b
+		ai_chance = { base = 30 }
+		scope:bismarck_bassi = { move_country = root }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	option = {
+		name = bismarck_papacy.251.c
+		ai_chance = { base = 20 }
+		kill_character = { target = scope:bismarck_bassi reason = vanished }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+		change_papal_authority = { value = 1 }
+	}
+}
+
+bismarck_papacy.261 = { # The Ambassadors Arrive Together
+	type = country_event
+	title = bismarck_papacy.261.title
+	desc = bismarck_papacy.261.desc
+	outcome = negative
+	historical_info = bismarck_papacy.261.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1762.1.1
+		to = 1775.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		location:madrid.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:madrid.owner = { religion = religion:catholic }
+		location:paris.owner = { religion = religion:catholic NOT = { this = location:madrid.owner } }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		location:madrid.owner = { save_scope_as = bismarck_madrid }
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.261.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		subtract_papal_authority = { value = 8 }
+		change_gold_effect = { scale = 6 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_research_progress = research_progress_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_madrid modifier = bismarck_pap_opinion_jesuits_gone }
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_pap_opinion_jesuits_gone }
+		set_variable = { name = bismarck_pap_jesuits_abolished value = yes }
+		trigger_event_silently = { id = bismarck_papacy.263 days = { 200 500 } }
+	}
+
+	option = {
+		name = bismarck_papacy.261.b
+		ai_chance = { base = 30 }
+		change_papal_authority = { value = 6 }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		scope:bismarck_madrid = { trigger_event_non_silently = { id = bismarck_papacy.262 days = 20 } }
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_papacy.262 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_papacy.261.c
+		ai_chance = { base = 30 }
+		subtract_papal_authority = { value = 2 }
+		add_diplomats = diplomats_mild_bonus
+		add_stability = stability_mild_penalty
+		scope:bismarck_madrid = { add_opinion = { target = root modifier = bismarck_pap_opinion_papal_cold } }
+		scope:bismarck_paris = { add_opinion = { target = root modifier = bismarck_pap_opinion_papal_cold } }
+	}
+}
+
+bismarck_papacy.262 = { # The Pope Says No
+	type = country_event
+	title = bismarck_papacy.262.title
+	desc = bismarck_papacy.262.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.262.a
+		ai_chance = { base = 45 }
+		add_casus_belli = { target = scope:bismarck_rome type = casus_belli:cb_war_from_event years = 5 }
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_said_no }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_papacy.262.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -1 }
+		add_diplomats = diplomats_weak_bonus
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_said_no }
+	}
+
+	option = {
+		name = bismarck_papacy.262.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_kept_faith } }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_papacy.263 = { # The Jesuits Apply for Work
+	type = country_event
+	title = bismarck_papacy.263.title
+	desc = bismarck_papacy.263.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		location:berlin.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+		location:berlin.owner = { save_scope_as = bismarck_berlin }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.263.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_papal_authority = { value = 2 }
+		add_opinion = { target = scope:bismarck_berlin modifier = bismarck_pap_opinion_kept_jesuits }
+		scope:bismarck_berlin = { trigger_event_non_silently = { id = bismarck_papacy.264 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_papacy.263.b
+		ai_chance = { base = 40 }
+		subtract_papal_authority = { value = 2 }
+		add_opinion = { target = scope:bismarck_berlin modifier = bismarck_pap_opinion_kept_jesuits_bad }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_papacy.264 = { # Schoolmasters in Black
+	type = country_event
+	title = bismarck_papacy.264.title
+	desc = bismarck_papacy.264.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.264.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_research_progress = research_progress_severe_bonus
+		change_gold_effect = { scale = -1 }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_papacy.264.b
+		ai_chance = { base = 40 }
+		add_research_progress = research_progress_mild_bonus
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_papacy.271 = { # The Pope Takes the Coach
+	type = country_event
+	title = bismarck_papacy.271.title
+	desc = bismarck_papacy.271.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.271.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1778.1.1
+		to = 1792.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:vienna.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:vienna.owner = { religion = religion:catholic }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		location:vienna.owner = { save_scope_as = bismarck_vienna }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.271.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_government_power = government_power_mild_bonus
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_vienna = { trigger_event_non_silently = { id = bismarck_papacy.272 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_papacy.271.b
+		ai_chance = { base = 30 }
+		subtract_papal_authority = { value = 2 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_opinion = { target = scope:bismarck_vienna modifier = bismarck_pap_opinion_candle_counter }
+	}
+
+	option = {
+		name = bismarck_papacy.271.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		change_papal_authority = { value = 1 }
+	}
+}
+
+bismarck_papacy.272 = { # A Hundred Thousand People in the Rain
+	type = country_event
+	title = bismarck_papacy.272.title
+	desc = bismarck_papacy.272.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.272.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 5 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_jewelled_cross }
+		set_variable = { name = bismarck_pap_gave_nothing value = yes years = 3 }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.273 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_papacy.272.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_reopened }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.273 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_papacy.272.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_reopened }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.273 days = 20 } }
+	}
+}
+
+bismarck_papacy.273 = { # Home Again by Way of the Alps
+	type = country_event
+	title = bismarck_papacy.273.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_vienna ?= { has_variable = bismarck_pap_gave_nothing } }
+				desc = bismarck_papacy.273.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_papacy.273.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_vienna
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.273.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		trigger = { scope:bismarck_vienna ?= { has_variable = bismarck_pap_gave_nothing } }
+		change_papal_authority = { value = 3 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_papacy.273.b
+		ai_chance = { base = 40 }
+		trigger = { scope:bismarck_vienna ?= { has_variable = bismarck_pap_gave_nothing } }
+		change_gold_effect = { scale = 5 }
+		subtract_papal_authority = { value = 2 }
+	}
+
+	option = {
+		name = bismarck_papacy.273.c
+		ai_chance = { base = 100 }
+		trigger = { scope:bismarck_vienna ?= { NOT = { has_variable = bismarck_pap_gave_nothing } } }
+		change_papal_authority = { value = 6 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_prestige = prestige_severe_bonus
+	}
+}
+
+bismarck_papacy.281 = { # Gentlemen with Shopping Lists
+	type = country_event
+	title = bismarck_papacy.281.title
+	desc = bismarck_papacy.281.desc
+	outcome = neutral
+	historical_info = bismarck_papacy.281.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1762.1.1
+		to = 1785.1.1
+		monthly_chance = 11
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+	}
+
+	option = {
+		name = bismarck_papacy.281.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -6 }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_research_progress = research_progress_mild_bonus
+		add_prestige = prestige_mild_bonus
+		location:rome = {
+			create_art = {
+				key = bismarck_pap_belvedere_court
+				quality = 90
+				type = work_of_art_type:statue
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_papacy.281.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 7 }
+		culture = { add_cultural_influence = cultural_influence_mild_penalty }
+		culture = { add_cultural_tradition = cultural_tradition_mild_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_pap_opinion_sold_senators }
+	}
+
+	option = {
+		name = bismarck_papacy.281.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_weak_penalty }
+		culture = { add_cultural_tradition = cultural_tradition_weak_penalty }
+	}
+}
+
+bismarck_papacy.291 = { # A List of a Hundred Works of Art
+	type = country_event
+	title = bismarck_papacy.291.title
+	desc = bismarck_papacy.291.desc
+	outcome = negative
+	historical_info = bismarck_papacy.291.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = PAP
+		from = 1794.1.1
+		to = 1815.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:rome
+		location:paris.owner ?= {
+			is_at_war_with = root
+			army_size > root.army_size
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		save_scope_as = bismarck_rome
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		save_scope_as = bismarck_rome
+	}
+
+	option = {
+		name = bismarck_papacy.291.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -8 }
+		culture = { add_cultural_influence = cultural_influence_severe_penalty }
+		culture = { add_cultural_tradition = cultural_tradition_severe_penalty }
+		add_prestige = prestige_severe_penalty
+		add_war_exhaustion = war_exhaustion_severe_bonus
+		add_stability = stability_mild_bonus
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_papacy.292 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_papacy.291.b
+		ai_chance = { base = 30 }
+		custom_tooltip = bismarck_papacy.291.b.tt
+		hidden_effect = {
+			random_list = {
+				40 = { trigger_event_non_silently = { id = bismarck_papacy.293 days = { 20 40 } } }
+				60 = { trigger_event_non_silently = { id = bismarck_papacy.294 days = { 20 40 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_papacy.291.c
+		ai_chance = { base = 25 }
+		add_manpower = { value = root.monthly_manpower multiply = 4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_war_exhaustion = war_exhaustion_severe_penalty
+		change_papal_authority = { value = 4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+	}
+}
+
+bismarck_papacy.292 = { # Apollo on an Ox-Cart
+	type = country_event
+	title = bismarck_papacy.292.title
+	desc = bismarck_papacy.292.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.292.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		culture = { add_cultural_influence = cultural_influence_extreme_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_extreme_bonus }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 4 }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_took_apollo } }
+	}
+
+	option = {
+		name = bismarck_papacy.292.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 8 }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_left_the_gods }
+	}
+}
+
+bismarck_papacy.293 = { # A Hundred Excellent Copies
+	type = country_event
+	title = bismarck_papacy.293.title
+	desc = bismarck_papacy.293.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_paris
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.293.a
+		ai_chance = { base = 100 }
+		add_prestige = prestige_severe_bonus
+		change_gold_effect = { scale = -3 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		change_papal_authority = { value = 2 }
+		add_war_exhaustion = war_exhaustion_mild_bonus
+	}
+}
+
+bismarck_papacy.294 = { # Damp Plaster
+	type = country_event
+	title = bismarck_papacy.294.title
+	desc = bismarck_papacy.294.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_paris
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.294.a
+		ai_chance = { base = 65 }
+		change_gold_effect = { scale = -8 }
+		culture = { add_cultural_influence = cultural_influence_severe_penalty }
+		culture = { add_cultural_tradition = cultural_tradition_severe_penalty }
+		add_prestige = prestige_severe_penalty
+		add_war_exhaustion = war_exhaustion_mild_bonus
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_papacy.292 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_papacy.294.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_mild_bonus
+		add_stability = stability_severe_penalty
+		add_war_exhaustion = war_exhaustion_mild_penalty
+		add_opinion = { target = scope:bismarck_paris modifier = bismarck_pap_opinion_hidden_apollo }
+		culture = { add_cultural_influence = cultural_influence_mild_penalty }
+		culture = { add_cultural_tradition = cultural_tradition_mild_penalty }
+	}
+}
+
+bismarck_papacy.401 = { # Pilgrims for the Holy Year
+	type = country_event
+	title = bismarck_papacy.401.title
+	desc = bismarck_papacy.401.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.401.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_sent_pilgrims } }
+		scope:bismarck_rome = { change_gold_effect = { scale = 1 } add_prestige = 1 }
+	}
+
+	option = {
+		name = bismarck_papacy.401.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	option = {
+		name = bismarck_papacy.401.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 1 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_kept_pilgrims } }
+	}
+}
+
+bismarck_papacy.411 = { # A Rose Made of Gold
+	type = country_event
+	title = bismarck_papacy.411.title
+	desc = bismarck_papacy.411.desc
+	outcome = positive
+	historical_info = bismarck_papacy.411.historical_info
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.411.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_prestige = prestige_severe_bonus
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_pap_opinion_golden_rose }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_papacy.412 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_papacy.411.b
+		ai_chance = { base = 30 }
+		add_prestige = prestige_mild_bonus
+		add_diplomats = diplomats_mild_bonus
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_golden_rose } }
+	}
+
+	option = {
+		name = bismarck_papacy.411.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_pap_opinion_melted_rose } }
+	}
+}
+
+bismarck_papacy.412 = { # The Rose Is on the Altar
+	type = country_event
+	title = bismarck_papacy.412.title
+	desc = bismarck_papacy.412.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_honored
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_papacy.412.a
+		ai_chance = { base = 60 }
+		change_papal_authority = { value = 2 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_papacy.412.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 4 }
+	}
+}

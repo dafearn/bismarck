@@ -1,0 +1,33 @@
+﻿# Sweden flavor. See docs/AGENT_SWEDEN_FLAVOR.md.
+
+bismarck_swe_miners_law = {
+	age = age_2_renaissance
+	icon = a_mining_heritage
+	potential = { OR = { has_or_had_tag = SWE has_or_had_tag = SCA } }
+	global_iron_output_modifier = 0.1
+	global_copper_output_modifier = 0.1
+}
+
+bismarck_swe_regimental_guns = {
+	age = age_4_reformation
+	icon = artillery_institution_advance
+	potential = { OR = { has_or_had_tag = SWE has_or_had_tag = SCA } }
+	army_artillery_power = 0.05
+	army_heavy_infantry_power = 0.05
+}
+
+bismarck_swe_household_examinations = {
+	age = age_5_absolutism
+	icon = library_advance
+	potential = { OR = { has_or_had_tag = SWE has_or_had_tag = SCA } }
+	global_max_literacy = 5
+	global_monthly_literacy = 0.015
+}
+
+bismarck_swe_table_office = {
+	age = age_6_revolutions
+	icon = abacus_advance
+	potential = { OR = { has_or_had_tag = SWE has_or_had_tag = SCA } }
+	tax_income_efficiency = 0.05
+	global_population_growth = 0.0005
+}

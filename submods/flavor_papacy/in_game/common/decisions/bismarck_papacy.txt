@@ -1,0 +1,170 @@
+﻿# Papal States flavor. See docs/AGENT_PAPACY_FLAVOR.md.
+
+bismarck_pap_holy_year = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_pap_holy_year.historical_info
+
+	potential = {
+		tag = PAP
+		religion = religion:catholic
+		current_year >= 1390
+	}
+
+	allow = {
+		owns = location:rome
+		at_war = no
+		has_ruler = yes
+		custom_tooltip = {
+			text = bismarck_pap_holy_year.cd
+			NOT = { has_variable = bismarck_pap_holy_year_held }
+		}
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = exterior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate } }
+
+	option = {
+		name = bismarck_pap_holy_year.a
+		ai_chance = { value = 60 }
+		effect = {
+			set_variable = { name = bismarck_pap_holy_year_held value = yes years = 25 }
+			change_gold_effect = { scale = -4 }
+			change_papal_authority = { value = 3 }
+			location:rome = { change_prosperity = prosperity_mild_bonus }
+			custom_tooltip = bismarck_pap_holy_year.tt
+			hidden_effect = {
+				save_scope_as = bismarck_rome
+				religion:catholic = {
+					every_country_in_religion = {
+						limit = {
+							NOT = { this = scope:bismarck_rome }
+							NOT = { is_at_war_with = scope:bismarck_rome }
+							is_subject = no
+							OR = { is_ai = no country_rank_level >= 3 }
+						}
+						trigger_event_non_silently = { id = bismarck_papacy.401 days = 20 }
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = bismarck_pap_holy_year.b
+		ai_chance = { value = 20 }
+		effect = {
+			set_variable = { name = bismarck_pap_holy_year_held value = yes years = 25 }
+			change_gold_effect = { scale = 8 }
+			subtract_papal_authority = { value = 4 }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+			add_government_power = government_power_mild_penalty
+		}
+	}
+	option = {
+		name = bismarck_pap_holy_year.c
+		ai_chance = { value = 20 }
+		effect = {
+			set_variable = { name = bismarck_pap_holy_year_held value = yes years = 25 }
+			change_gold_effect = { scale = -6 }
+			add_government_power = government_power_severe_bonus
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+			change_papal_authority = { value = 1 }
+		}
+	}
+}
+
+bismarck_pap_golden_rose = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_pap_golden_rose.historical_info
+
+	potential = {
+		tag = PAP
+		religion = religion:catholic
+	}
+
+	allow = {
+		has_ruler = yes
+		custom_tooltip = {
+			text = bismarck_pap_golden_rose.cd
+			NOT = { has_variable = bismarck_pap_rose_given }
+		}
+		custom_tooltip = {
+			text = bismarck_pap_golden_rose.nb
+			religion:catholic = {
+				any_country_in_religion = {
+					NOT = { this = root }
+					is_subject = no
+					country_rank_level >= 2
+					NOT = { is_at_war_with = root }
+				}
+			}
+		}
+	}
+
+	ai_will_do = { value = 40 }
+
+	illustration_tags = { 10 = interior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate } }
+
+	option = {
+		name = bismarck_pap_golden_rose.a
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_pap_rose_given value = yes years = 15 }
+			change_gold_effect = { scale = -2 }
+			custom_tooltip = bismarck_pap_golden_rose.tt
+			hidden_effect = {
+				save_scope_as = bismarck_rome
+				religion:catholic = {
+					ordered_country_in_religion = {
+						limit = {
+							NOT = { this = scope:bismarck_rome }
+							is_subject = no
+							country_rank_level >= 2
+							NOT = { is_at_war_with = scope:bismarck_rome }
+						}
+						order_by = army_size
+						save_scope_as = bismarck_honored
+					}
+				}
+				scope:bismarck_honored ?= { trigger_event_non_silently = { id = bismarck_papacy.411 days = 20 } }
+			}
+		}
+	}
+	option = {
+		name = bismarck_pap_golden_rose.b
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_pap_rose_given value = yes years = 15 }
+			change_gold_effect = { scale = -2 }
+			custom_tooltip = bismarck_pap_golden_rose.tt2
+			hidden_effect = {
+				save_scope_as = bismarck_rome
+				religion:catholic = {
+					ordered_country_in_religion = {
+						limit = {
+							NOT = { this = scope:bismarck_rome }
+							is_subject = no
+							country_rank_level >= 2
+							NOT = { is_at_war_with = scope:bismarck_rome }
+						}
+						order_by = { value = 0 subtract = "opinion(scope:bismarck_rome)" }
+						save_scope_as = bismarck_honored
+					}
+				}
+				scope:bismarck_honored ?= { trigger_event_non_silently = { id = bismarck_papacy.411 days = 20 } }
+			}
+		}
+	}
+	option = {
+		name = bismarck_pap_golden_rose.c
+		ai_chance = { value = 20 }
+		effect = {
+			set_variable = { name = bismarck_pap_rose_given value = yes years = 15 }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+			add_government_power = government_power_mild_bonus
+			change_gold_effect = { scale = -1 }
+		}
+	}
+}

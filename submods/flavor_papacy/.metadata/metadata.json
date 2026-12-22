@@ -1,0 +1,21 @@
+﻿{
+	"name": "Bismarck: Flavor - Papal States",
+	"id": "bismarck_flavor_papacy",
+	"version": "3.1.1",
+	"supported_game_version": "1.4.*",
+	"short_description": "Events, decisions, a reform and a law for the Papal States.",
+	"tags": [
+		"Events",
+		"Historical"
+	],
+	"relationships": [
+		{
+			"rel_type": "dependency",
+			"id": "bismarck",
+			"display_name": "Bismarck multiplayer tweaks",
+			"resource_type": "mod",
+			"version": "*"
+		}
+	],
+	"game_custom_data": {}
+}

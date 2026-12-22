@@ -1,0 +1,41 @@
+﻿# Sweden flavor. See docs/AGENT_SWEDEN_FLAVOR.md.
+
+bismarck_swe_riksdag_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		OR = { has_or_had_tag = SWE has_or_had_tag = SCA }
+	}
+
+	bismarck_swe_riksdag_four = {
+		country_modifier = {
+			parliament_base_support = 0.05
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_peasants_estate_power = 0.05
+			monthly_towards_free_subjects = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate burghers_estate }
+		years = 2
+	}
+
+	bismarck_swe_riksdag_council = {
+		country_modifier = {
+			country_cabinet_efficiency = 0.05
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_nobles_estate_power = 0.05
+			monthly_towards_aristocracy = societal_value_monthly_move
+		}
+		estate_preferences = { nobles_estate clergy_estate }
+		years = 2
+	}
+
+	bismarck_swe_riksdag_crown = {
+		country_modifier = {
+			global_crown_estate_power = 0.05
+			global_manpower_modifier = 0.05
+			monthly_towards_absolutism = societal_value_monthly_move
+		}
+		years = 2
+	}
+}

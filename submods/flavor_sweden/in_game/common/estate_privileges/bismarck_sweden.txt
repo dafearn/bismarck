@@ -1,0 +1,29 @@
+﻿# Sweden flavor. See docs/AGENT_SWEDEN_FLAVOR.md.
+
+bismarck_swe_bergslag = {
+	estate = burghers_estate
+	potential = {
+		OR = { has_or_had_tag = SWE has_or_had_tag = SCA }
+	}
+	country_modifier = {
+		global_iron_output_modifier = 0.1
+		global_copper_output_modifier = 0.1
+		global_burghers_estate_power = 0.05
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+	}
+}
+
+bismarck_swe_tar_company = {
+	estate = burghers_estate
+	potential = {
+		OR = { has_or_had_tag = SWE has_or_had_tag = SCA }
+		has_unlocked_estate_privilege_trigger = { type = bismarck_swe_tar_company }
+	}
+	country_modifier = {
+		trade_income = 0.05
+		global_tar_output_modifier = 0.1
+		global_burghers_estate_power = 0.1
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+	}
+}

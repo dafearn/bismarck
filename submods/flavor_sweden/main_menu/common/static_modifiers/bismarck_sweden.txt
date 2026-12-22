@@ -1,0 +1,384 @@
+﻿# Sweden flavor modifiers. See docs/AGENT_SWEDEN_FLAVOR.md.
+
+bismarck_swe_closed_roads = {
+	game_data = {
+		category = country
+	}
+
+	global_disease_resistance = 0.15
+	trade_income = -0.15
+}
+
+bismarck_swe_empty_farms = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0005
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_swe_pledged_castles = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = -0.015
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_swe_silent_parish = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = 0.5
+	local_max_control = 0.02
+}
+
+bismarck_swe_dackes_country = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = 0.5
+	local_monthly_prosperity = -0.0005
+}
+
+bismarck_swe_dackes_head = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.05
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_swe_nut_girl = {
+	game_data = {
+		category = country
+	}
+
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_swe_karins_farm = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_swe_suitor_trade = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_swe_double_garrison = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+	local_max_control = 0.05
+}
+
+bismarck_swe_thirty_privileges = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = 1
+	local_max_control = 0.05
+}
+
+bismarck_swe_novgorod_house = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_swe_lion_of_the_north = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.075
+	monthly_prestige = 0.1
+	discipline = 0.025
+}
+
+bismarck_swe_hole_in_coat = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.075
+	monthly_legitimacy = 0.1
+}
+
+bismarck_swe_quiet_succession = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 1
+	monthly_legitimacy = 0.1
+}
+
+bismarck_swe_over_the_ice = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.1
+	siege_ability = 0.1
+	army_logistics_distance_modifier = 0.1
+}
+
+bismarck_swe_all_of_denmark = {
+	game_data = {
+		category = country
+	}
+
+	siege_ability = 0.15
+	land_morale_modifier = 0.1
+	diplomatic_reputation = -2
+}
+
+bismarck_swe_icy_ramparts = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.4
+}
+
+bismarck_swe_one_at_a_time = {
+	game_data = {
+		category = country
+	}
+
+	monthly_towards_humanist = 0.05
+	global_monthly_literacy = 0.005
+}
+
+bismarck_swe_names_read = {
+	game_data = {
+		category = country
+	}
+
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+	monthly_towards_humanist = 0.05
+}
+
+bismarck_swe_farmers_tar = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+	local_tar_output_modifier = 0.2
+}
+
+bismarck_swe_swedish_tar = {
+	game_data = {
+		category = country
+	}
+
+	navy_maintenance_efficiency = 0.05
+	naval_morale_modifier = 0.025
+}
+
+bismarck_swe_colonial_tar = {
+	game_data = {
+		category = country
+	}
+
+	global_tar_output_modifier = 0.15
+}
+
+bismarck_swe_burned_drums = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = 1
+	local_pop_conversion_speed_modifier = 0.25
+	local_migration_attraction = -0.1
+}
+
+bismarck_swe_kept_drums = {
+	game_data = {
+		category = location
+	}
+
+	local_migration_attraction = 0.15
+	local_unrest = -0.5
+}
+
+bismarck_swe_made_swedish = {
+	game_data = {
+		category = location
+	}
+
+	local_pop_assimilation_speed_modifier = 0.3
+	local_unrest = 1
+}
+
+bismarck_swe_own_laws = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.5
+	local_monthly_prosperity = 0.0005
+}
+
+bismarck_swe_free_shooters = {
+	game_data = {
+		category = country
+	}
+
+	army_light_infantry_power = 0.05
+}
+
+bismarck_swe_ruled_by_letter = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = -0.03
+	monthly_legitimacy = -0.05
+}
+
+bismarck_swe_skerries_fleet = {
+	game_data = {
+		category = country
+	}
+
+	navy_galley_power = 0.1
+}
+
+bismarck_swe_china_ships = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+	trade_range_modifier = 0.1
+}
+
+bismarck_swe_honest_tea = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.025
+	trade_income = 0.025
+}
+
+bismarck_swe_apostles = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.025
+	monthly_prestige = 0.05
+}
+
+bismarck_swe_cold_tea = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.025
+}
+
+bismarck_swe_travellers_tales = {
+	game_data = {
+		category = country
+	}
+
+	exploration_mission_speed_modifier = 0.1
+	trade_range_modifier = 0.05
+}
+
+bismarck_swe_potato_bread = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.05
+	global_population_growth = 0.00025
+}
+
+bismarck_swe_potato_brandy = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.025
+	global_monthly_food_modifier = 0.025
+}
+
+bismarck_swe_potato_priests = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.05
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_swe_charles_john = {
+	game_data = {
+		category = country
+	}
+
+	army_heavy_infantry_power = 0.05
+	land_morale_modifier = 0.05
+	diplomatic_reputation = 1
+}
+
+bismarck_swe_two_hundred_years = {
+	game_data = {
+		category = country
+	}
+
+	monthly_war_exhaustion = -0.03
+	trade_income = 0.05
+}
+
+bismarck_swe_paid_ally = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 1
+}
+
+bismarck_swe_subsidized_army = {
+	game_data = {
+		category = country
+	}
+
+	army_maintenance_efficiency = 0.1
+	global_manpower_modifier = 0.05
+}
+
+bismarck_swe_rode_through = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.02
+	local_unrest = -0.5
+}

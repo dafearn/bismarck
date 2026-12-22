@@ -1,0 +1,256 @@
+﻿# Papal States flavor opinions. See docs/AGENT_PAPACY_FLAVOR.md.
+
+bismarck_pap_opinion_no_grain = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_pap_opinion_sold_grain = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_red_banners = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_peace_of_tivoli = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_alum_contract = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_alum_declined = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_cheap_alum = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_bought_alum = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_turkish_alum = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_crusading_doge = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_pap_opinion_candied_fruit = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_djem_army = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_djem_pension = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_printed_letter = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_lent_prince = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_kept_prince = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_bad_prince = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_obeyed_index = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_refused_index = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_castro_seized = {
+	value = -75
+	yearly_decay = 2
+}
+
+bismarck_pap_opinion_loan_extended = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_peace_of_ferrara = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_razed_castro = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_pap_opinion_paid_in_full = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_surely_interest = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_papal_loan = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_vienna_wagons = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_pap_opinion_no_thanks = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_rode_for_vienna = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_blessed_sword = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_stayed_home = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_sent_away = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_pretender = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_fleet_letter = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_jesuits_gone = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_pap_opinion_papal_cold = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_said_no = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_kept_faith = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_kept_jesuits = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_kept_jesuits_bad = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_candle_counter = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_jewelled_cross = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_reopened = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_sold_senators = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_took_apollo = {
+	value = -75
+	yearly_decay = 2
+}
+
+bismarck_pap_opinion_left_the_gods = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_hidden_apollo = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_sent_pilgrims = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_kept_pilgrims = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_golden_rose = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_pap_opinion_melted_rose = {
+	value = -80
+	yearly_decay = 2
+}

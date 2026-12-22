@@ -1,0 +1,231 @@
+﻿# Sweden flavor opinions. See docs/AGENT_SWEDEN_FLAVOR.md.
+
+bismarck_swe_opinion_executors = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_took_keys = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_returned_keys = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_dacke_letter = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_secretary_blamed = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_oak_tree = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_nine_pages = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_suitor_pact = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_swe_opinion_compared_letters = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_sold_powder = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_reval_oath = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_sold_reval = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_swe_opinion_no_sale = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_sent_bread = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_viborg_treaty = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_swe_opinion_lost_paperwork = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_swe_opinion_stayed_too_long = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_swedish_prince = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_slow_prince = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_spared_library = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_stolen_books = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_swe_opinion_froze_philosopher = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_expelled_jesuits = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_royal_convert = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_tar_contract = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_tar_price = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_iron_head = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_swe_opinion_sold_guest = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_swe_opinion_sultans_war = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_asked_terms = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_sent_squadron = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_swe_opinion_baltic_squadron = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_tar_friends = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_no_squadron = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_tea_rivals = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_tea_cousins = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_slow_counting = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_comic_opera = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_our_marshal = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_kept_marshal = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_ungrateful_marshal = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_ungrateful_marshal_fr = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_marshal_faithful = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_subsidy_treaty = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_swe_opinion_half_subsidy = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_swe_opinion_no_subsidy = {
+	value = -10
+	yearly_decay = 1
+}
