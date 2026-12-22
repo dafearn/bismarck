@@ -7,3 +7,21 @@ NColony = {
 	EXPLORATION_BASE_TIME = 5 # vanilla 3
 	EXPLORATION_DISTANCE_TIME = 14 # vanilla 9
 }
+# AI historical colonizers. The vanilla "AI Colonization: Only Western Countries"
+# game rule (the default) reads these lists; "All Countries" ignores them, and
+# humans are never limited by them.
+NAI = {
+	# Vanilla: "SWE" "POR" "KUR". These colonize even below the tax base threshold.
+	AI_EAGER_COLONIZER_TAGS = { "SWE" "POR" "KUR" "CAS" "SPA" "ENG" "GBR" "FRA" "HOL" "NED" }
+	# Vanilla: "PAP". Larger European states with no colonial past. Left free on
+	# purpose: Iberia, Britain, France, the Low Countries' HOL/NED, the Nordic
+	# crowns, Courland, Brandenburg/Prussia, the Knights and the Russian states.
+	AI_WESTERN_COLONIZATION_EXCLUDED_TAGS = {
+		"PAP" "GLH" "HUN" "LIT" "BYZ" "ARA" "KIE" "POL" "HAB" "NAP" "PRM" "BUL" "SER" "BOH" "WAL"
+		"GEO" "TEU" "HAL" "VOL" "LIV" "SMO" "MLO" "BRI" "BLO" "SIC" "NRM" "BOS" "AQN" "VER" "VYT"
+		"PRO" "RSO" "GEN" "LBV" "UBV" "PLE" "MVA" "VEN" "WOL" "VBK" "SME" "KCH" "SBL" "CHR" "RAW"
+		"SLZ" "BUR" "PSK" "ACH" "NSL" "DAU" "FLA" "MSV" "GLM" "WLS" "LOR" "CYP" "ALB" "ANS" "CAT"
+		"CSH" "FIN" "LAT" "SWI" "TRA" "TUR" "ULS" "VAL" "STE" "RUT" "AUG" "ITA" "GER" "TUS" "TWS"
+		"UKR" "PLC" "ROM" "GRE" "CRO" "IRE" "LOT" "BAV" "SAX" "SAR" "DAL" "BEL" "OCC" "HRE" "SAV"
+	}
+}

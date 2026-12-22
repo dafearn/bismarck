@@ -1,4 +1,4 @@
-﻿# Bismarck colonization pacing: one colonial nation per colonizer per region. See docs/AGENT_COLONIZATION_PACING.md.
+﻿# Bismarck colonization pacing: one colonial nation per colonizer per colonial region. See docs/AGENT_COLONIZATION_PACING.md.
 
 REPLACE:form_colonial_nation = {
 	is_available = {
@@ -14,35 +14,24 @@ REPLACE:form_colonial_nation = {
 				would_be_overseas_for = scope:owner
 			}
 		}
-		# Bismarck: one colonial nation per colonizer per region; later charters
-		# in the region use expand_subject (which already accepts the same region).
+		# Bismarck: one colonial nation per colonizer per colonial region
+		# (scripted_geography/bismarck_colonial_regions.txt); later charters in
+		# the region use expand_subject.
 		scope:owner = {
 			NOT = {
 				any_subject = {
 					is_subject_type = colonial_nation
-					capital ?= { region = scope:target.region }
+					bismarck_capital_in_target_colonial_region = yes
 				}
 			}
 		}
 	}
 
+	# Bismarck: vanilla scored this down beside an existing colonial nation. It is
+	# now only available where the colonizer has none in the region, so a new
+	# nation is always the sensible default there.
 	default_priority = {
-		value = 50
-		# Downweight if a colonial subject already exists nearby
-		if = {
-			limit = {
-				scope:owner = {
-					any_subject = {
-						is_subject_type = colonial_nation
-						OR = {
-							capital.area = scope:target.area
-							capital.area = { any_neighbor_area = { this = scope:target.area } }
-						}
-					}
-				}
-			}
-			add = -100
-		}
+		value = 100
 	}
 
 	effect = {
@@ -80,25 +69,15 @@ REPLACE:form_colonial_nation = {
 				}
 			}
 		}
+		# Bismarck: the race for the New World.
+		hidden_effect = {
+			scope:owner = { bismarck_record_colonial_founding = yes }
+		}
 	}
 
+	# Bismarck: always beats expanding a neighbouring region's nation (500).
 	ai_will_select = {
 		value = 1000
-		# Never if a subject already exists nearby (AI would use expand_subject instead)
-		if = {
-			limit = {
-				scope:owner = {
-					any_subject = {
-						is_subject_type = colonial_nation
-						OR = {
-							capital.area = scope:target.area
-							capital.area = { any_neighbor_area = { this = scope:target.area } }
-						}
-					}
-				}
-			}
-			add = -2000
-		}
 	}
 }
 
@@ -110,10 +89,27 @@ REPLACE:expand_subject = {
 		# scope:target = province definition being colonized
 		is_subject_type = colonial_nation
 		is_subject_of = scope:owner
+		# Bismarck: join the nation of the same colonial region. A neighbouring
+		# region's nation is only offered when there is none (AI) or to humans.
 		OR = {
-			capital.area = scope:target.area
-			capital.area = { any_neighbor_area = { this = scope:target.area } }
-			capital = { region = scope:target.region }
+			bismarck_capital_in_target_colonial_region = yes
+			AND = {
+				OR = {
+					capital.area = scope:target.area
+					capital.area = { any_neighbor_area = { this = scope:target.area } }
+				}
+				scope:owner = {
+					OR = {
+						is_ai = no
+						NOT = {
+							any_subject = {
+								is_subject_type = colonial_nation
+								bismarck_capital_in_target_colonial_region = yes
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 
@@ -132,21 +128,21 @@ REPLACE:expand_subject = {
 		}
 	}
 
+	# Bismarck: vanilla only looked at the same and adjacent areas, so land elsewhere
+	# in the region scored 0 and stayed a territory (or was never settled by the AI).
 	default_priority = {
 		value = 0
-		# Highest priority if a colonial subject exists in the same area
 		if = {
 			limit = {
 				scope:owner = {
 					any_subject = {
 						is_subject_type = colonial_nation
-						capital.area = scope:target.area
+						bismarck_capital_in_target_colonial_region = yes
 					}
 				}
 			}
 			add = 200
 		}
-		# Still high if one is in an adjacent area
 		else_if = {
 			limit = {
 				scope:owner = {
@@ -156,7 +152,7 @@ REPLACE:expand_subject = {
 					}
 				}
 			}
-			add = 100
+			add = 40
 		}
 	}
 
@@ -201,7 +197,7 @@ REPLACE:expand_subject = {
 				scope:owner = {
 					any_subject = {
 						is_subject_type = colonial_nation
-						capital.area = scope:target.area
+						bismarck_capital_in_target_colonial_region = yes
 					}
 				}
 			}
@@ -216,7 +212,7 @@ REPLACE:expand_subject = {
 					}
 				}
 			}
-			add = 2000
+			add = 500
 		}
 	}
 }
