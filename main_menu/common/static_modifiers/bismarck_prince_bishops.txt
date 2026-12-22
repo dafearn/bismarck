@@ -1,0 +1,360 @@
+﻿# Bismarck: the prince-bishops (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_pb_signed_articles = {
+	game_data = {
+		category = country
+	}
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+	global_crown_estate_power = -0.1
+	stability_investment = standard_stability_investment
+}
+
+bismarck_pb_articles_burned = {
+	game_data = {
+		category = country
+	}
+	global_crown_estate_power = 0.15
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+	country_cabinet_efficiency = 0.05
+}
+
+bismarck_pb_castle_over_town = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.15
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_pb_town_charter = {
+	game_data = {
+		category = country
+	}
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+	global_production_efficiency = small_production_efficiency_bonus
+}
+
+bismarck_pb_mail_under_the_cope = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.1
+	monthly_army_tradition = 0.15
+	monthly_religious_influence = -0.05
+}
+
+bismarck_pb_good_shepherd = {
+	game_data = {
+		category = country
+	}
+	tolerance_own = 1
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_pb_princely_friends = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = diplomatic_reputation_mild_bonus
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_pb_one_of_our_own = {
+	game_data = {
+		category = country
+	}
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+	research_speed_modifier = 0.05
+}
+
+bismarck_pb_under_the_crozier = {
+	game_data = {
+		category = country
+	}
+	global_estate_target_satisfaction = small_permanent_target_satisfaction
+	global_population_growth = 0.001
+}
+
+bismarck_pb_strict_house = {
+	game_data = {
+		category = country
+	}
+	tolerance_own = 1
+	monthly_religious_influence = 0.1
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_pb_new_dynasty = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+	clergy_estate_target_satisfaction = large_permanent_target_satisfaction_penalty
+	tax_income_efficiency = large_tax_income_efficiency_bonus
+}
+
+bismarck_pb_jesuits = {
+	game_data = {
+		category = country
+	}
+	global_monthly_literacy = 0.04
+	research_speed_modifier = 0.05
+	tolerance_heretic = -1
+}
+
+bismarck_pb_witch_commission = {
+	game_data = {
+		category = country
+	}
+	monthly_gold_income = 3
+	global_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+	research_speed_modifier = -0.1
+}
+
+bismarck_pb_cautio = {
+	game_data = {
+		category = country
+	}
+	legislative_efficiency = 0.1
+	global_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_pb_building_worm = {
+	game_data = {
+		category = country
+	}
+	global_build_buildings_efficiency = 0.15
+	skill_of_new_artists = 0.15
+	court_spending_efficiency = -0.05
+}
+
+bismarck_pb_last_bishop = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.2
+	global_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_pb_new_jerusalem = {
+	game_data = {
+		category = country
+	}
+	monthly_gold_income = -3
+	stability_investment = -0.2
+	global_monthly_control = -0.003
+}
+
+bismarck_pb_three_cages = {
+	game_data = {
+		category = country
+	}
+	tolerance_heretic = -1
+	global_crown_estate_power = 0.1
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_pb_mercy_after = {
+	game_data = {
+		category = country
+	}
+	tolerance_heretic = 1
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_pb_peace_city = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = diplomatic_reputation_mild_bonus
+	monthly_prestige = 0.15
+}
+
+bismarck_pb_bomben_bernd = {
+	game_data = {
+		category = country
+	}
+	army_artillery_power = 0.15
+	discipline = 0.025
+	diplomatic_reputation = diplomatic_reputation_weak_penalty
+}
+
+bismarck_pb_broken_hands = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+	global_crown_estate_power = 0.1
+}
+
+bismarck_pb_riemenschneider = {
+	game_data = {
+		category = country
+	}
+	skill_of_new_artists = 0.2
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_pb_echter = {
+	game_data = {
+		category = country
+	}
+	research_speed_modifier = 0.075
+	global_monthly_literacy = 0.02
+	tolerance_own = 1
+}
+
+bismarck_pb_residenz = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.25
+	cultural_influence_modifier = 0.2
+}
+
+bismarck_pb_bambergensis = {
+	game_data = {
+		category = country
+	}
+	legislative_efficiency = 0.15
+	global_monthly_control = 0.001
+}
+
+bismarck_pb_lords_chancery = {
+	game_data = {
+		category = country
+	}
+	cultural_influence_modifier = 0.2
+	global_defensive = 0.15
+	tolerance_own = 1
+}
+
+bismarck_pb_hemispheres = {
+	game_data = {
+		category = country
+	}
+	research_speed_modifier = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_pb_ash_wedding = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = -0.002
+	monthly_prestige = -0.1
+	stability_investment = -0.1
+}
+
+bismarck_pb_crane = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.05
+	global_build_buildings_efficiency = 0.05
+}
+
+bismarck_pb_three_kings = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.1
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_pb_dancing_elector = {
+	game_data = {
+		category = country
+	}
+	cultural_influence_modifier = 0.2
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+	monthly_gold_income = -1
+}
+
+bismarck_pb_indulgence_trade = {
+	game_data = {
+		category = country
+	}
+	monthly_gold_income = 5
+	tolerance_own = -1
+}
+
+bismarck_pb_clubists = {
+	game_data = {
+		category = country
+	}
+	global_institution_growth_modifier = 0.15
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+}
+
+bismarck_pb_holy_coat = {
+	game_data = {
+		category = country
+	}
+	monthly_gold_income = 2
+	monthly_religious_influence = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_pb_held_the_walls = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.15
+	land_morale_modifier = 0.05
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_pb_salome = {
+	game_data = {
+		category = country
+	}
+	cultural_influence_modifier = 0.15
+	global_build_buildings_efficiency = 0.1
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_pb_empty_valleys = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = -0.002
+	global_production_efficiency = small_production_efficiency_penalty
+	tolerance_own = 1
+}
+
+bismarck_pb_quiet_bibles = {
+	game_data = {
+		category = country
+	}
+	tolerance_heretic = 2
+	global_production_efficiency = small_production_efficiency_bonus
+}
+
+bismarck_pb_kapellmeister = {
+	game_data = {
+		category = country
+	}
+	cultural_influence_modifier = 0.3
+	monthly_prestige = 0.3
+}
+
+bismarck_pb_great_residence = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.25
+	court_spending_efficiency = 0.1
+	global_crown_estate_power = 0.05
+}
+
+bismarck_pb_great_showing = {
+	game_data = {
+		category = country
+	}
+	monthly_gold_income = 1.5
+	monthly_religious_influence = 0.1
+	selling_efficiency = small_selling_efficiency_bonus
+}

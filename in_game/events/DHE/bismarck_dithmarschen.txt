@@ -130,7 +130,6 @@ bismarck_dit.3 = { #The Great Drowning of Men
 			change_prosperity = prosperity_mild_penalty
 		}
 		change_gold_effect = { scale = -1 }
-		set_variable = { name = bismarck_dit_dykes_rebuilt value = yes }
 		trigger_event_silently = { id = bismarck_dit.4 days = { 500 900 } }
 		custom_tooltip = bismarck_dit.3.a.tt
 	}
@@ -237,7 +236,6 @@ bismarck_dit.5 = { #A Man Dead at Wesselburen
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
 		add_government_power = government_power_mild_bonus
-		set_variable = { name = bismarck_dit_defied_clans value = yes }
 	}
 }
 
@@ -428,7 +426,6 @@ bismarck_dit.9 = { #The Marsh Has Eaten a Duke
 		change_gold_effect = { scale = 2 }
 		add_prestige = prestige_severe_bonus
 		add_country_modifier = { modifier = bismarck_dit_hamme_memory years = 20 mode = add_and_extend }
-		set_variable = { name = bismarck_dit_hamme_won value = yes }
 	}
 
 	option = {
@@ -436,7 +433,6 @@ bismarck_dit.9 = { #The Marsh Has Eaten a Duke
 		add_prestige = prestige_extreme_bonus
 		add_republican_tradition = republican_tradition_severe_bonus
 		add_country_modifier = { modifier = bismarck_dit_hamme_memory years = 20 mode = add_and_extend }
-		set_variable = { name = bismarck_dit_hamme_won value = yes }
 		scope:target_country ?= {
 			add_opinion = { target = root modifier = bismarck_dit_tribute_kept }
 		}
@@ -447,7 +443,6 @@ bismarck_dit.9 = { #The Marsh Has Eaten a Duke
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		add_army_tradition = army_tradition_extreme_bonus
 		add_country_modifier = { modifier = bismarck_dit_hamme_memory years = 30 mode = add_and_extend }
-		set_variable = { name = bismarck_dit_hamme_won value = yes }
 		scope:target_country ?= {
 			add_opinion = { target = root modifier = bismarck_dit_captured_banner }
 		}
@@ -651,7 +646,6 @@ bismarck_dit.14 = { #The Fief of [bismarck_dit_country.GetNameWithNoTooltip]
 		name = bismarck_dit.14.a
 		historical_option = yes
 		add_prestige = prestige_weak_bonus
-		set_variable = { name = bismarck_dit_holds_charter value = yes }
 		trigger_event_silently = { id = bismarck_dit.15 days = { 5400 7600 } }
 		custom_tooltip = bismarck_dit.14.a.tt
 	}
@@ -811,7 +805,6 @@ bismarck_dit.17 = { #Wulf Isebrand Has an Idea
 			limit = { is_coastal = yes }
 			add_location_modifier = { modifier = bismarck_dit_open_sluices years = 3 mode = add_and_extend }
 		}
-		set_variable = { name = bismarck_dit_isebrand value = yes }
 	}
 
 	option = {
@@ -965,7 +958,6 @@ bismarck_dit.19 = { #The Maid of Hochwöhrden
 		add_religious_influence = religious_influence_mild_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
-		set_variable = { name = bismarck_dit_vow_made value = yes }
 		hidden_effect = { kill_character_silently = scope:target_character }
 	}
 }
@@ -1103,7 +1095,6 @@ bismarck_dit.22 = { #The Vow of the Causeway
 		change_gold_effect = { scale = -1.5 }
 		add_country_modifier = { modifier = bismarck_dit_vow_kept years = 30 mode = add_and_extend }
 		add_religious_influence = religious_influence_severe_bonus
-		set_variable = { name = bismarck_dit_vow_made value = yes }
 	}
 
 	option = {
@@ -1166,7 +1157,6 @@ bismarck_dit.23 = { #Brother Henry Preaches at Meldorf
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		add_prestige = prestige_mild_penalty
 		add_country_modifier = { modifier = bismarck_dit_heide_ashes years = 15 mode = add_and_extend }
-		set_variable = { name = bismarck_dit_burned_henry value = yes }
 		every_known_country = {
 			limit = { is_protestant = yes }
 			add_opinion = { target = root modifier = bismarck_dit_martyr }
@@ -1846,7 +1836,6 @@ bismarck_dit.40 = { #The Twenty-First Parish
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
 		add_republican_tradition = republican_tradition_mild_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		set_variable = { name = bismarck_dit_path_parishes value = yes }
 	}
 
 	option = {
@@ -1855,14 +1844,12 @@ bismarck_dit.40 = { #The Twenty-First Parish
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
 		add_republican_tradition = republican_tradition_mild_penalty
 		add_government_power = government_power_mild_bonus
-		set_variable = { name = bismarck_dit_path_bailiffs value = yes }
 	}
 
 	option = {
 		name = bismarck_dit.40.c
 		add_country_modifier = { modifier = bismarck_dit_sworn_neighbours years = 40 mode = add_and_extend }
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
-		set_variable = { name = bismarck_dit_path_league value = yes }
 	}
 }
 
@@ -1948,7 +1935,6 @@ bismarck_dit.42 = { #The Heath Is Too Small
 		add_country_modifier = { modifier = bismarck_dit_delegates years = 50 mode = add_and_extend }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_large_move_to_right }
 		add_republican_tradition = republican_tradition_severe_bonus
-		set_variable = { name = bismarck_dit_chose_delegates value = yes }
 	}
 
 	option = {
@@ -1957,7 +1943,6 @@ bismarck_dit.42 = { #The Heath Is Too Small
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_left }
 		add_government_power = government_power_extreme_bonus
 		add_republican_tradition = republican_tradition_severe_penalty
-		set_variable = { name = bismarck_dit_chose_regents value = yes }
 	}
 
 	option = {
@@ -2016,7 +2001,6 @@ bismarck_dit.43 = { #The Man Who Would Be Duke
 				research_advance = advance_type:monarchy_reform_traditions_advance
 			}
 		}
-		set_variable = { name = bismarck_dit_crowned value = yes }
 		trigger_event_non_silently = { id = bismarck_dit.44 days = { 700 1500 } }
 	}
 

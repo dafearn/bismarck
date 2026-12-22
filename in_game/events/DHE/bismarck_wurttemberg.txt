@@ -149,7 +149,6 @@ bismarck_wur.3 = { #Surprise at the Baths
 		add_prestige = prestige_weak_penalty
 		add_country_modifier = { modifier = bismarck_wur_shepherds_path years = 20 mode = add_and_extend }
 		change_gold_effect = { scale = -0.5 }
-		set_variable = { name = bismarck_wur_knights_grudge value = yes }
 		custom_tooltip = bismarck_wur.3.a.tt
 	}
 
@@ -158,7 +157,6 @@ bismarck_wur.3 = { #Surprise at the Baths
 		change_gold_effect = { scale = -1 }
 		add_army_tradition = army_tradition_mild_bonus
 		add_country_modifier = { modifier = bismarck_wur_walled_baths years = 30 mode = add_and_extend }
-		set_variable = { name = bismarck_wur_knights_grudge value = yes }
 	}
 
 	option = {
@@ -205,7 +203,6 @@ bismarck_wur.4 = { #The League under the Minster
 		add_country_modifier = { modifier = bismarck_wur_grumbler years = 20 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
-		set_variable = { name = bismarck_wur_cities_war value = yes }
 		every_known_country = {
 			limit = { bismarck_wur_is_swabian_city = yes }
 			add_opinion = { target = root modifier = bismarck_wur_city_enemy }
@@ -324,7 +321,6 @@ bismarck_wur.6 = { #The Tablecloth
 		add_prestige = prestige_mild_penalty
 		add_country_modifier = { modifier = bismarck_wur_cut_tablecloth years = 15 mode = add_and_extend }
 		scope:target_character = { add_mil = 10 }
-		set_variable = { name = bismarck_wur_shamed_son value = yes }
 		trigger_event_non_silently = { id = bismarck_wur.7 days = { 1500 4000 } }
 	}
 
@@ -576,7 +572,6 @@ bismarck_wur.11 = { #Two Brothers, One Wine Cellar
 		add_country_modifier = { modifier = bismarck_wur_two_courts years = 60 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		change_gold_effect = { scale = 1 }
-		set_variable = { name = bismarck_wur_divided value = yes }
 	}
 
 	option = {
@@ -771,6 +766,10 @@ bismarck_wur.15 = { #The Treaty in the Market Hall
 	illustration_tags = {
 		10 = interior
 		10 = regular
+	}
+
+	trigger = {
+		has_country_modifier = bismarck_wur_two_courts
 	}
 
 	immediate = {
@@ -1019,7 +1018,6 @@ bismarck_wur.20 = { #The Duke Without a Friend
 		add_country_modifier = { modifier = bismarck_wur_ducal_arsenal years = 10 mode = add_and_extend }
 		add_army_tradition = army_tradition_severe_bonus
 		add_manpower = { value = monthly_manpower multiply = 12 }
-		set_variable = { name = bismarck_wur_outlaw value = yes }
 		c:HAB ?= {
 			trigger_event_non_silently = { id = bismarck_wur.21 days = { 10 40 } }
 		}
@@ -1101,7 +1099,6 @@ bismarck_wur.22 = { #The Landgrave Has an Army
 	option = {
 		name = bismarck_wur.22.a
 		historical_option = yes
-		set_variable = { name = bismarck_wur_called_hesse value = yes }
 		c:HES = {
 			trigger_event_non_silently = { id = bismarck_wur.23 days = { 3 12 } }
 		}

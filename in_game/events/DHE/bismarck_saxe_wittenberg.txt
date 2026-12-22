@@ -110,7 +110,6 @@ bismarck_swb.2 = { #Two Saxonies
 		name = bismarck_swb.2.a
 		historical_option = yes
 		change_gold_effect = { scale = -1.5 }
-		set_variable = { name = bismarck_swb_vote_case value = yes }
 		add_legitimacy = legitimacy_mild_bonus
 		c:LAU = {
 			add_opinion = { target = root modifier = bismarck_swb_vote_dispute }
@@ -126,7 +125,6 @@ bismarck_swb.2 = { #Two Saxonies
 			add_opinion = { target = root modifier = bismarck_swb_vote_settled }
 			trigger_event_non_silently = { id = bismarck_swb.3 days = { 10 40 } }
 		}
-		set_variable = { name = bismarck_swb_vote_case value = yes }
 	}
 
 	option = {
@@ -1209,7 +1207,6 @@ bismarck_swb.22 = { #The Obstinate Elector
 	option = {
 		name = bismarck_swb.22.a
 		historical_option = yes
-		set_variable = { name = bismarck_swb_hat_offered value = yes }
 		c:MEI = {
 			trigger_event_non_silently = { id = bismarck_swb.23 days = { 3 10 } }
 		}

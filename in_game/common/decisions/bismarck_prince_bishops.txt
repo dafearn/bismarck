@@ -1,0 +1,90 @@
+﻿# Bismarck: the prince-bishops (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_pb_show_the_relics = { #Show the Relics
+	decision_category = country_specific_decisions
+
+	potential = {
+		bismarck_pb_is_prince_bishop = yes
+		religion = religion:catholic
+	}
+
+	allow = {
+		at_war = no
+		custom_tooltip = {
+			text = bismarck_pb_show_the_relics.tt
+			NOT = { has_variable = bismarck_pb_showing_cooldown }
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = happy
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_pb_show_the_relics.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_pb_showing_cooldown value = yes years = 15 }
+			change_gold_effect = { scale = -0.5 }
+			add_country_modifier = { modifier = bismarck_pb_great_showing years = 8 mode = add_and_extend }
+			add_religious_influence = religious_influence_severe_bonus
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+			every_neighbor_country = {
+				limit = { religion = religion:catholic }
+				add_opinion = { target = prev modifier = bismarck_pb_pilgrims }
+			}
+		}
+	}
+}
+
+bismarck_pb_build_residence = { #Come Down from the Castle
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		bismarck_pb_is_prince_bishop = yes
+	}
+
+	allow = {
+		current_age_or_later = { age = age_5_absolutism }
+		gold > 600
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_pb_build_residence.a
+		ai_chance = { value = 100 }
+		effect = {
+			change_gold_effect = { scale = -6 }
+			add_country_modifier = { modifier = bismarck_pb_great_residence years = 100 mode = add_and_extend }
+			add_prestige = prestige_severe_bonus
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+			capital = {
+				change_development = development_mild_bonus
+				create_art = { quality = 85 type = work_of_art_type:palace key = bismarck_pb_residence }
+			}
+		}
+	}
+}
