@@ -11,12 +11,23 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Player alliances](AGENT_PLAYER_ALLIANCES.md): two-human opinion exception, vanilla trigger replacement, synthetic coverage, and production checks.
 - [HRE antagonism](AGENT_HRE_ANTAGONISM.md): imperial land-taking surcharge, early cabinet access, and test provenance.
 - [Vision alliance](AGENT_VISION_ALLIANCE.md): consensual spectator pact, proxy coverage, and final production checks.
+- [Map sharing](AGENT_MAP_SHARING.md): the two player-to-player map actions and their messages.
 - [Tea in the Columbian Exchange](AGENT_TEA_EXCHANGE.md): goods injection, planting rules, and historical validation.
 - [Fort spacing](AGENT_FORT_SPACING.md): builder and subject rules, gameplay tests, final checksums, and limits.
 - [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md) documents the targeted replacements and game checks.
 - [Debug console](AGENT_DEBUG_CONSOLE.md): integrated debug shortcut, source attribution, scan-code input workflow, production checksums, and runtime evidence.
 
 Document each future mod change here, including what changed and why, affected files, runtime test setup and evidence, and anything not verified. Historical tests describe what was actually done; they are not precedents overriding the current testing requirements.
+
+## Static checks
+
+```powershell
+python scripts/check_mod.py --vanilla "<EU5 install folder>/game"
+```
+
+Runs in a few seconds and finds broken syntax, missing BOMs, missing or duplicate localization, missing message types, events that don't exist, and `REPLACE:`/`INJECT:` targets that a game update removed. Run it before every push and after every game update. Without `--vanilla` it skips the checks that need the game files. It does not check trigger or effect names, and it never replaces a game test.
+
+[eu5db.com](https://eu5db.com) serves the parsed scripts of each game version as static JSON (`/data/versions.json`, then `/data/<version id>/index.json` and `nodes/`), which is enough to compare our overrides with a version that isn't installed. Cache what you fetch.
 
 ## Git hooks
 
