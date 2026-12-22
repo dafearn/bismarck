@@ -1,0 +1,43 @@
+﻿# Lithuania flavor. See docs/AGENT_LITHUANIA_FLAVOR.md.
+
+bismarck_lit_karaim_charter = {
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = LIT
+		has_unlocked_estate_privilege_trigger = { type = bismarck_lit_karaim_charter }
+	}
+	country_modifier = {
+		global_defensive = 0.05
+		tolerance_heathen = 0.5
+		global_burghers_estate_power = 0.1
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+	}
+}
+
+bismarck_lit_adopted_arms = {
+	estate = nobles_estate
+	potential = {
+		has_or_had_tag = LIT
+		has_unlocked_estate_privilege_trigger = { type = bismarck_lit_adopted_arms }
+	}
+	country_modifier = {
+		diplomatic_reputation = 0.5
+		global_levy_size_modifier = 0.05
+		global_nobles_estate_power = 0.2
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+	}
+}
+
+bismarck_lit_paulava_charter = {
+	estate = peasants_estate
+	potential = {
+		has_or_had_tag = LIT
+		has_unlocked_estate_privilege_trigger = { type = bismarck_lit_paulava_charter }
+	}
+	country_modifier = {
+		global_population_growth = 0.0001
+		global_production_efficiency = 0.0125
+		global_peasants_estate_power = 0.2
+		peasants_estate_target_satisfaction = medium_privilege_target_satisfaction
+	}
+}

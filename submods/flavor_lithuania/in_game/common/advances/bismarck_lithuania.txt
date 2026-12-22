@@ -1,0 +1,227 @@
+﻿# Lithuania flavor. See docs/AGENT_LITHUANIA_FLAVOR.md.
+
+bismarck_lit_nemunas_line = {
+	age = age_1_traditions
+	icon = a_fortified_border
+	potential = { has_or_had_tag = LIT }
+	global_defensive = 0.1
+}
+
+bismarck_lit_road_of_the_dukes = {
+	age = age_2_renaissance
+	icon = local_nobility
+	potential = { has_or_had_tag = LIT }
+	tax_income_efficiency = 0.015
+	army_logistics_distance_modifier = 0.05
+}
+
+bismarck_lit_scribes_of_five_tongues = {
+	age = age_3_discovery
+	icon = experienced_diplomats
+	potential = { has_or_had_tag = LIT }
+	diplomatic_reputation = 1
+	cultural_influence_modifier = 0.05
+}
+
+bismarck_lit_petyhorcy = {
+	age = age_4_reformation
+	icon = home_of_hussars
+	potential = { has_or_had_tag = LIT }
+	unlock_unit = bismarck_lit_a_petyhorcy
+}
+
+bismarck_lit_the_tribunal = {
+	age = age_4_reformation
+	icon = laws
+	potential = { has_or_had_tag = LIT }
+	legislative_efficiency = 0.05
+	stability_investment = 0.01
+}
+
+bismarck_lit_war_in_the_forest = {
+	age = age_5_absolutism
+	icon = arduous_terrain
+	potential = { has_or_had_tag = LIT }
+	global_hostile_attrition = 0.5
+	movement_speed_if_no_road = 0.1
+}
+
+bismarck_lit_flax_and_potash = {
+	age = age_5_absolutism
+	icon = expansion_of_trade_contacts
+	potential = { has_or_had_tag = LIT }
+	trade_income = 0.05
+	global_lumber_output_modifier = 0.1
+}
+
+bismarck_lit_vilnius_school = {
+	age = age_6_revolutions
+	icon = library_advance
+	potential = { has_or_had_tag = LIT }
+	research_speed_modifier = 0.05
+	global_monthly_literacy = 0.01
+}
+
+bismarck_lit_farms_without_overseers = {
+	age = age_6_revolutions
+	icon = abolished_serfdom
+	potential = { has_or_had_tag = LIT }
+	global_production_efficiency = 0.025
+	peasants_estate_target_satisfaction = 0.025
+}
+
+# The old faith. Christian Lithuanias get the advances of their church instead.
+bismarck_lit_perkunas_oaks = {
+	age = age_1_traditions
+	icon = land_of_the_ancestors
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	tolerance_own = 1
+	land_morale_modifier = 0.025
+}
+
+bismarck_lit_snake_by_the_hearth = {
+	age = age_1_traditions
+	icon = home_shrines
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	peasants_estate_target_satisfaction = 0.025
+	clergy_estate_target_satisfaction = 0.025
+}
+
+bismarck_lit_crooked_staff = {
+	age = age_1_traditions
+	icon = organized_religion
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	monthly_legitimacy = 0.05
+	monthly_religious_influence = 0.1
+}
+
+bismarck_lit_horses_for_the_pyre = {
+	age = age_2_renaissance
+	icon = finest_of_horses
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	army_light_cavalry_power = 0.1
+	monthly_army_tradition = 0.03
+}
+
+bismarck_lit_guest_churches = {
+	age = age_2_renaissance
+	icon = a_tolerant_society
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	tolerance_heathen = 1
+	diplomatic_reputation = 1
+}
+
+bismarck_lit_elders_and_songs = {
+	age = age_2_renaissance
+	icon = epic_poetry_advance
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	cultural_tradition_modifier = 0.1
+	stability_investment = 0.01
+}
+
+bismarck_lit_last_fire_in_europe = {
+	age = age_3_discovery
+	icon = offerings
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	monthly_prestige = 0.05
+	cultural_influence_modifier = 0.1
+}
+
+bismarck_lit_wilderness_settled = {
+	age = age_3_discovery
+	icon = cultivate_the_land
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	global_population_growth = 0.00025
+	rural_migration_attraction = 0.1
+}
+
+bismarck_lit_priests_who_read = {
+	age = age_4_reformation
+	icon = printing_press_advance
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	research_speed_modifier = 0.05
+	global_monthly_literacy = 0.01
+}
+
+bismarck_lit_neither_pope_nor_luther = {
+	age = age_4_reformation
+	icon = diversity_of_beliefs
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	tolerance_heathen = 1
+	burghers_estate_target_satisfaction = 0.025
+	non_rural_migration_attraction = 0.1
+}
+
+bismarck_lit_thunder_and_cannon = {
+	age = age_5_absolutism
+	icon = gunpowder_advance
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	army_artillery_power = 0.1
+	land_morale_modifier = 0.05
+}
+
+bismarck_lit_sacred_forests = {
+	age = age_5_absolutism
+	icon = natural_seamanship
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	global_lumber_output_modifier = 0.2
+	global_defensive = 0.1
+}
+
+bismarck_lit_natural_religion = {
+	age = age_6_revolutions
+	icon = encouragement_of_philosophers
+	potential = { has_or_had_tag = LIT religion = religion:romuva }
+	research_speed_modifier = 0.05
+	diplomatic_reputation = 1
+}
+
+# The Orthodox and the Reformed.
+bismarck_lit_heirs_of_polotsk = {
+	age = age_1_traditions
+	icon = heritage_of_the_rus
+	potential = { has_or_had_tag = LIT religion = religion:orthodox }
+	global_integration_speed_modifier = 0.1
+	tolerance_own = 1
+}
+
+bismarck_lit_chronicle_of_the_grand_dukes = {
+	age = age_2_renaissance
+	icon = novgorod_first_chronicle
+	potential = { has_or_had_tag = LIT religion = religion:orthodox }
+	cultural_tradition_modifier = 0.1
+	monthly_legitimacy = 0.05
+}
+
+bismarck_lit_brotherhood_of_the_holy_spirit = {
+	age = age_4_reformation
+	icon = monastic_communities
+	potential = { has_or_had_tag = LIT religion = religion:orthodox }
+	global_monthly_literacy = 0.01
+	burghers_estate_target_satisfaction = 0.025
+}
+
+bismarck_lit_schools_of_the_radziwills = {
+	age = age_4_reformation
+	icon = prestigious_schools
+	potential = { has_or_had_tag = LIT is_protestant = yes }
+	research_speed_modifier = 0.05
+	global_monthly_literacy = 0.01
+	nobles_estate_target_satisfaction = 0.05
+}
+
+bismarck_lit_scots_of_kedainiai = {
+	age = age_4_reformation
+	icon = competetive_merchants
+	potential = { has_or_had_tag = LIT is_protestant = yes }
+	trade_income = 0.1
+	tolerance_heretic = 1
+}
+
+bismarck_lit_synod_of_two_rites = {
+	age = age_5_absolutism
+	icon = church_councils
+	potential = { has_or_had_tag = LIT is_protestant = yes }
+	stability_investment = 0.02
+	global_manpower_modifier = 0.1
+}
