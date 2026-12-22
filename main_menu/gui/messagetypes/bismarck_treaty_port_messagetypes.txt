@@ -1,0 +1,20 @@
+﻿# Treaty port message types, log only. See docs/AGENT_COLONIAL_FLAVOR.md.
+WE_PERFORM_bismarck_negotiate_treaty_port_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_demand_treaty_port_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}

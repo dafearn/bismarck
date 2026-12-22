@@ -1,0 +1,94 @@
+﻿# The race for the New World and treaty ports.
+# .1 .2 fire from bismarck_win_colonial_race, .10 from the treaty port demand.
+# See docs/AGENT_COLONIAL_FLAVOR.md.
+namespace = bismarck_colonial_race
+
+bismarck_colonial_race.1 = { # First in the region
+	type = country_event
+	title = bismarck_colonial_race.1.title
+	desc = bismarck_colonial_race.1.desc
+	outcome = positive
+	image = "gfx/interface/illustrations/institutions/new_world.dds"
+
+	option = {
+		name = bismarck_colonial_race.1.a
+		ai_chance = { base = 60 }
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_first_in_region years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_colonial_race.1.b
+		ai_chance = { base = 40 }
+		add_prestige = prestige_extreme_bonus
+		change_gold_effect = { scale = -1 }
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_colonial_race.2 = { # News of a rival colony
+	type = country_event
+	title = bismarck_colonial_race.2.title
+	desc = bismarck_colonial_race.2.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/new_world.dds"
+
+	option = {
+		name = bismarck_colonial_race.2.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = { modifier = bismarck_colonial_rush years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_colonial_race.2.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -1 }
+		scope:bismarck_race_site.area = { save_scope_as = bismarck_race_area }
+		discover_area = scope:bismarck_race_area
+	}
+
+	option = {
+		name = bismarck_colonial_race.2.c
+		ai_chance = { base = 25 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_colonial_race.10 = { # A port is demanded
+	type = country_event
+	title = bismarck_colonial_race.10.title
+	desc = bismarck_colonial_race.10.desc
+	outcome = negative
+	image = "gfx/interface/illustrations/situation/golden_age_of_piracy.dds"
+
+	trigger = {
+		scope:bismarck_port ?= { owner = root }
+		exists = scope:bismarck_port_guest
+	}
+
+	option = {
+		name = bismarck_colonial_race.10.a
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 80
+				relative_military_strength = {
+					target = scope:bismarck_port_guest
+					value < 0.5
+				}
+			}
+		}
+		scope:bismarck_port = { bismarck_cede_port_to = { GUEST = scope:bismarck_port_guest } }
+		add_prestige = prestige_severe_penalty
+		add_opinion = { target = scope:bismarck_port_guest modifier = bismarck_opinion_port_extorted }
+	}
+
+	option = {
+		name = bismarck_colonial_race.10.b
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+		add_opinion = { target = scope:bismarck_port_guest modifier = bismarck_opinion_trespass }
+		scope:bismarck_port_guest = { add_casus_belli = { target = root type = casus_belli:cb_colonial_conflict years = 5 } }
+	}
+}
