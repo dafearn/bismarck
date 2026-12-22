@@ -1,0 +1,175 @@
+﻿# Colonial flavor triggers. See docs/AGENT_COLONIAL_FLAVOR.md.
+
+# province_definition scope, root = country: coastal, unowned, not already chartered by root.
+bismarck_is_open_for_root = {
+	any_location_in_province_definition = {
+		is_coastal = yes
+		is_ownable = yes
+	}
+	NOT = {
+		any_location_in_province_definition = { has_owner = yes }
+	}
+	NOT = {
+		root = { has_colonial_charter_in = prev }
+	}
+}
+
+# area scope, root = country.
+bismarck_area_has_open_shore = {
+	any_province_definition_in_area = { bismarck_is_open_for_root = yes }
+}
+
+# province_definition scope, root = country.
+bismarck_has_settlers_of_root = {
+	any_location_in_province_definition = {
+		has_owner = no
+		is_ownable = yes
+		any_pop = { culture = root.culture }
+	}
+}
+
+# country scope, scope:target = colonial charter.
+bismarck_charter_has_open_site = {
+	scope:target.province_definition ?= {
+		any_location_in_province_definition = {
+			is_ownable = yes
+			has_owner = no
+		}
+	}
+}
+
+# country scope.
+bismarck_is_colonial_power = {
+	OR = {
+		has_colonial_charters = yes
+		any_subject = { is_subject_type = colonial_nation }
+	}
+}
+
+# country scope: should hear about, and can join, the race for the New World.
+bismarck_can_race_for_colonies = {
+	is_subject = no
+	has_ports = yes
+	OR = {
+		has_advance = open_sea_exploration
+		bismarck_is_colonial_power = yes
+	}
+}
+
+# country scope, root = the overlord asking: a foreign colonial nation of a power
+# that is neither at war with root nor under it.
+bismarck_is_foreign_colony_for_root = {
+	is_subject_type = colonial_nation
+	overlord ?= {
+		NOT = { this = root }
+		NOT = { is_subject_of = root }
+		NOT = { is_at_war_with = root }
+		NOT = { has_variable = bismarck_colonial_rivalry_cooldown }
+	}
+}
+
+# country scope (must be root).
+bismarck_has_colonial_neighbor = {
+	any_subject = {
+		is_subject_type = colonial_nation
+		capital.region ?= {
+			any_present_country = { bismarck_is_foreign_colony_for_root = yes }
+		}
+	}
+}
+
+# country scope.
+bismarck_has_american_colony = {
+	any_subject = {
+		is_subject_type = colonial_nation
+		capital ?= { sub_continent = sub_continent:north_america }
+	}
+}
+
+# location scope: hurricane and plantation country.
+bismarck_is_caribbean_shore = {
+	OR = {
+		region = region:caribbean_region
+		is_in_scripted_geography = scripted_geography:bismarck_cr_florida
+		is_in_scripted_geography = scripted_geography:bismarck_cr_carolinas
+		is_in_scripted_geography = scripted_geography:bismarck_cr_louisiana
+		is_in_scripted_geography = scripted_geography:bismarck_cr_central_america
+		is_in_scripted_geography = scripted_geography:bismarck_cr_guiana
+	}
+}
+
+# country scope.
+bismarck_has_caribbean_colony = {
+	any_subject = {
+		is_subject_type = colonial_nation
+		capital ?= { bismarck_is_caribbean_shore = yes }
+	}
+}
+
+# location scope: land where coffee would grow and does not yet.
+bismarck_could_grow_coffee = {
+	climate = tropical
+	NOT = { raw_material = goods:coffee }
+	NOT = { raw_material = goods:goods_gold }
+	NOT = { raw_material = goods:silver }
+}
+
+# country scope (must be root): owns no coffee, rules a tropical colony, and knows
+# somebody who grows it.
+bismarck_can_steal_coffee = {
+	current_year >= 1600
+	NOT = { has_variable = bismarck_coffee_heist }
+	NOT = {
+		any_owned_location = { raw_material = goods:coffee }
+	}
+	any_subject = {
+		is_subject_type = colonial_nation
+		any_owned_location = { bismarck_could_grow_coffee = yes }
+	}
+	any_known_country = {
+		NOT = { is_subject_of = root }
+		any_owned_location = { raw_material = goods:coffee }
+	}
+}
+
+# country scope: an independent realm outside Europe, North Africa and the Middle East.
+bismarck_is_overseas_host = {
+	is_subject = no
+	capital ?= {
+		OR = {
+			continent = continent:america
+			continent = continent:oceania
+			sub_continent = sub_continent:west_africa
+			sub_continent = sub_continent:central_africa
+			sub_continent = sub_continent:east_africa
+			sub_continent = sub_continent:southern_africa
+			sub_continent = sub_continent:south_asia
+			sub_continent = sub_continent:south_east_asia
+			sub_continent = sub_continent:east_asia
+		}
+	}
+}
+
+# country scope: a European power, or a colonial nation of one, seen from the beach.
+bismarck_is_colonizing_stranger = {
+	OR = {
+		capital ?= { continent = continent:europe }
+		is_subject_type = colonial_nation
+	}
+}
+
+# country scope.
+bismarck_has_strangers_nearby = {
+	capital.region ?= {
+		any_present_country = { bismarck_is_colonizing_stranger = yes }
+	}
+}
+
+# location scope: may be handed over as a treaty port.
+bismarck_can_be_treaty_port = {
+	is_coastal = yes
+	is_capital = no
+	owner ?= {
+		num_locations > 3
+	}
+}

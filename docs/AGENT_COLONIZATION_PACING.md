@@ -1,8 +1,10 @@
-# Colonization and exploration pacing (phases 1 to 3)
+# Colonization and exploration pacing (phases 1 to 4)
+
+Status: range, the African interior rule and Lost at Sea passed in-game lab checks (below). Phase 4 (December 22, 2026: colonial regions, goal ranking, AI colonizer list) and the "survivor" follow-up in Lost at Sea are **untested**. Events, treaty ports and names are in [AGENT_COLONIAL_FLAVOR.md](AGENT_COLONIAL_FLAVOR.md).
 
 ## Goal
 
-David's MP campaigns see Florida, Cuba, Hispaniola, Colombia, Brazil, Louisiana and African coasts being chartered by about 1485. Direction from David (2026-12-16): keep it roughly historical, with the big colonial powers getting special boosts (for example Iberian range), and make exploration take longer and able to fail. The research and the full phased design are in [AGENT_COLONIZATION_RESEARCH.md](AGENT_COLONIZATION_RESEARCH.md). This document covers phase 1 only.
+David's MP campaigns see Florida, Cuba, Hispaniola, Colombia, Brazil, Louisiana and African coasts being chartered by about 1485. Direction from David (2026-12-16): keep it roughly historical, with the big colonial powers getting special boosts (for example Iberian range), and make exploration take longer and able to fail. The research and the full phased design are in [AGENT_COLONIZATION_RESEARCH.md](AGENT_COLONIZATION_RESEARCH.md).
 
 No date locks are used. Since EU5 1.4.5 charter creation is engine code (1.4.6 rejects `INJECT:create_colonial_charter`, see [AGENT_NATION_REMOVAL.md](AGENT_NATION_REMOVAL.md)), so phase 1 works only through range, cost, migration speed and exploration.
 
@@ -46,15 +48,34 @@ Outsiders (countries whose capital is not in Africa) cannot keep a colonial char
 
 Because the charter button is engine code, the rule runs on the vanilla `colonial_charter_monthly_pulse`: a matching charter is destroyed and the country receives `bismarck_colonization.1` ("Fever in the Interior") explaining why. Conquering interior land in war is not affected.
 
-Treaty ports: vanilla already has the feitoria function as foreign buildings (`overseas_trading_post` in unowned rural locations off your continent, `colonial_administration` in friendly towns), so no new building was added. An owned-enclave "lease a port" interaction is left for later.
+Treaty ports: vanilla already has the feitoria function as foreign buildings (`overseas_trading_post` in unowned rural locations off your continent, `colonial_administration` in friendly towns), so no new building was added. Owned treaty ports were added later as country interactions, see [AGENT_COLONIAL_FLAVOR.md](AGENT_COLONIAL_FLAVOR.md).
 
 Malaria itself is unchanged. Whether arriving colonists inherit the natives' malaria resistance is unverified, so a settler-targeted malaria `REPLACE` was deferred.
 
-## Phase 3: one colonial nation per region
+## Phase 3: one colonial nation per region (superseded by phase 4)
 
-`REPLACE:form_colonial_nation` adds one condition to `is_available`: the owner has no colonial-nation subject whose capital is in the charter's vanilla `region`. Later charters in that region fold into the existing colony through vanilla `expand_subject` (which already accepts the same region) or stay as territory. The vanilla American regions (canada, east_coast, caribbean, mesoamerica, central_america, aridoamerica, great_plains, west_coast, alaska, colombia, brazil, andes, chaco, la_plata) are close to EU4's colonial regions; custom EU4-style regions (for example a separate Florida or Louisiana) would need `scripted_geography` and are not done.
+`REPLACE:form_colonial_nation` adds one condition to `is_available`: the owner has no colonial-nation subject whose capital is in the charter's vanilla `region`. Later charters in that region fold into the existing colony through vanilla `expand_subject` (which already accepts the same region) or stay as territory. The vanilla American regions (canada, east_coast, caribbean, mesoamerica, central_america, aridoamerica, great_plains, west_coast, alaska, colombia, brazil, andes, chaco, la_plata) were used at first. Phase 4 replaces them with smaller regions.
 
 Phase 2 and 3 files: `in_game/common/on_action/bismarck_colonization.txt`, `in_game/common/scripted_triggers/bismarck_colonization_triggers.txt`, `in_game/events/bismarck_colonization.txt`, `in_game/common/colonial_charter_goals/zz_bismarck_colonial_charter_goals.txt` (baseline commit `Vanilla EU5 v1.4.x: form_colonial_nation baseline`), and the shared `main_menu/localization/english/bismarck_colonization_l_english.yml`.
+
+## Phase 4: colonial regions, goal ranking and AI colonizers
+
+**Colonial regions.** `scripts/generate_colonial_regions.py` holds a table of 26 regions that together cover all land areas of the Americas, for example New England, the Chesapeake, Louisiana, the Lesser Antilles, Venezuela and Maranhão. It writes the scripted geography, triggers, founding effect, name lookup and localization (`bismarck_colonial_regions*`, `bismarck_colonial_region_*`). Edit the table and rerun it; do not edit the output. Outside the Americas the vanilla region is still used. No map data changes, and existing colonial nations are not split.
+
+**Goal ranking fix.** Phase 3 had a flaw: vanilla `expand_subject` only scored charters in the same or an adjacent area as the colony's capital. A later charter elsewhere in the region could not form a nation and scored 0 for expansion, so it defaulted to staying a territory for players and had no good choice for the AI. `REPLACE:expand_subject` (baseline commit `Vanilla EU5 v1.4.x: expand_subject baseline`) now scores by colonial region:
+
+| Situation | Form colonial nation (AI / player default) | Expand subject (AI / player default) |
+|---|---|---|
+| No own colonial nation in the region | 1000 / 100 | 500 / 40 if one is in an adjacent area |
+| Own colonial nation in the region | not available | 3000 / 200 |
+
+The AI may only expand the nation of the same region when there is one. Humans may also hand the land to a neighbouring region's nation.
+
+**AI historical colonizers.** The vanilla game rule "AI Colonization" is reused instead of adding a new one. Under its default setting (renamed "Historical Colonizers") the engine reads two lists that the defines file now overrides: `AI_WESTERN_COLONIZATION_EXCLUDED_TAGS` names larger European states with no colonial past, and `AI_EAGER_COLONIZER_TAGS` lets Castile, Spain, England, Great Britain, France, Holland and the Netherlands colonize below the tax base threshold, as vanilla already allows for Portugal, Sweden and Courland. The other setting removes the limits. Humans are never limited. A European AI that is on neither list can still colonize if it reaches the vanilla tax base threshold.
+
+**Survivor.** Option 1 of Lost at Sea has a 30% chance to schedule `bismarck_exploration.2` about two years later.
+
+Phase 4 tests: (1) Castile with a Cuban nation charters Hispaniola: only Expand is offered or preselected; a Lesser Antilles charter forms a new nation. (2) A second Brazilian charter far from the capital defaults to Expand. (3) In an observer run, no AI on the excluded list holds a charter, and AI Castile and Portugal end with one colonial nation per region and no leftover overseas territories. (4) Lost at Sea option 1 again, then the survivor event.
 
 ## Validation
 
@@ -122,4 +143,4 @@ The 1342 stall did not recur in either build. Without this PR the game ran to 13
 - Tropical and jungle friction also slows non-European colonizers and natives.
 - Faster Universalis halves `colonise_build_time`, which may offset part of this.
 - The AI cannot see the interior rule and may repeatedly pay for charters that are then destroyed; whether `destroy_colonial_charter` refunds anything is unverified.
-- Not implemented: settler-targeted malaria, lease-a-port interaction, custom EU4-style region map.
+- Not implemented: settler-targeted malaria.

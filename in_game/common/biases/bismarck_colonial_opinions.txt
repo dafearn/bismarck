@@ -1,0 +1,41 @@
+﻿# Opinion modifiers for colonial rivalry, first contact and treaty ports. See docs/AGENT_COLONIAL_FLAVOR.md.
+
+bismarck_opinion_trespass = {
+	value = -50
+	yearly_decay = 2
+}
+
+bismarck_opinion_restitution = {
+	value = 30
+	yearly_decay = 2
+}
+
+bismarck_opinion_colonial_accord = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_opinion_refused_line = {
+	value = -25
+	yearly_decay = 2
+}
+
+bismarck_opinion_treaty_port = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_opinion_port_extorted = {
+	value = -100
+	yearly_decay = 1
+}
+
+bismarck_opinion_welcomed_strangers = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_opinion_turned_away = {
+	value = -30
+	yearly_decay = 1
+}

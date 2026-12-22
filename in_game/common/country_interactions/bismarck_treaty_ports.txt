@@ -1,0 +1,203 @@
+﻿# Treaty ports: a foothold on another continent without a conquest. Human only.
+# See docs/AGENT_COLONIAL_FLAVOR.md.
+bismarck_negotiate_treaty_port = {
+	type = diplomacy
+	category = CATEGORY_INFLUENCE_ACTIONS
+	ai_tick = never
+	show_message = no
+	show_message_to_target = no
+
+	potential = {
+		scope:actor = {
+			has_advance = open_sea_exploration
+			has_ports = yes
+		}
+	}
+	cooldown = {
+		type = bismarck_negotiate_treaty_port
+		years = 10
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		none_available_msg_key = "bismarck_treaty_port_no_countries"
+		column = {
+			data = country_diplomacy_info_trade
+		}
+		visible = {
+			NOT = { this = scope:actor }
+			is_subject = no
+			has_ports = yes
+			NOT = { is_at_war_with = scope:actor }
+			capital ?= {
+				NOT = { continent = scope:actor.capital.continent }
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = location
+		source = recipient
+		source_flags = only_actual_locations
+		target_flag = target
+		name = "bismarck_treaty_port_select_location"
+		none_available_msg_key = "bismarck_treaty_port_no_locations"
+		column = {
+			data = name
+		}
+		column = {
+			data = population
+		}
+		visible = {
+			bismarck_can_be_treaty_port = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = value
+		target_flag = target_value
+		name = "bismarck_treaty_port_select_gold"
+		min = 1
+		max = scope:actor.gold
+		step = {
+			value = scope:recipient.monthly_income_total
+			min = 1
+		}
+		default = {
+			value = scope:recipient.monthly_income_total
+			multiply = 24
+			min = 1
+			max = scope:actor.gold
+		}
+		ai_override_value = {
+			value = 0
+		}
+	}
+
+	allow = {
+		scope:actor = { gold >= 1 }
+	}
+
+	accept = {
+		add = {
+			desc = "bismarck_treaty_port_reluctance"
+			value = -60
+		}
+		add = {
+			desc = "OPINION"
+			value = "scope:recipient.opinion(scope:actor)"
+			multiply = 0.2
+		}
+		if = {
+			limit = { exists = scope:target_value }
+			add = {
+				desc = "OFFERED_GOLD"
+				value = {
+					value = scope:target_value
+					divide = {
+						value = scope:recipient.monthly_income_total
+						min = 1
+					}
+					multiply = 2
+					max = 100
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target_value }
+			scope:actor = {
+				add_gold = {
+					value = scope:target_value
+					multiply = -1
+				}
+			}
+			scope:recipient = {
+				add_gold = scope:target_value
+			}
+		}
+		scope:target = {
+			bismarck_cede_port_to = { GUEST = scope:actor }
+		}
+		scope:recipient = {
+			add_opinion = { target = scope:actor modifier = bismarck_opinion_treaty_port }
+		}
+		scope:actor = {
+			add_opinion = { target = scope:recipient modifier = bismarck_opinion_treaty_port }
+		}
+	}
+}
+
+# Always goes through; the answer is the recipient's bismarck_colonial_race.10 event.
+bismarck_demand_treaty_port = {
+	type = diplomacy
+	category = CATEGORY_INFLUENCE_ACTIONS
+	ai_tick = never
+	show_message = no
+	show_message_to_target = no
+
+	potential = {
+		scope:actor = {
+			has_advance = open_sea_exploration
+			has_ports = yes
+		}
+	}
+	cooldown = {
+		type = bismarck_demand_treaty_port
+		years = 10
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		none_available_msg_key = "bismarck_treaty_port_no_countries"
+		column = {
+			data = country_diplomacy_info_trade
+		}
+		visible = {
+			NOT = { this = scope:actor }
+			is_subject = no
+			has_ports = yes
+			NOT = { is_at_war_with = scope:actor }
+			capital ?= {
+				NOT = { continent = scope:actor.capital.continent }
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = location
+		source = recipient
+		source_flags = only_actual_locations
+		target_flag = target
+		name = "bismarck_treaty_port_select_location"
+		none_available_msg_key = "bismarck_treaty_port_no_locations"
+		column = {
+			data = name
+		}
+		column = {
+			data = population
+		}
+		visible = {
+			bismarck_can_be_treaty_port = yes
+		}
+	}
+
+	allow = {
+		scope:actor = { at_war = no }
+	}
+
+	accept = {
+		value = 1000
+	}
+
+	effect = {
+		scope:actor = { save_scope_as = bismarck_port_guest }
+		scope:target = { save_scope_as = bismarck_port }
+		scope:recipient = {
+			trigger_event_non_silently = { id = bismarck_colonial_race.10 days = 1 }
+		}
+	}
+}

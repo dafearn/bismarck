@@ -14,7 +14,8 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Tea in the Columbian Exchange](AGENT_TEA_EXCHANGE.md): goods injection, planting rules, and historical validation.
 - [Fort spacing](AGENT_FORT_SPACING.md): builder and subject rules, gameplay tests, final checksums, and limits.
 - [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md) documents the targeted replacements and game checks.
-- [Colonization pacing](AGENT_COLONIZATION_PACING.md): stepped colonial range, Iberian boosts, tropical friction, riskier exploration, coast-first Africa, one colonial nation per region; untested.
+- [Colonization pacing](AGENT_COLONIZATION_PACING.md): stepped colonial range, Iberian boosts, tropical friction, riskier exploration, coast-first Africa, 26 colonial regions with one colonial nation each, AI historical colonizers; partly tested.
+- [Colonial flavor](AGENT_COLONIAL_FLAVOR.md): 60 colonial events, race for the New World, treaty ports, colonial nation names; untested.
 - [Colonization research](AGENT_COLONIZATION_RESEARCH.md): research report and phased design for colonization.
 - [Debug console](AGENT_DEBUG_CONSOLE.md): integrated debug shortcut, source attribution, scan-code input workflow, production checksums, and runtime evidence.
 

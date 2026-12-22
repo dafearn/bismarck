@@ -26,6 +26,10 @@ bismarck_exploration.1 = { # Lost at sea
 		owner = {
 			add_prestige = prestige_weak_penalty
 			cancel_area_exploration = scope:target_area
+			random_list = {
+				30 = { trigger_event_non_silently = { id = bismarck_exploration.2 days = 700 } }
+				70 = { }
+			}
 		}
 	}
 
@@ -41,5 +45,32 @@ bismarck_exploration.1 = { # Lost at sea
 		owner = {
 			add_gold = { value = ROOT.exploration_monthly_cost multiply = -3 }
 		}
+	}
+}
+
+# root = country, scope:target_area = the sea area the lost voyage was charting.
+bismarck_exploration.2 = { # The survivor
+	type = country_event
+	title = bismarck_exploration.2.title
+	desc = bismarck_exploration.2.desc
+	outcome = positive
+	image = "gfx/interface/illustrations/institutions/new_world.dds"
+
+	trigger = {
+		exists = scope:target_area
+	}
+
+	option = { # Copy his charts
+		name = bismarck_exploration.2.a
+		ai_chance = { base = 70 }
+		discover_area = scope:target_area
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = { # A pension and a bed
+		name = bismarck_exploration.2.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -1 }
+		add_navy_tradition = navy_tradition_mild_bonus
 	}
 }

@@ -2,7 +2,12 @@
 # Charter creation is engine code since 1.4.5, so the interior rule is enforced
 # after the fact on the vanilla monthly charter pulse (root = country,
 # scope:target = colonial_charter). See docs/AGENT_COLONIZATION_PACING.md.
-colonial_charter_monthly_pulse = { on_actions = { bismarck_reject_african_interior_charter } }
+colonial_charter_monthly_pulse = {
+	on_actions = {
+		bismarck_reject_african_interior_charter
+		bismarck_colony_life_pulse # bismarck_colonial_flavor.txt
+	}
+}
 bismarck_reject_african_interior_charter = {
 	trigger = {
 		bismarck_african_interior_closed_to_country = yes
