@@ -23,10 +23,10 @@ Naval invasions (added after player reports from the December 2026 session): an 
 
 ## Files
 
-- `in_game/common/advances/zz_bismarck_logistics.txt`: four `INJECT`s, each adding a field the vanilla advance does not have.
-- `in_game/common/unit_categories/zz_bismarck_auxiliary.txt`: `REPLACE:army_auxiliary`, the full vanilla category with only the storage value changed. A `REPLACE` is used because injecting an existing field may leave both values active (see [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md)).
-- `main_menu/common/static_modifiers/zz_bismarck_siege_food.txt`: `REPLACE:is_blockaded_by_enemies`, the full vanilla body with only `hostile_food_multiplier` changed, and `REPLACE:in_siege`, the full vanilla body plus `food_consumption_modifier`.
-- `loading_screen/common/defines/bismarck_supply_defines.txt`: the retreat and occupation defines.
+- `submods/logistics/in_game/common/advances/zz_bismarck_logistics.txt`: four `INJECT`s, each adding a field the vanilla advance does not have.
+- `submods/logistics/in_game/common/unit_categories/zz_bismarck_auxiliary.txt`: `REPLACE:army_auxiliary`, the full vanilla category with only the storage value changed. A `REPLACE` is used because injecting an existing field may leave both values active (see [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md)).
+- `submods/logistics/main_menu/common/static_modifiers/zz_bismarck_siege_food.txt`: `REPLACE:is_blockaded_by_enemies`, the full vanilla body with only `hostile_food_multiplier` changed, and `REPLACE:in_siege`, the full vanilla body plus `food_consumption_modifier`.
+- `submods/logistics/loading_screen/common/defines/bismarck_supply_defines.txt`: the retreat and occupation defines.
 
 The unchanged vanilla copies are in separate baseline commits before the feature commit.
 

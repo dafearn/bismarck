@@ -39,14 +39,14 @@ No event takes land from a player country without that player's consent. The nig
 
 ## Files
 
-- `in_game/events/bismarck_italy/bismarck_{sic,sav,fer,man,urb}.txt`: events, one namespace per state.
-- `in_game/common/scripted_effects/bismarck_italy_effects.txt`: payments, partner selection, moving art, risings, marriages, the baron counter.
-- `in_game/common/decisions/bismarck_italy_decisions.txt`
-- `in_game/common/government_reforms/bismarck_italy_reforms.txt`
-- `in_game/common/estate_privileges/bismarck_italy_privileges.txt`
-- `in_game/common/biases/bismarck_italy_opinions.txt`
-- `main_menu/common/static_modifiers/bismarck_italy_modifiers.txt`
-- `main_menu/localization/english/bismarck_italy_*_l_english.yml`
+- `submods/flavor_italy/in_game/events/bismarck_italy/bismarck_{sic,sav,fer,man,urb}.txt`: events, one namespace per state.
+- `submods/flavor_italy/in_game/common/scripted_effects/bismarck_italy_effects.txt`: payments, partner selection, moving art, risings, marriages, the baron counter.
+- `submods/flavor_italy/in_game/common/decisions/bismarck_italy_decisions.txt`
+- `submods/flavor_italy/in_game/common/government_reforms/bismarck_italy_reforms.txt`
+- `submods/flavor_italy/in_game/common/estate_privileges/bismarck_italy_privileges.txt`
+- `submods/flavor_italy/in_game/common/biases/bismarck_italy_opinions.txt`
+- `submods/flavor_italy/main_menu/common/static_modifiers/bismarck_italy_modifiers.txt`
+- `submods/flavor_italy/main_menu/localization/english/bismarck_italy_*_l_english.yml`
 
 All of it is new content. No vanilla object is replaced, injected or copied, so there is no baseline commit.
 

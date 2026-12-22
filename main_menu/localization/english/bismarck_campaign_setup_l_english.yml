@@ -4,4 +4,3 @@
  bismarck_campaign_setup.a: "Apply campaign setup"
  STATIC_MODIFIER_NAME_bismarck_location_disabled: "Bismarck: Colonization Disabled"
  bismarck_campaign_setup_effect_tt: "Remove Societies of Pops. Abandon East Asia, South America, Australasia and the Pacific Islands. Depopulate and disable East Asia permanently. Enable Meritocracy spread compensation from 1390."
- bismarck_cac_unlocked_tt: "The court's quarrels have come to a head (each year of the Age of Absolutism or later, a player nation has a 10% chance of reaching this point)"

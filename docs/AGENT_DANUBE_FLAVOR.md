@@ -16,12 +16,12 @@ Event packs for Bohemia (`BOH`), Hungary (`HUN`) and Austria (`HAB`), with the r
 
 | What | File |
 |---|---|
-| Events | `in_game/events/bismarck_flavor_bohemia.txt`, `_hungary.txt`, `_austria.txt` |
+| Events | `submods/flavor_danube/in_game/events/bismarck_flavor_bohemia.txt`, `_hungary.txt`, `_austria.txt` |
 | Reforms, privileges, advances, rebel demands, script value | `bismarck_flavor_danube.txt` in the matching folder under `in_game/common/` |
-| Modifiers | `main_menu/common/static_modifiers/bismarck_flavor_<country>.txt` |
-| Opinions | `in_game/common/biases/bismarck_flavor_<country>.txt` |
-| Changed vanilla decision | `in_game/common/decisions/zz_bismarck_flavor_bohemia.txt` |
-| Text | `main_menu/localization/english/bismarck_flavor_<country>_l_english.yml` |
+| Modifiers | `submods/flavor_danube/main_menu/common/static_modifiers/bismarck_flavor_<country>.txt` |
+| Opinions | `submods/flavor_danube/in_game/common/biases/bismarck_flavor_<country>.txt` |
+| Changed vanilla decision | `submods/flavor_danube/in_game/common/decisions/zz_bismarck_flavor_bohemia.txt` |
+| Text | `submods/flavor_danube/main_menu/localization/english/bismarck_flavor_<country>_l_english.yml` |
 
 Event namespaces are `bismarck_boh`, `bismarck_hun` and `bismarck_hab`. Dated events use `dynamic_historical_event`; there are no pulses or on_actions.
 

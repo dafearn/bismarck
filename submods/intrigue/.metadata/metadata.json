@@ -1,0 +1,21 @@
+﻿{
+	"name": "Bismarck: Spy Intrigue",
+	"id": "bismarck_intrigue",
+	"version": "3.1.1",
+	"supported_game_version": "1.4.*",
+	"short_description": "Steal works of art through spy networks, win them back, and purge foreign agents.",
+	"tags": [
+		"Diplomacy",
+		"Gameplay"
+	],
+	"relationships": [
+		{
+			"rel_type": "dependency",
+			"id": "bismarck",
+			"display_name": "Bismarck multiplayer tweaks",
+			"resource_type": "mod",
+			"version": "*"
+		}
+	],
+	"game_custom_data": {}
+}

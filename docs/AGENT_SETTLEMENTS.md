@@ -19,10 +19,10 @@ The discussion and the options not taken (absolute pop only, tying removal to op
 
 ## Files
 
-- `in_game/common/building_types/zz_bismarck_settlements.txt`: `REPLACE:settlement_building` (baseline commit is the unchanged vanilla definition) and the new `bismarck_frontier_post`.
-- `main_menu/gfx/interface/icons/buildings/bismarck_frontier_post.dds`: its icon.
-- `main_menu/localization/english/bismarck_settlements_l_english.yml`: Frontier Post name and description.
-- `main_menu/localization/english/replace/bismarck_settlements_l_english.yml`: Settlement description updated for the growth-only role and limits.
+- `submods/settlements/in_game/common/building_types/zz_bismarck_settlements.txt`: `REPLACE:settlement_building` (baseline commit is the unchanged vanilla definition) and the new `bismarck_frontier_post`.
+- `submods/settlements/main_menu/gfx/interface/icons/buildings/bismarck_frontier_post.dds`: its icon.
+- `submods/settlements/main_menu/localization/english/bismarck_settlements_l_english.yml`: Frontier Post name and description.
+- `submods/settlements/main_menu/localization/english/replace/bismarck_settlements_l_english.yml`: Settlement description updated for the growth-only role and limits.
 
 ## Validation
 

@@ -36,19 +36,19 @@ Added December 22, 2026. When a theft is traced, the work remembers who it was t
 
 ## Files
 
-- `in_game/common/country_interactions/bismarck_steal_work_of_art.txt`
-- `in_game/common/expedition_types/bismarck_art_heist.txt`
-- `in_game/common/country_interactions/bismarck_return_stolen_art.txt`
-- `in_game/common/peace_treaties/bismarck_return_stolen_art_treaty.txt`
-- `in_game/common/decisions/bismarck_purge_foreign_agents.txt`
-- `in_game/common/script_values/bismarck_intrigue_values.txt`
-- `in_game/common/scripted_triggers/bismarck_intrigue_triggers.txt`
-- `in_game/common/scripted_effects/bismarck_intrigue_effects.txt`
-- `in_game/common/casus_belli/bismarck_stolen_treasure.txt`
-- `in_game/common/biases/bismarck_intrigue_biases.txt`
-- `in_game/events/bismarck_intrigue_events.txt`
-- `main_menu/localization/english/bismarck_intrigue_l_english.yml`
-- `main_menu/gui/messagetypes/bismarck_intrigue_messagetypes.txt`
+- `submods/intrigue/in_game/common/country_interactions/bismarck_steal_work_of_art.txt`
+- `submods/intrigue/in_game/common/expedition_types/bismarck_art_heist.txt`
+- `submods/intrigue/in_game/common/country_interactions/bismarck_return_stolen_art.txt`
+- `submods/intrigue/in_game/common/peace_treaties/bismarck_return_stolen_art_treaty.txt`
+- `submods/intrigue/in_game/common/decisions/bismarck_purge_foreign_agents.txt`
+- `submods/intrigue/in_game/common/script_values/bismarck_intrigue_values.txt`
+- `submods/intrigue/in_game/common/scripted_triggers/bismarck_intrigue_triggers.txt`
+- `submods/intrigue/in_game/common/scripted_effects/bismarck_intrigue_effects.txt`
+- `submods/intrigue/in_game/common/casus_belli/bismarck_stolen_treasure.txt`
+- `submods/intrigue/in_game/common/biases/bismarck_intrigue_biases.txt`
+- `submods/intrigue/in_game/events/bismarck_intrigue_events.txt`
+- `submods/intrigue/main_menu/localization/english/bismarck_intrigue_l_english.yml`
+- `submods/intrigue/main_menu/gui/messagetypes/bismarck_intrigue_messagetypes.txt`
 
 All are new files; no vanilla definitions are overridden, so there is no vanilla baseline commit. Patterns were taken from vanilla `request_work_of_art_purchase`, `assassinate_character`, `incite_desertion` `military_access`, and the expedition types `cartographic_survey`, `grand_tour` and `circumnavigation` (variables and monthly_change), plus the 1.4.10 expedition_types readme.
 

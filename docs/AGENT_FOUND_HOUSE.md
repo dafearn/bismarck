@@ -23,10 +23,10 @@ Script cannot take typed text, so there is no free-text rename. First names can 
 
 | File | Purpose |
 |---|---|
-| `in_game/common/decisions/bismarck_found_house.txt` | Human-only decision that opens the event |
-| `in_game/events/bismarck_found_house.txt` | Choice event, `bismarck_house.1` |
-| `in_game/common/scripted_effects/bismarck_found_house.txt` | Creating the house and moving the ruler, children and grandchildren |
-| `main_menu/localization/english/bismarck_found_house_l_english.yml` | Decision, event and tooltip text |
+| `submods/court/in_game/common/decisions/bismarck_found_house.txt` | Human-only decision that opens the event |
+| `submods/court/in_game/events/bismarck_found_house.txt` | Choice event, `bismarck_house.1` |
+| `submods/court/in_game/common/scripted_effects/bismarck_found_house.txt` | Creating the house and moving the ruler, children and grandchildren |
+| `submods/court/main_menu/localization/english/bismarck_found_house_l_english.yml` | Decision, event and tooltip text |
 
 All four are new files. No vanilla code is overridden, so there is no baseline commit.
 

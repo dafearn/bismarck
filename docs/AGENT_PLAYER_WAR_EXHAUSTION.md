@@ -17,11 +17,11 @@ The server's rules force peace at 19 war exhaustion, but in practice war exhaust
 
 | File | Purpose |
 |---|---|
-| `in_game/common/on_action/bismarck_player_war_exhaustion.txt` | Monthly pulse that adds the war exhaustion |
-| `in_game/common/scripted_effects/bismarck_weary_war.txt` | Sends an event to every player in the war |
-| `in_game/events/bismarck_weary_war.txt` | The 5-year and 10-year events |
-| `main_menu/localization/english/bismarck_weary_war_l_english.yml` | Event text |
-| `in_game/common/scripted_triggers/bismarck_war_triggers.txt` | `bismarck_long_player_war` (war scope) |
+| `submods/conflict/in_game/common/on_action/bismarck_player_war_exhaustion.txt` | Monthly pulse that adds the war exhaustion |
+| `submods/conflict/in_game/common/scripted_effects/bismarck_weary_war.txt` | Sends an event to every player in the war |
+| `submods/conflict/in_game/events/bismarck_weary_war.txt` | The 5-year and 10-year events |
+| `submods/conflict/main_menu/localization/english/bismarck_weary_war_l_english.yml` | Event text |
+| `submods/conflict/in_game/common/scripted_triggers/bismarck_war_triggers.txt` | `bismarck_long_player_war` (war scope) |
 
 These are new files, so there is no baseline commit.
 

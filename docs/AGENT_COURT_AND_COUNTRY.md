@@ -14,9 +14,9 @@ Vanilla Court and Country can only start for human countries in Age 5 or later, 
 
 | File | Purpose |
 |---|---|
-| `in_game/common/disasters/zz_bismarck_court_and_country.txt` | `REPLACE:court_and_country`: vanilla body plus one `can_start` condition |
-| `in_game/common/on_action/bismarck_campaign_setup.txt` | `bismarck_court_and_country_window` added to the existing `yearly_country_pulse` list |
-| `main_menu/localization/english/bismarck_campaign_setup_l_english.yml` | `bismarck_cac_unlocked_tt` |
+| `submods/court/in_game/common/disasters/zz_bismarck_court_and_country.txt` | `REPLACE:court_and_country`: vanilla body plus one `can_start` condition |
+| `submods/court/in_game/common/on_action/bismarck_court_and_country.txt` | `bismarck_court_and_country_window`, run by `yearly_country_pulse` |
+| `submods/court/main_menu/localization/english/bismarck_court_and_country_l_english.yml` | `bismarck_cac_unlocked_tt` |
 
 The baseline commit holds the vanilla definition taken from the HLJSXK/eu5-modding-base mirror (commit `b62f249`, game 1.4.x). The mirror doesn't record the exact patch, so diff the baseline against the installed game's `in_game/common/disasters/court_and_country.txt` before release.
 

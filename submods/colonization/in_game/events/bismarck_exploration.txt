@@ -1,6 +1,6 @@
 ﻿# Bismarck exploration hazard. See docs/AGENT_COLONIZATION_PACING.md.
 # root = exploration. Monthly chance comes from bismarck_exploration_hazard in
-# in_game/common/on_action/bismarck_exploration.txt.
+# submods/colonization/in_game/common/on_action/bismarck_exploration.txt.
 namespace = bismarck_exploration
 
 bismarck_exploration.1 = { # Lost at sea

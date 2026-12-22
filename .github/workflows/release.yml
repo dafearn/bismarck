@@ -18,13 +18,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Package mod files
+      - name: Check and package the mods
         run: |
-          zip -r Bismarck-Multiplayer-Tweaks.zip \
-            .metadata \
-            in_game \
-            loading_screen \
-            main_menu
+          python3 scripts/check_mod.py
+          python3 scripts/build_mods.py --zip
 
       - name: Create or update release
         env:
@@ -33,13 +30,13 @@ jobs:
           TAG="${GITHUB_REF_NAME}"
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release exists. Uploading ZIP..."
+            echo "Release exists. Uploading ZIPs..."
             gh release upload "$TAG" \
-              Bismarck-Multiplayer-Tweaks.zip \
+              dist/*.zip \
               --clobber
           else
             echo "Creating new release..."
             gh release create "$TAG" \
-              Bismarck-Multiplayer-Tweaks.zip \
+              dist/*.zip \
               --generate-notes
           fi

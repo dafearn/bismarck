@@ -8,11 +8,16 @@ Always checked: script syntax (braces, dangling operators), UTF-8 BOMs, duplicat
 localization keys, message types for our diplomatic actions, unbalanced localization
 markup, and events that script triggers but nothing defines.
 
+The core (the repository root) and every pack in submods/ are checked together, as in the
+complete mod. Each pack must also work with only the core: nothing in it may use or redefine
+something from another pack, and the core may not use anything from a pack.
+
 With --vanilla (the installed game folder): localization keys that neither the mod nor
 the game defines, and REPLACE:/INJECT: targets that no longer exist in the game.
 """
 import argparse
 import collections
+import json
 import pathlib
 import re
 import sys
@@ -79,19 +84,20 @@ def walk(entries, path=()):
             yield from walk(value, path + (key,))
 
 
-def content(root, pattern):
-    for folder in CONTENT_DIRS:
-        yield from sorted((root / folder).glob(pattern))
+def content(roots, pattern):
+    for root in roots:
+        for folder in CONTENT_DIRS:
+            yield from sorted((root / folder).glob(pattern))
 
 
 def read(path):
     return path.read_text(encoding="utf-8-sig", errors="replace").replace("\r", "")
 
 
-def localization(root):
+def localization(roots):
     """key -> list of (text, file), in English."""
     found = collections.defaultdict(list)
-    for path in content(root, "**/localization/english/**/*.yml"):
+    for path in content(roots, "**/localization/english/**/*.yml"):
         for match in LOC_LINE.finditer(read(path)):
             found[match[1]].append((match[2], path))
     return found
@@ -113,12 +119,82 @@ def loc_references(path, tree):
             yield value, line
 
 
-def definitions(root, folder):
+def definitions(roots, folder):
     """Top-level keys of every script file in a common/<folder>."""
     keys = set()
-    for path in content(root, f"common/{folder}/**/*.txt"):
+    for path in content(roots, f"common/{folder}/**/*.txt"):
         keys.update(re.findall(r"^\ufeff?([\w\-]+)\s*=\s*\{", read(path), re.M))
     return keys
+
+
+def pack_problems(roots, trees, loc):
+    """(path, message) for everything that ties one pack to another, or the core to a pack."""
+    core = roots[0]
+    owner = {}  # content file -> its root
+    seen = {}  # path inside the mod -> its root
+    for root in roots:
+        for path in content([root], "**/*"):
+            if path.is_file():
+                owner[path] = root
+                inside = path.relative_to(root)
+                if inside in seen:
+                    yield path, f"{seen[inside].name if seen[inside] != core else 'the core'} has this file too"
+                seen[inside] = root
+
+    names = collections.defaultdict(dict)  # name -> {root: file that defines it}
+    objects = collections.defaultdict(dict)  # (folder, name) -> {root: file}
+    for key, uses in loc.items():
+        for _, path in uses:
+            names[key].setdefault(owner[path], path)
+    for path, tree in trees.items():
+        folder = path.relative_to(owner[path]).parts[-2]
+        for key, value, _ in tree:
+            if not key or not isinstance(value, list):
+                continue
+            if folder == "defines":
+                for define, _, _ in value:
+                    objects[key, define].setdefault(owner[path], path)
+                continue
+            name = key.split(":", 1)[-1]
+            # Files may each add to one of the game's own on_actions.
+            if folder != "on_action" or "bismarck" in name:
+                objects[folder, name].setdefault(owner[path], path)
+                if ":" not in key:
+                    names[name].setdefault(owner[path], path)
+        for name in re.findall(r"set_(?:\w+_)?variable\s*=\s*(?:\{\s*(?:name\s*=\s*)?)?(\w+)", read(path)):
+            names[name].setdefault(owner[path], path)
+
+    for (folder, name), places in objects.items():
+        if len(places) > 1:
+            files = list(places.values())
+            yield files[1], f"{name} is also changed in {files[0].relative_to(core).as_posix()}"
+    for path, root in owner.items():
+        if path.suffix not in (".txt", ".yml", ".gui"):
+            continue
+        for word in sorted(set(re.findall(r"[\w.\-]+", re.sub(r"#[^\n]*", "", read(path))
+                                          if path.suffix != ".yml" else read(path)))):
+            places = names.get(word)
+            if places and root not in places and core not in places:
+                other = next(iter(places.values())).relative_to(core).as_posix()
+                yield path, f"uses {word} from another pack ({other})"
+
+
+def metadata_problems(roots):
+    """(path, message) for pack metadata that disagrees with the core or its folder name."""
+    core = None
+    for root in roots:
+        path = root / ".metadata" / "metadata.json"
+        info = json.loads(path.read_text(encoding="utf-8-sig"))
+        if core is None:
+            core = info
+            continue
+        if info["id"] != f"bismarck_{root.name}":
+            yield path, f"id should be bismarck_{root.name}"
+        for key in ("version", "supported_game_version"):
+            if info[key] != core[key]:
+                yield path, f"{key} is {info[key]}, the core has {core[key]}"
+        if core["id"] not in [needed["id"] for needed in info["relationships"]]:
+            yield path, "does not list the core as a dependency"
 
 
 def main():
@@ -130,6 +206,7 @@ def main():
     if options.vanilla and not (options.vanilla / "in_game").is_dir():
         arguments.error(f"no in_game folder in {options.vanilla}")
 
+    roots = [root, *(path for path in sorted((root / "submods").glob("*")) if path.is_dir())]
     problems = []
 
     def report(path, message, line=None):
@@ -137,7 +214,7 @@ def main():
         problems.append(f"{where}: {message}")
 
     trees = {}
-    for path in content(root, "**/*.txt"):
+    for path in content(roots, "**/*.txt"):
         if not path.read_bytes().startswith(b"\xef\xbb\xbf"):
             report(path, "no UTF-8 BOM")
         try:
@@ -145,8 +222,8 @@ def main():
         except SyntaxError as error:
             report(path, str(error))
 
-    loc = localization(root)
-    for path in content(root, "**/localization/**/*.yml"):
+    loc = localization(roots)
+    for path in content(roots, "**/localization/**/*.yml"):
         if not path.read_bytes().startswith(b"\xef\xbb\xbf"):
             report(path, "no UTF-8 BOM")
     for key, uses in loc.items():
@@ -201,8 +278,11 @@ def main():
                     if f"{name}_{suffix}" not in loc:
                         report(path, f"no localization {name}_{suffix}", line)
 
+    for path, message in [*metadata_problems(roots), *pack_problems(roots, trees, loc)]:
+        report(path, message)
+
     if options.vanilla:
-        known = set(loc) | set(localization(options.vanilla))
+        known = set(loc) | set(localization([options.vanilla]))
         vanilla_keys = {}
         for path, tree in trees.items():
             for key, line in loc_references(path, tree):
@@ -214,12 +294,13 @@ def main():
             for key, _, line in tree:
                 if key and key.split(":")[0] in ("REPLACE", "INJECT"):
                     if folder not in vanilla_keys:
-                        vanilla_keys[folder] = definitions(options.vanilla, folder)
+                        vanilla_keys[folder] = definitions([options.vanilla], folder)
                     if key.split(":", 1)[1] not in vanilla_keys[folder]:
                         report(path, f"{key} is not in the game", line)
 
     print("\n".join(problems) or "No problems found.")
-    print(f"Checked {len(trees)} script files and {len(loc)} localization keys.")
+    print(f"Checked {len(trees)} script files and {len(loc)} localization keys "
+          f"in the core and {len(roots) - 1} packs.")
     return 1 if problems else 0
 
 

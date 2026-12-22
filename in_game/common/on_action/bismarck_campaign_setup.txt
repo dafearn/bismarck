@@ -1,4 +1,4 @@
-﻿yearly_country_pulse = { on_actions = { bismarck_meritocracy_spread bismarck_court_and_country_window } }
+﻿yearly_country_pulse = { on_actions = { bismarck_meritocracy_spread } }
 bismarck_meritocracy_spread = {
  trigger = {
   has_global_variable = bismarck_campaign_setup_done
@@ -22,25 +22,5 @@ bismarck_reject_disabled_settlement = {
  effect = {
   bismarck_strip_location = yes
   every_pop = { destroy_pop = this }
- }
-}
-
-# Court and Country opens for every player at once when Age 5 starts (1649: 13 of 17
-# player nations at the same time). A 10% yearly roll spreads the opening over about
-# 30 years (mean 10); the vanilla monthly spawn chance still applies after that.
-bismarck_court_and_country_window = {
- trigger = {
-  is_ai = no
-  NOT = { has_variable = bismarck_cac_unlocked }
-  OR = {
-   current_age = age_5_absolutism
-   current_age = age_6_revolutions
-  }
- }
- effect = {
-  random_list = {
-   10 = { set_variable = bismarck_cac_unlocked }
-   90 = { }
-  }
  }
 }

@@ -58,19 +58,19 @@ it on 2026-12-16.
 
 ## Affected files
 
-- `in_game/common/on_action/bismarck_border_incidents.txt`: monthly pulse hook.
-- `in_game/common/scripted_triggers/bismarck_border_incident_triggers.txt`:
+- `submods/conflict/in_game/common/on_action/bismarck_border_incidents.txt`: monthly pulse hook.
+- `submods/conflict/in_game/common/scripted_triggers/bismarck_border_incident_triggers.txt`:
   eligibility triggers, the cause and feud checks, and who can judge.
-- `in_game/common/scripted_effects/bismarck_border_incident_effects.txt`:
+- `submods/conflict/in_game/common/scripted_effects/bismarck_border_incident_effects.txt`:
   picking the cause, feuds, casus belli, rulings.
-- `in_game/events/bismarck_border_incidents.txt`: events `.1` to `.21`.
-- `in_game/common/biases/bismarck_border_incident_opinions.txt`: opinion
+- `submods/conflict/in_game/events/bismarck_border_incidents.txt`: events `.1` to `.21`.
+- `submods/conflict/in_game/common/biases/bismarck_border_incident_opinions.txt`: opinion
   modifiers.
-- `in_game/common/script_values/bismarck_border_incident_values.txt`:
+- `submods/conflict/in_game/common/script_values/bismarck_border_incident_values.txt`:
   reparations amount (0.4 x capital wealth + 0.1 x economic base, clamped
   10 to 2000) and the smaller sum used by cause options (3 months of income,
   clamped 5 to 500).
-- `main_menu/localization/english/bismarck_border_incidents_l_english.yml`.
+- `submods/conflict/main_menu/localization/english/bismarck_border_incidents_l_english.yml`.
 
 No vanilla definitions are replaced, so there is no baseline commit.
 

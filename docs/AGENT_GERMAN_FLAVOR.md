@@ -24,7 +24,7 @@ Each pack uses one file name in every folder: `in_game/events/DHE/`, and `advanc
 | Free imperial cities | `bismarck_free_imperial_cities` | `bismarck_fic` |
 | Prince-bishops | `bismarck_prince_bishops` | `bismarck_pb` |
 
-Shared helpers: `in_game/common/scripted_triggers/bismarck_german_flavor.txt` and `in_game/common/script_values/bismarck_german_flavor.txt`.
+Shared helpers: `submods/flavor_germany/in_game/common/scripted_triggers/bismarck_german_flavor.txt` and `submods/flavor_germany/in_game/common/script_values/bismarck_german_flavor.txt`.
 
 Dated events use `dynamic_historical_event`. Shared and size-driven events come from entries added to `yearly_country_pulse`, and Hemmingstedt from `on_battle_won`. Shared events fire once per country, tracked by a `<event>_seen` variable. Dated events in the city and bishop packs stop if the country is no longer a republic or a theocracy.
 

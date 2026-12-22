@@ -38,7 +38,7 @@ Done once by the lab while holding the lock, with no other session using EU5:
 ./scripts/Lock-Eu5Lab.ps1 -Owner lab -Purpose 'batch 2026-12-17: PRs 4, 5, 6'
 git worktree add ..\bismarck-test-batch origin/main       # once; later just check out the new batch branch
 # in the worktree: git checkout -B test/batch-<date> origin/main; git merge --no-edit origin/<pr branch> ...
-./scripts/Sync-Eu5TestSlot.ps1 -Source ..\bismarck-test-batch -Owner lab
+./scripts/Sync-Eu5TestSlot.ps1 -Source ..\bismarck-test-batch -Owner lab   # core + all packs; -Packs none, or -Packs court,intrigue
 ./scripts/Copy-Eu5RunFiles.ps1 -Owner lab                 # tests/run/*.txt -> <EU5 user dir>\run\bismarck_*.txt
 ./scripts/Start-Eu5Test.ps1 -Owner lab                    # direct eu5.exe launch, -debug_mode
 ```
@@ -59,7 +59,7 @@ git worktree add ..\bismarck-test-batch origin/main       # once; later just che
 | Script | Purpose |
 | --- | --- |
 | `Lock-Eu5Lab.ps1` | Atomic lock file at `<EU5 user dir>\bismarck_lab\eu5-lab.lock`; `-Status`, `-Release` |
-| `Sync-Eu5TestSlot.ps1` | Mirrors `in_game`, `main_menu`, `loading_screen` from a checkout into the slot; writes the slot's own metadata and a `test-slot.json` stamp (branch, commit, dirty flag) |
+| `Sync-Eu5TestSlot.ps1` | Combines the core and the packs named in `-Packs` (default `all`, or `none`; see [Packs](AGENT_PACKS.md)) and mirrors them into the slot; writes the slot's own metadata and a `test-slot.json` stamp (branch, commit, packs, dirty flag) |
 | `Start-Eu5Test.ps1` | Direct launch with `-debug_mode --ignore-disable-mods-on-crash`; refuses if EU5 runs; `-Stop` closes it |
 | `Copy-Eu5RunFiles.ps1` | Copies `tests/run/*.txt` into the game's run folder with a `bismarck_` prefix |
 | `Test-Eu5Logs.ps1` | Splits new error.log lines into ours, unknown, and known patterns from `tests/known_vanilla_errors.txt` |

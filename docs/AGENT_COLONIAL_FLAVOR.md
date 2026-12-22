@@ -29,7 +29,7 @@ The effect of `REPLACE:form_colonial_nation` calls the generated `bismarck_recor
 
 ## Treaty ports
 
-`in_game/common/country_interactions/bismarck_treaty_ports.txt`, human only (`ai_tick = never`), needs `open_sea_exploration` and a port. The recipient must be independent, with a capital on another continent. The location must be coastal, not a capital, and the owner must hold more than three locations.
+`submods/colonization/in_game/common/country_interactions/bismarck_treaty_ports.txt`, human only (`ai_tick = never`), needs `open_sea_exploration` and a port. The recipient must be independent, with a capital on another continent. The location must be coastal, not a capital, and the owner must hold more than three locations.
 
 - **Negotiate a Treaty Port**: a gold slider. The AI weighs the gold in months of its own income, plus opinion, against a flat reluctance of -60. Humans decide for themselves.
 - **Demand a Treaty Port**: sends `bismarck_colonial_race.10`. Ceding costs prestige. Refusing gives the demander the vanilla `cb_colonial_conflict` for 5 years. A much weaker AI usually gives in.
@@ -38,20 +38,20 @@ The port gets `bismarck_treaty_port` (merchant power, control) and the former ow
 
 ## Colonial nation names
 
-`in_game/common/scripted_country_names/bismarck_colonial_names.txt` adds 26 names by overlord culture or tag and capital, such as New Sweden, New Courland, Klein-Venedig, New Tuscany, New Hungary and Russian America. Nothing in vanilla's list is replaced. How the game chooses when a vanilla and a Bismarck name both match is unknown.
+`submods/colonization/in_game/common/scripted_country_names/bismarck_colonial_names.txt` adds 26 names by overlord culture or tag and capital, such as New Sweden, New Courland, Klein-Venedig, New Tuscany, New Hungary and Russian America. Nothing in vanilla's list is replaced. How the game chooses when a vanilla and a Bismarck name both match is unknown.
 
 ## Files
 
-Beyond the event files and their `main_menu/localization/english/<namespace>_l_english.yml`:
+Beyond the event files and their `submods/colonization/main_menu/localization/english/<namespace>_l_english.yml`:
 
 | File | Content |
 |---|---|
-| `in_game/common/on_action/bismarck_colonial_flavor.txt` | Yearly pulses and the colony life pulse (called from `bismarck_colonization.txt`) |
-| `in_game/common/scripted_effects/bismarck_colonial_flavor_effects.txt`, `scripted_triggers/bismarck_colonial_flavor_triggers.txt` | Shared logic |
-| `in_game/common/biases/bismarck_colonial_opinions.txt` | Opinion modifiers |
-| `main_menu/common/static_modifiers/bismarck_colonial_flavor.txt` | Country and location modifiers |
-| `main_menu/gui/messagetypes/bismarck_treaty_port_messagetypes.txt` | Log messages the engine expects for each new interaction |
-| `main_menu/localization/english/bismarck_colonial_flavor_l_english.yml`, `bismarck_treaty_ports_l_english.yml`, `bismarck_colonial_names_l_english.yml` | Their text |
+| `submods/colonization/in_game/common/on_action/bismarck_colonial_flavor.txt` | Yearly pulses and the colony life pulse (called from `bismarck_colonization.txt`) |
+| `submods/colonization/in_game/common/scripted_effects/bismarck_colonial_flavor_effects.txt`, `scripted_triggers/bismarck_colonial_flavor_triggers.txt` | Shared logic |
+| `submods/colonization/in_game/common/biases/bismarck_colonial_opinions.txt` | Opinion modifiers |
+| `submods/colonization/main_menu/common/static_modifiers/bismarck_colonial_flavor.txt` | Country and location modifiers |
+| `submods/colonization/main_menu/gui/messagetypes/bismarck_treaty_port_messagetypes.txt` | Log messages the engine expects for each new interaction |
+| `submods/colonization/main_menu/localization/english/bismarck_colonial_flavor_l_english.yml`, `bismarck_treaty_ports_l_english.yml`, `bismarck_colonial_names_l_english.yml` | Their text |
 
 All of it is wholly new code, so there is no vanilla baseline. Vanilla scripts were read from the HLJSXK/eu5-modding-base mirror at `b62f249b` (December 11, 2026).
 

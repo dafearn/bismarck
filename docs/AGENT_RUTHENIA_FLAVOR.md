@@ -8,11 +8,11 @@ Everything is new content in new files, so there is no baseline commit. No vanil
 
 ## Files
 
-- `in_game/events/bismarck_ruthenia.txt` (namespace `bismarck_ruthenia`)
+- `submods/flavor_ruthenia/in_game/events/bismarck_ruthenia.txt` (namespace `bismarck_ruthenia`)
 - `bismarck_ruthenia.txt` in `in_game/common/`: `advances`, `decisions`, `estate_privileges`, `government_reforms`, `laws`, `on_action`, `unit_types`
-- `in_game/common/biases/bismarck_ruthenia_opinions.txt`
-- `main_menu/common/static_modifiers/bismarck_ruthenia.txt`
-- `main_menu/localization/english/bismarck_ruthenia_l_english.yml`
+- `submods/flavor_ruthenia/in_game/common/biases/bismarck_ruthenia_opinions.txt`
+- `submods/flavor_ruthenia/main_menu/common/static_modifiers/bismarck_ruthenia.txt`
+- `submods/flavor_ruthenia/main_menu/localization/english/bismarck_ruthenia_l_english.yml`
 - `main_menu/gfx/interface/icons/`: reform, law and privilege icons. These are copies of vanilla icons under our keys, so that no placeholder shows.
 
 All keys begin with `bismarck_rut_`.

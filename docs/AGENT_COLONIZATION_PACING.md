@@ -32,13 +32,13 @@ Ship-based exploration and manually steering an exploring fleet are not possible
 
 | File | Content |
 |---|---|
-| `in_game/common/advances/zz_bismarck_colonization_advances.txt` | `REPLACE:` of the four advances above |
-| `in_game/common/climates/zz_bismarck_colonization_climates.txt` | `REPLACE:tropical` |
-| `in_game/common/vegetation/zz_bismarck_colonization_vegetation.txt` | `REPLACE:jungle` |
-| `loading_screen/common/defines/bismarck_colonization_defines.txt` | Partial `NCountry` and `NColony` blocks, same pattern as `ghostowl_defines.txt` |
-| `in_game/common/on_action/bismarck_exploration.txt` | Appends `bismarck_exploration_hazard` to `on_exploration_monthly_pulse` |
-| `in_game/events/bismarck_exploration.txt` | `bismarck_exploration.1` Lost at Sea (`exploration_event`) |
-| `main_menu/localization/english/bismarck_colonization_l_english.yml` | Event text |
+| `submods/colonization/in_game/common/advances/zz_bismarck_colonization_advances.txt` | `REPLACE:` of the four advances above |
+| `submods/colonization/in_game/common/climates/zz_bismarck_colonization_climates.txt` | `REPLACE:tropical` |
+| `submods/colonization/in_game/common/vegetation/zz_bismarck_colonization_vegetation.txt` | `REPLACE:jungle` |
+| `submods/colonization/loading_screen/common/defines/bismarck_colonization_defines.txt` | Partial `NCountry` and `NColony` blocks, same pattern as `ghostowl_defines.txt` |
+| `submods/colonization/in_game/common/on_action/bismarck_exploration.txt` | Appends `bismarck_exploration_hazard` to `on_exploration_monthly_pulse` |
+| `submods/colonization/in_game/events/bismarck_exploration.txt` | `bismarck_exploration.1` Lost at Sea (`exploration_event`) |
+| `submods/colonization/main_menu/localization/english/bismarck_colonization_l_english.yml` | Event text |
 
 The vanilla baseline commit `Vanilla EU5 v1.4.x: colonization pacing baseline` copies the entries from the HLJSXK/eu5-modding-base mirror at `b62f249` (1.4.5+ era, exact patch unknown). Diff each entry against the installed 1.4.7 files before merging.
 
@@ -56,7 +56,7 @@ Malaria itself is unchanged. Whether arriving colonists inherit the natives' mal
 
 `REPLACE:form_colonial_nation` adds one condition to `is_available`: the owner has no colonial-nation subject whose capital is in the charter's vanilla `region`. Later charters in that region fold into the existing colony through vanilla `expand_subject` (which already accepts the same region) or stay as territory. The vanilla American regions (canada, east_coast, caribbean, mesoamerica, central_america, aridoamerica, great_plains, west_coast, alaska, colombia, brazil, andes, chaco, la_plata) were used at first. Phase 4 replaces them with smaller regions.
 
-Phase 2 and 3 files: `in_game/common/on_action/bismarck_colonization.txt`, `in_game/common/scripted_triggers/bismarck_colonization_triggers.txt`, `in_game/events/bismarck_colonization.txt`, `in_game/common/colonial_charter_goals/zz_bismarck_colonial_charter_goals.txt` (baseline commit `Vanilla EU5 v1.4.x: form_colonial_nation baseline`), and the shared `main_menu/localization/english/bismarck_colonization_l_english.yml`.
+Phase 2 and 3 files: `submods/colonization/in_game/common/on_action/bismarck_colonization.txt`, `submods/colonization/in_game/common/scripted_triggers/bismarck_colonization_triggers.txt`, `submods/colonization/in_game/events/bismarck_colonization.txt`, `submods/colonization/in_game/common/colonial_charter_goals/zz_bismarck_colonial_charter_goals.txt` (baseline commit `Vanilla EU5 v1.4.x: form_colonial_nation baseline`), and the shared `submods/colonization/main_menu/localization/english/bismarck_colonization_l_english.yml`.
 
 ## Phase 4: colonial regions, goal ranking and AI colonizers
 

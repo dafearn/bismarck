@@ -8,11 +8,11 @@ Everything is new content in new files, so there is no baseline commit. No vanil
 
 ## Files
 
-- `in_game/events/bismarck_georgia.txt` (namespace `bismarck_georgia`)
+- `submods/flavor_georgia/in_game/events/bismarck_georgia.txt` (namespace `bismarck_georgia`)
 - `bismarck_georgia.txt` in `in_game/common/`: `advances`, `decisions`, `estate_privileges`, `government_reforms`, `laws`, `on_action`, `unit_types`
-- `in_game/common/biases/bismarck_georgia_opinions.txt`
-- `main_menu/common/static_modifiers/bismarck_georgia.txt`
-- `main_menu/localization/english/bismarck_georgia_l_english.yml`
+- `submods/flavor_georgia/in_game/common/biases/bismarck_georgia_opinions.txt`
+- `submods/flavor_georgia/main_menu/common/static_modifiers/bismarck_georgia.txt`
+- `submods/flavor_georgia/main_menu/localization/english/bismarck_georgia_l_english.yml`
 - `main_menu/gfx/interface/icons/`: reform, law and privilege icons. These are copies of vanilla icons under our keys, so that no placeholder shows.
 
 All keys begin with `bismarck_geo_`.

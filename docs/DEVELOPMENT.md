@@ -4,6 +4,7 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 
 ## Documentation index
 
+- [Core and packs](AGENT_PACKS.md): what is in the core and in each switchable pack, how to build them and the complete mod, rules for new content, and what a multiplayer group must match.
 - [Computer-control tips](AGENT_EU5_COMPUTER_TIPS.md): verified workflows useful across unrelated features.
 - [Playtest lab](AGENT_TEST_LAB.md): shared-PC lock, permanent test slot, batch runs, run files, log checks, and launch/input scripts.
 - [December 2026 audit](AGENT_AUDIT_2026_12.md): what is in the combined branch, what the audit fixed, what the game has and hasn't confirmed, and merge order.
@@ -46,7 +47,7 @@ Document each future mod change here, including what changed and why, affected f
 python scripts/check_mod.py --vanilla "<EU5 install folder>/game"
 ```
 
-Runs in a few seconds and finds broken syntax, missing BOMs, missing or duplicate localization, missing message types, events that don't exist, and `REPLACE:`/`INJECT:` targets that a game update removed. Run it before every push and after every game update. Without `--vanilla` it skips the checks that need the game files. It does not check trigger or effect names, and it never replaces a game test.
+Runs in a few seconds and finds broken syntax, missing BOMs, missing or duplicate localization, missing message types, events that don't exist, and `REPLACE:`/`INJECT:` targets that a game update removed. Run it before every push and after every game update. Without `--vanilla` it skips the checks that need the game files. It checks the core and all packs together, and that no pack uses or redefines something from another pack. It does not check trigger or effect names, and it never replaces a game test.
 
 [eu5db.com](https://eu5db.com) serves the parsed scripts of each game version as static JSON (`/data/versions.json`, then `/data/<version id>/index.json` and `nodes/`), which is enough to compare our overrides with a version that isn't installed. Cache what you fetch.
 

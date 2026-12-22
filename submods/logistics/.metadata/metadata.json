@@ -1,0 +1,21 @@
+﻿{
+	"name": "Bismarck: Army Logistics",
+	"id": "bismarck_logistics",
+	"version": "3.1.1",
+	"supported_game_version": "1.4.*",
+	"short_description": "Supply carts, army food and sieges reworked so that logistics matter for the whole game.",
+	"tags": [
+		"Balance",
+		"Military"
+	],
+	"relationships": [
+		{
+			"rel_type": "dependency",
+			"id": "bismarck",
+			"display_name": "Bismarck multiplayer tweaks",
+			"resource_type": "mod",
+			"version": "*"
+		}
+	],
+	"game_custom_data": {}
+}

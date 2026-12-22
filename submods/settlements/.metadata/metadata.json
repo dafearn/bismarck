@@ -1,0 +1,21 @@
+﻿{
+	"name": "Bismarck: Settlements",
+	"id": "bismarck_settlements",
+	"version": "3.1.1",
+	"supported_game_version": "1.4.*",
+	"short_description": "Settlements become a catch-up tool for empty land, with a separate Frontier Post that attracts settlers.",
+	"tags": [
+		"Balance",
+		"Gameplay"
+	],
+	"relationships": [
+		{
+			"rel_type": "dependency",
+			"id": "bismarck",
+			"display_name": "Bismarck multiplayer tweaks",
+			"resource_type": "mod",
+			"version": "*"
+		}
+	],
+	"game_custom_data": {}
+}
