@@ -29,7 +29,7 @@ FIELDS = [
     "used", "seq", "open", "late", "war", "cb", "attacker", "defender",
     "start_y", "start_m", "start_d", "end_y", "end_m", "end_d",
     "end_attacker", "end_defender", "winner", "loser", "result", "enforcer",
-    "ws_att", "ws_def", "locations", "battles_att", "battles_def",
+    "ws_att", "ws_def", "locations", "battles_att", "battles_def", "dead",
     "bb_size", "bb_loc", "bb_winner", "bb_loser", "bb_y", "bb_m", "bb_d",
     "n_attackers", "n_defenders",
 ]
@@ -171,6 +171,7 @@ bismarck_wh_open_slot = {
 	set_global_variable = { name = bismarck_wh_$N$_locations value = 0 }
 	set_global_variable = { name = bismarck_wh_$N$_battles_att value = 0 }
 	set_global_variable = { name = bismarck_wh_$N$_battles_def value = 0 }
+	set_global_variable = { name = bismarck_wh_$N$_dead value = 0 }
 	set_global_variable = { name = bismarck_wh_$N$_n_attackers value = 0 }
 	set_global_variable = { name = bismarck_wh_$N$_n_defenders value = 0 }
 	bismarck_wh_snapshot_participants = { N = $N$ }
@@ -276,6 +277,7 @@ bismarck_wh_record_battle = {
 	else = {
 		change_global_variable = { name = bismarck_wh_$N$_battles_def add = 1 }
 	}
+	change_global_variable = { name = bismarck_wh_$N$_dead add = scope:bismarck_wh_bsize }
 	if = {
 		limit = {
 			scope:bismarck_wh_bsize > 0
@@ -418,14 +420,14 @@ def generated_effects():
 def generated_triggers():
     out = [HEADER]
     out.append("# Scope: viewing country. True when the page after var:bismarck_wh_page holds a record.\n")
-    out.append("bismarck_wh_next_page_exists = {\n\tOR = {\n")
+    out.append("bismarck_wh_next_page_exists = {\n\thas_variable = bismarck_wh_page\n\tOR = {\n")
     for p in range(1, PAGES):
         out.append(f"\t\tAND = {{ var:bismarck_wh_page = {p} has_global_variable = bismarck_wh_{p * LINES_PER_PAGE + 1}_used }}\n")
     out.append("\t}\n}\n\n")
     for name, step in (("bismarck_wh_view_next_exists", 1), ("bismarck_wh_view_prev_exists", -1)):
         out.append(f"# Scope: viewing country. True when the slot {'after' if step > 0 else 'before'} var:bismarck_wh_view_slot (ring order) holds a record\n")
         out.append("# that is not the same record (only one record exists -> no navigation).\n")
-        out.append(f"{name} = {{\n\tOR = {{\n")
+        out.append(f"{name} = {{\n\thas_variable = bismarck_wh_view_slot\n\tOR = {{\n")
         for n in range(1, SLOTS + 1):
             m = (n - 1 + step) % SLOTS + 1
             out.append(f"\t\tAND = {{ var:bismarck_wh_view_slot = {n} has_global_variable = bismarck_wh_{m}_used }}\n")
@@ -487,11 +489,11 @@ def line_desc_blocks(L, detail):
         td(f"{used}", "bismarck_wh_participants_att")
         for i in range(PARTICIPANTS_SHOWN):
             td(f"exists = scope:bismarck_wh_pa_{i}", f"bismarck_wh_pa_{i}")
-        td(f"{used} var:{v}n_attackers > {PARTICIPANTS_SHOWN}", f"bismarck_wh_l{L}_more_att")
+        td(f"{used} has_variable = {v}n_attackers var:{v}n_attackers > {PARTICIPANTS_SHOWN}", f"bismarck_wh_l{L}_more_att")
         td(f"{used}", "bismarck_wh_participants_def")
         for i in range(PARTICIPANTS_SHOWN):
             td(f"exists = scope:bismarck_wh_pd_{i}", f"bismarck_wh_pd_{i}")
-        td(f"{used} var:{v}n_defenders > {PARTICIPANTS_SHOWN}", f"bismarck_wh_l{L}_more_def")
+        td(f"{used} has_variable = {v}n_defenders var:{v}n_defenders > {PARTICIPANTS_SHOWN}", f"bismarck_wh_l{L}_more_def")
     return "".join(b)
 
 
@@ -512,7 +514,7 @@ def events():
     out.append(
         "\toption = { # previous page\n"
         "\t\tname = bismarck_war_history.1.prev\n"
-        "\t\ttrigger = { var:bismarck_wh_page > 1 }\n"
+        "\t\ttrigger = { has_variable = bismarck_wh_page var:bismarck_wh_page > 1 }\n"
         "\t\tchange_variable = { name = bismarck_wh_page add = -1 }\n"
         "\t\ttrigger_event_non_silently = { id = bismarck_war_history.1 }\n"
         "\t}\n"
@@ -632,6 +634,7 @@ def loc():
             add(p + "ws", f"\\nFinal war score: attackers {V('ws_att')}, defenders {V('ws_def')}.")
             add(p + "stats",
                 f"\\nBattles won: attackers {V('battles_att')}, defenders {V('battles_def')}. "
+                f"Soldiers lost in land battles on both sides: {V('dead')}. "
                 f"Locations transferred by peace treaties: {V('locations')}.")
             add(p + "bb",
                 f"\\nLargest land battle: {C('bb_winner')} defeated {C('bb_loser')} at "

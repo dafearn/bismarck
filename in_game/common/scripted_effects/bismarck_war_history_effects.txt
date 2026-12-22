@@ -68,6 +68,7 @@ bismarck_wh_reset_slot = {
 	remove_global_variable = bismarck_wh_$N$_locations
 	remove_global_variable = bismarck_wh_$N$_battles_att
 	remove_global_variable = bismarck_wh_$N$_battles_def
+	remove_global_variable = bismarck_wh_$N$_dead
 	remove_global_variable = bismarck_wh_$N$_bb_size
 	remove_global_variable = bismarck_wh_$N$_bb_loc
 	remove_global_variable = bismarck_wh_$N$_bb_winner
@@ -134,6 +135,7 @@ bismarck_wh_open_slot = {
 	set_global_variable = { name = bismarck_wh_$N$_locations value = 0 }
 	set_global_variable = { name = bismarck_wh_$N$_battles_att value = 0 }
 	set_global_variable = { name = bismarck_wh_$N$_battles_def value = 0 }
+	set_global_variable = { name = bismarck_wh_$N$_dead value = 0 }
 	set_global_variable = { name = bismarck_wh_$N$_n_attackers value = 0 }
 	set_global_variable = { name = bismarck_wh_$N$_n_defenders value = 0 }
 	bismarck_wh_snapshot_participants = { N = $N$ }
@@ -239,6 +241,7 @@ bismarck_wh_record_battle = {
 	else = {
 		change_global_variable = { name = bismarck_wh_$N$_battles_def add = 1 }
 	}
+	change_global_variable = { name = bismarck_wh_$N$_dead add = scope:bismarck_wh_bsize }
 	if = {
 		limit = {
 			scope:bismarck_wh_bsize > 0
@@ -286,6 +289,7 @@ bismarck_wh_copy_to_line = {
 	if = { limit = { has_global_variable = bismarck_wh_$N$_locations } set_variable = { name = bismarck_wh_l$L$_locations value = global_var:bismarck_wh_$N$_locations } }
 	if = { limit = { has_global_variable = bismarck_wh_$N$_battles_att } set_variable = { name = bismarck_wh_l$L$_battles_att value = global_var:bismarck_wh_$N$_battles_att } }
 	if = { limit = { has_global_variable = bismarck_wh_$N$_battles_def } set_variable = { name = bismarck_wh_l$L$_battles_def value = global_var:bismarck_wh_$N$_battles_def } }
+	if = { limit = { has_global_variable = bismarck_wh_$N$_dead } set_variable = { name = bismarck_wh_l$L$_dead value = global_var:bismarck_wh_$N$_dead } }
 	if = { limit = { has_global_variable = bismarck_wh_$N$_bb_size } set_variable = { name = bismarck_wh_l$L$_bb_size value = global_var:bismarck_wh_$N$_bb_size } }
 	if = { limit = { has_global_variable = bismarck_wh_$N$_bb_loc } set_variable = { name = bismarck_wh_l$L$_bb_loc value = global_var:bismarck_wh_$N$_bb_loc } }
 	if = { limit = { has_global_variable = bismarck_wh_$N$_bb_winner } set_variable = { name = bismarck_wh_l$L$_bb_winner value = global_var:bismarck_wh_$N$_bb_winner } }
@@ -324,6 +328,7 @@ bismarck_wh_clear_line = {
 	remove_variable = bismarck_wh_l$L$_locations
 	remove_variable = bismarck_wh_l$L$_battles_att
 	remove_variable = bismarck_wh_l$L$_battles_def
+	remove_variable = bismarck_wh_l$L$_dead
 	remove_variable = bismarck_wh_l$L$_bb_size
 	remove_variable = bismarck_wh_l$L$_bb_loc
 	remove_variable = bismarck_wh_l$L$_bb_winner

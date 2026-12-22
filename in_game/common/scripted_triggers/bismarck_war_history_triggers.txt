@@ -2,6 +2,7 @@
 # War history (issue #10); see docs/AGENT_WAR_HISTORY.md.
 # Scope: viewing country. True when the page after var:bismarck_wh_page holds a record.
 bismarck_wh_next_page_exists = {
+	has_variable = bismarck_wh_page
 	OR = {
 		AND = { var:bismarck_wh_page = 1 has_global_variable = bismarck_wh_11_used }
 		AND = { var:bismarck_wh_page = 2 has_global_variable = bismarck_wh_21_used }
@@ -18,6 +19,7 @@ bismarck_wh_next_page_exists = {
 # Scope: viewing country. True when the slot after var:bismarck_wh_view_slot (ring order) holds a record
 # that is not the same record (only one record exists -> no navigation).
 bismarck_wh_view_next_exists = {
+	has_variable = bismarck_wh_view_slot
 	OR = {
 		AND = { var:bismarck_wh_view_slot = 1 has_global_variable = bismarck_wh_2_used }
 		AND = { var:bismarck_wh_view_slot = 2 has_global_variable = bismarck_wh_3_used }
@@ -125,6 +127,7 @@ bismarck_wh_view_next_exists = {
 # Scope: viewing country. True when the slot before var:bismarck_wh_view_slot (ring order) holds a record
 # that is not the same record (only one record exists -> no navigation).
 bismarck_wh_view_prev_exists = {
+	has_variable = bismarck_wh_view_slot
 	OR = {
 		AND = { var:bismarck_wh_view_slot = 1 has_global_variable = bismarck_wh_100_used }
 		AND = { var:bismarck_wh_view_slot = 2 has_global_variable = bismarck_wh_1_used }

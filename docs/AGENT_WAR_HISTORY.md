@@ -32,6 +32,7 @@ against vanilla usage. Those checks do not prove runtime behavior; see
   - final war score of each side;
   - number of locations transferred by peace treaties;
   - battles won by each side;
+  - soldiers lost in land battles, both sides together;
   - the largest land battle (most soldiers killed plus lost): its location, date,
     winner, loser and size.
 - **Viewing:** the decision **Consult the War Chronicle** (Other decisions) is
@@ -67,7 +68,7 @@ record therefore lives in a fixed **slot N** (1–100) of global variables:
 | `bismarck_wh_N_result` | 1 attackers won, 2 defenders won, 3 ended without a captured peace, 4 no declared winner |
 | `bismarck_wh_N_winner`, `_loser`, `_enforcer` | countries |
 | `bismarck_wh_N_ws_att`, `_ws_def` | `war_score_of_country_side` of each war leader before the terms are executed |
-| `bismarck_wh_N_locations`, `_battles_att`, `_battles_def` | counters |
+| `bismarck_wh_N_locations`, `_battles_att`, `_battles_def`, `_dead` | counters |
 | `bismarck_wh_N_bb_size/_loc/_winner/_loser/_y/_m/_d` | largest land battle |
 | global lists `bismarck_wh_N_attackers`, `bismarck_wh_N_defenders`; counts `_n_attackers`, `_n_defenders` | participants |
 
@@ -205,6 +206,10 @@ No vanilla entries are replaced or injected.
   at the first monthly pass.
 
 ## Validation
+
+December 22, 2026 audit: event options and paging triggers now check that a view variable exists before comparing it, and
+the decision hides its event preview. The same preview had logged thousands of unset-scope errors in the Found a New House
+decision when it ran in the lab.
 
 Static checks done here: braces balanced in all new script files; all files
 UTF-8 with BOM; generator output is reproducible (rerunning leaves no diff).

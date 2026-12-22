@@ -14,8 +14,11 @@ bismarck_war_history_view = {
 		ai_chance = { value = 0 }
 		effect = {
 			custom_tooltip = bismarck_war_history_view_tt
-			hidden_effect = { bismarck_wh_open_latest_page = yes }
-			trigger_event_non_silently = { id = bismarck_war_history.1 }
+			# Hidden, so the decision tooltip does not preview an event whose variables are not set yet.
+			hidden_effect = {
+				bismarck_wh_open_latest_page = yes
+				trigger_event_non_silently = { id = bismarck_war_history.1 }
+			}
 		}
 	}
 }

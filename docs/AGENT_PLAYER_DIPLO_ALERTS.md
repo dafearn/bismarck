@@ -24,28 +24,26 @@ offers are not included; they already arrive as a popup window (`peace_message_p
 
 ## Affected files
 
-- `in_game/gui/alertmanager.gui`: **whole-file override** of the vanilla file (about 8,000 lines). Our changes are:
-  - a one-line header comment and a UTF-8 BOM;
-  - template `bismarck_player_diplo_highlight`, added after `green_diplo_icon`;
-  - six lines in `alert_action` `call_ally_alert` and six in `button` `diplo_alert` that use the template and set its
-    `visible` to `[CallAllyAlert.GetCountry.HasHumanController]` / `[DiploAlert.GetCountry.HasHumanController]`.
-
-  Commit `Vanilla EU5 v1.4.7: alert manager GUI baseline` holds the unchanged vanilla file, so
-  `git diff <baseline> -- in_game/gui/alertmanager.gui` shows only our 121 added lines. No vanilla line is changed or
-  removed.
+- `in_game/gui/bismarck_player_diplo_alerts.gui` (about 160 lines) redefines two small vanilla templates from
+  `alertmanager.gui`:
+  - `green_diplo_icon`, which only the `diplo_alert` and `call_ally_alert` banners use, now also pulls in our
+    `bismarck_player_diplo_highlight` template;
+  - `call_ally_alert_action_provider`, which only `call_ally_alert` uses, points the highlight at
+    `[CallAllyAlert.GetCountry.HasHumanController]` instead of `[DiploAlert.GetCountry.HasHumanController]`.
 
 No localization, script, define or asset was added.
 
+### Why not the whole file
+
+Until December 22, 2026 this feature replaced all 8,000 lines of `alertmanager.gui` with a 1.4.7 copy. That was a
+problem on the group's server. EU5 1.4.9 or 1.4.10 changed the vanilla file, so the copy would have undone Paradox's
+changes, and it carried its own `type alert_manager`, the type Community Mod Framework redefines for its alert bar.
+Redefining one template avoids both. Glorp UI, which is on the same server, redefines another template from this same file
+(`alert_banner_setup`) in its own `glorpUI_alertmanager.gui`, and the two don't overlap.
+
 ### Maintenance
 
-GUI files override by whole relative path; there is no `INJECT`/`REPLACE` for `.gui`. This file therefore has to be
-re-synced whenever a game patch changes `alertmanager.gui`: copy the new vanilla file, commit it as a baseline, and
-reapply the three hunks. It also conflicts with any other mod that replaces `alertmanager.gui`.
-
-The baseline came from a text mirror of the game files, not from an installed game. That mirror's `ingame_topbar.gui` is
-byte-identical to the 1.4.7 baseline already in this repository, but the mirror does not record an exact build. Mirror
-SHA256 of `alertmanager.gui`: `a765a7827b856bef4070af62ef23318c6c65b5573a6f38a758cc781bcc6b3e04`. **Compare this against
-the installed 1.4.7 file before release**; if it differs, redo the baseline from the installed file.
+If a patch changes either template, copy the vanilla lines again; they are the lines above each `# Bismarck` comment.
 
 ## Where each piece was confirmed
 
@@ -77,8 +75,8 @@ the installed 1.4.7 file before release**; if it differs, redo the baseline from
   louder too. Not done; it remains a cheap fallback if the GUI sound does not work.
 - **Bigger banner or text label.** The alert row has a fixed height and banners are 45 px wide. Resizing one banner
   would shift or overlap its neighbours, so the highlight is drawn inside and just around the existing banner instead.
-- **Separate small GUI file redefining `diplo_alert`.** Rejected: a duplicate top-level widget name relies on undocumented
-  load-order behaviour. The whole-file override is the same approach as `in_game/gui/ingame_topbar.gui`.
+- **Separate small GUI file redefining the `diplo_alert` widget.** Rejected: a duplicate top-level widget name relies on
+  undocumented load-order behaviour. Redefining a *template*, as we do now, is what published 1.4 mods do.
 
 ## Limitations and open questions
 
@@ -97,9 +95,9 @@ the installed 1.4.7 file before release**; if it differs, redo the baseline from
 
 Static checks only, on the committed file:
 
-- braces balanced (2129 open, 2129 close, comments and strings stripped);
-- every vanilla line of the baseline is still present, in order; the diff against the baseline is additions only;
-- file starts with a UTF-8 BOM, LF line endings like the baseline.
+- braces balanced; UTF-8 BOM; LF line endings;
+- both redefined templates match the 1.4.7 vanilla text apart from the added Bismarck lines;
+- in vanilla 1.4.7 no other widget uses either template.
 
 Game version, checksums (debug on/off), active mods and `error.log` findings: **not captured, no game run.**
 
@@ -107,7 +105,9 @@ Game version, checksums (debug on/off), active mods and `error.log` findings: **
 
 Multiplayer with two humans (A and B) on the production mod, debug mode off for the final checksum.
 
-1. Load to the map. Search `error.log` for `alertmanager.gui` and `bismarck_player_diplo`; there should be no new
+0. Confirm the redefinition took effect at all: with an AI offer pending, no change is expected; with a human offer, the
+   banner blinks. If it never blinks, vanilla's template won, and the file needs a different load position.
+1. Load to the map. Search `error.log` for `bismarck_player_diplo`; there should be no new
    errors compared with a run without this file.
 2. B sends A an alliance offer. On A's screen the green banner should blink red with a halo and a popup sound should
    play once. Left click, ctrl+click, right click and the tooltip should behave as in vanilla.

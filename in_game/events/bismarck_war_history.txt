@@ -170,7 +170,7 @@ bismarck_war_history.1 = {
 	immediate = { bismarck_wh_load_page = yes }
 	option = { # previous page
 		name = bismarck_war_history.1.prev
-		trigger = { var:bismarck_wh_page > 1 }
+		trigger = { has_variable = bismarck_wh_page var:bismarck_wh_page > 1 }
 		change_variable = { name = bismarck_wh_page add = -1 }
 		trigger_event_non_silently = { id = bismarck_war_history.1 }
 	}
@@ -229,7 +229,7 @@ bismarck_war_history.2 = {
 		first_valid = { triggered_desc = { trigger = { exists = scope:bismarck_wh_pa_9 } desc = bismarck_wh_pa_9 } }
 		first_valid = { triggered_desc = { trigger = { exists = scope:bismarck_wh_pa_10 } desc = bismarck_wh_pa_10 } }
 		first_valid = { triggered_desc = { trigger = { exists = scope:bismarck_wh_pa_11 } desc = bismarck_wh_pa_11 } }
-		first_valid = { triggered_desc = { trigger = { has_variable = bismarck_wh_l0_used var:bismarck_wh_l0_n_attackers > 12 } desc = bismarck_wh_l0_more_att } }
+		first_valid = { triggered_desc = { trigger = { has_variable = bismarck_wh_l0_used has_variable = bismarck_wh_l0_n_attackers var:bismarck_wh_l0_n_attackers > 12 } desc = bismarck_wh_l0_more_att } }
 		first_valid = { triggered_desc = { trigger = { has_variable = bismarck_wh_l0_used } desc = bismarck_wh_participants_def } }
 		first_valid = { triggered_desc = { trigger = { exists = scope:bismarck_wh_pd_0 } desc = bismarck_wh_pd_0 } }
 		first_valid = { triggered_desc = { trigger = { exists = scope:bismarck_wh_pd_1 } desc = bismarck_wh_pd_1 } }
@@ -243,7 +243,7 @@ bismarck_war_history.2 = {
 		first_valid = { triggered_desc = { trigger = { exists = scope:bismarck_wh_pd_9 } desc = bismarck_wh_pd_9 } }
 		first_valid = { triggered_desc = { trigger = { exists = scope:bismarck_wh_pd_10 } desc = bismarck_wh_pd_10 } }
 		first_valid = { triggered_desc = { trigger = { exists = scope:bismarck_wh_pd_11 } desc = bismarck_wh_pd_11 } }
-		first_valid = { triggered_desc = { trigger = { has_variable = bismarck_wh_l0_used var:bismarck_wh_l0_n_defenders > 12 } desc = bismarck_wh_l0_more_def } }
+		first_valid = { triggered_desc = { trigger = { has_variable = bismarck_wh_l0_used has_variable = bismarck_wh_l0_n_defenders var:bismarck_wh_l0_n_defenders > 12 } desc = bismarck_wh_l0_more_def } }
 	}
 	outcome = neutral
 	orphan = yes
