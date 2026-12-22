@@ -1,0 +1,551 @@
+﻿# Bismarck flavor pack: Bohemia.
+
+bismarck_boh_memory_of_the_blind_king = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.05
+	monthly_prestige = 0.1
+	monthly_army_tradition = 0.02
+}
+
+bismarck_boh_bolkos_castles = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.1
+	nobles_estate_target_satisfaction = 0.03
+}
+
+bismarck_boh_honoured_contract = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 0.5
+	monthly_legitimacy = 0.05
+}
+
+bismarck_boh_council_of_lords = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.08
+	stability_investment = standard_stability_investment
+	global_crown_estate_power = -0.1
+	legislative_efficiency = 0.05
+}
+
+bismarck_boh_kings_justice = {
+	game_data = {
+		category = country
+	}
+	global_crown_estate_power = 0.08
+	tax_income_efficiency = 0.05
+	nobles_estate_target_satisfaction = -0.05
+}
+
+bismarck_boh_zizkas_drum = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.08
+	discipline = 0.025
+	clergy_estate_target_satisfaction = -0.05
+}
+
+bismarck_boh_compacts_of_basel = {
+	game_data = {
+		category = country
+	}
+	tolerance_heretic = 1.5
+	stability_investment = standard_stability_investment
+	diplomatic_reputation = 0.5
+}
+
+bismarck_boh_settled_brotherhoods = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = 0.0005
+	peasants_estate_target_satisfaction = 0.05
+	global_manpower_modifier = 0.1
+}
+
+bismarck_boh_hired_brotherhoods = {
+	game_data = {
+		category = country
+	}
+	monthly_army_tradition = 0.03
+	global_manpower_modifier = -0.05
+	diplomatic_reputation = -0.25
+}
+
+bismarck_boh_religious_peace = {
+	game_data = {
+		category = country
+	}
+	tolerance_heretic = 2
+	stability_investment = standard_stability_investment
+	monthly_towards_humanist = societal_value_monthly_move
+}
+
+bismarck_boh_native_king = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.15
+	burghers_estate_target_satisfaction = 0.05
+	nobles_estate_target_satisfaction = 0.03
+	diplomatic_reputation = -0.25
+}
+
+bismarck_boh_sworn_capitulations = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.08
+	global_crown_estate_power = -0.08
+	stability_investment = small_stability_investment
+}
+
+bismarck_boh_house_of_two_crowns = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 2
+	monthly_prestige = 0.15
+}
+
+bismarck_boh_land_ordinance = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.08
+	burghers_estate_target_satisfaction = -0.08
+	legislative_efficiency = 0.1
+}
+
+bismarck_boh_common_law = {
+	game_data = {
+		category = country
+	}
+	legislative_efficiency = 0.1
+	burghers_estate_target_satisfaction = 0.04
+	stability_investment = small_stability_investment
+}
+
+bismarck_boh_lordly_breweries = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.05
+	tax_income_efficiency = 0.05
+	peasants_estate_target_satisfaction = -0.02
+}
+
+bismarck_boh_brewing_towns = {
+	game_data = {
+		category = country
+	}
+	burghers_estate_target_satisfaction = 0.07
+	global_production_efficiency = 0.05
+	nobles_estate_target_satisfaction = -0.05
+}
+
+bismarck_boh_beer_penny = {
+	game_data = {
+		category = country
+	}
+	tax_income_efficiency = 0.1
+	peasants_estate_target_satisfaction = -0.04
+	burghers_estate_target_satisfaction = -0.03
+}
+
+bismarck_boh_the_thaler = {
+	game_data = {
+		category = country
+	}
+	minting_income_factor = 0.15
+	trade_income = 0.05
+	monthly_prestige = 0.05
+}
+
+bismarck_boh_old_reformation = {
+	game_data = {
+		category = country
+	}
+	tolerance_own = 1
+	monthly_prestige = 0.1
+	cultural_influence_modifier = 0.05
+}
+
+bismarck_boh_silesian_alarm = {
+	game_data = {
+		category = country
+	}
+	global_defensive = 0.15
+	army_maintenance_efficiency = -0.05
+}
+
+bismarck_boh_court_of_wonders = {
+	game_data = {
+		category = country
+	}
+	research_speed_modifier = 0.08
+	monthly_prestige = 0.15
+	court_spending_efficiency = -0.05
+}
+
+bismarck_boh_porcelain = {
+	game_data = {
+		category = country
+	}
+	trade_income = 0.08
+	monthly_prestige = 0.1
+}
+
+bismarck_eng_warming_pan = {
+	game_data = {
+		category = country
+	}
+	research_speed_modifier = 0.03
+	monthly_prestige = -0.05
+}
+
+bismarck_boh_kunstkammer = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.25
+	cultural_influence_modifier = 0.1
+	research_speed_modifier = 0.03
+}
+
+bismarck_boh_letter_kept = {
+	game_data = {
+		category = country
+	}
+	tolerance_heretic = 2
+	stability_investment = 0.05
+	nobles_estate_target_satisfaction = 0.05
+	clergy_estate_target_satisfaction = -0.05
+}
+
+bismarck_boh_winter_king = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.2
+	diplomatic_reputation = -1
+	land_morale_modifier = 0.05
+}
+
+bismarck_boh_defending_the_crown = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.05
+	global_manpower_modifier = 0.1
+}
+
+bismarck_boh_square_of_mercy = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.08
+	stability_investment = 0.05
+	monthly_towards_humanist = societal_value_monthly_move
+}
+
+bismarck_boh_teacher_of_nations = {
+	game_data = {
+		category = country
+	}
+	global_monthly_literacy = 0.02
+	research_speed_modifier = 0.05
+}
+
+bismarck_boh_orbis_pictus = {
+	game_data = {
+		category = country
+	}
+	global_monthly_literacy = 0.02
+	research_speed_modifier = 0.04
+}
+
+bismarck_boh_friedland_army = {
+	game_data = {
+		category = country
+	}
+	army_maintenance_efficiency = 0.25
+	global_manpower_modifier = 0.25
+	global_crown_estate_power = -0.1
+	peasants_estate_target_satisfaction = -0.08
+}
+
+bismarck_boh_generalissimo = {
+	game_data = {
+		category = country
+	}
+	discipline = 0.05
+	land_morale_modifier = 0.05
+	monthly_legitimacy = -0.1
+	global_crown_estate_power = -0.15
+}
+
+bismarck_boh_second_serfdom = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.08
+	global_raw_material_output = 0.05
+	peasants_estate_target_satisfaction = -0.1
+}
+
+bismarck_boh_resettlement = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = 0.001
+	peasants_estate_target_satisfaction = 0.05
+	tax_income_efficiency = -0.05
+}
+
+bismarck_boh_border_settlers = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = 0.0015
+	monthly_towards_outward = societal_value_monthly_move
+}
+
+bismarck_boh_robota_patent = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_target_satisfaction = 0.04
+	stability_investment = small_stability_investment
+}
+
+bismarck_boh_golden_patent = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_target_satisfaction = 0.12
+	global_population_growth = 0.0005
+	nobles_estate_target_satisfaction = -0.08
+	monthly_towards_free_subjects = societal_value_monthly_move
+}
+
+bismarck_boh_saint_of_bridges = {
+	game_data = {
+		category = country
+	}
+	tolerance_own = 1
+	clergy_estate_target_satisfaction = 0.05
+	monthly_prestige = 0.1
+	cultural_influence_modifier = 0.05
+}
+
+bismarck_boh_conservatory_of_europe = {
+	game_data = {
+		category = country
+	}
+	cultural_tradition_modifier = 0.1
+	cultural_influence_modifier = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_boh_praguers_understand = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.2
+	cultural_influence_modifier = 0.1
+}
+
+bismarck_boh_national_revival = {
+	game_data = {
+		category = country
+	}
+	cultural_tradition_modifier = 0.15
+	cultural_influence_modifier = 0.1
+	burghers_estate_target_satisfaction = 0.05
+}
+
+bismarck_boh_two_languages = {
+	game_data = {
+		category = country
+	}
+	stability_investment = standard_stability_investment
+	global_monthly_literacy = 0.01
+	diplomatic_reputation = 0.5
+}
+
+bismarck_boh_metropolitan_see = {
+	game_data = {
+		category = location
+	}
+	local_monthly_development = 0.02
+	local_cultural_influence = 0.1
+	local_max_control = 0.05
+}
+
+bismarck_boh_karlstejn = {
+	game_data = {
+		category = location
+	}
+	local_cultural_influence = 0.1
+	local_defensive = 0.15
+}
+
+bismarck_boh_karlstejn_fortress = {
+	game_data = {
+		category = location
+	}
+	local_defensive = 0.4
+	local_max_control = 0.05
+}
+
+bismarck_boh_bethlehem_chapel = {
+	game_data = {
+		category = location
+	}
+	local_monthly_literacy = 0.02
+	local_monthly_development = 0.01
+	local_unrest = -0.1
+}
+
+bismarck_boh_sullen_streets = {
+	game_data = {
+		category = location
+		decaying = yes
+	}
+	local_unrest = 0.3
+	local_monthly_prosperity = -0.002
+}
+
+bismarck_boh_bathhouse_guild = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = 0.002
+	local_population_growth = 0.0005
+}
+
+bismarck_boh_national_university = {
+	game_data = {
+		category = location
+	}
+	local_cultural_tradition = 0.1
+	local_monthly_literacy = 0.02
+}
+
+bismarck_boh_european_university = {
+	game_data = {
+		category = location
+	}
+	local_monthly_literacy = 0.03
+	local_institution_growth_modifier = 0.2
+	local_monthly_development = 0.01
+}
+
+bismarck_boh_exiled_masters = {
+	game_data = {
+		category = location
+	}
+	local_monthly_literacy = 0.03
+	local_institution_growth_modifier = 0.15
+}
+
+bismarck_boh_royal_mint = {
+	game_data = {
+		category = location
+	}
+	local_silver_output_modifier = 0.25
+	local_max_control = 0.1
+	local_monthly_development = 0.02
+}
+
+bismarck_boh_schlick_mint = {
+	game_data = {
+		category = location
+	}
+	local_silver_output_modifier = 0.35
+	local_monthly_development = 0.03
+	local_max_control = -0.05
+}
+
+bismarck_boh_rozmberk_pond = {
+	game_data = {
+		category = location
+	}
+	local_raw_material_output = 0.3
+	local_population_growth = 0.0005
+	local_monthly_prosperity = 0.002
+}
+
+bismarck_boh_jewish_town = {
+	game_data = {
+		category = location
+	}
+	local_monthly_development = 0.02
+	local_monthly_literacy = 0.02
+	local_trade_center_power = 0.1
+}
+
+bismarck_boh_night_watch = {
+	game_data = {
+		category = location
+	}
+	local_unrest = -0.2
+	local_max_control = 0.05
+}
+
+bismarck_boh_twenty_seven_crosses = {
+	game_data = {
+		category = location
+	}
+	local_max_control = 0.15
+	local_unrest = 0.1
+	local_cultural_influence = -0.05
+}
+
+bismarck_boh_brethren_exiles = {
+	game_data = {
+		category = location
+	}
+	local_monthly_literacy = 0.03
+	local_production_efficiency = 0.1
+	local_monthly_development = 0.02
+}
+
+bismarck_boh_terra_felix = {
+	game_data = {
+		category = location
+	}
+	local_production_efficiency = 0.25
+	local_monthly_development = 0.04
+	local_monthly_prosperity = 0.004
+}
+
+bismarck_boh_caged_knight = {
+	game_data = {
+		category = character
+	}
+	monthly_prestige = -0.02
+}
+
+bismarck_boh_landed_prince = {
+	game_data = {
+		category = character
+	}
+	monthly_legitimacy = 0.02
+}
+
+bismarck_boh_bitter_cousin = {
+	game_data = {
+		category = character
+	}
+	monthly_legitimacy = -0.02
+}

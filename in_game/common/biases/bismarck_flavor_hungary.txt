@@ -1,0 +1,141 @@
+﻿# Bismarck flavor pack: Hungary.
+
+bismarck_hun_queens_wedding = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_hun_came_for_our_crown = {
+	value = -80
+	yearly_decay = 3
+}
+
+bismarck_hun_returned_the_letter = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hun_strong_door_opinion = {
+	value = -80
+	yearly_decay = 3
+}
+
+bismarck_hun_would_not_sell = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_hun_dalmatian_sale = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hun_border_truce = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_hun_sent_crusaders = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_hun_sent_velvet = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_hun_has_our_crown = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_hun_returned_our_crown = {
+	value = 100
+	yearly_decay = 4
+}
+
+bismarck_hun_crown_ransomed = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_hun_offered_the_crown = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hun_sent_back_the_bride = {
+	value = -50
+	yearly_decay = 2
+}
+
+bismarck_hun_gaoler = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_hun_voivodes_ally = {
+	value = 50
+	yearly_decay = 2
+}
+
+bismarck_hun_shut_the_door = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_hun_kept_a_promise = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hun_two_faced_friar = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_hun_ribbon = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_hun_plotted = {
+	value = -50
+	yearly_decay = 2
+}
+
+bismarck_hun_took_our_subjects = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_hun_paid_the_kuruc = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_hun_chess_partner = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_hun_shot_the_turk = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_hun_the_right_people = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hun_wore_the_robe = {
+	value = 50
+	yearly_decay = 2
+}
+
+bismarck_hun_sent_back_the_robe = {
+	value = -30
+	yearly_decay = 1
+}

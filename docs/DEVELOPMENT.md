@@ -37,6 +37,7 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Colonization research](AGENT_COLONIZATION_RESEARCH.md): research report and phased design for colonization.
 - [Debug console](AGENT_DEBUG_CONSOLE.md): integrated debug shortcut, source attribution, scan-code input workflow, production checksums, and runtime evidence.
 - [Player diplomatic alerts](AGENT_PLAYER_DIPLO_ALERTS.md): blinking banner and sound for offers from human players, two-template GUI override, alternatives ruled out; unverified in game.
+- [Bohemia, Hungary and Austria flavor](AGENT_DANUBE_FLAVOR.md): 180 events, reforms, privileges and late Bohemian advances; static checks only, test list included.
 
 Document each future mod change here, including what changed and why, affected files, runtime test setup and evidence, and anything not verified. Historical tests describe what was actually done; they are not precedents overriding the current testing requirements.
 
