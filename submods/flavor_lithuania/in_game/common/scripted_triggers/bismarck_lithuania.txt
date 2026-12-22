@@ -1,0 +1,19 @@
+﻿# Lithuania flavor. See docs/AGENT_LITHUANIA_FLAVOR.md.
+
+# Poland (or the Commonwealth) shares our ruler, is our ally or is our overlord.
+bismarck_lit_tied_to_poland = {
+	OR = {
+		c:POL ?= {
+			NOT = { this = root }
+			OR = { in_union_with = root is_allied_with = { target = root } }
+		}
+		c:PLC ?= {
+			NOT = { this = root }
+			OR = { in_union_with = root is_allied_with = { target = root } }
+		}
+		AND = {
+			is_subject = yes
+			overlord ?= { OR = { tag = POL tag = PLC } }
+		}
+	}
+}

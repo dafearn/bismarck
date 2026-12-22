@@ -1,0 +1,264 @@
+﻿# Lithuania flavor. See docs/AGENT_LITHUANIA_FLAVOR.md.
+
+bismarck_lit_crown_decision = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_lit_crown_decision.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = LIT
+		government_type = government_type:monarchy
+		country_rank_level < 3
+	}
+
+	allow = {
+		owns = location:vilnius
+		is_subject = no
+		at_war = no
+		num_locations >= 60
+		legitimacy >= 60
+		trigger_if = {
+			limit = { has_variable = bismarck_lit_crown_wanted }
+			prestige >= 15
+		}
+		trigger_else = { prestige >= 40 }
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = { 10 = interior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate } }
+
+	option = {
+		name = bismarck_lit_crown_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			custom_tooltip = bismarck_lit_crown_decision.tt
+			trigger_event_non_silently = { id = bismarck_lithuania.801 }
+		}
+	}
+}
+
+bismarck_lit_temple = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_lit_temple.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = LIT
+		religion = religion:romuva
+	}
+
+	allow = {
+		owns = location:vilnius
+		current_year >= 1360
+		gold >= 100
+		stability >= 10
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = { 10 = exterior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate } }
+
+	option = {
+		name = bismarck_lit_temple.a
+		ai_chance = { value = 60 }
+		effect = {
+			change_gold_effect = { scale = -5 }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+			add_prestige = prestige_severe_bonus
+			location:vilnius = { add_location_modifier = { modifier = bismarck_lit_perkunas_temple years = -1 mode = add_and_extend } }
+			add_country_modifier = { modifier = bismarck_lit_fire_kindled years = 40 mode = add_and_extend }
+		}
+	}
+	option = {
+		name = bismarck_lit_temple.b
+		ai_chance = { value = 40 }
+		effect = {
+			change_gold_effect = { scale = -2 }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+			add_country_modifier = { modifier = bismarck_lit_groves_everywhere years = 40 mode = add_and_extend }
+		}
+	}
+}
+
+bismarck_lit_harbor = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_lit_harbor.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = LIT
+	}
+
+	allow = {
+		owns = location:palanga
+		current_year >= 1500
+		gold >= 150
+		at_war = no
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = exterior 10 = regular }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate } }
+
+	option = {
+		name = bismarck_lit_harbor.a
+		ai_chance = { value = 100 }
+		effect = {
+			change_gold_effect = { scale = -5 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+			location:palanga = { add_location_modifier = { modifier = bismarck_lit_sventoji_port years = -1 mode = add_and_extend } }
+			add_country_modifier = { modifier = bismarck_lit_port_of_our_own years = 25 mode = add_and_extend }
+			custom_tooltip = bismarck_lit_harbor.tt
+			save_scope_as = bismarck_lithuania
+			hidden_effect = {
+				location:london.owner ?= {
+					if = {
+						limit = { NOT = { this = root } NOT = { is_at_war_with = root } }
+						trigger_event_non_silently = { id = bismarck_lithuania.811 days = 30 }
+					}
+				}
+				location:amsterdam.owner ?= {
+					if = {
+						limit = { NOT = { this = root } NOT = { is_at_war_with = root } NOT = { this = location:london.owner } }
+						trigger_event_non_silently = { id = bismarck_lithuania.811 days = 45 }
+					}
+				}
+				location:stockholm.owner ?= {
+					if = {
+						limit = { NOT = { this = root } NOT = { is_at_war_with = root } NOT = { this = location:london.owner } NOT = { this = location:amsterdam.owner } }
+						trigger_event_non_silently = { id = bismarck_lithuania.811 days = 60 }
+					}
+				}
+			}
+		}
+	}
+}
+
+bismarck_lit_canal = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_lit_canal.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = LIT
+		current_year >= 1700
+	}
+
+	allow = {
+		owns = location:pinsk
+		owns = location:slonim
+		gold >= 300
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = exterior 10 = regular }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate } }
+
+	option = {
+		name = bismarck_lit_canal.a
+		ai_chance = { value = 70 }
+		effect = {
+			change_gold_effect = { scale = -9 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+			location:pinsk = { add_location_modifier = { modifier = bismarck_lit_canal_town years = -1 mode = add_and_extend } }
+			location:slonim = { add_location_modifier = { modifier = bismarck_lit_canal_town_north years = -1 mode = add_and_extend } }
+			add_country_modifier = { modifier = bismarck_lit_two_seas years = 50 mode = add_and_extend }
+		}
+	}
+	option = {
+		name = bismarck_lit_canal.b
+		ai_chance = { value = 30 }
+		effect = {
+			change_gold_effect = { scale = -4 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			add_prestige = prestige_severe_bonus
+			culture = { add_cultural_influence = cultural_influence_mild_bonus }
+			culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+			location:slonim = { add_location_modifier = { modifier = bismarck_lit_floating_theater years = 40 mode = add_and_extend } }
+		}
+	}
+}
+
+bismarck_lit_joint_sejm = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_lit_joint_sejm.historical_info
+
+	potential = {
+		has_or_had_tag = LIT
+		current_year >= 1400
+		bismarck_lit_tied_to_poland = yes
+	}
+
+	allow = {
+		stability >= 0
+		location:krakow.owner ?= { NOT = { this = root } NOT = { is_at_war_with = root } }
+		custom_tooltip = {
+			text = bismarck_lit_joint_sejm.cd
+			NOT = { has_variable = bismarck_lit_sejm_cd }
+		}
+	}
+
+	ai_will_do = { value = 40 }
+
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate } }
+
+	option = {
+		name = bismarck_lit_joint_sejm.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_lit_sejm_cd value = yes years = 25 }
+			change_gold_effect = { scale = -1 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			custom_tooltip = bismarck_lit_joint_sejm.tt
+			location:krakow.owner = { save_scope_as = bismarck_krakow }
+			save_scope_as = bismarck_lithuania
+			scope:bismarck_krakow = { trigger_event_non_silently = { id = bismarck_lithuania.821 days = 15 } }
+		}
+	}
+}
+
+bismarck_lit_call_boyars = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = LIT
+	}
+
+	allow = {
+		at_war = yes
+		owns = location:vilnius
+		estate_satisfaction:nobles_estate >= 0.5
+		custom_tooltip = {
+			text = bismarck_lit_call_boyars.cd
+			NOT = { has_variable = bismarck_lit_boyars_cd }
+		}
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = { 10 = exterior 10 = armed }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate } }
+
+	option = {
+		name = bismarck_lit_call_boyars.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_lit_boyars_cd value = yes years = 25 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			location:vilnius = {
+				create_sub_unit_of_category = sub_unit_category:army_light_cavalry
+				create_sub_unit_of_category = sub_unit_category:army_light_cavalry
+				create_sub_unit_of_category = sub_unit_category:army_light_cavalry
+			}
+			add_manpower = { value = root.monthly_manpower multiply = 2 }
+			add_country_modifier = { modifier = bismarck_lit_boyars_called years = 3 mode = add_and_extend }
+		}
+	}
+}

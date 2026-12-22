@@ -1,0 +1,536 @@
+﻿# Lithuania flavor opinions. See docs/AGENT_LITHUANIA_FLAVOR.md.
+
+bismarck_lit_opinion_sung_about = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_kept_the_horse = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_good_sport = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_easter_visit = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_easter_kiss = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_armed_vytautas = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_hosts_vytautas = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_sent_the_bill = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_earl_apology = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_filed_the_letter = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_wool_and_wax = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_shocked_neighbor = {
+	value = -35
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_fires_put_out = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_real_border = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_refused_arms = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_brothers_in_arms = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_one_parliament = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_spread_the_speech = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_bees_believed = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_bees_believed_other = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_one_does_not_count = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_one_does_not_count_other = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_slow_commission = {
+	value = -5
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_wants_a_crown = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_refused_a_crown = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_sent_a_crown = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_crowned_our_neighbor = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_crown_was_a_joke = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_beat_the_doctors = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_stole_the_crown = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_let_it_pass = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_crown_with_conditions = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_signed_for_life = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_elected_alone = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_one_election = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_took_princes = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_took_princes_only = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_stayed_border = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_wedding_for_border = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_hired_glinski = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_houses_glinski = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_married_glinski = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_insulted_barbara = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_crown_for_union = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_kept_his_word = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_crowned_barbara = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_printed_the_letter = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_long_reply = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_sold_kurbsky = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_offered_kurbsky = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_empty_room = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_signed_at_lublin = {
+	value = 100
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_equal_with_equal = {
+	value = 100
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_our_seal = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_one_name = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_papers_for_the_south = {
+	value = -75
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_rode_after_us = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_let_us_go = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_learn_the_songs = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_drank_the_wine = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_kind_letter = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_missing_paragraph = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_small_type = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_spare_tsar_kept = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_closed_carriage = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_sent_a_ghost = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_bought_his_men = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_kedainiai = {
+	value = -100
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_stood_by_us = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_signed_kedainiai = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_horses_did_not_wait = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_honest_answer = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_called_us_traitors = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_letters_at_last = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_guests_who_go = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_the_seasons = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_printed_the_seasons = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_german_twice = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_one_nation = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_own_constitution = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_mutual_pledge = {
+	value = 100
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_we_can_count = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_voted_down = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_only_the_bedroom = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_closed_the_inns = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_definite_answer = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_warm_feeling = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_honest_marshal = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_taught_not_killed = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_ten_franciscans = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_kept_the_wasp = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_took_the_prussians = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_black_sow = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_philosophers_journey = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_sent_bishops = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_banned_the_book = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_said_it_aloud = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_two_lungs = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_blessed_crown = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_lit_opinion_blessing_for_sale = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_away_from_oaks = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_first_warehouse = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_only_a_beach = {
+	value = -5
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_told_danzig = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_quarter_troops = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_open_markets = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_lit_opinion_committee_of_mead = {
+	value = -15
+	yearly_decay = 1
+}

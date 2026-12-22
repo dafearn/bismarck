@@ -22,6 +22,7 @@ The core is the repository root (`in_game`, `main_menu`, `loading_screen`). It h
 | `bismarck_flavor_danube` | `submods/flavor_danube` | Bohemia, Hungary, Austria |
 | `bismarck_flavor_ruthenia` | `submods/flavor_ruthenia` | Kyiv and Ruthenia |
 | `bismarck_flavor_georgia` | `submods/flavor_georgia` | Georgia |
+| `bismarck_flavor_lithuania` | `submods/flavor_lithuania` | Lithuania, including as the Commonwealth |
 | `bismarck_complete` | built, not stored | The core and every pack |
 
 ## Building

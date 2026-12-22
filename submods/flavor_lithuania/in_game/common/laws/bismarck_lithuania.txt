@@ -1,0 +1,93 @@
+﻿# Lithuania flavor. See docs/AGENT_LITHUANIA_FLAVOR.md.
+
+bismarck_lit_union_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		has_or_had_tag = LIT
+		current_year >= 1385
+	}
+
+	bismarck_lit_union_alone = {
+		country_modifier = {
+			monthly_legitimacy = 0.05
+			global_defensive = 0.05
+			monthly_towards_inward = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate }
+		years = 2
+	}
+
+	bismarck_lit_union_crowns = {
+		country_modifier = {
+			diplomatic_capacity_modifier = 0.05
+			land_morale_modifier = 0.025
+			global_nobles_estate_power = 0.05
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+
+	bismarck_lit_union_equal = {
+		country_modifier = {
+			diplomatic_reputation = 1
+			legislative_efficiency = 0.05
+			monthly_towards_decentralization = societal_value_monthly_move
+		}
+		estate_preferences = { nobles_estate clergy_estate }
+		years = 2
+	}
+
+	bismarck_lit_union_one = {
+		country_modifier = {
+			country_cabinet_efficiency = 0.05
+			trade_income = 0.025
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_centralization = societal_value_monthly_move
+		}
+		estate_preferences = { burghers_estate }
+		years = 2
+	}
+}
+
+bismarck_lit_old_faith_law = {
+	unique = yes
+	law_category = religious
+	potential = {
+		has_or_had_tag = LIT
+		religion = religion:romuva
+		has_unlocked_law_trigger = { type = bismarck_lit_old_faith_law }
+	}
+
+	bismarck_lit_faith_hearths = {
+		country_modifier = {
+			tolerance_heathen = 1
+			tolerance_heretic = 1
+			peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+			monthly_towards_communalism = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate burghers_estate }
+		years = 2
+	}
+
+	bismarck_lit_faith_temples = {
+		country_modifier = {
+			tolerance_own = 1
+			global_pop_conversion_speed_modifier = 0.1
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_clergy_estate_power = 0.1
+		}
+		estate_preferences = { clergy_estate }
+		years = 2
+	}
+
+	bismarck_lit_faith_duke = {
+		country_modifier = {
+			global_crown_estate_power = 0.1
+			monthly_legitimacy = 0.1
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+}

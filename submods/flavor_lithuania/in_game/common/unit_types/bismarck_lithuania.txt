@@ -1,0 +1,15 @@
+﻿# Lithuania flavor. See docs/AGENT_LITHUANIA_FLAVOR.md.
+
+bismarck_lit_a_petyhorcy = {
+	copy_from = a_age_4_reformation_light_cavalry
+	is_special = yes
+	upgrades_to = a_hussars
+	buildable = yes
+	country_potential = {
+		has_unlocked_unit_trigger = { type = bismarck_lit_a_petyhorcy }
+	}
+	strength_damage_done = 0.1
+	morale_damage_done = 0.15
+
+	gfx_tags = { spear_tag medium_tag }
+}

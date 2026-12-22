@@ -1,0 +1,12 @@
+﻿# Lithuania flavor. See docs/AGENT_LITHUANIA_FLAVOR.md.
+
+yearly_country_pulse = { on_actions = { bismarck_lit_yearly_pulse } }
+
+# The solstice comes round about twice a century. The event sets its own cooldown.
+bismarck_lit_yearly_pulse = {
+	trigger = { has_or_had_tag = LIT }
+	random_events = {
+		chance_to_happen = 5
+		100 = bismarck_lithuania.671
+	}
+}

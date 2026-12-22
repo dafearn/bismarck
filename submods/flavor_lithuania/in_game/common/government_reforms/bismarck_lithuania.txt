@@ -1,0 +1,72 @@
+﻿# Lithuania flavor. See docs/AGENT_LITHUANIA_FLAVOR.md.
+
+bismarck_lit_dyarchy = {
+	age = age_1_traditions
+	unique = yes
+	government = monarchy
+	potential = {
+		has_or_had_tag = LIT
+		has_unlocked_government_reform_trigger = { type = bismarck_lit_dyarchy }
+	}
+	country_modifier = {
+		global_defensive = 0.1
+		monthly_army_tradition = 0.03
+		country_cabinet_efficiency = 0.05
+		global_nobles_estate_power = 0.1
+	}
+	years = 2
+}
+
+bismarck_lit_kingdom = {
+	age = age_2_renaissance
+	unique = yes
+	government = monarchy
+	potential = {
+		has_or_had_tag = LIT
+		has_unlocked_government_reform_trigger = { type = bismarck_lit_kingdom }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_lit_two_nations } }
+	country_modifier = {
+		monthly_legitimacy = 0.1
+		diplomatic_reputation = 1
+		cultural_influence_modifier = 0.1
+	}
+	years = 2
+}
+
+bismarck_lit_two_nations = {
+	age = age_4_reformation
+	unique = yes
+	government = monarchy
+	potential = {
+		has_or_had_tag = LIT
+		has_unlocked_government_reform_trigger = { type = bismarck_lit_two_nations }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_lit_kingdom } }
+	country_modifier = {
+		diplomatic_capacity_modifier = 0.1
+		stability_investment = 0.02
+		legislative_efficiency = 0.05
+		nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+		global_nobles_estate_power = 0.1
+	}
+	years = 2
+}
+
+bismarck_lit_krivis = {
+	age = age_1_traditions
+	unique = yes
+	potential = {
+		has_or_had_tag = LIT
+		religion = religion:romuva
+		has_unlocked_government_reform_trigger = { type = bismarck_lit_krivis }
+	}
+	country_modifier = {
+		tolerance_own = 1
+		stability_investment = 0.02
+		monthly_prestige = 0.05
+		clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+		global_clergy_estate_power = 0.1
+	}
+	years = 2
+}
