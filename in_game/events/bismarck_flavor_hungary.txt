@@ -620,7 +620,7 @@ bismarck_hun.11 = {
 		has_ruler = yes
 		ruler = { is_adult = yes }
 		country_has_estate = estate_type:nobles_estate
-		"estate_satisfaction(estate_type:nobles_estate)" < 0.55
+		estate_satisfaction = { estate_type = estate_type:nobles_estate value < 0.55 }
 	}
 
 	immediate = {
@@ -2082,7 +2082,8 @@ bismarck_hun.39 = {
 
 	trigger = {
 		owns = location:eger
-		is_at_war = yes
+		country_exists = c:TUR
+		is_at_war_with = c:TUR
 	}
 
 	immediate = {
@@ -2151,8 +2152,8 @@ bismarck_hun.40 = {
 	}
 
 	trigger = {
-		is_at_war = yes
 		country_exists = c:TUR
+		is_at_war_with = c:TUR
 		any_owned_location = { area = area:transdanubia_area }
 		NOT = { has_variable = bismarck_hun_zrinyi }
 	}
@@ -2541,7 +2542,7 @@ bismarck_hun.48 = {
 		country_has_estate = estate_type:nobles_estate
 		OR = {
 			is_subject = yes
-			"estate_satisfaction(estate_type:nobles_estate)" < 0.55
+			estate_satisfaction = { estate_type = estate_type:nobles_estate value < 0.55 }
 		}
 	}
 
@@ -2818,8 +2819,8 @@ bismarck_hun.52 = {
 		NOT = { has_global_variable = bismarck_rakoczi_war }
 		OR = {
 			tag = HAB
-			"estate_satisfaction(estate_type:peasants_estate)" < 0.55
-			"estate_satisfaction(estate_type:nobles_estate)" < 0.55
+			estate_satisfaction = { estate_type = estate_type:peasants_estate value < 0.55 }
+			estate_satisfaction = { estate_type = estate_type:nobles_estate value < 0.55 }
 			has_variable = bismarck_hun_martyrs
 		}
 	}
@@ -3030,7 +3031,7 @@ bismarck_hun.55 = {
 	image = "gfx/interface/illustrations/disaster/struggle_for_royal_power.dds"
 
 	trigger = {
-		is_at_war = yes
+		at_war = yes
 		has_ruler = yes
 		ruler = { is_female = yes }
 		any_owned_location = { area = area:slovakia_area }

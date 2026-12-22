@@ -55,7 +55,7 @@
  bismarck_hun.10.desc: "Knights have come from the west. Their armour is magnificent, their horses are the size of barns, and they have brought a wine list. They would like to know which way the Turks are. They intend to charge first. It is, they explain, a matter of precedence."
  bismarck_hun.10.a: "Ask them politely to let the light horse go ahead."
  bismarck_hun.10.b: "Let them charge. God protects children and Frenchmen."
- bismarck_hun.11.title: "The King Is in the Tower of [ShowLocationNameWithNoTooltip('buda')]"
+ bismarck_hun.11.title: "The King Is in the Tower of [ShowLocationNameWithNoTooltip('siklos')]"
  bismarck_hun.11.desc: "They came into the council chamber in the spring, unarmed out of courtesy, and asked [target_ruler.GetName] to dismiss all foreigners from the government. The king said that he would not dismiss even one. So they arrested him.\n\n[target_character.GetName], who is archbishop, now keeps the great seal. He has had a new one cut. It says, 'Seal of the Holy Crown of [ROOT.GetCountry.GetNameWithNoTooltip]', and there is no king on it. It has occurred to some of the barons that the kingdom is running rather well."
  bismarck_hun.11.historical_info: "Sigismund was seized by his barons on 28 April 1401 and held for half a year. The council governed in the name of the Holy Crown, an idea that outlived the crisis: the crown itself, not its wearer, was the sovereign. Sigismund was freed by the Garais, married into the family, and founded the Order of the Dragon seven years later to be sure of his friends."
  bismarck_hun.11.a: "Marry into the family of the gaoler."
