@@ -1,0 +1,14 @@
+﻿# Bismarck colonization pacing phase 2. See docs/AGENT_COLONIZATION_PACING.md.
+namespace = bismarck_colonization
+
+bismarck_colonization.1 = { # Interior charter abandoned
+	type = country_event
+	title = bismarck_colonization.1.title
+	desc = bismarck_colonization.1.desc
+	outcome = negative
+
+	option = {
+		name = bismarck_colonization.1.a
+		custom_tooltip = bismarck_colonization.1.tt
+	}
+}

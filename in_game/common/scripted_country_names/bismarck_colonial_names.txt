@@ -1,0 +1,431 @@
+﻿# Historical and what-if names for colonial nations, chosen by overlord and capital.
+# Adds to vanilla's list without replacing any entry. See docs/AGENT_COLONIAL_FLAVOR.md.
+
+bismarck_new_france_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:french_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_canada
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_acadia_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:french_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_acadia
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_french_louisiana_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:french_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_louisiana
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_antarctic_france_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:french_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_brazil
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_saint_domingue_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:french_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_greater_antilles
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_england_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:british_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_new_england
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_virginia_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:british_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_chesapeake
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_carolina_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:british_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_carolinas
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_ruperts_land_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:british_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_ruperts_land
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_netherland_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:netherlandish_group }
+			}
+		}
+	}
+	capital_trigger = {
+		OR = {
+			area = area:new_jersey_area
+			area = area:pennsylvania_area
+			area = area:westsylvania_area
+		}
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_dutch_brazil_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:netherlandish_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_brazil
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_cape_colony_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:netherlandish_group }
+				culture = { has_culture_group = culture_group:british_group }
+			}
+		}
+	}
+	capital_trigger = {
+		region = region:southern_africa_region
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_sweden_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				tag = SWE
+				tag = SCA
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_middle_colonies
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_vinland_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:scandinavian_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_acadia
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_danish_west_indies_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				tag = DAN
+				tag = NOR
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_lesser_antilles
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_courland_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:baltic_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_lesser_antilles
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_caledonia_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:scottish_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_central_america
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_klein_venedig_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:german_group }
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_venezuela
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_brandenburg_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				tag = BRA
+				tag = PRU
+			}
+		}
+	}
+	capital_trigger = {
+		sub_continent = sub_continent:north_america
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_tuscany_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				tag = FLO
+				tag = TUS
+			}
+		}
+	}
+	capital_trigger = {
+		is_in_scripted_geography = scripted_geography:bismarck_cr_guiana
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_venice_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				tag = VEN
+			}
+		}
+	}
+	capital_trigger = {
+		continent = continent:america
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_genoa_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				tag = GEN
+			}
+		}
+	}
+	capital_trigger = {
+		continent = continent:america
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_russian_america_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:russian_group }
+			}
+		}
+	}
+	capital_trigger = {
+		OR = {
+			is_in_scripted_geography = scripted_geography:bismarck_cr_alaska
+			is_in_scripted_geography = scripted_geography:bismarck_cr_oregon
+			is_in_scripted_geography = scripted_geography:bismarck_cr_california
+		}
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_poland_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:polish_group }
+			}
+		}
+	}
+	capital_trigger = {
+		continent = continent:america
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_hungary_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:hungarian_group }
+			}
+		}
+	}
+	capital_trigger = {
+		continent = continent:america
+	}
+	location_trigger = {
+	}
+}
+
+bismarck_new_bohemia_scripted_country_name = {
+	country_trigger = {
+		is_subject_type = colonial_nation
+		overlord ?= {
+			OR = {
+				culture = { has_culture_group = culture_group:bohemian_group }
+			}
+		}
+	}
+	capital_trigger = {
+		continent = continent:america
+	}
+	location_trigger = {
+	}
+}

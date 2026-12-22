@@ -1,0 +1,80 @@
+﻿# Colonial flavor pulses. Monthly and yearly only (Daily Tick safe). See docs/AGENT_COLONIAL_FLAVOR.md.
+yearly_country_pulse = {
+	on_actions = {
+		bismarck_colonial_empire_pulse
+		bismarck_colonial_rivalry_pulse
+		bismarck_first_contact_pulse
+	}
+}
+
+# From colonial_charter_monthly_pulse (bismarck_colonization.txt): root = colonizer,
+# scope:target = colonial charter. About one event per charter every four years, and
+# at most one every two years per colonizer.
+bismarck_colony_life_pulse = {
+	trigger = {
+		NOT = { has_variable = bismarck_colony_life_cooldown }
+	}
+	random_events = {
+		chance_to_happen = 2
+		10 = bismarck_colony_life.1
+		10 = bismarck_colony_life.2
+		3 = bismarck_colony_life.3
+		4 = bismarck_colony_life.4
+		10 = bismarck_colony_life.5
+		10 = bismarck_colony_life.6
+		10 = bismarck_colony_life.7
+		10 = bismarck_colony_life.8
+		10 = bismarck_colony_life.9
+		10 = bismarck_colony_life.10
+		10 = bismarck_colony_life.11
+	}
+}
+
+bismarck_colonial_empire_pulse = {
+	trigger = {
+		NOT = { has_variable = bismarck_colonial_empire_cooldown }
+		any_subject = { is_subject_type = colonial_nation }
+	}
+	random_events = {
+		chance_to_happen = 30
+		10 = bismarck_colonial_empire.1
+		10 = bismarck_colonial_empire.2
+		10 = bismarck_colonial_empire.3
+		10 = bismarck_colonial_empire.4
+		10 = bismarck_colonial_empire.5
+		10 = bismarck_colonial_empire.6
+		10 = bismarck_colonial_empire.7
+		10 = bismarck_colonial_empire.8
+		10 = bismarck_colonial_empire.9
+	}
+}
+
+bismarck_colonial_rivalry_pulse = {
+	trigger = {
+		NOT = { has_variable = bismarck_colonial_rivalry_cooldown }
+		any_subject = { is_subject_type = colonial_nation }
+	}
+	random_events = {
+		chance_to_happen = 25
+		10 = bismarck_colonial_rivalry.1
+		10 = bismarck_colonial_rivalry.4
+		10 = bismarck_colonial_rivalry.7
+		10 = bismarck_colonial_rivalry.10
+	}
+}
+
+bismarck_first_contact_pulse = {
+	trigger = {
+		NOT = { has_variable = bismarck_first_contact_cooldown }
+		current_year >= 1450
+		bismarck_is_overseas_host = yes
+		bismarck_has_strangers_nearby = yes
+	}
+	random_events = {
+		chance_to_happen = 30
+		10 = bismarck_first_contact.1
+		10 = bismarck_first_contact.2
+		10 = bismarck_first_contact.3
+		10 = bismarck_first_contact.4
+	}
+}

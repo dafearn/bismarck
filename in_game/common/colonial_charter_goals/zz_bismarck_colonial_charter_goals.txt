@@ -1,0 +1,218 @@
+﻿# Bismarck colonization pacing: one colonial nation per colonizer per colonial region. See docs/AGENT_COLONIZATION_PACING.md.
+
+REPLACE:form_colonial_nation = {
+	is_available = {
+		scope:target = {
+			not = {
+				any_location_in_province_definition = {
+					controller ?= {
+						not = { this = scope:owner }
+					}
+				}
+			}
+			any_location_in_province_definition = {
+				would_be_overseas_for = scope:owner
+			}
+		}
+		# Bismarck: one colonial nation per colonizer per colonial region
+		# (scripted_geography/bismarck_colonial_regions.txt); later charters in
+		# the region use expand_subject.
+		scope:owner = {
+			NOT = {
+				any_subject = {
+					is_subject_type = colonial_nation
+					bismarck_capital_in_target_colonial_region = yes
+				}
+			}
+		}
+	}
+
+	# Bismarck: vanilla scored this down beside an existing colonial nation. It is
+	# now only available where the colonizer has none in the region, so a new
+	# nation is always the sensible default there.
+	default_priority = {
+		value = 100
+	}
+
+	effect = {
+		# Select the best capital location
+		if = {
+			limit = {
+				scope:target = {
+					any_location_in_province_definition = { is_city = yes  count = 0 }
+				}
+			}
+			scope:target = {
+				ordered_location_in_province_definition = {
+					max = 1
+					order_by = best_capital_for_colony
+					save_scope_as = new_town
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:new_town }
+			scope:new_town = {
+				change_location_rank = location_rank:town
+				cc_setup_new_town = yes
+			}
+		}
+		scope:target = {
+			create_location_country_from_province_definition = {
+				subject_type = subject_type:colonial_nation
+				from = scope:owner
+				capital = scope:new_town
+				hidden_effect = { setup_colonial_nation = yes }
+				add_truce_with = {
+					target = scope:owner
+					mutual = yes
+				}
+			}
+		}
+		# Bismarck: the race for the New World.
+		hidden_effect = {
+			scope:owner = { bismarck_record_colonial_founding = yes }
+		}
+	}
+
+	# Bismarck: always beats expanding a neighbouring region's nation (500).
+	ai_will_select = {
+		value = 1000
+	}
+}
+
+REPLACE:expand_subject = {
+	needs_subject = yes
+	is_valid_subject = {
+		# ROOT = candidate subject country
+		# scope:owner = owner/actor country
+		# scope:target = province definition being colonized
+		is_subject_type = colonial_nation
+		is_subject_of = scope:owner
+		# Bismarck: join the nation of the same colonial region. A neighbouring
+		# region's nation is only offered when there is none (AI) or to humans.
+		OR = {
+			bismarck_capital_in_target_colonial_region = yes
+			AND = {
+				OR = {
+					capital.area = scope:target.area
+					capital.area = { any_neighbor_area = { this = scope:target.area } }
+				}
+				scope:owner = {
+					OR = {
+						is_ai = no
+						NOT = {
+							any_subject = {
+								is_subject_type = colonial_nation
+								bismarck_capital_in_target_colonial_region = yes
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_available = {
+		scope:target = {
+			not = {
+				any_location_in_province_definition = {
+					controller ?= {
+						not = { this = scope:owner }
+					}
+				}
+			}
+		}
+		scope:owner = {
+			any_subject = { is_subject_type = colonial_nation }
+		}
+	}
+
+	# Bismarck: vanilla only looked at the same and adjacent areas, so land elsewhere
+	# in the region scored 0 and stayed a territory (or was never settled by the AI).
+	default_priority = {
+		value = 0
+		if = {
+			limit = {
+				scope:owner = {
+					any_subject = {
+						is_subject_type = colonial_nation
+						bismarck_capital_in_target_colonial_region = yes
+					}
+				}
+			}
+			add = 200
+		}
+		else_if = {
+			limit = {
+				scope:owner = {
+					any_subject = {
+						is_subject_type = colonial_nation
+						capital.area = { any_neighbor_area = { this = scope:target.area } }
+					}
+				}
+			}
+			add = 40
+		}
+	}
+
+	effect = {
+		# Select best capital location (same logic as form_colonial_nation)
+		if = {
+			limit = {
+				scope:target = {
+					any_location_in_province_definition = {
+						is_city = yes
+						count = 0
+					}
+				}
+			}
+			scope:target = {
+				ordered_location_in_province_definition = {
+					max = 1
+					order_by = best_capital_for_colony
+					save_scope_as = new_town
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:new_town }
+			scope:new_town = {
+				change_location_rank = location_rank:town
+				cc_setup_new_town = yes
+			}
+		}
+
+		scope:target = {
+			every_location_in_province_definition = {
+				change_location_owner = scope:goal_subject
+			}
+		}
+	}
+
+	ai_will_select = {
+		value = 0
+		if = {
+			limit = {
+				scope:owner = {
+					any_subject = {
+						is_subject_type = colonial_nation
+						bismarck_capital_in_target_colonial_region = yes
+					}
+				}
+			}
+			add = 3000
+		}
+		else_if = {
+			limit = {
+				scope:owner = {
+					any_subject = {
+						is_subject_type = colonial_nation
+						capital.area = { any_neighbor_area = { this = scope:target.area } }
+					}
+				}
+			}
+			add = 500
+		}
+	}
+}
