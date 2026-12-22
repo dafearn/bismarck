@@ -31,21 +31,29 @@ bismarck_swb_leucorea_advance = {
 	icon = furstenschule
 	potential = { has_or_had_tag = SWB }
 	research_speed_modifier = 0.05
-	global_monthly_literacy = 0.02
+	global_monthly_literacy = 0.01
 }
 
 bismarck_swb_electoral_chancery = {
 	age = age_4_reformation
 	icon = father_governs_children
-	potential = { has_or_had_tag = SWB }
-	cultural_influence_modifier = 0.2
+	potential = {
+		has_or_had_tag = SWB
+		NOT = { has_or_had_tag = PRU }
+		NOT = { has_or_had_tag = GER }
+	}
+	cultural_influence_modifier = 0.1
 	country_cabinet_efficiency = 0.05
 }
 
 bismarck_swb_defensioners = {
 	age = age_5_absolutism
 	icon = defensive_army
-	potential = { has_or_had_tag = SWB }
+	potential = {
+		has_or_had_tag = SWB
+		NOT = { has_or_had_tag = PRU }
+		NOT = { has_or_had_tag = GER }
+	}
 	global_manpower_modifier = 0.15
 	global_defensive = 0.15
 }
@@ -53,7 +61,11 @@ bismarck_swb_defensioners = {
 bismarck_swb_professors_republic = {
 	age = age_6_revolutions
 	icon = enlightenment_advance
-	potential = { has_or_had_tag = SWB }
+	potential = {
+		has_or_had_tag = SWB
+		NOT = { has_or_had_tag = PRU }
+		NOT = { has_or_had_tag = GER }
+	}
 	research_speed_modifier = 0.1
 	global_institution_growth_modifier = 0.1
 }

@@ -37,7 +37,11 @@ bismarck_wur_honourables = {
 bismarck_wur_state_examination = {
 	age = age_4_reformation
 	icon = furstenschule
-	potential = { has_or_had_tag = WUR }
+	potential = {
+		has_or_had_tag = WUR
+		NOT = { has_or_had_tag = PRU }
+		NOT = { has_or_had_tag = GER }
+	}
 	global_monthly_literacy = 0.03
 	research_speed_modifier = 0.05
 }
@@ -45,15 +49,26 @@ bismarck_wur_state_examination = {
 bismarck_wur_swabian_circle = {
 	age = age_5_absolutism
 	icon = imperial_ambitions
-	potential = { has_or_had_tag = WUR }
+	potential = {
+		has_or_had_tag = WUR
+		NOT = { has_or_had_tag = PRU }
+		NOT = { has_or_had_tag = GER }
+	}
 	diplomatic_reputation = diplomatic_reputation_mild_bonus
 	global_defensive = 0.1
+	antagonism_received_modifier = -0.1
+	global_manpower_modifier = 0.1
 }
 
 bismarck_wur_poets_and_tinkers = {
 	age = age_6_revolutions
 	icon = industry_promotion_advance
-	potential = { has_or_had_tag = WUR }
+	potential = {
+		has_or_had_tag = WUR
+		NOT = { has_or_had_tag = PRU }
+		NOT = { has_or_had_tag = GER }
+	}
 	global_production_efficiency = medium_production_efficiency_bonus
 	cultural_influence_modifier = 0.15
+	research_speed_modifier = 0.05
 }

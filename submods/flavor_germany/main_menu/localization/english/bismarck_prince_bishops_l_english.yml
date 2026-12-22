@@ -342,3 +342,7 @@
  bismarck_pb_figaro_desc: "A valet outwits a count. The Archbishop laughed at least twice."
  bismarck_pb_residence: "The Bishop's Residence"
  bismarck_pb_residence_desc: "Three hundred windows and one very large staircase."
+ bismarck_pb_two_swords: "Crozier and Sword"
+ bismarck_pb_two_swords_desc: "At table the bishop has a crozier on his right and a sword on his left. The new page asks which one is for the meat."
+ bismarck_pb_visitation: "The Visitation Book"
+ bismarck_pb_visitation_desc: "An official rides from parish to parish with forty questions. Can the priest read? Is the roof sound? Who is the woman in the kitchen? The answers fill a shelf, and the bishop reads all of them."

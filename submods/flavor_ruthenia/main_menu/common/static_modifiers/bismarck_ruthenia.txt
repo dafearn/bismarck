@@ -58,7 +58,7 @@ bismarck_rut_refused_simony = {
 
 	monthly_prestige = 0.1
 	monthly_towards_spiritualist = 0.1
-	stability_decay = -0.1
+	stability_decay = -0.00025
 }
 
 bismarck_rut_captive_metropolitan = {
@@ -569,7 +569,7 @@ bismarck_rut_batko_bohdan = {
 	}
 
 	land_morale_modifier = 0.1
-	global_manpower_modifier = 0.2
+	global_manpower_modifier = 0.1
 	monthly_towards_free_subjects = 0.1
 }
 
@@ -588,7 +588,7 @@ bismarck_rut_the_oath = {
 		category = country
 	}
 
-	stability_decay = -0.1
+	stability_decay = -0.00025
 	land_morale_modifier = 0.05
 	diplomatic_reputation = 1
 }
@@ -608,8 +608,8 @@ bismarck_rut_two_banks = {
 		category = country
 	}
 
-	global_max_control = 0.05
-	stability_decay = -0.1
+	global_max_control = 0.02
+	stability_decay = -0.00025
 	monthly_towards_conciliatory = 0.1
 }
 
@@ -706,7 +706,7 @@ bismarck_rut_rozumovskys_courts = {
 		category = country
 	}
 
-	global_max_control = 0.05
+	global_max_control = 0.02
 	discipline = 0.025
 	monthly_towards_centralization = 0.1
 }
@@ -718,7 +718,7 @@ bismarck_rut_skovoroda = {
 
 	research_speed_modifier = 0.025
 	global_monthly_literacy = 0.005
-	stability_decay = -0.05
+	stability_decay = -0.00025
 }
 
 bismarck_rut_walls_of_uman = {
@@ -757,7 +757,7 @@ bismarck_rut_eternal_sich = {
 		category = country
 	}
 
-	global_manpower_modifier = 0.1
+	global_manpower_modifier = 0.05
 	army_light_cavalry_power = 0.1
 	global_max_control = -0.025
 	monthly_towards_decentralization = 0.1
@@ -780,7 +780,7 @@ bismarck_rut_plowed_steppe = {
 	}
 
 	global_monthly_development = 0.002
-	global_max_control = 0.05
+	global_max_control = 0.02
 	global_cossacks_estate_power = -0.3
 }
 
@@ -799,8 +799,8 @@ bismarck_rut_peoples_tongue = {
 		category = country
 	}
 
-	global_monthly_literacy = 0.02
-	cultural_influence_modifier = 0.2
+	global_monthly_literacy = 0.01
+	cultural_influence_modifier = 0.1
 	global_pop_assimilation_speed_modifier = 0.1
 }
 
@@ -995,7 +995,7 @@ bismarck_rut_academy_open = {
 	}
 
 	research_speed_modifier = 0.05
-	cultural_influence_modifier = 0.2
+	cultural_influence_modifier = 0.1
 	diplomatic_reputation = 1
 	global_monthly_literacy = 0.01
 }

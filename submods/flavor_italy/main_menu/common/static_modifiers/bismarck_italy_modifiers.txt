@@ -29,7 +29,7 @@ bismarck_sic_confiscated_county = {
 
 bismarck_sic_dukes_regency = {
 	game_data = { category = country }
-	global_max_control = 0.05
+	global_max_control = 0.02
 	stability_investment = large_stability_investment
 	country_cabinet_efficiency = 0.1
 	legislative_efficiency = 0.1
@@ -98,7 +98,7 @@ bismarck_sic_sicilian_marriage = {
 
 bismarck_sic_foreign_escort = {
 	game_data = { category = country }
-	global_max_control = 0.03
+	global_max_control = 0.015
 	land_morale_modifier = 0.05
 	monthly_legitimacy = 0.1
 }
@@ -238,7 +238,7 @@ bismarck_sic_caracciolo_reforms = {
 	game_data = { category = country }
 	research_speed_modifier = 0.1
 	country_cabinet_efficiency = 0.1
-	global_max_control = 0.03
+	global_max_control = 0.015
 	tax_income_efficiency = large_tax_income_efficiency_bonus
 }
 
@@ -253,15 +253,15 @@ bismarck_sic_constitution = {
 	legislative_efficiency = 0.2
 	burghers_estate_target_satisfaction = large_permanent_target_satisfaction
 	research_speed_modifier = 0.1
-	global_max_control = 0.05
+	global_max_control = 0.02
 }
 
 bismarck_sic_royal_demesne = {
 	game_data = { category = country }
-	global_crown_estate_power = 0.15
-	global_max_control = 0.05
-	tax_income_efficiency = large_tax_income_efficiency_bonus
-	monthly_legitimacy = 0.1
+	global_crown_estate_power = 0.05
+	global_max_control = 0.01
+	tax_income_efficiency = 0.02
+	monthly_legitimacy = 0.05
 }
 
 
@@ -396,7 +396,7 @@ bismarck_sav_iron_ministry = {
 	game_data = { category = country }
 	country_cabinet_efficiency = 0.15
 	tax_income_efficiency = large_tax_income_efficiency_bonus
-	global_max_control = 0.05
+	global_max_control = 0.02
 }
 
 bismarck_sav_city_of_the_shroud = {
@@ -760,9 +760,9 @@ bismarck_urb_every_hill = {
 
 bismarck_urb_charter = {
 	game_data = { category = country }
-	stability_investment = large_stability_investment
+	stability_investment = standard_stability_investment
 	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
-	peasants_estate_target_satisfaction = large_permanent_target_satisfaction
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
 }
 
 bismarck_urb_federicos_company = {
@@ -840,7 +840,7 @@ bismarck_urb_raphaels_city = {
 
 bismarck_urb_oak_and_eagle = {
 	game_data = { category = country }
-	stability_investment = large_stability_investment
+	stability_investment = standard_stability_investment
 	monthly_religious_influence = 0.1
 	monthly_legitimacy = 0.05
 }
@@ -875,6 +875,6 @@ bismarck_urb_city_palace = {
 
 bismarck_urb_thirty_scribes = {
 	game_data = { category = country }
-	research_speed_modifier = 0.1
+	research_speed_modifier = 0.05
 	monthly_prestige = monthly_prestige_weak_bonus
 }

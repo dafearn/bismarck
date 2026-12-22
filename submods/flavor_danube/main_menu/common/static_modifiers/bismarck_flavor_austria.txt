@@ -154,7 +154,7 @@ bismarck_hab_harmony_of_the_world = {
 	game_data = {
 		category = country
 	}
-	research_speed_modifier = 0.1
+	research_speed_modifier = 0.05
 	monthly_prestige = 0.1
 }
 
@@ -255,7 +255,7 @@ bismarck_hab_ten_year_recess = {
 	game_data = {
 		category = country
 	}
-	tax_income_efficiency = 0.08
+	tax_income_efficiency = 0.04
 	global_manpower_modifier = 0.1
 }
 
@@ -272,7 +272,7 @@ bismarck_hab_six_thousand_decrees = {
 	game_data = {
 		category = country
 	}
-	tax_income_efficiency = 0.1
+	tax_income_efficiency = 0.05
 	country_cabinet_efficiency = 0.1
 	nobles_estate_target_satisfaction = -0.1
 	clergy_estate_target_satisfaction = -0.1
@@ -286,7 +286,7 @@ bismarck_hab_edict_of_toleration = {
 	tolerance_heretic = 2
 	tolerance_heathen = 1
 	peasants_estate_target_satisfaction = 0.04
-	global_production_efficiency = 0.05
+	global_production_efficiency = 0.025
 }
 
 bismarck_hab_josephine_state = {

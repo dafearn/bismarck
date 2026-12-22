@@ -43,7 +43,7 @@ bismarck_hun.1 = {
 		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
 		add_country_modifier = {
 			modifier = bismarck_hun_one_liberty
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 	}
@@ -54,7 +54,7 @@ bismarck_hun.1 = {
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		add_country_modifier = {
 			modifier = bismarck_hun_free_land
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		add_legitimacy = legitimacy_mild_bonus
@@ -126,7 +126,9 @@ bismarck_hun.2 = {
 			scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.3 days = 20 } }
 			custom_tooltip = bismarck_hun.2.a.tt
 		}
-		else = { !leg severe_bonus }
+		else = {
+			add_legitimacy = legitimacy_severe_bonus
+		}
 	}
 
 	option = {
@@ -778,7 +780,7 @@ bismarck_hun.15 = {
 		set_variable = bismarck_holds_hungarian_crown
 		add_country_modifier = {
 			modifier = bismarck_hab_holds_the_crown
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_has_our_crown }
@@ -883,7 +885,7 @@ bismarck_hun.17 = {
 		add_casus_belli = { target = scope:bismarck_hun type = casus_belli:cb_claim_throne years = 60 }
 		add_country_modifier = {
 			modifier = bismarck_hab_succession_clause
-			years = 60
+			years = 40
 			mode = add_and_extend
 		}
 	}
@@ -1091,7 +1093,7 @@ bismarck_hun.23 = {
 		add_prestige = prestige_severe_bonus
 		add_country_modifier = {
 			modifier = bismarck_hun_raven_king
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		unlock_government_reform_effect = { type = bismarck_hun_standing_host }
@@ -1264,7 +1266,7 @@ bismarck_hun.26 = {
 		add_prestige = prestige_extreme_bonus
 		add_country_modifier = {
 			modifier = bismarck_hun_renaissance_court
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_queens_wedding }
@@ -1498,7 +1500,9 @@ bismarck_hun.29 = {
 			limit = { exists = scope:bismarck_employer }
 			scope:bismarck_employer = { trigger_event_non_silently = { id = bismarck_hun.30 days = 10 } }
 		}
-		else = { !gold 3 }
+		else = {
+			change_gold_effect = { scale = 3 }
+		}
 		add_army_tradition = army_tradition_mild_penalty
 		custom_tooltip = bismarck_hun.29.c.tt
 	}
@@ -1603,7 +1607,7 @@ bismarck_hun.31 = {
 		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
 		add_country_modifier = {
 			modifier = bismarck_hun_rakos_resolution
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		if = {
@@ -2268,7 +2272,7 @@ bismarck_hun.41 = {
 		set_global_variable = bismarck_torda_edict
 		add_country_modifier = {
 			modifier = bismarck_hun_four_churches
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
@@ -2481,7 +2485,7 @@ bismarck_hun.47 = {
 		unlock_government_reform_effect = { type = bismarck_hun_standing_host }
 		add_country_modifier = {
 			modifier = bismarck_hun_do_not_harm
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		capital = {
@@ -2758,7 +2762,7 @@ bismarck_hun.51 = {
 		historical_option = yes
 		add_country_modifier = {
 			modifier = bismarck_hun_patriarchs_people
-			years = 50
+			years = 40
 			mode = add_and_extend
 		}
 		add_yearly_manpower = 0.8
@@ -2997,7 +3001,7 @@ bismarck_hun.54 = {
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 		add_country_modifier = {
 			modifier = bismarck_hun_peace_of_szatmar
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		remove_variable = bismarck_hun_kuruc_war
@@ -3274,7 +3278,7 @@ bismarck_hun.58 = {
 		change_gold_effect = { scale = -2 }
 		add_country_modifier = {
 			modifier = bismarck_hun_wine_diplomacy
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		if = {
@@ -3412,7 +3416,7 @@ bismarck_hun.60 = {
 		add_prestige = prestige_extreme_bonus
 		add_country_modifier = {
 			modifier = bismarck_hun_music_in_the_swamp
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		capital = {
@@ -3490,7 +3494,7 @@ bismarck_hun.61 = {
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
 		add_country_modifier = {
 			modifier = bismarck_hun_language_renewal
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
@@ -3514,7 +3518,7 @@ bismarck_hun.61 = {
 		add_stability = stability_severe_bonus
 		add_country_modifier = {
 			modifier = bismarck_hun_grandmothers_tongue
-			years = 40
+			years = 30
 			mode = add_and_extend
 		}
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
