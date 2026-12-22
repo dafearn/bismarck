@@ -30,7 +30,7 @@ bismarck_georgia.101 = { # A Law for the Mountains
 		historical_option = yes
 		ai_chance = { base = 50 }
 		change_gold_effect = { scale = -2 }
-		add_country_modifier = { modifier = bismarck_geo_mountain_law years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_mountain_law years = 25 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		add_government_power = government_power_mild_bonus
 		location:shatili = { add_location_modifier = { modifier = bismarck_geo_law_of_blood years = -1 mode = add_and_extend } }
@@ -91,7 +91,7 @@ bismarck_georgia.102 = { # The Buried Jars
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
 		location:telavi = { change_prosperity = prosperity_severe_bonus }
-		add_country_modifier = { modifier = bismarck_geo_kakhetian_vines years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_kakhetian_vines years = 25 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 	}
 
@@ -360,7 +360,7 @@ bismarck_georgia.124 = { # The Empress from Tbilisi
 		name = bismarck_georgia.124.a
 		ai_chance = { base = 100 }
 		add_prestige = prestige_severe_bonus
-		add_country_modifier = { modifier = bismarck_geo_imperial_kin years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_imperial_kin years = 25 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 	}
 }
@@ -697,7 +697,7 @@ bismarck_georgia.142 = { # Three Heirs, One Crown
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_army_tradition = army_tradition_severe_bonus
-		add_country_modifier = { modifier = bismarck_geo_one_crown years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_one_crown years = 25 mode = add_and_extend }
 		unlock_government_reform_effect = { type = bismarck_geo_king_of_kings }
 		custom_tooltip = bismarck_georgia.142.a.tt
 	}
@@ -709,7 +709,7 @@ bismarck_georgia.142 = { # Three Heirs, One Crown
 		add_stability = stability_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_geo_three_courts years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_three_courts years = 25 mode = add_and_extend }
 		unlock_government_reform_effect = { type = bismarck_geo_darbazi }
 		custom_tooltip = bismarck_georgia.142.b.tt
 	}
@@ -722,7 +722,7 @@ bismarck_georgia.142 = { # Three Heirs, One Crown
 		add_prestige = prestige_extreme_penalty
 		location:kutaisi = { change_development = development_mild_penalty }
 		location:telavi = { change_development = development_mild_bonus }
-		add_country_modifier = { modifier = bismarck_geo_three_kingdoms years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_three_kingdoms years = 25 mode = add_and_extend }
 		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_geo_opinion_divided_georgia } }
 	}
 }
@@ -988,7 +988,7 @@ bismarck_georgia.203 = { # The Seventh Article
 		name = bismarck_georgia.203.a
 		ai_chance = { base = 100 }
 		add_prestige = prestige_severe_bonus
-		add_country_modifier = { modifier = bismarck_geo_the_blot years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_the_blot years = 20 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 	}
 }
@@ -1177,7 +1177,7 @@ bismarck_georgia.214 = { # He Asked for His Own Wine
 		name = bismarck_georgia.214.a
 		ai_chance = { base = 60 }
 		change_gold_effect = { scale = -4 }
-		add_country_modifier = { modifier = bismarck_geo_simons_drawings years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_simons_drawings years = 25 mode = add_and_extend }
 		add_casus_belli = { target = scope:bismarck_ottoman type = casus_belli:cb_insulted_us years = 10 }
 	}
 
@@ -1381,7 +1381,7 @@ bismarck_georgia.232 = { # The Hunt in Kakheti
 		ai_chance = { base = 40 }
 		trigger = { NOT = { scope:bismarck_georgia = { has_variable = bismarck_geo_mountains } } }
 		change_gold_effect = { scale = 4 }
-		add_country_modifier = { modifier = bismarck_geo_kakhetian_exiles years = 60 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_kakhetian_exiles years = 30 mode = add_and_extend }
 		add_prestige = prestige_mild_penalty
 		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_geo_opinion_the_carts } }
 		scope:bismarck_georgia = { trigger_event_non_silently = { id = bismarck_georgia.233 days = 15 } }
@@ -1427,7 +1427,7 @@ bismarck_georgia.233 = { # The Carts
 		location:telavi = { change_prosperity = prosperity_extreme_penalty }
 		location:telavi = { change_development = development_mild_penalty }
 		location:telavi = { every_pop = { limit = { pop_type = pop_type:peasants } add_pop_size = { value = -4 } } }
-		add_country_modifier = { modifier = bismarck_geo_names_of_the_villages years = 50 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_names_of_the_villages years = 30 mode = add_and_extend }
 		add_casus_belli = { target = scope:bismarck_isfahan type = casus_belli:cb_war_from_event years = 50 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
 	}
@@ -1618,7 +1618,7 @@ bismarck_georgia.243 = { # She Has Brought Back Seeds
 		name = bismarck_georgia.243.a
 		ai_chance = { base = 60 }
 		change_gold_effect = { scale = -2 }
-		add_country_modifier = { modifier = bismarck_geo_ketevans_school years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_ketevans_school years = 25 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 	}
@@ -1667,7 +1667,7 @@ bismarck_georgia.244 = { # The Friars with the Spade
 				type = work_of_art_type:holy_relic
 			}
 		}
-		add_country_modifier = { modifier = bismarck_geo_holy_ketevan years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_holy_ketevan years = 25 mode = add_and_extend }
 		add_casus_belli = { target = scope:bismarck_shiraz type = casus_belli:cb_war_from_event years = 20 }
 	}
 
@@ -1677,7 +1677,7 @@ bismarck_georgia.244 = { # The Friars with the Spade
 		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
 		add_diplomats = diplomats_mild_bonus
 		add_casus_belli = { target = scope:bismarck_shiraz type = casus_belli:cb_war_from_event years = 20 }
-		add_country_modifier = { modifier = bismarck_geo_holy_ketevan years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_holy_ketevan years = 25 mode = add_and_extend }
 		scope:bismarck_goa = { trigger_event_non_silently = { id = bismarck_georgia.245 days = 40 } }
 	}
 }
@@ -1754,7 +1754,7 @@ bismarck_georgia.251 = { # The First Printed Word
 		change_gold_effect = { scale = -2 }
 		add_research_progress = research_progress_severe_bonus
 		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_geo_opinion_first_type } }
-		add_country_modifier = { modifier = bismarck_geo_first_type years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_first_type years = 25 mode = add_and_extend }
 		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_georgia.252 days = 30 } }
 	}
 
@@ -1763,7 +1763,7 @@ bismarck_georgia.251 = { # The First Printed Word
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -1 }
 		add_research_progress = research_progress_mild_bonus
-		add_country_modifier = { modifier = bismarck_geo_first_type years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_first_type years = 25 mode = add_and_extend }
 		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_geo_opinion_stolen_type } }
 	}
 
@@ -1852,7 +1852,7 @@ bismarck_georgia.261 = { # The Theatine's Sketchbook
 		name = bismarck_georgia.261.c
 		ai_chance = { base = 25 }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_geo_painted_shadows years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_painted_shadows years = 25 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 	}
 }
@@ -1892,7 +1892,7 @@ bismarck_georgia.271 = { # The Poet with a Crown
 				type = work_of_art_type:poem
 			}
 		}
-		add_country_modifier = { modifier = bismarck_geo_poets_crown years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_poets_crown years = 20 mode = add_and_extend }
 		culture = { add_cultural_influence = cultural_influence_mild_bonus }
 		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
 	}
@@ -1954,7 +1954,7 @@ bismarck_georgia.272 = { # A King in Two Hats
 		historical_option = yes
 		ai_chance = { base = 45 }
 		scope:bismarck_isfahan = { add_opinion = { target = root modifier = bismarck_geo_opinion_two_hats } }
-		add_country_modifier = { modifier = bismarck_geo_two_hats years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_two_hats years = 20 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
@@ -1963,7 +1963,7 @@ bismarck_georgia.272 = { # A King in Two Hats
 	option = {
 		name = bismarck_georgia.272.b
 		ai_chance = { base = 35 }
-		add_country_modifier = { modifier = bismarck_geo_one_hat years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_one_hat years = 20 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		scope:bismarck_isfahan = { add_opinion = { target = root modifier = bismarck_geo_opinion_one_hat } }
@@ -2018,7 +2018,7 @@ bismarck_georgia.281 = { # The Debts of the Holy Cross
 		change_gold_effect = { scale = -7 }
 		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
-		add_country_modifier = { modifier = bismarck_geo_monastery_of_the_cross years = -1 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_monastery_of_the_cross years = 60 mode = add_and_extend }
 		scope:bismarck_jerusalem = { trigger_event_non_silently = { id = bismarck_georgia.282 days = 30 } }
 	}
 
@@ -2125,7 +2125,7 @@ bismarck_georgia.301 = { # The Book of Laws
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
 		unlock_law_effect = { type = bismarck_geo_code }
 		custom_tooltip = bismarck_georgia.301.a.tt
-		add_country_modifier = { modifier = bismarck_geo_one_book years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_one_book years = 25 mode = add_and_extend }
 	}
 
 	option = {
@@ -2182,7 +2182,7 @@ bismarck_georgia.302 = { # The Knight in the Panther's Skin
 		culture = { add_cultural_influence = cultural_influence_severe_bonus }
 		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
-		add_country_modifier = { modifier = bismarck_geo_press_of_tbilisi years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_press_of_tbilisi years = 25 mode = add_and_extend }
 	}
 
 	option = {
@@ -2199,7 +2199,7 @@ bismarck_georgia.302 = { # The Knight in the Panther's Skin
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_large_move_to_right }
-		add_country_modifier = { modifier = bismarck_geo_press_of_tbilisi years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_press_of_tbilisi years = 25 mode = add_and_extend }
 	}
 
 	option = {
@@ -2395,7 +2395,7 @@ bismarck_georgia.315 = { # Two Months of Dust
 	option = {
 		name = bismarck_georgia.315.a
 		ai_chance = { base = 55 }
-		add_country_modifier = { modifier = bismarck_geo_never_wait years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_never_wait years = 25 mode = add_and_extend }
 		add_prestige = prestige_mild_penalty
 		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_geo_opinion_two_months }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
@@ -2510,7 +2510,7 @@ bismarck_georgia.331 = { # A Price on Every Child
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		add_prestige = prestige_severe_bonus
-		add_country_modifier = { modifier = bismarck_geo_trade_ended years = 60 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_trade_ended years = 30 mode = add_and_extend }
 		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_georgia.332 days = 20 } }
 	}
 
@@ -2520,7 +2520,7 @@ bismarck_georgia.331 = { # A Price on Every Child
 		change_gold_effect = { scale = -8 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		add_country_modifier = { modifier = bismarck_geo_contracts_bought years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_contracts_bought years = 25 mode = add_and_extend }
 	}
 
 	option = {
@@ -2723,7 +2723,7 @@ bismarck_georgia.351 = { # The King of Songs
 		scope:bismarck_sayat_nova = { move_country = root }
 		culture = { add_cultural_influence = cultural_influence_severe_bonus }
 		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
-		add_country_modifier = { modifier = bismarck_geo_king_of_songs years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_king_of_songs years = 20 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -2784,7 +2784,7 @@ bismarck_georgia.352 = { # A Month in the Saddle
 		ai_chance = { base = 50 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
-		add_country_modifier = { modifier = bismarck_geo_morige years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_morige years = 25 mode = add_and_extend }
 		add_army_tradition = army_tradition_mild_bonus
 	}
 
@@ -2793,14 +2793,14 @@ bismarck_georgia.352 = { # A Month in the Saddle
 		ai_chance = { base = 30 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
-		add_country_modifier = { modifier = bismarck_geo_morige_two_tents years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_morige_two_tents years = 25 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_georgia.352.c
 		ai_chance = { base = 20 }
 		change_gold_effect = { scale = -7 }
-		add_country_modifier = { modifier = bismarck_geo_paid_guard years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_paid_guard years = 25 mode = add_and_extend }
 		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_left }
 	}
 }
@@ -2992,7 +2992,7 @@ bismarck_georgia.363 = { # Guns on the Goat Track
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -3 }
 		add_government_power = government_power_mild_bonus
-		add_country_modifier = { modifier = bismarck_geo_pass_and_smile years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_pass_and_smile years = 20 mode = add_and_extend }
 	}
 }
 
@@ -3108,7 +3108,7 @@ bismarck_georgia.371 = { # The Paper from Georgievsk
 		ai_chance = { base = 30 }
 		add_prestige = prestige_severe_bonus
 		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_geo_for_ever years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_for_ever years = 25 mode = add_and_extend }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_geo_opinion_refused_paper } }
 	}
 }
@@ -3175,7 +3175,7 @@ bismarck_georgia.373 = { # Four Regiments
 		name = bismarck_georgia.373.a
 		ai_chance = { base = 100 }
 		add_stability = stability_severe_bonus
-		add_country_modifier = { modifier = bismarck_geo_four_regiments years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_four_regiments years = 20 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 	}
 }
@@ -3283,7 +3283,7 @@ bismarck_georgia.381 = { # Three Hundred from Aragvi
 		ai_chance = { base = 40 }
 		scope:bismarck_isfahan = { trigger_event_non_silently = { id = bismarck_georgia.382 days = 10 } }
 		add_army_tradition = army_tradition_extreme_bonus
-		add_country_modifier = { modifier = bismarck_geo_three_hundred years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_three_hundred years = 25 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 	}
 
@@ -3385,7 +3385,7 @@ bismarck_georgia.383 = { # The Smoke over Krtsanisi
 		ai_chance = { base = 50 }
 		location:tbilisi = { change_prosperity = prosperity_extreme_penalty }
 		location:tbilisi = { change_development = development_mild_penalty }
-		add_country_modifier = { modifier = bismarck_geo_smoke_of_krtsanisi years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_smoke_of_krtsanisi years = 20 mode = add_and_extend }
 		add_casus_belli = { target = scope:bismarck_isfahan type = casus_belli:cb_war_from_event years = 40 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 	}
@@ -3441,7 +3441,7 @@ bismarck_georgia.391 = { # A House of Many Princes
 		add_stability = stability_mild_penalty
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_government_power = government_power_severe_bonus
-		add_country_modifier = { modifier = bismarck_geo_the_capable_one years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_the_capable_one years = 25 mode = add_and_extend }
 	}
 
 	option = {
@@ -3450,7 +3450,7 @@ bismarck_georgia.391 = { # A House of Many Princes
 		ai_chance = { base = 30 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		add_stability = stability_mild_bonus
-		add_country_modifier = { modifier = bismarck_geo_turn_by_turn years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_turn_by_turn years = 25 mode = add_and_extend }
 	}
 
 	option = {
@@ -3488,7 +3488,7 @@ bismarck_georgia.501 = { # A Throne in Isfahan
 	option = {
 		name = bismarck_georgia.501.a
 		ai_chance = { base = 35 }
-		add_country_modifier = { modifier = bismarck_geo_robe_of_isfahan years = -1 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_robe_of_isfahan years = 60 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		add_government_power = government_power_extreme_bonus
@@ -3499,7 +3499,7 @@ bismarck_georgia.501 = { # A Throne in Isfahan
 	option = {
 		name = bismarck_georgia.501.b
 		ai_chance = { base = 35 }
-		add_country_modifier = { modifier = bismarck_geo_two_chanceries years = -1 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_two_chanceries years = 60 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		change_gold_effect = { scale = -4 }
 		add_stability = stability_mild_bonus
@@ -3548,7 +3548,7 @@ bismarck_georgia.502 = { # The Villages in the Persian Hills
 		culture = { add_cultural_influence = cultural_influence_severe_bonus }
 		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
-		add_country_modifier = { modifier = bismarck_geo_the_return years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_the_return years = 25 mode = add_and_extend }
 	}
 
 	option = {
@@ -3557,7 +3557,7 @@ bismarck_georgia.502 = { # The Villages in the Persian Hills
 		location:fereydunshahr = { add_location_modifier = { modifier = bismarck_geo_upper_kakheti years = -1 mode = add_and_extend } }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 		add_prestige = prestige_severe_bonus
-		add_country_modifier = { modifier = bismarck_geo_georgia_in_persia years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_georgia_in_persia years = 25 mode = add_and_extend }
 	}
 }
 
@@ -3587,7 +3587,7 @@ bismarck_georgia.503 = { # The City That Tamar Gave Away
 		name = bismarck_georgia.503.a
 		ai_chance = { base = 45 }
 		add_prestige = prestige_extreme_bonus
-		add_country_modifier = { modifier = bismarck_geo_tamars_loan years = -1 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_tamars_loan years = 60 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 	}
 
@@ -3597,7 +3597,7 @@ bismarck_georgia.503 = { # The City That Tamar Gave Away
 		change_gold_effect = { scale = -6 }
 		add_navy_tradition = navy_tradition_extreme_bonus
 		change_societal_value = { type = land_vs_naval value = societal_value_large_move_to_right }
-		add_country_modifier = { modifier = bismarck_geo_pontic_fleet years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_pontic_fleet years = 25 mode = add_and_extend }
 	}
 
 	option = {
@@ -3605,7 +3605,7 @@ bismarck_georgia.503 = { # The City That Tamar Gave Away
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = 6 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
-		add_country_modifier = { modifier = bismarck_geo_road_to_tabriz years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_road_to_tabriz years = 25 mode = add_and_extend }
 	}
 }
 
@@ -3635,7 +3635,7 @@ bismarck_georgia.504 = { # The Keys of the Sepulchre
 	option = {
 		name = bismarck_georgia.504.a
 		ai_chance = { base = 45 }
-		add_country_modifier = { modifier = bismarck_geo_keepers_of_the_key years = -1 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_keepers_of_the_key years = 60 mode = add_and_extend }
 		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 	}
@@ -3655,7 +3655,7 @@ bismarck_georgia.504 = { # The Keys of the Sepulchre
 		ai_chance = { base = 25 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_bonus }
 		add_religious_influence_if_valid = { VALUE = religious_influence_extreme_bonus }
-		add_country_modifier = { modifier = bismarck_geo_one_altar years = 60 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_one_altar years = 30 mode = add_and_extend }
 	}
 }
 
@@ -3678,7 +3678,7 @@ bismarck_georgia.511 = { # From Sea to Sea
 		name = bismarck_georgia.511.a
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -8 }
-		add_country_modifier = { modifier = bismarck_geo_second_golden_age years = 60 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_second_golden_age years = 30 mode = add_and_extend }
 		culture = { add_cultural_influence = cultural_influence_extreme_bonus }
 		culture = { add_cultural_tradition = cultural_tradition_extreme_bonus }
 	}
@@ -3686,7 +3686,7 @@ bismarck_georgia.511 = { # From Sea to Sea
 	option = {
 		name = bismarck_georgia.511.b
 		ai_chance = { base = 35 }
-		add_country_modifier = { modifier = bismarck_geo_guards_of_the_realm years = 60 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_guards_of_the_realm years = 30 mode = add_and_extend }
 		add_army_tradition = army_tradition_extreme_bonus
 	}
 
@@ -3694,7 +3694,7 @@ bismarck_georgia.511 = { # From Sea to Sea
 		name = bismarck_georgia.511.c
 		ai_chance = { base = 25 }
 		add_research_progress = research_progress_extreme_bonus
-		add_country_modifier = { modifier = bismarck_geo_schools_for_princes years = 60 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_schools_for_princes years = 30 mode = add_and_extend }
 		add_stability = stability_severe_bonus
 	}
 }
@@ -3726,13 +3726,13 @@ bismarck_georgia.521 = { # The Pilgrims with Banners
 		ai_chance = { base = 55 }
 		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
-		add_country_modifier = { modifier = bismarck_geo_pilgrims_with_banners years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_pilgrims_with_banners years = 20 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_georgia.521.b
 		ai_chance = { base = 45 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
-		add_country_modifier = { modifier = bismarck_geo_merchants_with_banners years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_geo_merchants_with_banners years = 20 mode = add_and_extend }
 	}
 }

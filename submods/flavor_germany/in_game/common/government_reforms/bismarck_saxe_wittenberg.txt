@@ -10,7 +10,7 @@ bismarck_swb_electoral_house_ordinance = {
 	}
 	country_modifier = {
 		monthly_legitimacy = 0.1
-		global_crown_estate_power = 0.15
+		global_crown_estate_power = 0.1
 		global_monthly_control = 0.002
 		diplomatic_capacity = 1
 	}

@@ -4,6 +4,8 @@ Flavor content for five Italian states that vanilla 1.4.10 leaves thin: Sicily, 
 
 **Status: runtime unverified.** Nothing here has been loaded in EU5 yet. Script and localization were checked statically only (see Validation).
 
+Values and durations were tuned on December 22, 2026 to keep these countries near 75 to 85 percent of the big majors. See [Flavor pack strength](AGENT_FLAVOR_BALANCE.md) for the numbers, the bugs fixed and the remaining checks.
+
 ## Behavior
 
 Each state gets a chain of dated historical events. Most of them fire once, inside a window around the real date, and only if the state still holds the places the event is about. Every choice has a cost or a lasting effect, and many choices send an event to another country. Where a choice picks a foreign partner by strength, player countries always rank before the AI.

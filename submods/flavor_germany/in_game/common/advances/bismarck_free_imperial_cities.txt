@@ -63,3 +63,29 @@ bismarck_fic_brass_and_needles = {
 	potential = { has_or_had_tag = AAC }
 	global_production_efficiency = medium_production_efficiency_bonus
 }
+
+bismarck_fic_city_arsenal = {
+	age = age_1_traditions
+	icon = defensive_mentality
+	potential = { bismarck_fic_is_city_republic = yes }
+	requires = guilds
+	global_defensive = 0.1
+	global_garrison_size_modifier = 0.1
+	monthly_republican_tradition = 0.05
+}
+
+bismarck_fic_sealed_measure = {
+	age = age_2_renaissance
+	icon = markets_for_salt
+	potential = { bismarck_fic_is_city_republic = yes }
+	selling_efficiency = small_selling_efficiency_bonus
+	trade_income = 0.05
+}
+
+bismarck_fic_council_library = {
+	age = age_4_reformation
+	icon = library_advance
+	potential = { bismarck_fic_is_city_republic = yes }
+	research_speed_modifier = 0.05
+	global_monthly_literacy = 0.02
+}

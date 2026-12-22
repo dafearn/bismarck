@@ -49,7 +49,7 @@ bismarck_ruthenia.101 = { # The Empty Chair of Kyiv
 	option = {
 		name = bismarck_ruthenia.101.b
 		ai_chance = { base = 25 }
-		add_country_modifier = { modifier = bismarck_rut_own_metropolitan years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_own_metropolitan years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_rut_opinion_uncanonical }
 		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_uncanonical } }
@@ -89,7 +89,7 @@ bismarck_ruthenia.102 = { # The Kyivans at the Phanar
 		ai_chance = { base = 45 }
 		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_chair_restored }
 		change_gold_effect = { scale = 2 }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.103 days = 20 } }
 	}
 
@@ -144,7 +144,7 @@ bismarck_ruthenia.103 = { # Bells for the Metropolitan
 		name = bismarck_ruthenia.103.a
 		ai_chance = { base = 60 }
 		scope:bismarck_metro = { move_country = root }
-		add_country_modifier = { modifier = bismarck_rut_chair_restored years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_chair_restored years = 15 mode = add_and_extend }
 		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_saint_sophia_roofed years = 40 mode = add_and_extend } }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
@@ -155,7 +155,7 @@ bismarck_ruthenia.103 = { # Bells for the Metropolitan
 		ai_chance = { base = 40 }
 		scope:bismarck_metro = { move_country = root }
 		change_gold_effect = { scale = -3 }
-		add_country_modifier = { modifier = bismarck_rut_chair_salaried years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_chair_salaried years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
 	}
@@ -183,7 +183,7 @@ bismarck_ruthenia.104 = { # The Price of a Metropolitan
 		name = bismarck_ruthenia.104.a
 		ai_chance = { base = 55 }
 		change_gold_effect = { scale = -6 }
-		add_country_modifier = { modifier = bismarck_rut_chair_bought years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_chair_bought years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_rut_opinion_simony }
 	}
@@ -220,7 +220,7 @@ bismarck_ruthenia.105 = { # "Not at This Time"
 	option = {
 		name = bismarck_ruthenia.105.a
 		ai_chance = { base = 50 }
-		add_country_modifier = { modifier = bismarck_rut_own_metropolitan years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_own_metropolitan years = 15 mode = add_and_extend }
 		add_opinion = { target = scope:bismarck_ottoman modifier = bismarck_rut_opinion_refused_chair }
 		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
@@ -297,7 +297,7 @@ bismarck_ruthenia.111 = { # A Metropolitan in Chains
 		name = bismarck_ruthenia.111.b
 		ai_chance = { base = 35 }
 		scope:bismarck_dionysius = { move_country = root }
-		add_country_modifier = { modifier = bismarck_rut_captive_metropolitan years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_captive_metropolitan years = 15 mode = add_and_extend }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_kept_metropolitan } }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		change_gold_effect = { scale = -2 }
@@ -391,7 +391,7 @@ bismarck_ruthenia.113 = { # The Ransom Arrives
 		ai_chance = { base = 40 }
 		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_saint_sophia_roofed years = 40 mode = add_and_extend } }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 }
 
@@ -455,7 +455,7 @@ bismarck_ruthenia.115 = { # Nobody's Bishop
 		name = bismarck_ruthenia.115.a
 		ai_chance = { base = 60 }
 		scope:bismarck_dionysius = { move_country = root }
-		add_country_modifier = { modifier = bismarck_rut_captive_metropolitan years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_captive_metropolitan years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 	}
 
@@ -465,7 +465,7 @@ bismarck_ruthenia.115 = { # Nobody's Bishop
 		ai_chance = { base = 40 }
 		kill_character = { target = scope:bismarck_dionysius reason = fever }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 	}
 }
 
@@ -507,7 +507,7 @@ bismarck_ruthenia.121 = { # The Baskak's Count
 		scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_honest_count } }
 		change_gold_effect = { scale = -3 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 	}
 
 	option = {
@@ -567,7 +567,7 @@ bismarck_ruthenia.122 = { # The Kyivan Arithmetic
 	option = {
 		name = bismarck_ruthenia.122.c
 		ai_chance = { base = 20 }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_insulted_us years = 5 }
 		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.123 days = 20 } }
 	}
@@ -589,7 +589,7 @@ bismarck_ruthenia.123 = { # A Summons to the Horde
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -5 }
 		scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_honest_count } }
-		add_country_modifier = { modifier = bismarck_rut_yarlyk years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_yarlyk years = 15 mode = add_and_extend }
 	}
 
 	option = {
@@ -605,7 +605,7 @@ bismarck_ruthenia.123 = { # A Summons to the Horde
 		ai_chance = { base = 25 }
 		scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_lost_baskak } }
 		scope:bismarck_khan = { add_casus_belli = { target = root type = casus_belli:cb_disloyal_subject years = 5 } }
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_large_move_to_left }
 	}
@@ -694,7 +694,7 @@ bismarck_ruthenia.132 = { # The Kyivan Offer
 		ai_chance = { base = 45 }
 		create_alliance = { target = scope:bismarck_kyiv }
 		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_blue_waters }
-		add_army_tradition = army_tradition_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.133 days = 10 } }
 	}
 
@@ -741,7 +741,7 @@ bismarck_ruthenia.133 = { # "Beyond the Fords"
 		if = { limit = { is_subject = yes } overlord = { save_scope_as = bismarck_khan }
 			add_casus_belli = { target = scope:bismarck_khan type = casus_belli:cb_independence_war years = 10 }
 		}
-		add_army_tradition = army_tradition_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 	}
 }
@@ -817,8 +817,8 @@ bismarck_ruthenia.135 = { # A Coin with Two Faces
 		name = bismarck_ruthenia.135.a
 		historical_option = yes
 		ai_chance = { base = 35 }
-		add_prestige = prestige_severe_bonus
-		add_country_modifier = { modifier = bismarck_rut_own_coin years = 30 mode = add_and_extend }
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = { modifier = bismarck_rut_own_coin years = 15 mode = add_and_extend }
 		if = { limit = { is_subject = yes } overlord = { save_scope_as = bismarck_khan }
 			scope:bismarck_khan = { add_opinion = { target = root modifier = bismarck_rut_opinion_proud_coin } }
 		}
@@ -827,18 +827,18 @@ bismarck_ruthenia.135 = { # A Coin with Two Faces
 	option = {
 		name = bismarck_ruthenia.135.b
 		ai_chance = { base = 35 }
-		add_country_modifier = { modifier = bismarck_rut_khans_script years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_khans_script years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
 	}
 
 	option = {
 		name = bismarck_ruthenia.135.c
 		ai_chance = { base = 30 }
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
-		add_government_power = government_power_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
+		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		add_country_modifier = { modifier = bismarck_rut_trident_coin years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_trident_coin years = 15 mode = add_and_extend }
 	}
 }
 
@@ -910,7 +910,7 @@ bismarck_ruthenia.136 = { # The Khan at the Gate
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = 8 }
 		add_prestige = prestige_severe_penalty
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
 		hidden_effect = { kill_character_silently = scope:bismarck_tokhtamysh }
 	}
@@ -941,7 +941,7 @@ bismarck_ruthenia.137 = { # A Throne on the Steppe
 		ai_chance = { base = 45 }
 		create_alliance = { target = scope:bismarck_kyiv }
 		change_gold_effect = { scale = -4 }
-		add_army_tradition = army_tradition_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
 		add_country_modifier = { modifier = bismarck_rut_vorskla_banner years = 8 mode = add_and_extend }
 		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_khans_quarrel }
 	}
@@ -984,7 +984,7 @@ bismarck_ruthenia.138 = { # Edigu Comes for His Guest
 		historical_option = yes
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -8 }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_edigu_paid years = 10 mode = add_and_extend } }
 	}
@@ -995,8 +995,8 @@ bismarck_ruthenia.138 = { # Edigu Comes for His Guest
 		random_list = {
 			50 = {
 				custom_tooltip = bismarck_ruthenia.138.b.tt
-				add_army_tradition = army_tradition_severe_bonus
-				add_prestige = prestige_severe_bonus
+				add_army_tradition = army_tradition_mild_bonus
+				add_prestige = prestige_mild_bonus
 				location:kyiv = { change_prosperity = prosperity_severe_penalty }
 			}
 			50 = {
@@ -1071,7 +1071,7 @@ bismarck_ruthenia.141 = { # A Cardinal Comes Home
 		historical_option = yes
 		ai_chance = { base = 30 }
 		scope:bismarck_isidore = { move_country = root }
-		add_country_modifier = { modifier = bismarck_rut_florentine_union years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_florentine_union years = 15 mode = add_and_extend }
 		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_rut_opinion_florentine } }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_ruthenia.142 days = 30 } }
@@ -1080,7 +1080,7 @@ bismarck_ruthenia.141 = { # A Cardinal Comes Home
 	option = {
 		name = bismarck_ruthenia.141.b
 		ai_chance = { base = 45 }
-		add_country_modifier = { modifier = bismarck_rut_refused_florence years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_refused_florence years = 15 mode = add_and_extend }
 		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_rut_opinion_refused_florence } }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
@@ -1121,7 +1121,7 @@ bismarck_ruthenia.142 = { # News from the Rus'
 		transfer_yearly_gold = { value = 0.1 target = scope:bismarck_kyiv }
 		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_papal_help } }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
@@ -1261,7 +1261,7 @@ bismarck_ruthenia.148 = { # A Kyivan in Novgorod
 		ai_chance = { base = 50 }
 		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_insulted_us years = 5 }
 		add_opinion = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_novgorod_meddler }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 	}
 
 	option = {
@@ -1397,7 +1397,7 @@ bismarck_ruthenia.153 = { # The Price of Kyiv
 		ai_chance = { base = 50 }
 		trigger = { NOT = { scope:bismarck_kyiv = { OR = { has_variable = bismarck_rut_warned has_variable = bismarck_rut_bribed } } } }
 		change_gold_effect = { scale = 8 }
-		add_army_tradition = army_tradition_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_rut_opinion_did_the_job } }
 		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.154 days = 15 } }
 	}
@@ -1460,7 +1460,7 @@ bismarck_ruthenia.154 = { # The Sack of Kyiv
 		location:kyiv = { change_prosperity = prosperity_extreme_penalty }
 		location:kyiv = { change_development = development_mild_penalty }
 		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_sacked years = 15 mode = add_and_extend } }
-		add_country_modifier = { modifier = bismarck_rut_the_chalice years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_the_chalice years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_rut_opinion_chalice }
 		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 25 }
@@ -1491,8 +1491,8 @@ bismarck_ruthenia.155 = { # The Castle Was Awake
 	option = {
 		name = bismarck_ruthenia.155.a
 		ai_chance = { base = 50 }
-		add_prestige = prestige_severe_bonus
-		add_army_tradition = army_tradition_mild_bonus
+		add_prestige = prestige_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_rut_opinion_paid_falcons }
 		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 10 }
 		add_casus_belli = { target = scope:bismarck_crimea type = casus_belli:cb_raiding_retaliation years = 10 }
@@ -1559,7 +1559,7 @@ bismarck_ruthenia.161 = { # Townsmen with a Charter
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
 		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 	}
 }
 
@@ -1615,7 +1615,7 @@ bismarck_ruthenia.201 = { # The Men from Cherkasy
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
 		}
-		add_country_modifier = { modifier = bismarck_rut_cherkasy_men years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_cherkasy_men years = 15 mode = add_and_extend }
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
 	}
 
@@ -1623,8 +1623,8 @@ bismarck_ruthenia.201 = { # The Men from Cherkasy
 		name = bismarck_ruthenia.201.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
-		add_government_power = government_power_mild_bonus
-		add_country_modifier = { modifier = bismarck_rut_first_register years = 25 mode = add_and_extend }
+		add_government_power = government_power_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_first_register years = 15 mode = add_and_extend }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
@@ -1693,14 +1693,14 @@ bismarck_ruthenia.202 = { # An Island Below the Rapids
 		ai_chance = { base = 40 }
 		scope:bismarck_baida = { move_country = root }
 		change_gold_effect = { scale = -4 }
-		add_country_modifier = { modifier = bismarck_rut_khortytsia years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_khortytsia years = 15 mode = add_and_extend }
 		location:kichkas = { add_location_modifier = { modifier = bismarck_rut_island_fort years = -1 mode = add_and_extend } }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
 		}
 		trigger_event_silently = { id = bismarck_ruthenia.204 days = { 700 1500 } }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
@@ -1714,7 +1714,7 @@ bismarck_ruthenia.202 = { # An Island Below the Rapids
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
 		}
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 	}
 
 	option = {
@@ -1774,7 +1774,7 @@ bismarck_ruthenia.203 = { # The Prince Takes His Sword Elsewhere
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
 		}
-		add_country_modifier = { modifier = bismarck_rut_khortytsia years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_khortytsia years = 15 mode = add_and_extend }
 	}
 }
 
@@ -1814,7 +1814,7 @@ bismarck_ruthenia.204 = { # Baida on the Hook
 		name = bismarck_ruthenia.204.b
 		historical_option = yes
 		ai_chance = { base = 55 }
-		add_country_modifier = { modifier = bismarck_rut_baida_song years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_baida_song years = 15 mode = add_and_extend }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
@@ -1859,7 +1859,7 @@ bismarck_ruthenia.205 = { # A Prince from the Wild Fields
 		ai_chance = { base = 60 }
 		scope:bismarck_baida_m = { move_country = root }
 		change_gold_effect = { scale = -2 }
-		add_army_tradition = army_tradition_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 		add_opinion = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_lost_prince }
 	}
 
@@ -1902,7 +1902,7 @@ bismarck_ruthenia.206 = { # The Man on the Hook
 		name = bismarck_ruthenia.206.b
 		historical_option = yes
 		ai_chance = { base = 60 }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_baida_hook } }
 		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.208 days = 15 } }
@@ -1948,7 +1948,7 @@ bismarck_ruthenia.207 = { # Baida Comes Home
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
 		}
-		add_army_tradition = army_tradition_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 	}
 }
 
@@ -1974,7 +1974,7 @@ bismarck_ruthenia.208 = { # Three Days on the Wall
 		name = bismarck_ruthenia.208.a
 		historical_option = yes
 		ai_chance = { base = 60 }
-		add_country_modifier = { modifier = bismarck_rut_baida_song years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_baida_song years = 15 mode = add_and_extend }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
@@ -2044,7 +2044,7 @@ bismarck_ruthenia.211 = { # The Priest's Daughter from Rohatyn
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 		add_manpower = { value = root.monthly_manpower multiply = 2 }
-		add_country_modifier = { modifier = bismarck_rut_ransom_brothers years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_ransom_brothers years = 15 mode = add_and_extend }
 	}
 
 	option = {
@@ -2119,7 +2119,7 @@ bismarck_ruthenia.213 = { # "The Plum Tree Is Still Standing"
 	option = {
 		name = bismarck_ruthenia.213.a
 		ai_chance = { base = 50 }
-		add_country_modifier = { modifier = bismarck_rut_sapling years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_sapling years = 15 mode = add_and_extend }
 		location:rohatyn = { change_prosperity = prosperity_severe_bonus }
 		create_relation = { first = scope:bismarck_ottoman second = root type = relation_type:guarantee years = 10 }
 	}
@@ -2127,7 +2127,7 @@ bismarck_ruthenia.213 = { # "The Plum Tree Is Still Standing"
 	option = {
 		name = bismarck_ruthenia.213.b
 		ai_chance = { base = 50 }
-		add_country_modifier = { modifier = bismarck_rut_sapling years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_sapling years = 15 mode = add_and_extend }
 		change_gold_effect = { scale = 4 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 	}
@@ -2172,7 +2172,7 @@ bismarck_ruthenia.221 = { # Seagulls on the Black Sea
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
 		}
-		add_navy_tradition = navy_tradition_mild_bonus
+		add_navy_tradition = navy_tradition_weak_bonus
 		change_gold_effect = { scale = 4 }
 		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.222 days = 30 } }
 	}
@@ -2181,12 +2181,12 @@ bismarck_ruthenia.221 = { # Seagulls on the Black Sea
 		name = bismarck_ruthenia.221.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
-		add_navy_tradition = navy_tradition_severe_bonus
+		add_navy_tradition = navy_tradition_mild_bonus
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
 		}
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		add_country_modifier = { modifier = bismarck_rut_sea_banner years = 8 mode = add_and_extend }
 		scope:bismarck_ottoman = { add_casus_belli = { target = root type = casus_belli:cb_raiding_retaliation years = 8 } }
 		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.222 days = 30 } }
@@ -2200,7 +2200,7 @@ bismarck_ruthenia.221 = { # Seagulls on the Black Sea
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_penalty }
 		}
 		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_burned_boats } }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 	}
 }
 
@@ -2281,7 +2281,7 @@ bismarck_ruthenia.223 = { # Heads for the Sultan
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_penalty }
 		}
 		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_sent_heads } }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 	}
 
 	option = {
@@ -2302,7 +2302,7 @@ bismarck_ruthenia.223 = { # Heads for the Sultan
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
 		}
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		add_opinion_mutual_effect = { target = scope:bismarck_ottoman modifier = bismarck_rut_opinion_fish }
 		scope:bismarck_ottoman = { add_casus_belli = { target = root type = casus_belli:cb_raiding_retaliation years = 10 } }
 	}
@@ -2346,7 +2346,7 @@ bismarck_ruthenia.231 = { # The Harvest of the Steppe
 	option = {
 		name = bismarck_ruthenia.231.a
 		ai_chance = { base = 40 }
-		add_army_tradition = army_tradition_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 		scope:bismarck_raided = { change_prosperity = prosperity_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
@@ -2471,7 +2471,7 @@ bismarck_ruthenia.241 = { # The Hetman with a Book
 		}
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		add_country_modifier = { modifier = bismarck_rut_host_brotherhood years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_host_brotherhood years = 15 mode = add_and_extend }
 		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_brotherhood_school years = 40 mode = add_and_extend } }
 	}
 
@@ -2480,8 +2480,8 @@ bismarck_ruthenia.241 = { # The Hetman with a Book
 		ai_chance = { base = 30 }
 		scope:bismarck_sahaidachny = { move_country = root }
 		change_gold_effect = { scale = 6 }
-		add_navy_tradition = navy_tradition_mild_bonus
-		add_army_tradition = army_tradition_mild_bonus
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_army_tradition = army_tradition_weak_bonus
 		add_country_modifier = { modifier = bismarck_rut_kaffa_again years = 12 mode = add_and_extend }
 	}
 
@@ -2493,7 +2493,7 @@ bismarck_ruthenia.241 = { # The Hetman with a Book
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_penalty }
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 		hidden_effect = { kill_character_silently = scope:bismarck_sahaidachny }
 	}
 }
@@ -2552,12 +2552,12 @@ bismarck_ruthenia.251 = { # A Letter to the Sultan
 		historical_option = yes
 		ai_chance = { base = 45 }
 		scope:bismarck_sirko = { move_country = root }
-		add_prestige = prestige_extreme_bonus
+		add_prestige = prestige_severe_bonus
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
 		}
-		add_country_modifier = { modifier = bismarck_rut_cossack_letter years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_cossack_letter years = 15 mode = add_and_extend }
 		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.252 days = 20 } }
 	}
 
@@ -2579,8 +2579,8 @@ bismarck_ruthenia.251 = { # A Letter to the Sultan
 		ai_chance = { base = 25 }
 		scope:bismarck_sirko = { move_country = root }
 		change_gold_effect = { scale = 5 }
-		add_prestige = prestige_mild_bonus
-		add_research_progress = research_progress_mild_bonus
+		add_prestige = prestige_weak_bonus
+		add_research_progress = research_progress_weak_bonus
 		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_the_letter } }
 	}
 }
@@ -2607,7 +2607,7 @@ bismarck_ruthenia.252 = { # The Reply of the Zaporozhians
 	option = {
 		name = bismarck_ruthenia.252.a
 		ai_chance = { base = 45 }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_shared_joke }
 	}
@@ -2619,7 +2619,7 @@ bismarck_ruthenia.252 = { # The Reply of the Zaporozhians
 		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_the_letter } }
 		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_insulted_us years = 10 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		add_army_tradition = army_tradition_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 	}
 }
 
@@ -2674,9 +2674,9 @@ bismarck_ruthenia.301 = { # Four Lines of Greek
 				type = work_of_art_type:scripture
 			}
 		}
-		add_research_progress = research_progress_mild_bonus
+		add_research_progress = research_progress_weak_bonus
 		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
-		add_country_modifier = { modifier = bismarck_rut_ostroh_academy years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_ostroh_academy years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 	}
 
@@ -2685,7 +2685,7 @@ bismarck_ruthenia.301 = { # Four Lines of Greek
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -3 }
 		scope:bismarck_ostrozky = { move_country = root }
-		add_country_modifier = { modifier = bismarck_rut_primers years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_primers years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
@@ -2696,7 +2696,7 @@ bismarck_ruthenia.301 = { # Four Lines of Greek
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = 6 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 		hidden_effect = { kill_character_silently = scope:bismarck_ostrozky }
 	}
 }
@@ -2739,7 +2739,7 @@ bismarck_ruthenia.311 = { # Two Churches, One Altar
 	option = {
 		name = bismarck_ruthenia.311.a
 		ai_chance = { base = 30 }
-		add_country_modifier = { modifier = bismarck_rut_union_of_brest years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_union_of_brest years = 15 mode = add_and_extend }
 		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_rut_opinion_union_brest } }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		if = {
@@ -2753,7 +2753,7 @@ bismarck_ruthenia.311 = { # Two Churches, One Altar
 	option = {
 		name = bismarck_ruthenia.311.b
 		ai_chance = { base = 40 }
-		add_country_modifier = { modifier = bismarck_rut_shield_of_orthodoxy years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_shield_of_orthodoxy years = 15 mode = add_and_extend }
 		scope:bismarck_rome = { add_opinion = { target = root modifier = bismarck_rut_opinion_refused_brest } }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		if = {
@@ -2768,7 +2768,7 @@ bismarck_ruthenia.311 = { # Two Churches, One Altar
 		ai_chance = { base = 30 }
 		add_stability = stability_mild_penalty
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_large_move_to_right }
-		add_country_modifier = { modifier = bismarck_rut_two_altars years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_two_altars years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 	}
@@ -2797,16 +2797,16 @@ bismarck_ruthenia.312 = { # The Bishops of the East
 		historical_option = yes
 		ai_chance = { base = 55 }
 		change_gold_effect = { scale = -4 }
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_greek_college } }
-		scope:bismarck_kyiv = { add_research_progress = research_progress_mild_bonus }
+		scope:bismarck_kyiv = { add_research_progress = research_progress_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_ruthenia.312.b
 		ai_chance = { base = 45 }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_papal_letter } }
 	}
 }
@@ -2863,8 +2863,8 @@ bismarck_ruthenia.321 = { # Peter Mohyla's Workmen
 		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_mohylas_sophia years = -1 mode = add_and_extend } }
 		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
 		location:kyiv = {
 			create_art = {
 				key = bismarck_rut_relics_of_volodymyr
@@ -2879,15 +2879,15 @@ bismarck_ruthenia.321 = { # Peter Mohyla's Workmen
 		ai_chance = { base = 35 }
 		scope:bismarck_mohyla = { move_country = root }
 		change_gold_effect = { scale = -3 }
-		add_country_modifier = { modifier = bismarck_rut_orthodox_confession years = 40 mode = add_and_extend }
-		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_rut_orthodox_confession years = 15 mode = add_and_extend }
+		add_prestige = prestige_mild_bonus
 	}
 
 	option = {
 		name = bismarck_ruthenia.321.c
 		ai_chance = { base = 25 }
 		scope:bismarck_mohyla = { move_country = root }
-		add_research_progress = research_progress_severe_bonus
+		add_research_progress = research_progress_mild_bonus
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_large_move_to_right }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
@@ -2946,9 +2946,9 @@ bismarck_ruthenia.331 = { # The Frenchman's Map
 		ai_chance = { base = 40 }
 		scope:bismarck_beauplan = { move_country = root }
 		change_gold_effect = { scale = -3 }
-		add_prestige = prestige_severe_bonus
-		add_research_progress = research_progress_mild_bonus
-		add_country_modifier = { modifier = bismarck_rut_beauplans_map years = 30 mode = add_and_extend }
+		add_prestige = prestige_mild_bonus
+		add_research_progress = research_progress_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_beauplans_map years = 15 mode = add_and_extend }
 	}
 
 	option = {
@@ -2956,8 +2956,8 @@ bismarck_ruthenia.331 = { # The Frenchman's Map
 		ai_chance = { base = 25 }
 		scope:bismarck_beauplan = { move_country = root }
 		change_gold_effect = { scale = -2 }
-		add_army_tradition = army_tradition_mild_bonus
-		add_country_modifier = { modifier = bismarck_rut_french_engineer years = 20 mode = add_and_extend }
+		add_army_tradition = army_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_french_engineer years = 15 mode = add_and_extend }
 	}
 }
 
@@ -3014,8 +3014,8 @@ bismarck_ruthenia.401 = { # The Burned Mill at Subotiv
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
 		}
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_stability = stability_mild_bonus
-		add_country_modifier = { modifier = bismarck_rut_justice_done years = 20 mode = add_and_extend }
+		add_stability = stability_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_justice_done years = 15 mode = add_and_extend }
 		trigger_event_silently = { id = bismarck_ruthenia.402 days = { 300 700 } }
 	}
 
@@ -3061,7 +3061,7 @@ bismarck_ruthenia.402 = { # Bohdan at Court
 		name = bismarck_ruthenia.402.a
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -5 }
-		add_country_modifier = { modifier = bismarck_rut_forty_thousand years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_forty_thousand years = 15 mode = add_and_extend }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
@@ -3074,7 +3074,7 @@ bismarck_ruthenia.402 = { # Bohdan at Court
 		name = bismarck_ruthenia.402.b
 		ai_chance = { base = 35 }
 		add_diplomats = diplomats_severe_bonus
-		add_country_modifier = { modifier = bismarck_rut_bohdans_embassy years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_bohdans_embassy years = 15 mode = add_and_extend }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
@@ -3085,7 +3085,7 @@ bismarck_ruthenia.402 = { # Bohdan at Court
 		name = bismarck_ruthenia.402.c
 		ai_chance = { base = 20 }
 		change_gold_effect = { scale = -2 }
-		add_country_modifier = { modifier = bismarck_rut_twenty_thousand years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_twenty_thousand years = 15 mode = add_and_extend }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
@@ -3140,7 +3140,7 @@ bismarck_ruthenia.403 = { # The Rising of the Host
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 		set_variable = { name = bismarck_rut_hetmanate value = yes }
-		add_country_modifier = { modifier = bismarck_rut_zboriv years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_zboriv years = 15 mode = add_and_extend }
 		unlock_government_reform_effect = { type = bismarck_rut_hetmanate }
 		custom_tooltip = bismarck_ruthenia.403.a.tt
 	}
@@ -3164,7 +3164,7 @@ bismarck_ruthenia.403 = { # The Rising of the Host
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_penalty }
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
-		add_army_tradition = army_tradition_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 		add_country_modifier = { modifier = bismarck_rut_crown_army years = 8 mode = add_and_extend }
 		hidden_effect = { kill_character_silently = scope:bismarck_bohdan }
 	}
@@ -3184,8 +3184,8 @@ bismarck_ruthenia.403 = { # The Rising of the Host
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
 		add_stability = stability_severe_penalty
-		add_army_tradition = army_tradition_severe_bonus
-		add_country_modifier = { modifier = bismarck_rut_batko_bohdan years = 30 mode = add_and_extend }
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_rut_batko_bohdan years = 15 mode = add_and_extend }
 	}
 }
 
@@ -3273,7 +3273,7 @@ bismarck_ruthenia.404 = { # The Embassies at Chyhyryn
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -4 }
 		add_diplomats = diplomats_severe_bonus
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		add_country_modifier = { modifier = bismarck_rut_three_embassies years = 15 mode = add_and_extend }
 	}
 }
@@ -3310,7 +3310,7 @@ bismarck_ruthenia.405 = { # The Hetman's Envoys
 		historical_option = yes
 		ai_chance = { base = 25 }
 		add_casus_belli = { target = scope:bismarck_kyiv type = casus_belli:cb_conquer_province province = location:kyiv.province years = 15 }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_no_oath } }
 		scope:bismarck_kyiv = { trigger_event_non_silently = { id = bismarck_ruthenia.407 days = 15 } }
 	}
@@ -3337,12 +3337,12 @@ bismarck_ruthenia.406 = { # The Oath Is Returned
 	option = {
 		name = bismarck_ruthenia.406.a
 		ai_chance = { base = 100 }
-		add_country_modifier = { modifier = bismarck_rut_the_oath years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_the_oath years = 15 mode = add_and_extend }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
 		}
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 }
 
@@ -3367,19 +3367,19 @@ bismarck_ruthenia.407 = { # "The Tsar Does Not Swear"
 	option = {
 		name = bismarck_ruthenia.407.a
 		ai_chance = { base = 50 }
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
 		}
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
-		add_country_modifier = { modifier = bismarck_rut_no_masters years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_no_masters years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_ruthenia.407.b
 		ai_chance = { base = 50 }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 		add_diplomats = diplomats_mild_bonus
 		location:kyiv = {
 			create_art = {
@@ -3421,7 +3421,7 @@ bismarck_ruthenia.411 = { # Two Banks, Two Hetmans
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
 		}
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 		add_country_modifier = { modifier = bismarck_rut_two_banks years = 15 mode = add_and_extend }
 	}
 
@@ -3444,7 +3444,7 @@ bismarck_ruthenia.411 = { # Two Banks, Two Hetmans
 			limit = { exists = scope:bismarck_rut_right_bank_scope }
 			scope:bismarck_rut_right_bank_scope = { add_rebel_progress = 0.35 }
 		}
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_mild_bonus
 	}
 
 	option = {
@@ -3505,7 +3505,7 @@ bismarck_ruthenia.421 = { # The Builder Hetman
 		ai_chance = { base = 45 }
 		scope:bismarck_mazepa = { move_country = root }
 		change_gold_effect = { scale = -6 }
-		add_country_modifier = { modifier = bismarck_rut_cossack_baroque years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_cossack_baroque years = 15 mode = add_and_extend }
 		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_golden_domes years = -1 mode = add_and_extend } }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		if = {
@@ -3519,8 +3519,8 @@ bismarck_ruthenia.421 = { # The Builder Hetman
 		ai_chance = { base = 30 }
 		scope:bismarck_mazepa = { move_country = root }
 		change_gold_effect = { scale = -4 }
-		add_research_progress = research_progress_severe_bonus
-		add_country_modifier = { modifier = bismarck_rut_mazepas_academy years = 40 mode = add_and_extend }
+		add_research_progress = research_progress_mild_bonus
+		add_country_modifier = { modifier = bismarck_rut_mazepas_academy years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 	}
 
@@ -3533,7 +3533,7 @@ bismarck_ruthenia.421 = { # The Builder Hetman
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_severe_bonus }
 		}
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 		hidden_effect = { kill_character_silently = scope:bismarck_mazepa }
 	}
 }
@@ -3674,7 +3674,7 @@ bismarck_ruthenia.424 = { # Bread, Salt and Swedes
 		change_gold_effect = { scale = -3 }
 		add_casus_belli = { target = scope:bismarck_moscow type = casus_belli:cb_war_from_event years = 5 }
 		add_country_modifier = { modifier = bismarck_rut_full_granaries years = 8 mode = add_and_extend }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 	}
 }
 
@@ -3766,7 +3766,7 @@ bismarck_ruthenia.431 = { # Pacts and Constitutions
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:crown_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_large_move_to_right }
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		location:kyiv = {
 			create_art = {
 				key = bismarck_rut_orlyk_constitution
@@ -3781,8 +3781,8 @@ bismarck_ruthenia.431 = { # Pacts and Constitutions
 		ai_chance = { base = 35 }
 		scope:bismarck_orlyk = { move_country = root }
 		change_gold_effect = { scale = 5 }
-		add_government_power = government_power_mild_bonus
-		add_country_modifier = { modifier = bismarck_rut_public_purse years = 30 mode = add_and_extend }
+		add_government_power = government_power_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_public_purse years = 15 mode = add_and_extend }
 	}
 
 	option = {
@@ -3793,7 +3793,7 @@ bismarck_ruthenia.431 = { # Pacts and Constitutions
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
 		}
 		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_large_move_to_left }
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_mild_bonus
 		hidden_effect = { kill_character_silently = scope:bismarck_orlyk }
 	}
 }
@@ -3840,10 +3840,10 @@ bismarck_ruthenia.441 = { # The Last Hetman's Opera
 		ai_chance = { base = 40 }
 		scope:bismarck_rozumovsky = { move_country = root }
 		change_gold_effect = { scale = -6 }
-		add_research_progress = research_progress_severe_bonus
-		culture = { add_cultural_influence = cultural_influence_severe_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
-		add_country_modifier = { modifier = bismarck_rut_dnieper_opera years = 30 mode = add_and_extend }
+		add_research_progress = research_progress_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_country_modifier = { modifier = bismarck_rut_dnieper_opera years = 15 mode = add_and_extend }
 	}
 
 	option = {
@@ -3852,7 +3852,7 @@ bismarck_ruthenia.441 = { # The Last Hetman's Opera
 		ai_chance = { base = 30 }
 		scope:bismarck_rozumovsky = { move_country = root }
 		change_gold_effect = { scale = -4 }
-		add_country_modifier = { modifier = bismarck_rut_rozumovskys_courts years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_rozumovskys_courts years = 15 mode = add_and_extend }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
@@ -3912,7 +3912,7 @@ bismarck_ruthenia.451 = { # The World Tried to Catch Me
 		ai_chance = { base = 45 }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_left }
-		add_country_modifier = { modifier = bismarck_rut_skovoroda years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_skovoroda years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		hidden_effect = { kill_character_silently = scope:bismarck_skovoroda }
 	}
@@ -3928,9 +3928,9 @@ bismarck_ruthenia.451 = { # The World Tried to Catch Me
 				type = work_of_art_type:poem
 			}
 		}
-		add_research_progress = research_progress_mild_bonus
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_research_progress = research_progress_weak_bonus
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
 		hidden_effect = { kill_character_silently = scope:bismarck_skovoroda }
 	}
 
@@ -3980,8 +3980,8 @@ bismarck_ruthenia.461 = { # The Blessed Knives
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		add_stability = stability_mild_bonus
-		add_country_modifier = { modifier = bismarck_rut_walls_of_uman years = 25 mode = add_and_extend }
+		add_stability = stability_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_walls_of_uman years = 15 mode = add_and_extend }
 	}
 
 	option = {
@@ -3993,7 +3993,7 @@ bismarck_ruthenia.461 = { # The Blessed Knives
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_large_move_to_right }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_rut_dues_abolished years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_dues_abolished years = 15 mode = add_and_extend }
 	}
 
 	option = {
@@ -4005,7 +4005,7 @@ bismarck_ruthenia.461 = { # The Blessed Knives
 		location:uman = { every_pop = { limit = { pop_type = pop_type:burghers } add_pop_size = { value = -0.5 } } }
 		add_stability = stability_severe_penalty
 		add_prestige = prestige_severe_penalty
-		add_country_modifier = { modifier = bismarck_rut_shame_of_uman years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_shame_of_uman years = 15 mode = add_and_extend }
 	}
 }
 
@@ -4066,7 +4066,7 @@ bismarck_ruthenia.471 = { # The Last Sich
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		add_country_modifier = { modifier = bismarck_rut_eternal_sich years = -1 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_eternal_sich years = 60 mode = add_and_extend }
 	}
 
 	option = {
@@ -4078,7 +4078,7 @@ bismarck_ruthenia.471 = { # The Last Sich
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
 		}
-		add_country_modifier = { modifier = bismarck_rut_host_regiments years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_host_regiments years = 15 mode = add_and_extend }
 	}
 
 	option = {
@@ -4092,7 +4092,7 @@ bismarck_ruthenia.471 = { # The Last Sich
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_left }
-		add_country_modifier = { modifier = bismarck_rut_plowed_steppe years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_plowed_steppe years = 15 mode = add_and_extend }
 		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_ruthenia.472 days = 40 } }
 		custom_tooltip = bismarck_ruthenia.471.c.tt
 		hidden_effect = { kill_character_silently = scope:bismarck_kalnyshevsky }
@@ -4122,8 +4122,8 @@ bismarck_ruthenia.472 = { # A Sich on the Danube
 		historical_option = yes
 		ai_chance = { base = 60 }
 		add_manpower = { value = root.monthly_manpower multiply = 4 }
-		add_navy_tradition = navy_tradition_mild_bonus
-		add_country_modifier = { modifier = bismarck_rut_danubian_sich years = 40 mode = add_and_extend }
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_danubian_sich years = 15 mode = add_and_extend }
 		add_opinion = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_exiled_host }
 		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_harbored_host } }
 	}
@@ -4187,9 +4187,9 @@ bismarck_ruthenia.481 = { # Aeneas Was a Lively Lad
 				type = work_of_art_type:poem
 			}
 		}
-		culture = { add_cultural_influence = cultural_influence_extreme_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_extreme_bonus }
-		add_country_modifier = { modifier = bismarck_rut_peoples_tongue years = -1 mode = add_and_extend }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_country_modifier = { modifier = bismarck_rut_peoples_tongue years = 60 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -4200,7 +4200,7 @@ bismarck_ruthenia.481 = { # Aeneas Was a Lively Lad
 		scope:bismarck_kotliarevsky = { move_country = root }
 		change_gold_effect = { scale = 4 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
@@ -4249,14 +4249,14 @@ bismarck_ruthenia.501 = { # The Lords of the Caves
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
 		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_open_gates years = 4 mode = add_and_extend } }
-		add_country_modifier = { modifier = bismarck_rut_lords_of_the_caves years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_lords_of_the_caves years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_ruthenia.501.c
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -4 }
-		add_research_progress = research_progress_mild_bonus
+		add_research_progress = research_progress_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		location:kyiv = { add_location_modifier = { modifier = bismarck_rut_closed_gates years = 6 mode = add_and_extend } }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
@@ -4294,20 +4294,20 @@ bismarck_ruthenia.502 = { # The Salt Road
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_country_modifier = { modifier = bismarck_rut_chumak_road years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_chumak_road years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_ruthenia.502.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = 5 }
-		add_country_modifier = { modifier = bismarck_rut_one_toll years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_one_toll years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_ruthenia.502.c
 		ai_chance = { base = 25 }
-		add_country_modifier = { modifier = bismarck_rut_wagon_fort years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_wagon_fort years = 15 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 	}
 }
@@ -4346,17 +4346,17 @@ bismarck_ruthenia.503 = { # The Blind Men's Brotherhood
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_bonus }
 		}
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
-		add_country_modifier = { modifier = bismarck_rut_kobzars years = 40 mode = add_and_extend }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
+		add_country_modifier = { modifier = bismarck_rut_kobzars years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_ruthenia.503.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
-		add_prestige = prestige_severe_bonus
-		add_government_power = government_power_mild_bonus
+		add_prestige = prestige_mild_bonus
+		add_government_power = government_power_weak_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 
@@ -4408,7 +4408,7 @@ bismarck_ruthenia.601 = { # The Crown of Rus'
 		}
 		unlock_government_reform_effect = { type = bismarck_rut_crown }
 		set_variable = { name = bismarck_rut_crowned value = yes }
-		add_country_modifier = { modifier = bismarck_rut_crown_latin years = 60 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_crown_latin years = 20 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
 		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_ruthenia.602 days = 20 } }
@@ -4423,7 +4423,7 @@ bismarck_ruthenia.601 = { # The Crown of Rus'
 		}
 		unlock_government_reform_effect = { type = bismarck_rut_crown }
 		set_variable = { name = bismarck_rut_crowned value = yes }
-		add_country_modifier = { modifier = bismarck_rut_crown_greek years = 60 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_crown_greek years = 20 mode = add_and_extend }
 		change_gold_effect = { scale = -4 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		scope:bismarck_ottoman = { add_opinion = { target = root modifier = bismarck_rut_opinion_patriarch_crown } }
@@ -4438,10 +4438,10 @@ bismarck_ruthenia.601 = { # The Crown of Rus'
 		}
 		unlock_government_reform_effect = { type = bismarck_rut_crown }
 		set_variable = { name = bismarck_rut_crowned value = yes }
-		add_country_modifier = { modifier = bismarck_rut_crown_own years = 60 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_crown_own years = 20 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_mild_bonus
 	}
 }
 
@@ -4469,7 +4469,7 @@ bismarck_ruthenia.602 = { # A Second Crown for the Rus'
 		transfer_yearly_gold = { value = 0.15 target = scope:bismarck_kyiv }
 		create_relation = { first = root second = scope:bismarck_kyiv type = relation_type:guarantee years = 20 }
 		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_papal_help } }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
@@ -4477,7 +4477,7 @@ bismarck_ruthenia.602 = { # A Second Crown for the Rus'
 		historical_option = yes
 		ai_chance = { base = 55 }
 		scope:bismarck_kyiv = { add_opinion = { target = root modifier = bismarck_rut_opinion_changed_subject } }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 }
 
@@ -4495,26 +4495,26 @@ bismarck_ruthenia.611 = { # What Shall We Be?
 	option = {
 		name = bismarck_ruthenia.611.a
 		ai_chance = { base = 35 }
-		add_country_modifier = { modifier = bismarck_rut_idea_kingdom years = -1 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_idea_kingdom years = 60 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_mild_penalty }
 		}
-		add_government_power = government_power_extreme_bonus
+		add_government_power = government_power_severe_bonus
 	}
 
 	option = {
 		name = bismarck_ruthenia.611.b
 		ai_chance = { base = 35 }
-		add_country_modifier = { modifier = bismarck_rut_idea_host years = -1 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_idea_host years = 60 mode = add_and_extend }
 		if = {
 			limit = { country_has_estate = estate_type:cossacks_estate }
 			add_estate_satisfaction = { type = estate_type:cossacks_estate value = estate_satisfaction_extreme_bonus }
 		}
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
-		add_army_tradition = army_tradition_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
 		unlock_government_reform_effect = { type = bismarck_rut_hetmanate }
 		custom_tooltip = bismarck_ruthenia.611.b.tt
 	}
@@ -4522,10 +4522,10 @@ bismarck_ruthenia.611 = { # What Shall We Be?
 	option = {
 		name = bismarck_ruthenia.611.c
 		ai_chance = { base = 30 }
-		add_country_modifier = { modifier = bismarck_rut_idea_schools years = -1 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_rut_idea_schools years = 60 mode = add_and_extend }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_research_progress = research_progress_extreme_bonus
+		add_research_progress = research_progress_severe_bonus
 	}
 }
 
@@ -4551,7 +4551,7 @@ bismarck_ruthenia.621 = { # Students for Kyiv
 		name = bismarck_ruthenia.621.a
 		ai_chance = { base = 50 }
 		change_gold_effect = { scale = -2 }
-		add_research_progress = research_progress_mild_bonus
+		add_research_progress = research_progress_weak_bonus
 		add_opinion_mutual_effect = { target = scope:bismarck_kyiv modifier = bismarck_rut_opinion_students }
 	}
 
@@ -4624,8 +4624,8 @@ bismarck_ruthenia.631 = { # The Hussars from the Mountains
 		scope:bismarck_guramishvili = { move_country = root }
 		location:myrhorod = { add_location_modifier = { modifier = bismarck_rut_georgian_hussars years = 50 mode = add_and_extend } }
 		add_opinion_mutual_effect = { target = scope:bismarck_georgia modifier = bismarck_rut_opinion_hussars }
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
 		location:myrhorod = {
 			create_art = {
 				key = bismarck_rut_davitiani
@@ -4639,8 +4639,8 @@ bismarck_ruthenia.631 = { # The Hussars from the Mountains
 		name = bismarck_ruthenia.631.b
 		ai_chance = { base = 30 }
 		scope:bismarck_guramishvili = { move_country = root }
-		add_army_tradition = army_tradition_mild_bonus
-		add_country_modifier = { modifier = bismarck_rut_mountain_hussars years = 20 mode = add_and_extend }
+		add_army_tradition = army_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_rut_mountain_hussars years = 15 mode = add_and_extend }
 	}
 
 	option = {
@@ -4648,7 +4648,7 @@ bismarck_ruthenia.631 = { # The Hussars from the Mountains
 		ai_chance = { base = 20 }
 		change_gold_effect = { scale = -3 }
 		scope:bismarck_georgia = { add_opinion = { target = root modifier = bismarck_rut_opinion_hussars_home } }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		hidden_effect = { kill_character_silently = scope:bismarck_guramishvili }
 	}
 }

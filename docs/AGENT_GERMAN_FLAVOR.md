@@ -4,6 +4,8 @@ Event, decision, advance and reform packs that give commonly picked German minor
 
 **Status: not verified in the game.** Nothing on this page has been run in EU5. See "Validation" and "Limitations".
 
+Values and durations were tuned on December 22, 2026 to keep these countries near 75 to 85 percent of the big majors. See [Flavor pack strength](AGENT_FLAVOR_BALANCE.md) for the numbers, the bugs fixed and the remaining checks.
+
 ## Design rules
 
 - Real people and real dilemmas. The option marked historical is what happened; the others are plausible, and usually change something lasting.
@@ -189,7 +191,7 @@ Counts who buy their neighbours, fight the Swabian cities and end up governed by
 
 Eleven shared stories for any German city republic of the Empire (plus three follow-ups), and extra chains for Nuremberg (`NUR`), Augsburg (`AGC`), Frankfurt (`FRN`), Ulm (`ULM`), Aachen (`AAC`) and Strasbourg (`SFC`).
 
-31 events, 1 decision, 8 advances, 2 reforms.
+31 events, 1 decision, 11 advances, 2 reforms.
 
 - Decisions: Proclaim a Great Fair
 - Advances: Mounted Merchants' Guard, Nuremberg Ware Goes Everywhere, The Golden Counting House, Augsburg Silver, Two Fairs a Year, Ulm Fustian, The Minster Clock, Brass and Needles
@@ -233,7 +235,7 @@ Eleven shared stories for any German city republic of the Empire (plus three fol
 
 Ten shared stories for any Catholic or Lutheran theocracy of the Empire (plus two follow-ups), and extra chains for Münster (`MUN`), Würzburg (`WBG`), Bamberg (`BAM`), Magdeburg (`MAG`), Cologne (`KOL`), Mainz (`MAI`), Trier (`TRI`) and Salzburg (`SLZ`).
 
-38 events, 2 decisions, 6 advances, 2 reforms.
+38 events, 2 decisions, 8 advances, 2 reforms.
 
 - Decisions: Show the Relics, Come Down from the Castle
 - Advances: Ham, Linen and Pumpernickel, Wine in Flat Bottles, The Schönborn Architects, Magdeburg Law, White Gold, Rome of the North

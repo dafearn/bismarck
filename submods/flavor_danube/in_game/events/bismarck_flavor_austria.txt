@@ -50,8 +50,8 @@ bismarck_hab.1 = {
 
 	option = {
 		name = bismarck_hab.1.b
-		add_prestige = prestige_mild_bonus
-		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_weak_bonus
+		add_legitimacy = legitimacy_weak_bonus
 		reverse_add_opinion = { target = scope:target_country modifier = bismarck_hab_family_quarrel }
 	}
 }
@@ -81,21 +81,29 @@ bismarck_hab.2 = {
 		historical_option = yes
 		ai_will_select = { value = 65 }
 		add_casus_belli = { target = scope:bismarck_hab type = casus_belli:cb_claim_throne years = 100 }
-		scope:bismarck_hab = { !cb root cb_claim_throne 100 }
+		scope:bismarck_hab = {
+			add_casus_belli = { target = root type = casus_belli:cb_claim_throne years = 100 }
+		}
 		add_country_modifier = {
 			modifier = bismarck_hab_mutual_inheritance
-			years = 100
+			years = 60
 			mode = add_and_extend
 		}
-		scope:bismarck_hab = { !mod bismarck_hab_mutual_inheritance 100 }
-		add_stability = stability_mild_bonus
+		scope:bismarck_hab = {
+			add_country_modifier = {
+				modifier = bismarck_hab_mutual_inheritance
+				years = 60
+				mode = add_and_extend
+			}
+		}
+		add_stability = stability_weak_bonus
 		custom_tooltip = bismarck_hab.2.a.tt
 	}
 
 	option = {
 		name = bismarck_hab.2.b
 		ai_will_select = { value = 35 }
-		add_legitimacy = legitimacy_mild_bonus
+		add_legitimacy = legitimacy_weak_bonus
 		reverse_add_opinion = { target = scope:bismarck_hab modifier = bismarck_hab_family_quarrel }
 	}
 }
@@ -152,16 +160,16 @@ bismarck_hab.3 = {
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_right }
 		add_country_modifier = {
 			modifier = bismarck_hab_divided_house
-			years = 40
+			years = 15
 			mode = add_and_extend
 		}
-		add_army_tradition = army_tradition_severe_bonus
-		add_stability = stability_mild_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		add_stability = stability_weak_bonus
 	}
 
 	option = {
 		name = bismarck_hab.3.b
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_mild_bonus
 		add_stability = stability_severe_penalty
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		unlock_government_reform_effect = { type = bismarck_hab_court_chancery }
@@ -171,8 +179,8 @@ bismarck_hab.3 = {
 	option = {
 		name = bismarck_hab.3.c
 		change_gold_effect = { scale = -8 }
-		add_army_tradition = army_tradition_mild_bonus
-		add_stability = stability_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
+		add_stability = stability_weak_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_leopolds_horses
 			years = 10
@@ -251,20 +259,20 @@ bismarck_hab.4 = {
 		name = bismarck_hab.4.a
 		historical_option = yes
 		kill_character = { target = scope:target_character reason = battle }
-		add_army_tradition = army_tradition_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
 		add_prestige = prestige_severe_penalty
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_yearly_manpower = -0.6
 		add_country_modifier = {
 			modifier = bismarck_hab_sempach
-			years = 20
+			years = 15
 			mode = add_and_extend
 		}
 		if = {
 			limit = { exists = scope:target_country }
 			scope:target_country = {
-				add_prestige = prestige_extreme_bonus
-				add_army_tradition = army_tradition_severe_bonus
+				add_prestige = prestige_severe_bonus
+				add_army_tradition = army_tradition_mild_bonus
 			}
 			add_casus_belli = { target = scope:target_country type = casus_belli:cb_humiliate years = 25 }
 		}
@@ -272,11 +280,11 @@ bismarck_hab.4 = {
 
 	option = {
 		name = bismarck_hab.4.b
-		add_army_tradition = army_tradition_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_country_modifier = {
 			modifier = bismarck_hab_infantry_first
-			years = 40
+			years = 15
 			mode = add_and_extend
 		}
 		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
@@ -288,7 +296,7 @@ bismarck_hab.4 = {
 		change_gold_effect = { scale = 8 }
 		add_prestige = prestige_severe_penalty
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 	}
 }
 
@@ -342,7 +350,7 @@ bismarck_hab.5 = {
 				mode = add_and_extend
 			}
 		}
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		if = {
 			limit = { exists = scope:target_country }
 			reverse_add_opinion = { target = scope:target_country modifier = bismarck_hab_took_trieste }
@@ -352,7 +360,7 @@ bismarck_hab.5 = {
 
 	option = {
 		name = bismarck_hab.5.b
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 		add_prestige = prestige_weak_penalty
 		if = {
 			limit = { exists = scope:target_country }
@@ -385,11 +393,11 @@ bismarck_hab.6 = {
 		historical_option = yes
 		add_country_modifier = {
 			modifier = bismarck_hab_closed_gulf
-			years = 25
+			years = 15
 			mode = add_and_extend
 		}
 		reverse_add_opinion = { target = scope:bismarck_hab modifier = bismarck_hab_closed_our_harbour }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
@@ -460,7 +468,7 @@ bismarck_hab.7 = {
 	option = {
 		name = bismarck_hab.7.a
 		historical_option = yes
-		add_legitimacy = legitimacy_severe_bonus
+		add_legitimacy = legitimacy_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
 		add_stability = stability_severe_penalty
 		add_country_modifier = {
@@ -478,7 +486,7 @@ bismarck_hab.7 = {
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
 		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hab_gave_the_boy }
 		scope:target_country = { trigger_event_non_silently = { id = bismarck_hab.8 days = 15 } }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 	}
 }
 
@@ -510,7 +518,7 @@ bismarck_hab.8 = {
 		scope:target_character = { move_country = root }
 		set_new_ruler = scope:target_character
 		add_opinion_mutual_effect = { target = scope:bismarck_hab modifier = bismarck_hab_our_cousin_reigns }
-		add_legitimacy = legitimacy_severe_bonus
+		add_legitimacy = legitimacy_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
 	}
 
@@ -519,7 +527,7 @@ bismarck_hab.8 = {
 		ai_will_select = { value = 70 }
 		change_gold_effect = { scale = -3 }
 		scope:target_character = { move_country = root }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 		add_opinion_mutual_effect = { target = scope:bismarck_hab modifier = bismarck_hab_gave_the_boy }
 	}
 }
@@ -583,18 +591,18 @@ bismarck_hab.9 = {
 		name = bismarck_hab.9.b
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
 		add_government_power = government_power_severe_penalty
-		add_stability = stability_severe_bonus
+		add_stability = stability_mild_bonus
 		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
 	}
 
 	option = {
 		name = bismarck_hab.9.c
-		add_army_tradition = army_tradition_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
 		add_stability = stability_severe_penalty
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_penalty }
 		add_country_modifier = {
 			modifier = bismarck_hab_aeiou
-			years = 25
+			years = 15
 			mode = add_and_extend
 		}
 		custom_tooltip = bismarck_hab.9.c.tt
@@ -625,12 +633,12 @@ bismarck_hab.10 = {
 		historical_option = yes
 		ai_will_select = { value = 45 add = { value = "opinion(scope:bismarck_hab)" divide = 2 } min = 1 }
 		change_gold_effect = { scale = -3 }
-		add_army_tradition = army_tradition_mild_bonus
-		add_prestige = prestige_extreme_bonus
+		add_army_tradition = army_tradition_weak_bonus
+		add_prestige = prestige_severe_bonus
 		add_opinion_mutual_effect = { target = scope:bismarck_hab modifier = bismarck_hab_rescued_us }
 		scope:bismarck_hab = {
-			add_stability = stability_severe_bonus
-			add_government_power = government_power_severe_bonus
+			add_stability = stability_mild_bonus
+			add_government_power = government_power_mild_bonus
 		}
 		add_country_modifier = {
 			modifier = bismarck_hab_kingmaker
@@ -702,12 +710,12 @@ bismarck_hab.11 = {
 
 	option = {
 		name = bismarck_hab.11.b
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		change_gold_effect = { scale = -3 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 		add_country_modifier = {
 			modifier = bismarck_hab_the_forelands_stay
-			years = 30
+			years = 15
 			mode = add_and_extend
 		}
 	}
@@ -739,7 +747,7 @@ bismarck_hab.12 = {
 		transfer_gold_effect_bounded = { target = scope:bismarck_hab scale = -10 min = 50 max = 5000 }
 		add_country_modifier = {
 			modifier = bismarck_hab_pawned_forelands
-			years = 20
+			years = 15
 			mode = add_and_extend
 		}
 		add_opinion_mutual_effect = { target = scope:bismarck_hab modifier = bismarck_hab_pawnbroker }
@@ -750,7 +758,7 @@ bismarck_hab.12 = {
 	option = {
 		name = bismarck_hab.12.b
 		ai_will_select = { value = 35 }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		reverse_add_opinion = { target = scope:bismarck_hab modifier = bismarck_hab_family_quarrel }
 	}
 }
@@ -780,10 +788,10 @@ bismarck_hab.13 = {
 		transfer_gold_effect_bounded = { target = c:BUR scale = -5 min = 25 max = 5000 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_the_forelands_stay
-			years = 40
+			years = 15
 			mode = add_and_extend
 		}
 		reverse_add_opinion = { target = c:BUR modifier = bismarck_hab_hanged_the_governor }
@@ -798,7 +806,7 @@ bismarck_hab.13 = {
 		name = bismarck_hab.13.b
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
 		add_opinion_mutual_effect = { target = c:BUR modifier = bismarck_hab_pawnbroker }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 	}
 }
 
@@ -851,7 +859,7 @@ bismarck_hab.16 = {
 		name = bismarck_hab.16.a
 		historical_option = yes
 		change_gold_effect = { scale = -10 }
-		add_prestige = prestige_extreme_bonus
+		add_prestige = prestige_severe_bonus
 		scope:target_country = { trigger_event_non_silently = { id = bismarck_hab.17 days = 15 } }
 		if = {
 			limit = { exists = scope:target_suitor_country }
@@ -859,7 +867,7 @@ bismarck_hab.16 = {
 		}
 		add_country_modifier = {
 			modifier = bismarck_hab_tu_felix_austria
-			years = 60
+			years = 20
 			mode = add_and_extend
 		}
 		custom_tooltip = bismarck_hab.16.a.tt
@@ -868,13 +876,13 @@ bismarck_hab.16 = {
 	option = {
 		name = bismarck_hab.16.b
 		change_gold_effect = { scale = -4 }
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		scope:target_country = { trigger_event_non_silently = { id = bismarck_hab.17 days = 15 } }
 	}
 
 	option = {
 		name = bismarck_hab.16.c
-		add_army_tradition = army_tradition_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
 		add_prestige = prestige_mild_penalty
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
 	}
@@ -905,13 +913,15 @@ bismarck_hab.17 = {
 		historical_option = yes
 		ai_will_select = { value = 60 }
 		add_opinion_mutual_effect = { target = scope:bismarck_hab modifier = bismarck_hab_double_wedding }
-		add_prestige = prestige_severe_bonus
-		add_legitimacy = legitimacy_severe_bonus
-		scope:bismarck_hab = { !cb root cb_claim_throne 50 }
+		add_prestige = prestige_mild_bonus
+		add_legitimacy = legitimacy_mild_bonus
+		scope:bismarck_hab = {
+			add_casus_belli = { target = root type = casus_belli:cb_claim_throne years = 50 }
+		}
 		add_casus_belli = { target = scope:bismarck_hab type = casus_belli:cb_claim_throne years = 50 }
 		add_country_modifier = {
 			modifier = bismarck_hab_double_wedding_guest
-			years = 25
+			years = 15
 			mode = add_and_extend
 		}
 		custom_tooltip = bismarck_hab.17.a.tt
@@ -959,13 +969,13 @@ bismarck_hab.18 = {
 	option = {
 		name = bismarck_hab.18.a
 		historical_option = yes
-		add_government_power = government_power_extreme_bonus
+		add_government_power = government_power_severe_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_penalty }
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_left }
 		add_country_modifier = {
 			modifier = bismarck_hab_blood_court
-			years = 30
+			years = 15
 			mode = add_and_extend
 		}
 		unlock_government_reform_effect = { type = bismarck_hab_court_chancery }
@@ -975,7 +985,7 @@ bismarck_hab.18 = {
 	option = {
 		name = bismarck_hab.18.b
 		change_gold_effect = { scale = 8 }
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		unlock_government_reform_effect = { type = bismarck_hab_court_chancery }
 	}
@@ -1031,7 +1041,7 @@ bismarck_hab.19 = {
 		add_policy = policy:frontier_maintained
 		add_country_modifier = {
 			modifier = bismarck_hab_grenzers
-			years = 40
+			years = 15
 			mode = add_and_extend
 		}
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
@@ -1050,7 +1060,7 @@ bismarck_hab.19 = {
 		change_gold_effect = { scale = -7 }
 		add_country_modifier = {
 			modifier = bismarck_hun_border_castles
-			years = 40
+			years = 15
 			mode = add_and_extend
 		}
 	}
@@ -1113,16 +1123,16 @@ bismarck_hab.20 = {
 		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hab_honourable_gift }
 		add_country_modifier = {
 			modifier = bismarck_hab_tulips
-			years = 25
+			years = 15
 			mode = add_and_extend
 		}
 		add_prestige = prestige_mild_penalty
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 	}
 
 	option = {
 		name = bismarck_hab.20.b
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
 		reverse_add_opinion = { target = scope:target_country modifier = bismarck_hab_no_more_gifts }
 		add_casus_belli = { target = scope:target_country type = casus_belli:cb_humiliate years = 5 }
@@ -1184,7 +1194,7 @@ bismarck_hab.21 = {
 		name = bismarck_hab.21.b
 		change_gold_effect = { scale = 6 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_mild_bonus
 		add_religious_influence = religious_influence_mild_bonus
 	}
 
@@ -1195,7 +1205,7 @@ bismarck_hab.21 = {
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
 		add_country_modifier = {
 			modifier = bismarck_hab_better_a_desert
-			years = 40
+			years = 15
 			mode = add_and_extend
 		}
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_large_move_to_left }
@@ -1256,10 +1266,10 @@ bismarck_hab.22 = {
 		add_religious_influence = religious_influence_extreme_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_mild_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_better_a_desert
-			years = 40
+			years = 15
 			mode = add_and_extend
 		}
 		if = {
@@ -1272,12 +1282,12 @@ bismarck_hab.22 = {
 		name = bismarck_hab.22.b
 		change_gold_effect = { scale = -2 }
 		scope:target_character = { move_country = root }
-		add_research_progress = research_progress_extreme_bonus
+		add_research_progress = research_progress_severe_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		add_country_modifier = {
 			modifier = bismarck_hab_harmony_of_the_world
-			years = 30
+			years = 15
 			mode = add_and_extend
 		}
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
@@ -1309,13 +1319,13 @@ bismarck_hab.23 = {
 		ai_will_select = { value = 75 }
 		change_gold_effect = { scale = -2 }
 		scope:target_character = { move_country = root }
-		add_research_progress = research_progress_extreme_bonus
+		add_research_progress = research_progress_severe_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_harmony_of_the_world
-			years = 30
+			years = 15
 			mode = add_and_extend
 		}
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
@@ -1360,10 +1370,10 @@ bismarck_hab.24 = {
 		name = bismarck_hab.24.a
 		historical_option = yes
 		change_gold_effect = { scale = -4 }
-		add_prestige = prestige_extreme_bonus
+		add_prestige = prestige_severe_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_white_horses
-			years = 60
+			years = 20
 			mode = add_and_extend
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
@@ -1372,10 +1382,10 @@ bismarck_hab.24 = {
 	option = {
 		name = bismarck_hab.24.b
 		change_gold_effect = { scale = -3 }
-		add_army_tradition = army_tradition_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_cuirassier_horses
-			years = 40
+			years = 15
 			mode = add_and_extend
 		}
 	}
@@ -1444,7 +1454,7 @@ bismarck_hab.25 = {
 		add_legitimacy = legitimacy_severe_penalty
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
 		add_government_power = government_power_severe_penalty
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_two_princes
 			years = 10
@@ -1454,10 +1464,10 @@ bismarck_hab.25 = {
 
 	option = {
 		name = bismarck_hab.25.b
-		add_legitimacy = legitimacy_severe_bonus
+		add_legitimacy = legitimacy_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_stability = stability_severe_penalty
-		add_research_progress = research_progress_severe_bonus
+		add_research_progress = research_progress_mild_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_behind_the_door
 			years = 15
@@ -1468,8 +1478,8 @@ bismarck_hab.25 = {
 	option = {
 		name = bismarck_hab.25.c
 		change_gold_effect = { scale = -4 }
-		add_army_tradition = army_tradition_severe_bonus
-		add_stability = stability_mild_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		add_stability = stability_weak_bonus
 	}
 }
 
@@ -1503,7 +1513,7 @@ bismarck_hab.28 = {
 		historical_option = yes
 		change_gold_effect = { scale = -4 }
 		add_religious_influence = religious_influence_extreme_bonus
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		location:vienna = {
 			add_location_modifier = {
 				modifier = bismarck_hab_plague_column
@@ -1517,10 +1527,10 @@ bismarck_hab.28 = {
 	option = {
 		name = bismarck_hab.28.b
 		change_gold_effect = { scale = -7 }
-		add_research_progress = research_progress_severe_bonus
+		add_research_progress = research_progress_mild_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_sanitary_cordon
-			years = 60
+			years = 20
 			mode = add_and_extend
 		}
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
@@ -1528,7 +1538,7 @@ bismarck_hab.28 = {
 
 	option = {
 		name = bismarck_hab.28.c
-		add_stability = stability_severe_bonus
+		add_stability = stability_mild_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		add_religious_influence = religious_influence_mild_penalty
 		location:vienna = { change_prosperity = prosperity_severe_penalty }
@@ -1587,17 +1597,17 @@ bismarck_hab.29 = {
 			}
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
-		add_research_progress = research_progress_severe_bonus
+		add_research_progress = research_progress_mild_bonus
 		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
 	}
 
 	option = {
 		name = bismarck_hab.29.b
 		change_gold_effect = { scale = 4 }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_the_man_at_the_next_table
-			years = 30
+			years = 15
 			mode = add_and_extend
 		}
 		location:vienna = {
@@ -1665,7 +1675,7 @@ bismarck_hab.30 = {
 			limit = { exists = scope:target_suitor_country }
 			scope:target_suitor_country = { trigger_event_non_silently = { id = bismarck_hab.31 days = 15 } }
 		}
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
@@ -1673,7 +1683,7 @@ bismarck_hab.30 = {
 		change_gold_effect = { scale = 6 }
 		add_country_modifier = {
 			modifier = bismarck_hab_ostend_company
-			years = 25
+			years = 15
 			mode = add_and_extend
 		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
@@ -1714,7 +1724,7 @@ bismarck_hab.31 = {
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
 		add_country_modifier = {
 			modifier = bismarck_hab_one_rival_fewer
-			years = 20
+			years = 15
 			mode = add_and_extend
 		}
 		scope:bismarck_hab = { trigger_event_non_silently = { id = bismarck_hab.32 days = 10 } }
@@ -1724,7 +1734,7 @@ bismarck_hab.31 = {
 		name = bismarck_hab.31.b
 		ai_will_select = { value = 20 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
 	}
 
@@ -1733,7 +1743,9 @@ bismarck_hab.31 = {
 		ai_will_select = { value = 30 }
 		change_gold_effect = { scale = 3 }
 		reverse_add_opinion = { target = scope:bismarck_hab modifier = bismarck_hab_seized_our_ships }
-		scope:bismarck_hab = { !cb root cb_humiliate 10 }
+		scope:bismarck_hab = {
+			add_casus_belli = { target = root type = casus_belli:cb_humiliate years = 10 }
+		}
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
 	}
 }
@@ -1756,9 +1768,9 @@ bismarck_hab.32 = {
 	option = {
 		name = bismarck_hab.32.a
 		historical_option = yes
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 	}
 }
 
@@ -1854,10 +1866,10 @@ bismarck_hab.33 = {
 			limit = { exists = scope:bismarck_third_guarantor }
 			scope:bismarck_third_guarantor = { trigger_event_non_silently = { id = bismarck_hab.34 days = 15 } }
 		}
-		add_legitimacy = legitimacy_severe_bonus
+		add_legitimacy = legitimacy_mild_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_indivisible
-			years = 40
+			years = 15
 			mode = add_and_extend
 		}
 		trigger_event_non_silently = { id = bismarck_hab.35 days = { 5000 9000 } }
@@ -1868,10 +1880,10 @@ bismarck_hab.33 = {
 		name = bismarck_hab.33.b
 		change_gold_effect = { scale = -10 }
 		add_yearly_manpower = 1.5
-		add_army_tradition = army_tradition_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_eugenes_answer
-			years = 25
+			years = 15
 			mode = add_and_extend
 		}
 	}
@@ -1909,7 +1921,7 @@ bismarck_hab.34 = {
 		name = bismarck_hab.34.b
 		ai_will_select = { value = 25 }
 		reverse_add_opinion = { target = scope:bismarck_hab modifier = bismarck_hab_would_not_sign }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
@@ -1961,19 +1973,19 @@ bismarck_hab.35 = {
 			exists = scope:target_country
 		}
 		scope:target_country = { trigger_event_non_silently = { id = bismarck_hab.36 days = 10 } }
-		add_army_tradition = army_tradition_mild_bonus
-		add_stability = stability_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
+		add_stability = stability_weak_bonus
 	}
 
 	option = {
 		name = bismarck_hab.35.b
-		add_army_tradition = army_tradition_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_eugenes_answer
 			years = 15
 			mode = add_and_extend
 		}
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 }
 
@@ -2003,11 +2015,11 @@ bismarck_hab.36 = {
 		transfer_gold_effect_bounded = { target = scope:bismarck_hab scale = -6 min = 30 max = 5000 }
 		scope:bismarck_hab = { add_yearly_manpower = 0.5 }
 		add_yearly_manpower = -0.3
-		add_prestige = prestige_extreme_bonus
+		add_prestige = prestige_severe_bonus
 		add_opinion_mutual_effect = { target = scope:bismarck_hab modifier = bismarck_hab_kept_their_word }
 		add_country_modifier = {
 			modifier = bismarck_hab_word_of_honour
-			years = 30
+			years = 15
 			mode = add_and_extend
 		}
 		remove_variable = bismarck_signed_pragmatic
@@ -2075,7 +2087,7 @@ bismarck_hab.39 = {
 		add_reform = government_reform:bismarck_hab_directorium
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
-		add_government_power = government_power_extreme_bonus
+		add_government_power = government_power_severe_bonus
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_left }
 		change_gold_effect = { scale = 6 }
 	}
@@ -2083,10 +2095,10 @@ bismarck_hab.39 = {
 	option = {
 		name = bismarck_hab.39.b
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_mild_bonus
 		add_country_modifier = {
 			modifier = bismarck_hab_ten_year_recess
-			years = 30
+			years = 15
 			mode = add_and_extend
 		}
 	}
@@ -2145,12 +2157,12 @@ bismarck_hab.40 = {
 	option = {
 		name = bismarck_hab.40.a
 		historical_option = yes
-		add_research_progress = research_progress_extreme_bonus
+		add_research_progress = research_progress_severe_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
 		add_country_modifier = {
 			modifier = bismarck_hab_vienna_school
-			years = 50
+			years = 20
 			mode = add_and_extend
 		}
 		capital = {
@@ -2167,7 +2179,7 @@ bismarck_hab.40 = {
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
 		add_research_progress = research_progress_severe_penalty
-		add_stability = stability_severe_bonus
+		add_stability = stability_mild_bonus
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
 	}
 }
@@ -2234,7 +2246,7 @@ bismarck_hab.41 = {
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
 		add_country_modifier = {
 			modifier = bismarck_hab_edict_of_toleration
-			years = 50
+			years = 20
 			mode = add_and_extend
 		}
 	}
@@ -2243,7 +2255,7 @@ bismarck_hab.41 = {
 		name = bismarck_hab.41.c
 		add_religious_influence = religious_influence_extreme_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_bonus }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
 	}
 }
@@ -2271,14 +2283,14 @@ bismarck_hab.42 = {
 	option = {
 		name = bismarck_hab.42.a
 		historical_option = yes
-		add_stability = stability_extreme_bonus
+		add_stability = stability_severe_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
 		add_prestige = prestige_severe_penalty
 		remove_country_modifier = bismarck_hab_six_thousand_decrees
 		add_country_modifier = {
 			modifier = bismarck_hab_edict_of_toleration
-			years = 60
+			years = 20
 			mode = add_and_extend
 		}
 	}
@@ -2286,12 +2298,12 @@ bismarck_hab.42 = {
 	option = {
 		name = bismarck_hab.42.b
 		add_stability = stability_extreme_penalty
-		add_government_power = government_power_extreme_bonus
+		add_government_power = government_power_severe_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
 		add_country_modifier = {
 			modifier = bismarck_hab_josephine_state
-			years = 40
+			years = 15
 			mode = add_and_extend
 		}
 	}
@@ -2361,14 +2373,14 @@ bismarck_hab.45 = {
 	option = {
 		name = bismarck_hab.45.b
 		scope:target_country = { trigger_event_non_silently = { id = bismarck_hab.47 days = 10 } }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		custom_tooltip = bismarck_hab.45.b.tt
 	}
 
 	option = {
 		name = bismarck_hab.45.c
 		add_spy_network = { target = scope:target_country value = 20 }
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 }
 
@@ -2398,10 +2410,16 @@ bismarck_hab.46 = {
 		change_gold_effect = { scale = -4 }
 		add_country_modifier = {
 			modifier = bismarck_hab_common_chest
-			years = 30
+			years = 15
 			mode = add_and_extend
 		}
-		scope:bismarck_host = { !mod bismarck_hab_common_chest 30 }
+		scope:bismarck_host = {
+			add_country_modifier = {
+				modifier = bismarck_hab_common_chest
+				years = 15
+				mode = add_and_extend
+			}
+		}
 		add_opinion_mutual_effect = { target = scope:bismarck_host modifier = bismarck_hab_common_chest_opinion }
 	}
 
@@ -2439,19 +2457,27 @@ bismarck_hab.47 = {
 		historical_option = yes
 		ai_will_select = { value = 50 }
 		add_casus_belli = { target = scope:bismarck_host type = casus_belli:cb_claim_throne years = 60 }
-		scope:bismarck_host = { !cb root cb_claim_throne 60 }
+		scope:bismarck_host = {
+			add_casus_belli = { target = root type = casus_belli:cb_claim_throne years = 60 }
+		}
 		add_country_modifier = {
 			modifier = bismarck_hab_mutual_inheritance
-			years = 60
+			years = 20
 			mode = add_and_extend
 		}
-		scope:bismarck_host = { !mod bismarck_hab_mutual_inheritance 60 }
+		scope:bismarck_host = {
+			add_country_modifier = {
+				modifier = bismarck_hab_mutual_inheritance
+				years = 20
+				mode = add_and_extend
+			}
+		}
 	}
 
 	option = {
 		name = bismarck_hab.47.b
 		ai_will_select = { value = 50 }
-		add_legitimacy = legitimacy_severe_bonus
+		add_legitimacy = legitimacy_mild_bonus
 		reverse_add_opinion = { target = scope:bismarck_host modifier = bismarck_hab_family_quarrel }
 	}
 }

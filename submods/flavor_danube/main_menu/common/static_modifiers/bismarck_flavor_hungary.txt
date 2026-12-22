@@ -15,7 +15,7 @@ bismarck_hun_free_land = {
 	}
 	tax_income_efficiency = 0.05
 	burghers_estate_target_satisfaction = 0.03
-	global_production_efficiency = 0.05
+	global_production_efficiency = 0.025
 }
 
 bismarck_hun_queen_and_consort = {

@@ -4,6 +4,8 @@ Event packs for Bohemia (`BOH`), Hungary (`HUN`) and Austria (`HAB`), with the r
 
 **Status: not verified in the game.** Nothing on this page has been run in EU5. See "Validation" and "In-game checks still to do".
 
+Values and durations were tuned on December 22, 2026 to keep these countries near 75 to 85 percent of the big majors. See [Flavor pack strength](AGENT_FLAVOR_BALANCE.md) for the numbers, the bugs fixed and the remaining checks.
+
 ## Design rules
 
 - Real people and real dilemmas. The option marked historical is what happened (or the closest the game allows). The others usually change something lasting.

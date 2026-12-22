@@ -5,7 +5,7 @@ bismarck_boh_letter_of_majesty = {
 		has_variable = bismarck_boh_letter
 	}
 	country_modifier = {
-		nobles_estate_target_satisfaction = large_privilege_target_satisfaction
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
 		burghers_estate_target_satisfaction = small_permanent_target_satisfaction
 		clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
 		global_nobles_estate_power = 0.4
@@ -33,9 +33,9 @@ bismarck_hun_golden_bull = {
 		has_variable = bismarck_hun_laws_of_1351
 	}
 	country_modifier = {
-		nobles_estate_target_satisfaction = large_privilege_target_satisfaction
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
 		global_nobles_estate_power = 0.5
-		global_levy_size_modifier = 0.15
+		global_levy_size_modifier = 0.1
 		monthly_towards_aristocracy = societal_value_monthly_move
 	}
 }
@@ -46,9 +46,9 @@ bismarck_hun_hajdu_liberty = {
 		has_variable = bismarck_hun_hajdu_settled
 	}
 	country_modifier = {
-		peasants_estate_target_satisfaction = large_privilege_target_satisfaction
+		peasants_estate_target_satisfaction = medium_privilege_target_satisfaction
 		global_peasants_estate_power = 0.4
-		global_manpower_modifier = 0.1
+		global_manpower_modifier = 0.05
 		monthly_towards_free_subjects = societal_value_monthly_move
 	}
 }
@@ -59,9 +59,8 @@ bismarck_hab_bruck_libell = {
 		has_variable = bismarck_hab_libell_granted
 	}
 	country_modifier = {
-		nobles_estate_target_satisfaction = large_privilege_target_satisfaction
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
 		global_nobles_estate_power = 0.4
 		tolerance_heretic = 1
-		global_defensive = 0.1
 	}
 }
