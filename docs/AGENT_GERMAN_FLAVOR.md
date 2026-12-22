@@ -33,7 +33,7 @@ Dated events use `dynamic_historical_event`. Shared and size-driven events come 
 | Story | Who else must choose |
 |---|---|
 | The Duke's castle and the Hamme (DIT) | A neighbouring monarch: how, and whether, to ride home |
-| Banner, shore rights, Twelve Articles, preachers (DIT) | Denmark or Holstein, Hamburg, neighbouring monarchies |
+| Banner, shore rights, Twelve Articles, preachers (DIT) | Denmark, Hamburg, neighbouring monarchies |
 | The Saxon vote and the League of Torgau (SWB) | The candidate who pays; Protestant princes |
 | Tübingen, Montbéliard, the city league (WUR) | `TUB`, `MTB`, every Swabian free city |
 | Duke Ulrich's exile and return (WUR) | `HAB` may take the claim, `HES` may bring an army |
