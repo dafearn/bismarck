@@ -1,0 +1,16 @@
+﻿# Naples flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_nap_confraternities = {
+	estate = clergy_estate
+	potential = {
+		has_or_had_tag = NAP
+		NOT = { has_or_had_tag = TWS }
+		NOT = { has_or_had_tag = ITA }
+	}
+	country_modifier = {
+		clergy_estate_target_satisfaction = small_privilege_target_satisfaction
+		peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+		global_clergy_estate_power = 0.05
+		monthly_religious_influence = 0.05
+	}
+}

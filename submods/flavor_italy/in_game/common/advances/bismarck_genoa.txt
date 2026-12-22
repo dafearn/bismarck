@@ -1,0 +1,15 @@
+﻿# Genoa flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_gen_sea_insurance = {
+	age = age_2_renaissance
+	icon = genoese_maritime_diplomacy
+	potential = { has_or_had_tag = GEN NOT = { has_or_had_tag = ITA } }
+	global_merchant_capacity_modifier = 0.025
+}
+
+bismarck_gen_state_visits = {
+	age = age_5_absolutism
+	icon = embellish_baroque_art
+	potential = { has_or_had_tag = GEN NOT = { has_or_had_tag = ITA } }
+	monthly_prestige = 0.05
+}

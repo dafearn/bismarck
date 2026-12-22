@@ -1,0 +1,104 @@
+﻿# Milan flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_mlo_armor_order = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_mlo_armor_order.historical_info
+
+	potential = {
+		has_or_had_tag = MLO
+		has_estate_privilege = estate_privilege:bismarck_mlo_armorers
+	}
+
+	allow = {
+		owns = location:milano
+		custom_tooltip = {
+			text = bismarck_mlo_armor_order.cd
+			NOT = { has_variable = bismarck_mlo_armor_sold }
+		}
+	}
+
+	ai_will_do = { value = 30 }
+
+	illustration_tags = { 10 = interior 10 = armed }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate } }
+
+	option = {
+		name = bismarck_mlo_armor_order.a
+		ai_chance = { value = 50 }
+		effect = {
+			set_variable = { name = bismarck_mlo_armor_sold value = yes years = 20 }
+			hidden_effect = {
+				save_scope_as = bismarck_milan
+				bismarck_ita_save_crown_effect = { scope_name = bismarck_armor_buyer }
+			}
+			custom_tooltip = bismarck_mlo_armor_order.tt
+			if = {
+				limit = { exists = scope:bismarck_armor_buyer }
+				scope:bismarck_armor_buyer = { trigger_event_non_silently = { id = bismarck_milan.202 days = 10 } }
+			}
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		}
+	}
+	option = {
+		name = bismarck_mlo_armor_order.b
+		ai_chance = { value = 50 }
+		effect = {
+			set_variable = { name = bismarck_mlo_armor_sold value = yes years = 20 }
+			change_gold_effect = { scale = -4 }
+			add_army_tradition = army_tradition_mild_bonus
+			add_manpower = { value = root.monthly_manpower multiply = 1 }
+		}
+	}
+}
+
+bismarck_mlo_crown_of_iron = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_mlo_crown_of_iron.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = MLO
+	}
+
+	allow = {
+		owns = location:monza
+		owns = location:milano
+		owns = location:pavia
+		owns = location:brescia
+		owns = location:verona
+		owns = location:genoa
+		is_subject = no
+		at_war = no
+		stability >= 25
+	}
+
+	ai_will_do = { value = 50 }
+
+	illustration_tags = { 10 = interior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate } }
+
+	option = {
+		name = bismarck_mlo_crown_of_iron.a
+		ai_chance = { value = 60 }
+		effect = {
+			change_gold_effect = { scale = -5 }
+			add_prestige = prestige_extreme_bonus
+			if = {
+				limit = { country_rank_level < 3 }
+				set_country_rank_effect = { rank = country_rank:rank_kingdom }
+			}
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		}
+	}
+	option = {
+		name = bismarck_mlo_crown_of_iron.b
+		ai_chance = { value = 40 }
+		effect = {
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+			add_government_power = government_power_mild_bonus
+			add_country_modifier = { modifier = bismarck_mlo_first_among_cities years = 40 mode = add_and_extend }
+		}
+	}
+}

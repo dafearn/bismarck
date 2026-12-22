@@ -1,0 +1,351 @@
+﻿# Genoa flavor opinions. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_gen_opinion_roll_paid = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_coronation = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_both_reins = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_lordship = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_absent_lord = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_keys_back = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_gates_closed = {
+	value = -75
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_gates_open = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_ponza = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_let_go = {
+	value = 100
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_lent_lords = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_freed_lords = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_steppe_boys = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_forbidden_trade = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_obeyed = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_trade_ended = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_spice_roof = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_accountant = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_dyer_given = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_blue_silk = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_dragut_sold = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_dragut_kept = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_dragut_hired = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_teacher = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_coral_rent = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_fort_on_rock = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_good_tenants = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_fieschi_money = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_mediated = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_bankers_out = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_palace_book = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_new_loan = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_books_closed = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_suspended = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_salt_and_titles = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_ink_found = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_other_bankers = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_paid_debt = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_wheelbarrow = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_again = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_spinola_sent = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_spinola_kept = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_stayed_home = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_paid_marquis = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_unpaid_marquis = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_vachero = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_hostages = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_royal_chair = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_no_arms = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_the_bombs = {
+	value = -80
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_saluted = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_called_on = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_come_and_bow = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_sent_masons = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_sailed = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_sympathy = {
+	value = 5
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_doge_visit = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_registered_corsica = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_sent_theodore = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_gen_opinion_portoria = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_mortar_moved = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_let_it_rest = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_fraternal = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_druggist = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_blue_cloth = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_open_harbor = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_quiet_town = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_left_lyon = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_innkeeper = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_gen_opinion_understanding = {
+	value = 50
+	yearly_decay = 1
+}

@@ -1,0 +1,102 @@
+﻿# Genoa flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_gen_draw_palace = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_gen_draw_palace.historical_info
+
+	potential = {
+		has_or_had_tag = GEN
+		current_year >= 1560
+	}
+
+	allow = {
+		owns = location:genoa
+		at_war = no
+		custom_tooltip = {
+			text = bismarck_gen_draw_palace.cd
+			NOT = { has_variable = bismarck_gen_visit_done }
+		}
+	}
+
+	ai_will_do = { value = 40 }
+
+	illustration_tags = { 10 = interior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate } }
+
+	option = {
+		name = bismarck_gen_draw_palace.a
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_gen_visit_done value = yes years = 20 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			add_prestige = prestige_severe_bonus
+			add_diplomats = diplomats_mild_bonus
+		}
+	}
+	option = {
+		name = bismarck_gen_draw_palace.b
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_gen_visit_done value = yes years = 20 }
+			change_gold_effect = { scale = -4 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			add_prestige = prestige_mild_bonus
+			add_diplomats = diplomats_severe_bonus
+		}
+	}
+	option = {
+		name = bismarck_gen_draw_palace.c
+		ai_chance = { value = 20 }
+		effect = {
+			set_variable = { name = bismarck_gen_visit_done value = yes years = 20 }
+			change_gold_effect = { scale = 3 }
+			add_prestige = prestige_mild_penalty
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		}
+	}
+}
+
+bismarck_gen_corsican_order = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_gen_corsican_order.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GEN
+		current_year >= 1400
+	}
+
+	allow = {
+		owns = location:genoa
+		owns = location:bastia
+		at_war = no
+		stability >= 0
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = exterior 10 = regular }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate } }
+
+	option = {
+		name = bismarck_gen_corsican_order.a
+		ai_chance = { value = 60 }
+		effect = {
+			change_gold_effect = { scale = -4 }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+			location:bastia = { add_location_modifier = { modifier = bismarck_gen_four_trees years = 80 mode = add_and_extend } }
+			location:corte = { add_location_modifier = { modifier = bismarck_gen_four_trees years = 80 mode = add_and_extend } }
+			location:ajaccio = { add_location_modifier = { modifier = bismarck_gen_four_trees years = 80 mode = add_and_extend } }
+		}
+	}
+	option = {
+		name = bismarck_gen_corsican_order.b
+		ai_chance = { value = 40 }
+		effect = {
+			change_gold_effect = { scale = -3 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+			location:bastia = { add_location_modifier = { modifier = bismarck_gen_coast_towers years = 80 mode = add_and_extend } }
+			location:ajaccio = { add_location_modifier = { modifier = bismarck_gen_coast_towers years = 80 mode = add_and_extend } }
+		}
+	}
+}

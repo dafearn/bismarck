@@ -1,0 +1,32 @@
+﻿# Milan flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_mlo_secret_chancery = {
+	age = age_2_renaissance
+	unique = yes
+	potential = {
+		has_or_had_tag = MLO
+		has_unlocked_government_reform_trigger = { type = bismarck_mlo_secret_chancery }
+	}
+	country_modifier = {
+		diplomatic_reputation = 0.5
+		diplomatic_capacity_modifier = 0.1
+		country_cabinet_efficiency = 0.05
+		nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+	}
+	years = 2
+}
+
+bismarck_mlo_senate_of_milan = {
+	age = age_4_reformation
+	unique = yes
+	potential = {
+		has_or_had_tag = MLO
+	}
+	country_modifier = {
+		legislative_efficiency = 0.1
+		stability_investment = small_stability_investment
+		burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+		global_crown_estate_power = -0.05
+	}
+	years = 2
+}

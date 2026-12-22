@@ -1,0 +1,3181 @@
+﻿# Naples flavor. Chains and event numbers are listed in docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+namespace = bismarck_naples
+
+bismarck_naples.101 = { # The Order of the Knot
+	type = country_event
+	title = bismarck_naples.101.title
+	desc = bismarck_naples.101.desc
+	outcome = positive
+	historical_info = bismarck_naples.101.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1348.1.1
+		to = 1362.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_nap_first_niccolo
+			last_name = bismarck_nap_acciaiuoli
+			birth_date = 1310.9.12
+			adm = 90
+			dip = 82
+			mil = 50
+			estate = estate_type:nobles_estate
+			culture = culture:tuscan
+			birth_location = location:florence
+			save_scope_as = bismarck_acciaiuoli
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_naples.101.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_acciaiuoli = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_nap_the_knot years = 20 mode = add_and_extend }
+		location:naples = {
+			create_art = {
+				key = bismarck_nap_knot_statutes
+				quality = 80
+				type = work_of_art_type:chronicle
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_naples.101.b
+		ai_chance = { base = 30 }
+		scope:bismarck_acciaiuoli = { move_country = root }
+		change_gold_effect = { scale = 5 }
+		add_country_modifier = { modifier = bismarck_nap_seneschal_ledger years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_naples.101.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_mild_bonus
+		location:cosenza = { change_prosperity = prosperity_weak_bonus }
+		hidden_effect = { kill_character_silently = scope:bismarck_acciaiuoli }
+	}
+}
+
+bismarck_naples.111 = { # A Company of Six Thousand Unemployed
+	type = country_event
+	title = bismarck_naples.111.title
+	desc = bismarck_naples.111.desc
+	outcome = negative
+	historical_info = bismarck_naples.111.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1347.1.1
+		to = 1362.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_nap_first_montreal
+			last_name = bismarck_nap_dalbarno
+			birth_date = 1303.1.1
+			adm = 70
+			dip = 65
+			mil = 85
+			estate = estate_type:nobles_estate
+			culture = culture:provencal
+			save_scope_as = bismarck_moriale
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_naples.111.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_penalty
+		kill_character = { target = scope:bismarck_moriale reason = vanished }
+	}
+
+	option = {
+		name = bismarck_naples.111.b
+		ai_chance = { base = 35 }
+		scope:bismarck_moriale = { move_country = root }
+		change_gold_effect = { scale = -5 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_naples.111.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_moriale reason = execution }
+		location:foggia = { change_prosperity = prosperity_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+}
+
+bismarck_naples.121 = { # A Neapolitan on Peter's Throne
+	type = country_event
+	title = bismarck_naples.121.title
+	desc = bismarck_naples.121.desc
+	outcome = neutral
+	historical_info = bismarck_naples.121.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1376.1.1
+		to = 1384.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+		religion = religion:catholic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.121.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+		add_diplomats = diplomats_severe_bonus
+		add_prestige = prestige_mild_bonus
+		set_variable = { name = bismarck_nap_second_pope value = yes years = 40 }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_naples.122 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_naples.121.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_nap_opinion_stood_by }
+	}
+
+	option = {
+		name = bismarck_naples.121.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_mild_bonus
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_naples.122 = { # A Second Pope
+	type = country_event
+	title = bismarck_naples.122.title
+	desc = bismarck_naples.122.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_naples.122.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_casus_belli = { target = scope:bismarck_naples type = casus_belli:cb_excommunication years = 15 }
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_second_pope } }
+		scope:bismarck_naples = { trigger_event_non_silently = { id = bismarck_naples.123 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.122.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_second_pope } }
+	}
+
+	option = {
+		name = bismarck_naples.122.c
+		ai_chance = { base = 20 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_prestige = prestige_mild_penalty
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_open_chapel } }
+	}
+}
+
+bismarck_naples.123 = { # The Pope at the Window
+	type = country_event
+	title = bismarck_naples.123.title
+	desc = bismarck_naples.123.desc
+	outcome = negative
+	historical_info = bismarck_naples.123.historical_info
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.123.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_prestige = prestige_mild_bonus
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_nap_opinion_bounty }
+	}
+
+	option = {
+		name = bismarck_naples.123.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_diplomats = diplomats_weak_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_naples.123.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -2 }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_nap_opinion_second_candle }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_naples.131 = { # Either Caesar or Nothing
+	type = country_event
+	title = bismarck_naples.131.title
+	desc = bismarck_naples.131.desc
+	outcome = neutral
+	historical_info = bismarck_naples.131.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1398.1.1
+		to = 1414.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:florence.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		location:florence.owner = { save_scope_as = bismarck_florence }
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.131.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		add_prestige = prestige_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		add_casus_belli = { target = scope:bismarck_rome type = casus_belli:cb_annex years = 10 }
+		add_casus_belli = { target = scope:bismarck_florence type = casus_belli:cb_conquer_enemy years = 10 }
+		add_country_modifier = { modifier = bismarck_nap_caesar_or_nothing years = 12 mode = add_and_extend }
+		scope:bismarck_florence = { trigger_event_non_silently = { id = bismarck_naples.132 days = 20 } }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_naples.133 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.131.b
+		ai_chance = { base = 35 }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_nap_opinion_named_commander }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_naples.131.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 1 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_naples.132 = { # A King Who Likes Tuscany
+	type = country_event
+	title = bismarck_naples.132.title
+	desc = bismarck_naples.132.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_naples.132.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -6 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_nap_league_captain years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_naples.132.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -2 }
+		add_diplomats = diplomats_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_tuscan_peace }
+	}
+
+	option = {
+		name = bismarck_naples.132.c
+		ai_chance = { base = 20 }
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_apothecary } }
+		add_stability = stability_weak_penalty
+	}
+}
+
+bismarck_naples.133 = { # The Gate Was Open
+	type = country_event
+	title = bismarck_naples.133.title
+	desc = bismarck_naples.133.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.133.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = { modifier = bismarck_nap_paid_garrison years = 12 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_naples.133.b
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_casus_belli = { target = scope:bismarck_naples type = casus_belli:cb_humiliate years = 8 }
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_open_gate } }
+	}
+}
+
+bismarck_naples.141 = { # An Old Claim, One Careless Owner
+	type = country_event
+	title = bismarck_naples.141.title
+	desc = bismarck_naples.141.desc
+	outcome = neutral
+	historical_info = bismarck_naples.141.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1400.1.1
+		to = 1415.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:venice.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+		NOT = { owns = location:zadar }
+		location:zadar.owner ?= { NOT = { owns = location:venice } }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:venice.owner = { save_scope_as = bismarck_venice }
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.141.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 8 }
+		add_prestige = prestige_mild_penalty
+		set_variable = { name = bismarck_nap_sold_dalmatia value = yes }
+		scope:bismarck_venice = { trigger_event_non_silently = { id = bismarck_naples.142 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_naples.141.b
+		ai_chance = { base = 30 }
+		add_prestige = prestige_mild_bonus
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_naples.141.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		location:zadar.owner ?= { save_scope_as = bismarck_zadar_owner }
+		if = { limit = { exists = scope:bismarck_zadar_owner scope:bismarck_zadar_owner = { NOT = { this = root } } }
+			add_casus_belli = { target = scope:bismarck_zadar_owner type = casus_belli:cb_conquer_enemy years = 15 }
+		}
+	}
+}
+
+bismarck_naples.142 = { # A Coast, with Ribbons
+	type = country_event
+	title = bismarck_naples.142.title
+	desc = bismarck_naples.142.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.142.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_naples months = 5 }
+		location:zadar.owner ?= { save_scope_as = bismarck_zadar_owner }
+		if = { limit = { exists = scope:bismarck_zadar_owner scope:bismarck_zadar_owner = { NOT = { this = root } } }
+			add_casus_belli = { target = scope:bismarck_zadar_owner type = casus_belli:cb_conquer_enemy years = 25 }
+		}
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_naples.142.b
+		ai_chance = { base = 40 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_naples months = 3 }
+		add_country_modifier = { modifier = bismarck_nap_dalmatian_dues years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_naples.151 = { # Two Sons, Both Adopted
+	type = country_event
+	title = bismarck_naples.151.title
+	desc = bismarck_naples.151.desc
+	outcome = neutral
+	historical_info = bismarck_naples.151.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/succession_crisis.dds"
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1412.1.1
+		to = 1435.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		location:barcelona.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:marseille.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		location:barcelona.owner = { save_scope_as = bismarck_aragon }
+		location:marseille.owner = { save_scope_as = bismarck_provence }
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.151.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		set_variable = { name = bismarck_nap_chose_aragon value = yes years = 25 }
+		add_opinion_mutual_effect = { target = scope:bismarck_aragon modifier = bismarck_nap_opinion_adopted }
+		add_opinion_mutual_effect = { target = scope:bismarck_provence modifier = bismarck_nap_opinion_passed_over }
+		add_navy_tradition = navy_tradition_severe_bonus
+		scope:bismarck_aragon = { trigger_event_non_silently = { id = bismarck_naples.152 days = 20 } }
+		scope:bismarck_provence = { trigger_event_non_silently = { id = bismarck_naples.153 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.151.b
+		ai_chance = { base = 30 }
+		set_variable = { name = bismarck_nap_chose_provence value = yes years = 25 }
+		add_opinion_mutual_effect = { target = scope:bismarck_provence modifier = bismarck_nap_opinion_adopted }
+		add_opinion_mutual_effect = { target = scope:bismarck_aragon modifier = bismarck_nap_opinion_passed_over }
+		add_government_power = government_power_severe_bonus
+		scope:bismarck_provence = { trigger_event_non_silently = { id = bismarck_naples.152 days = 20 } }
+		scope:bismarck_aragon = { trigger_event_non_silently = { id = bismarck_naples.153 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.151.c
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 9 }
+		add_diplomats = diplomats_mild_bonus
+		add_prestige = prestige_severe_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_aragon modifier = bismarck_nap_opinion_adopted_twice }
+		add_opinion_mutual_effect = { target = scope:bismarck_provence modifier = bismarck_nap_opinion_adopted_twice }
+		add_stability = stability_mild_penalty
+	}
+}
+
+bismarck_naples.152 = { # Dearest Mother
+	type = country_event
+	title = bismarck_naples.152.title
+	desc = bismarck_naples.152.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.152.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -4 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_kept_promise }
+		add_country_modifier = { modifier = bismarck_nap_southern_hopes years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_naples.152.b
+		ai_chance = { base = 45 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_waits_for_will } }
+	}
+}
+
+bismarck_naples.153 = { # The Other Son
+	type = country_event
+	title = bismarck_naples.153.title
+	desc = bismarck_naples.153.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.153.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_casus_belli = { target = scope:bismarck_naples type = casus_belli:cb_claim_throne years = 15 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_naples.153.b
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = 2 }
+		add_diplomats = diplomats_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_naples.161 = { # Four Peasants and the Grand Seneschal
+	type = country_event
+	title = bismarck_naples.161.title
+	desc = bismarck_naples.161.desc
+	outcome = negative
+	historical_info = bismarck_naples.161.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1425.1.1
+		to = 1434.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		create_character = {
+			first_name = bismarck_nap_first_sergianni
+			last_name = bismarck_nap_caracciolo
+			birth_date = 1372.1.1
+			adm = 72
+			dip = 80
+			mil = 60
+			estate = estate_type:nobles_estate
+			culture = culture:neapolitan
+			birth_location = location:naples
+			save_scope_as = bismarck_sergianni
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_naples.161.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		kill_character = { target = scope:bismarck_sergianni reason = assassination }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		add_stability = stability_mild_penalty
+	}
+
+	option = {
+		name = bismarck_naples.161.b
+		ai_chance = { base = 35 }
+		scope:bismarck_sergianni = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_severe_penalty
+		change_gold_effect = { scale = 3 }
+	}
+
+	option = {
+		name = bismarck_naples.161.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_sergianni reason = vanished }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_severe_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		create_rebel = {
+			category = estate
+			estate = nobles_estate
+			name = bismarck_nap_seneschal_men
+			save_scope_as = bismarck_nap_seneschal_men_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_nap_seneschal_men_scope }
+			scope:bismarck_nap_seneschal_men_scope = { add_rebel_progress = 0.2 }
+		}
+	}
+}
+
+bismarck_naples.171 = { # An Arch for a Living Man
+	type = country_event
+	title = bismarck_naples.171.title
+	desc = bismarck_naples.171.desc
+	outcome = positive
+	historical_info = bismarck_naples.171.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1440.1.1
+		to = 1470.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_naples.171.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -6 }
+		add_prestige = prestige_extreme_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		location:naples = {
+			create_art = {
+				key = bismarck_nap_triumphal_arch
+				quality = 95
+				type = work_of_art_type:monument
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_naples.171.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		location:naples = { change_prosperity = prosperity_severe_bonus }
+		location:naples = { add_location_modifier = { modifier = bismarck_nap_sound_aqueduct years = 40 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_naples.171.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -3 }
+		add_research_progress = research_progress_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_naples.181 = { # The Eight Hundred of Otranto
+	type = country_event
+	title = bismarck_naples.181.title
+	desc = bismarck_naples.181.desc
+	outcome = negative
+	historical_info = bismarck_naples.181.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1475.1.1
+		to = 1500.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		location:constantinople.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+		owns = location:lecce
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+		location:constantinople.owner = { save_scope_as = bismarck_ottoman }
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.181.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -6 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_prestige = prestige_mild_bonus
+		location:lecce = { change_prosperity = prosperity_severe_penalty }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		set_variable = { name = bismarck_nap_otranto_fought value = yes years = 30 }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_naples.182 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.181.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_severe_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		location:lecce = { change_prosperity = prosperity_mild_penalty }
+		location:lecce = { add_location_modifier = { modifier = bismarck_nap_heel_forts years = 40 mode = add_and_extend } }
+		location:brindisi = { add_location_modifier = { modifier = bismarck_nap_heel_forts years = 40 mode = add_and_extend } }
+		scope:bismarck_ottoman = { trigger_event_non_silently = { id = bismarck_naples.182 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.181.c
+		ai_chance = { base = 25 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_ottoman months = 6 }
+		add_prestige = prestige_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_ottoman modifier = bismarck_nap_opinion_gold_for_heel }
+	}
+}
+
+bismarck_naples.182 = { # A Foothold in Italy
+	type = country_event
+	title = bismarck_naples.182.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_naples ?= { has_variable = bismarck_nap_otranto_fought } }
+				desc = bismarck_naples.182.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_naples.182.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.182.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		change_gold_effect = { scale = 3 }
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_heel_left } }
+		add_opinion = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_otranto }
+		scope:bismarck_naples = { trigger_event_non_silently = { id = bismarck_naples.183 days = 60 } }
+	}
+
+	option = {
+		name = bismarck_naples.182.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_casus_belli = { target = scope:bismarck_naples type = casus_belli:cb_conquer_enemy years = 15 }
+		add_opinion = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_otranto }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_naples.182.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		add_navy_tradition = navy_tradition_mild_penalty
+		add_opinion = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_punished_admiral }
+		scope:bismarck_naples = { trigger_event_non_silently = { id = bismarck_naples.183 days = 60 } }
+	}
+}
+
+bismarck_naples.183 = { # The Bones on the Hill
+	type = country_event
+	title = bismarck_naples.183.title
+	desc = bismarck_naples.183.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_ottoman
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_naples.183.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		location:lecce = {
+			create_art = {
+				key = bismarck_nap_otranto_bones
+				quality = 75
+				type = work_of_art_type:holy_relic
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_naples.183.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		location:lecce = { change_prosperity = prosperity_severe_bonus }
+		location:lecce = { add_location_modifier = { modifier = bismarck_nap_widows_land years = 30 mode = add_and_extend } }
+	}
+}
+
+bismarck_naples.191 = { # A Wedding at Castel Nuovo
+	type = country_event
+	title = bismarck_naples.191.title
+	desc = bismarck_naples.191.desc
+	outcome = negative
+	historical_info = bismarck_naples.191.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/coup_attempt.dds"
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1460.1.1
+		to = 1492.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		create_character = {
+			first_name = bismarck_nap_first_francesco
+			last_name = bismarck_nap_coppola
+			birth_date = 1440.1.1
+			adm = 80
+			dip = 70
+			mil = 35
+			estate = estate_type:burghers_estate
+			culture = culture:neapolitan
+			birth_location = location:naples
+			save_scope_as = bismarck_coppola
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.191.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		kill_character = { target = scope:bismarck_coppola reason = beheading }
+		change_gold_effect = { scale = 9 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_government_power = government_power_extreme_bonus
+		add_prestige = prestige_severe_penalty
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_nap_hall_of_barons years = 15 mode = add_and_extend }
+		create_rebel = {
+			category = estate
+			estate = nobles_estate
+			name = bismarck_nap_barons
+			save_scope_as = bismarck_nap_barons_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_nap_barons_scope }
+			scope:bismarck_nap_barons_scope = { add_rebel_progress = 0.3 }
+		}
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_naples.192 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.191.b
+		ai_chance = { base = 35 }
+		scope:bismarck_coppola = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_mild_penalty
+		add_diplomats = diplomats_mild_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_naples.191.c
+		ai_chance = { base = 25 }
+		scope:bismarck_coppola = { move_country = root }
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_severe_bonus
+		custom_tooltip = bismarck_naples.191.c.tt
+	}
+}
+
+bismarck_naples.192 = { # The Guests Did Not Come Home
+	type = country_event
+	title = bismarck_naples.192.title
+	desc = bismarck_naples.192.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.192.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_mild_bonus
+		add_casus_belli = { target = scope:bismarck_naples type = casus_belli:cb_humiliate years = 12 }
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_wedding } }
+	}
+
+	option = {
+		name = bismarck_naples.192.b
+		ai_chance = { base = 55 }
+		add_diplomats = diplomats_mild_bonus
+		add_prestige = prestige_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_understood }
+	}
+}
+
+bismarck_naples.201 = { # Thirteen against Thirteen
+	type = country_event
+	title = bismarck_naples.201.title
+	desc = bismarck_naples.201.desc
+	outcome = neutral
+	historical_info = bismarck_naples.201.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1498.1.1
+		to = 1512.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		create_character = {
+			first_name = bismarck_nap_first_ettore
+			last_name = bismarck_nap_fieramosca
+			birth_date = 1476.1.1
+			adm = 40
+			dip = 60
+			mil = 92
+			estate = estate_type:nobles_estate
+			culture = culture:neapolitan
+			birth_location = location:caserta
+			save_scope_as = bismarck_fieramosca
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_naples.201.a
+		historical_option = yes
+		ai_chance = { base = 65 }
+		scope:bismarck_fieramosca = { move_country = root }
+		set_variable = { name = bismarck_nap_thirteen value = yes years = 5 }
+		custom_tooltip = bismarck_naples.201.a.tt
+		hidden_effect = {
+			random_list = {
+				60 = { trigger_event_non_silently = { id = bismarck_naples.202 days = { 20 40 } } }
+				40 = { trigger_event_non_silently = { id = bismarck_naples.203 days = { 20 40 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_naples.201.b
+		ai_chance = { base = 20 }
+		kill_character = { target = scope:bismarck_fieramosca reason = vanished }
+		add_prestige = prestige_mild_penalty
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_nap_opinion_took_glass }
+	}
+
+	option = {
+		name = bismarck_naples.201.c
+		ai_chance = { base = 15 }
+		scope:bismarck_fieramosca = { move_country = root }
+		add_casus_belli = { target = scope:bismarck_paris type = casus_belli:cb_insulted_us years = 8 }
+		add_army_tradition = army_tradition_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+}
+
+bismarck_naples.202 = { # They Had Not Brought the Money
+	type = country_event
+	title = bismarck_naples.202.title
+	desc = bismarck_naples.202.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.202.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -1 }
+		add_prestige = prestige_extreme_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_nap_opinion_paid_ransom }
+		add_country_modifier = { modifier = bismarck_nap_the_thirteen years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_naples.202.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 2 }
+		add_prestige = prestige_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		add_opinion = { target = scope:bismarck_paris modifier = bismarck_nap_opinion_thirteen_lost }
+	}
+}
+
+bismarck_naples.203 = { # A Lesson in Riding
+	type = country_event
+	title = bismarck_naples.203.title
+	desc = bismarck_naples.203.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.203.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = -2 }
+		add_prestige = prestige_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_nap_opinion_apology }
+	}
+
+	option = {
+		name = bismarck_naples.203.b
+		ai_chance = { base = 40 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+}
+
+bismarck_naples.211 = { # One Decree on the Cathedral Door
+	type = country_event
+	title = bismarck_naples.211.title
+	desc = bismarck_naples.211.desc
+	outcome = negative
+	historical_info = bismarck_naples.211.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1536.1.1
+		to = 1560.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+		religion = religion:catholic
+		owns = location:naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.211.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nap_no_tribunal years = 40 mode = add_and_extend }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_naples.212 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.211.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_severe_bonus
+		location:naples = { change_prosperity = prosperity_severe_penalty }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_naples.211.c
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		change_gold_effect = { scale = -2 }
+	}
+}
+
+bismarck_naples.212 = { # A City That Prefers Its Own Heretics
+	type = country_event
+	title = bismarck_naples.212.title
+	desc = bismarck_naples.212.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_naples.212.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_quiet_man }
+	}
+
+	option = {
+		name = bismarck_naples.212.b
+		ai_chance = { base = 45 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_fish_paper } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_naples.221 = { # A City Too Big for Its Kingdom
+	type = country_event
+	title = bismarck_naples.221.title
+	desc = bismarck_naples.221.desc
+	outcome = neutral
+	historical_info = bismarck_naples.221.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1550.1.1
+		to = 1610.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+		owns = location:naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_naples.221.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		location:naples = { add_location_modifier = { modifier = bismarck_nap_six_floors years = 40 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_naples.221.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -8 }
+		location:naples = { change_prosperity = prosperity_severe_bonus }
+		location:naples = { add_location_modifier = { modifier = bismarck_nap_new_quarters years = 40 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_naples.221.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 9 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+}
+
+bismarck_naples.231 = { # The Friar Who Read It in the Stars
+	type = country_event
+	title = bismarck_naples.231.title
+	desc = bismarck_naples.231.desc
+	outcome = negative
+	historical_info = bismarck_naples.231.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1597.1.1
+		to = 1603.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = bismarck_nap_first_tommaso
+			last_name = bismarck_nap_campanella
+			birth_date = 1568.9.5
+			adm = 85
+			dip = 60
+			mil = 15
+			estate = estate_type:clergy_estate
+			culture = culture:neapolitan
+			birth_location = location:gerace
+			artist = philosopher
+			save_scope_as = bismarck_campanella
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_naples.231.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_campanella = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		add_prestige = prestige_mild_penalty
+		set_variable = { name = bismarck_nap_friar_locked value = yes years = 30 }
+		trigger_event_silently = { id = bismarck_naples.232 days = { 2500 4500 } }
+	}
+
+	option = {
+		name = bismarck_naples.231.b
+		ai_chance = { base = 35 }
+		kill_character = { target = scope:bismarck_campanella reason = hanged_by_mob }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_naples.231.c
+		ai_chance = { base = 25 }
+		scope:bismarck_campanella = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_research_progress = research_progress_mild_bonus
+		location:gerace = { add_location_modifier = { modifier = bismarck_nap_city_of_sun years = 10 mode = add_and_extend } }
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_right }
+	}
+}
+
+bismarck_naples.232 = { # Walls Painted with Everything
+	type = country_event
+	title = bismarck_naples.232.title
+	desc = bismarck_naples.232.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/renaissance.dds"
+
+	option = {
+		name = bismarck_naples.232.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_research_progress = research_progress_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		location:naples = {
+			create_art = {
+				key = bismarck_nap_city_sun
+				quality = 85
+				type = work_of_art_type:treatise
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_naples.232.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_naples.232.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = { modifier = bismarck_nap_painted_walls years = 30 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_naples.241 = { # A Painter with a Price on His Head
+	type = country_event
+	title = bismarck_naples.241.title
+	desc = bismarck_naples.241.desc
+	outcome = positive
+	historical_info = bismarck_naples.241.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1604.1.1
+		to = 1611.1.1
+		monthly_chance = 35
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+		owns = location:naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		create_character = {
+			first_name = bismarck_nap_first_michelangelo_merisi
+			last_name = bismarck_nap_da_caravaggio
+			birth_date = 1571.9.29
+			adm = 25
+			dip = 15
+			mil = 60
+			estate = estate_type:burghers_estate
+			culture = culture:lombard
+			birth_location = location:milano
+			artist = painter
+			save_scope_as = bismarck_caravaggio
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.241.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_caravaggio = { move_country = root }
+		change_gold_effect = { scale = -2 }
+		culture = { add_cultural_influence = cultural_influence_extreme_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_extreme_bonus }
+		add_prestige = prestige_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_nap_opinion_hides_painter }
+		location:naples = {
+			create_art = {
+				artist = scope:bismarck_caravaggio
+				key = bismarck_nap_seven_works
+				quality = 98
+				type = work_of_art_type:painting
+			}
+		}
+		add_country_modifier = { modifier = bismarck_nap_tenebrists years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_naples.241.b
+		ai_chance = { base = 25 }
+		scope:bismarck_caravaggio = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		location:naples = {
+			create_art = {
+				artist = scope:bismarck_caravaggio
+				key = bismarck_nap_seven_works
+				quality = 98
+				type = work_of_art_type:painting
+			}
+		}
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_naples.242 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.241.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_caravaggio reason = execution }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_nap_opinion_sent_painter }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_severe_penalty }
+		culture = { add_cultural_tradition = cultural_tradition_severe_penalty }
+	}
+}
+
+bismarck_naples.242 = { # A Pardon for a Bad Man
+	type = country_event
+	title = bismarck_naples.242.title
+	desc = bismarck_naples.242.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.242.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_prestige = prestige_weak_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_pardoned }
+	}
+
+	option = {
+		name = bismarck_naples.242.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_weak_bonus
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_no_pardon } }
+	}
+}
+
+bismarck_naples.251 = { # The Mountain Opens
+	type = country_event
+	title = bismarck_naples.251.title
+	desc = bismarck_naples.251.desc
+	outcome = negative
+	historical_info = bismarck_naples.251.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/devastation.dds"
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1631.1.1
+		to = 1632.1.1
+		monthly_chance = 100
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+		owns = location:naples
+	}
+
+	option = {
+		name = bismarck_naples.251.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		location:naples = { change_prosperity = prosperity_mild_penalty }
+		location:nola = { change_prosperity = prosperity_severe_penalty }
+		add_country_modifier = { modifier = bismarck_nap_saint_and_mountain years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_naples.251.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		location:nola = { change_prosperity = prosperity_mild_penalty }
+		location:nola = { add_location_modifier = { modifier = bismarck_nap_ash_soil years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_naples.251.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_severe_penalty
+		location:nola = { change_prosperity = prosperity_severe_penalty }
+	}
+}
+
+bismarck_naples.252 = { # The Blood Is Still Hard
+	type = country_event
+	title = bismarck_naples.252.title
+	desc = bismarck_naples.252.desc
+	outcome = negative
+	historical_info = bismarck_naples.252.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1640.1.1
+		to = 1800.1.1
+		monthly_chance = 3
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+		owns = location:naples
+		religion = religion:catholic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_naples.252.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		custom_tooltip = bismarck_naples.252.a.tt
+		hidden_effect = {
+			random_list = {
+				75 = { trigger_event_non_silently = { id = bismarck_naples.253 days = { 1 3 } } }
+				25 = { trigger_event_non_silently = { id = bismarck_naples.254 days = { 1 3 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_naples.252.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_naples.252.c
+		ai_chance = { base = 30 }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+	}
+}
+
+bismarck_naples.253 = { # It Moves
+	type = country_event
+	title = bismarck_naples.253.title
+	desc = bismarck_naples.253.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_naples.253.a
+		ai_chance = { base = 100 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_naples.254 = { # It Did Not Move
+	type = country_event
+	title = bismarck_naples.254.title
+	desc = bismarck_naples.254.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_naples.254.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -3 }
+		add_stability = stability_mild_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_naples.254.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -5 }
+		add_stability = stability_weak_penalty
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		location:naples = { change_prosperity = prosperity_mild_penalty }
+	}
+}
+
+bismarck_naples.261 = { # A Hundred and Fifty Thousand
+	type = country_event
+	title = bismarck_naples.261.title
+	desc = bismarck_naples.261.desc
+	outcome = negative
+	historical_info = bismarck_naples.261.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/situation/black_death.dds"
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1655.1.1
+		to = 1658.1.1
+		monthly_chance = 60
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+		owns = location:naples
+	}
+
+	option = {
+		name = bismarck_naples.261.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		location:naples = { change_prosperity = prosperity_extreme_penalty }
+		add_government_power = government_power_mild_bonus
+		location:naples = { add_location_modifier = { modifier = bismarck_nap_lazaretto years = 25 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_naples.261.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		location:naples = { change_prosperity = prosperity_severe_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_naples.261.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_severe_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		location:naples = { change_prosperity = prosperity_extreme_penalty }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_naples.271 = { # Sauce in the Spanish Style
+	type = country_event
+	title = bismarck_naples.271.title
+	desc = bismarck_naples.271.desc
+	outcome = positive
+	historical_info = bismarck_naples.271.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1680.1.1
+		to = 1700.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_naples.271.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_nap_macaroni years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_naples.271.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		location:nola = { add_location_modifier = { modifier = bismarck_nap_red_fruit years = 60 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_naples.271.c
+		ai_chance = { base = 20 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
+	}
+}
+
+bismarck_naples.281 = { # The Boys of the Four Conservatories
+	type = country_event
+	title = bismarck_naples.281.title
+	desc = bismarck_naples.281.desc
+	outcome = positive
+	historical_info = bismarck_naples.281.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1690.1.1
+		to = 1740.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_naples.281.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = { modifier = bismarck_nap_four_conservatories years = 40 mode = add_and_extend }
+		set_variable = { name = bismarck_nap_castrati value = yes years = 60 }
+	}
+
+	option = {
+		name = bismarck_naples.281.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -3 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nap_four_conservatories years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_naples.281.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_naples.282 = { # The Largest Theater in the World
+	type = country_event
+	title = bismarck_naples.282.title
+	desc = bismarck_naples.282.desc
+	outcome = positive
+	historical_info = bismarck_naples.282.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1734.1.1
+		to = 1742.1.1
+		monthly_chance = 35
+	}
+
+	trigger = {
+		location:madrid.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+		owns = location:naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:madrid.owner = { save_scope_as = bismarck_madrid }
+		create_character = {
+			first_name = bismarck_nap_first_carlo
+			last_name = bismarck_nap_broschi
+			birth_date = 1705.1.24
+			adm = 65
+			dip = 88
+			mil = 5
+			estate = estate_type:burghers_estate
+			culture = culture:neapolitan
+			birth_location = location:andria
+			artist = composer
+			save_scope_as = bismarck_farinelli
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.282.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		kill_character = { target = scope:bismarck_farinelli reason = vanished }
+		location:naples = {
+			create_art = {
+				key = bismarck_nap_san_carlo
+				quality = 95
+				type = work_of_art_type:mansion
+			}
+		}
+		scope:bismarck_madrid = { trigger_event_non_silently = { id = bismarck_naples.283 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.282.b
+		ai_chance = { base = 40 }
+		scope:bismarck_farinelli = { move_country = root }
+		change_gold_effect = { scale = -6 }
+		add_prestige = prestige_extreme_bonus
+		culture = { add_cultural_influence = cultural_influence_extreme_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_extreme_bonus }
+		location:naples = {
+			create_art = {
+				key = bismarck_nap_san_carlo
+				quality = 95
+				type = work_of_art_type:mansion
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_naples.282.c
+		ai_chance = { base = 15 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		location:naples = { change_prosperity = prosperity_mild_bonus }
+		kill_character = { target = scope:bismarck_farinelli reason = vanished }
+	}
+}
+
+bismarck_naples.283 = { # The King Will Not Get Up
+	type = country_event
+	title = bismarck_naples.283.title
+	desc = bismarck_naples.283.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_naples.283.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -3 }
+		add_government_power = government_power_severe_bonus
+		add_stability = stability_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_sent_voice }
+	}
+
+	option = {
+		name = bismarck_naples.283.b
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = { modifier = bismarck_nap_singing_minister years = 15 mode = add_and_extend }
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_sent_voice }
+	}
+
+	option = {
+		name = bismarck_naples.283.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -1 }
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_sent_doctor }
+		add_research_progress = research_progress_mild_bonus
+	}
+}
+
+bismarck_naples.291 = { # A History Without Miracles
+	type = country_event
+	title = bismarck_naples.291.title
+	desc = bismarck_naples.291.desc
+	outcome = neutral
+	historical_info = bismarck_naples.291.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1720.1.1
+		to = 1730.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		create_character = {
+			first_name = bismarck_nap_first_pietro
+			last_name = bismarck_nap_giannone
+			birth_date = 1676.5.7
+			adm = 78
+			dip = 55
+			mil = 5
+			estate = estate_type:burghers_estate
+			culture = culture:neapolitan
+			birth_location = location:manfredonia
+			artist = jurist
+			save_scope_as = bismarck_giannone
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.291.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		kill_character = { target = scope:bismarck_giannone reason = vanished }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_research_progress = research_progress_mild_penalty
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {
+		name = bismarck_naples.291.b
+		ai_chance = { base = 40 }
+		scope:bismarck_giannone = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_severe_bonus
+		unlock_government_reform_effect = { type = bismarck_nap_regalism }
+		custom_tooltip = bismarck_naples.291.b.tt
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_nap_opinion_banned_book }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_naples.292 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.291.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		kill_character = { target = scope:bismarck_giannone reason = vanished }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_research_progress = research_progress_severe_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_nap_opinion_burned_book }
+	}
+}
+
+bismarck_naples.292 = { # It Gives Page Numbers
+	type = country_event
+	title = bismarck_naples.292.title
+	desc = bismarck_naples.292.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_naples.292.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_civil_history } }
+	}
+
+	option = {
+		name = bismarck_naples.292.b
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_severe_bonus
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_naples.301 = { # A Professor Sells His Ring
+	type = country_event
+	title = bismarck_naples.301.title
+	desc = bismarck_naples.301.desc
+	outcome = positive
+	historical_info = bismarck_naples.301.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1723.1.1
+		to = 1746.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+		create_character = {
+			first_name = bismarck_nap_first_giambattista
+			last_name = bismarck_nap_vico
+			birth_date = 1668.6.23
+			adm = 82
+			dip = 35
+			mil = 5
+			estate = estate_type:burghers_estate
+			culture = culture:neapolitan
+			birth_location = location:naples
+			artist = philosopher
+			save_scope_as = bismarck_vico
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_naples.301.a
+		ai_chance = { base = 45 }
+		scope:bismarck_vico = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		add_research_progress = research_progress_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_nap_new_science years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_naples.301.b
+		historical_option = yes
+		ai_chance = { base = 35 }
+		scope:bismarck_vico = { move_country = root }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		location:naples = {
+			create_art = {
+				artist = scope:bismarck_vico
+				key = bismarck_nap_scienza_nuova
+				quality = 90
+				type = work_of_art_type:treatise
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_naples.301.c
+		ai_chance = { base = 20 }
+		scope:bismarck_vico = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		change_gold_effect = { scale = 1 }
+	}
+}
+
+bismarck_naples.311 = { # A Well with a Theater at the Bottom
+	type = country_event
+	title = bismarck_naples.311.title
+	desc = bismarck_naples.311.desc
+	outcome = positive
+	historical_info = bismarck_naples.311.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1736.1.1
+		to = 1752.1.1
+		monthly_chance = 22
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+		owns = location:naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.311.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		set_variable = { name = bismarck_nap_buried_city value = yes }
+		location:naples = {
+			create_art = {
+				key = bismarck_nap_bronze_runners
+				quality = 88
+				type = work_of_art_type:statue
+			}
+		}
+		trigger_event_silently = { id = bismarck_naples.312 days = { 500 1000 } }
+	}
+
+	option = {
+		name = bismarck_naples.311.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -5 }
+		add_research_progress = research_progress_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		set_variable = { name = bismarck_nap_buried_city value = yes }
+		add_country_modifier = { modifier = bismarck_nap_buried_streets years = 40 mode = add_and_extend }
+		trigger_event_silently = { id = bismarck_naples.312 days = { 500 1000 } }
+	}
+
+	option = {
+		name = bismarck_naples.311.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+	}
+}
+
+bismarck_naples.312 = { # Eighteen Hundred Lumps of Coal
+	type = country_event
+	title = bismarck_naples.312.title
+	desc = bismarck_naples.312.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		has_variable = bismarck_nap_buried_city
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.312.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -3 }
+		add_research_progress = research_progress_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		location:naples = {
+			create_art = {
+				key = bismarck_nap_black_scrolls
+				quality = 70
+				type = work_of_art_type:treatise
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_naples.312.b
+		ai_chance = { base = 30 }
+		add_prestige = prestige_severe_bonus
+		add_diplomats = diplomats_severe_bonus
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_naples.312.c
+		ai_chance = { base = 20 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_naples.321 = { # The Queen's Porcelain
+	type = country_event
+	title = bismarck_naples.321.title
+	desc = bismarck_naples.321.desc
+	outcome = positive
+	historical_info = bismarck_naples.321.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1740.1.1
+		to = 1758.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.321.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		location:naples = { add_location_modifier = { modifier = bismarck_nap_capodimonte years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_naples.321.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -7 }
+		add_prestige = prestige_extreme_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		location:naples = {
+			create_art = {
+				key = bismarck_nap_porcelain_room
+				quality = 85
+				type = work_of_art_type:mansion
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_naples.321.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+bismarck_naples.331 = { # A Palace for the Poor
+	type = country_event
+	title = bismarck_naples.331.title
+	desc = bismarck_naples.331.desc
+	outcome = neutral
+	historical_info = bismarck_naples.331.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1748.1.1
+		to = 1765.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+		owns = location:naples
+	}
+
+	option = {
+		name = bismarck_naples.331.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -9 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		location:naples = { add_location_modifier = { modifier = bismarck_nap_poor_palace years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_naples.331.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_naples.331.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		location:potenza = { change_prosperity = prosperity_mild_bonus }
+		location:cosenza = { change_prosperity = prosperity_mild_bonus }
+	}
+}
+
+bismarck_naples.341 = { # The First Professor of Money
+	type = country_event
+	title = bismarck_naples.341.title
+	desc = bismarck_naples.341.desc
+	outcome = positive
+	historical_info = bismarck_naples.341.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1752.1.1
+		to = 1770.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		create_character = {
+			first_name = bismarck_nap_first_antonio
+			last_name = bismarck_nap_genovesi
+			birth_date = 1713.11.1
+			adm = 80
+			dip = 62
+			mil = 5
+			estate = estate_type:clergy_estate
+			culture = culture:neapolitan
+			birth_location = location:salerno
+			artist = philosopher
+			save_scope_as = bismarck_genovesi
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_naples.341.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		scope:bismarck_genovesi = { move_country = root }
+		add_research_progress = research_progress_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_nap_civil_economy years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_naples.341.b
+		ai_chance = { base = 25 }
+		scope:bismarck_genovesi = { move_country = root }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 2 }
+	}
+
+	option = {
+		name = bismarck_naples.341.c
+		ai_chance = { base = 20 }
+		kill_character = { target = scope:bismarck_genovesi reason = vanished }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+	}
+}
+
+bismarck_naples.351 = { # The White Horse Stays at Home
+	type = country_event
+	title = bismarck_naples.351.title
+	desc = bismarck_naples.351.desc
+	outcome = neutral
+	historical_info = bismarck_naples.351.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1765.1.1
+		to = 1799.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+		religion = religion:catholic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.351.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 4 }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+		unlock_government_reform_effect = { type = bismarck_nap_regalism }
+		custom_tooltip = bismarck_naples.351.a.tt
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_naples.352 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.351.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		add_government_power = government_power_mild_bonus
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_nap_opinion_money_by_post }
+	}
+
+	option = {
+		name = bismarck_naples.351.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_nap_opinion_two_horses }
+	}
+}
+
+bismarck_naples.352 = { # The Nave Is Empty
+	type = country_event
+	title = bismarck_naples.352.title
+	desc = bismarck_naples.352.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.352.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_no_horse } }
+	}
+
+	option = {
+		name = bismarck_naples.352.b
+		ai_chance = { base = 30 }
+		add_casus_belli = { target = scope:bismarck_naples type = casus_belli:cb_claim_throne years = 12 }
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_no_horse } }
+	}
+
+	option = {
+		name = bismarck_naples.352.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -1 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_naples.361 = { # A Shipyard for the Admiral
+	type = country_event
+	title = bismarck_naples.361.title
+	desc = bismarck_naples.361.desc
+	outcome = neutral
+	historical_info = bismarck_naples.361.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1778.1.1
+		to = 1792.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+		has_ports = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+		create_character = {
+			first_name = bismarck_nap_first_john
+			last_name = bismarck_nap_acton
+			birth_date = 1736.6.3
+			adm = 75
+			dip = 70
+			mil = 80
+			estate = estate_type:nobles_estate
+			culture = culture:english
+			save_scope_as = bismarck_acton
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.361.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_acton = { move_country = root }
+		change_gold_effect = { scale = -8 }
+		add_navy_tradition = navy_tradition_extreme_bonus
+		change_societal_value = { type = land_vs_naval value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nap_acton_navy years = 20 mode = add_and_extend }
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_naples.362 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_naples.361.b
+		ai_chance = { base = 30 }
+		scope:bismarck_acton = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+	}
+
+	option = {
+		name = bismarck_naples.361.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_acton reason = vanished }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_naples.362 = { # One of Ours, in a Neapolitan Hat
+	type = country_event
+	title = bismarck_naples.362.title
+	desc = bismarck_naples.362.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.362.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 3 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_copper }
+		add_navy_tradition = navy_tradition_weak_bonus
+	}
+
+	option = {
+		name = bismarck_naples.362.b
+		ai_chance = { base = 40 }
+		add_research_progress = research_progress_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_volcano }
+	}
+}
+
+bismarck_naples.371 = { # The Beach at Scilla
+	type = country_event
+	title = bismarck_naples.371.title
+	desc = bismarck_naples.371.desc
+	outcome = negative
+	historical_info = bismarck_naples.371.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/devastation.dds"
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1783.1.1
+		to = 1784.1.1
+		monthly_chance = 100
+	}
+
+	trigger = {
+		has_or_had_tag = NAP
+		owns = location:palmi
+	}
+
+	option = {
+		name = bismarck_naples.371.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_nap_holy_fund years = 25 mode = add_and_extend }
+		location:palmi = { change_prosperity = prosperity_severe_penalty }
+		location:reggiocal = { change_prosperity = prosperity_severe_penalty }
+	}
+
+	option = {
+		name = bismarck_naples.371.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		location:palmi = { change_prosperity = prosperity_mild_penalty }
+		location:reggiocal = { change_prosperity = prosperity_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_naples.371.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -10 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		location:palmi = { add_location_modifier = { modifier = bismarck_nap_timber_houses years = 60 mode = add_and_extend } }
+		location:reggiocal = { add_location_modifier = { modifier = bismarck_nap_timber_houses years = 60 mode = add_and_extend } }
+		location:palmi = { change_prosperity = prosperity_mild_penalty }
+	}
+}
+
+bismarck_naples.381 = { # The Marchioness Edits a Newspaper
+	type = country_event
+	title = bismarck_naples.381.title
+	desc = bismarck_naples.381.desc
+	outcome = negative
+	historical_info = bismarck_naples.381.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/revolutionary_chaos.dds"
+
+	dynamic_historical_event = {
+		tag = NAP
+		tag = TWS
+		tag = ITA
+		from = 1796.1.1
+		to = 1810.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = NAP
+	}
+
+	immediate = {
+		location:london.owner = { save_scope_as = bismarck_london }
+		create_character = {
+			first_name = bismarck_nap_first_eleonora
+			last_name = bismarck_nap_pimentel_fonseca
+			birth_date = 1752.1.13
+			adm = 78
+			dip = 72
+			mil = 10
+			estate = estate_type:nobles_estate
+			culture = culture:neapolitan
+			female = yes
+			artist = writer
+			save_scope_as = bismarck_pimentel
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_naples
+	}
+
+	option = {
+		name = bismarck_naples.381.a
+		ai_chance = { base = 35 }
+		scope:bismarck_pimentel = { move_country = root }
+		add_government_power = government_power_severe_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nap_constitution years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_naples.381.b
+		historical_option = yes
+		ai_chance = { base = 35 }
+		kill_character = { target = scope:bismarck_pimentel reason = execution }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_penalty }
+		add_government_power = government_power_severe_bonus
+		add_prestige = prestige_extreme_penalty
+		add_research_progress = research_progress_severe_penalty
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_nap_lost_generation years = 30 mode = add_and_extend }
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_naples.382 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_naples.381.c
+		ai_chance = { base = 30 }
+		kill_character = { target = scope:bismarck_pimentel reason = vanished }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_naples.382 = { # A Flag Too Low to Be Seen
+	type = country_event
+	title = bismarck_naples.382.title
+	desc = bismarck_naples.382.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.382.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		add_prestige = prestige_mild_penalty
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_stood_by_us }
+	}
+
+	option = {
+		name = bismarck_naples.382.b
+		ai_chance = { base = 45 }
+		add_prestige = prestige_severe_bonus
+		add_navy_tradition = navy_tradition_mild_penalty
+		add_diplomats = diplomats_mild_bonus
+		scope:bismarck_naples = { add_opinion = { target = root modifier = bismarck_nap_opinion_broke_word } }
+	}
+}
+
+bismarck_naples.401 = { # A Young Man Comes Home from Naples
+	type = country_event
+	title = bismarck_naples.401.title
+	desc = bismarck_naples.401.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_naples
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_naples.401.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -3 }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_prestige = prestige_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_grand_tour }
+	}
+
+	option = {
+		name = bismarck_naples.401.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_nap_opinion_grand_tour }
+	}
+
+	option = {
+		name = bismarck_naples.401.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}

@@ -58,6 +58,20 @@ After forming a larger country, which adds that country's vanilla content:
 
 Brandenburg forming Prussia and then Germany is 96 without any pack content, and Muscovy forming Russia is 80.
 
+Written after the tuning, so there is no "before":
+
+| Country | Vanilla | Packs now |
+|---|---|---|
+| Milan | 67 | 79 |
+| Naples | 64 | 78 |
+| Genoa | 73 | 85 |
+| Naples forms the Two Sicilies | 71 | 81 |
+| Milan forms Italy | 75 | 83 |
+| Naples forms Italy | 79 | 89 |
+| Genoa forms Italy | 81 | 92 |
+
+Details are in `AGENT_ITALIAN_POWERS_FLAVOR.md`.
+
 ## Outside the band
 
 - Austria is 89, but vanilla alone gives it 82. The pack adds 7.

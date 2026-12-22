@@ -1,0 +1,216 @@
+﻿# Naples flavor opinions. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_nap_opinion_stood_by = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_nap_opinion_second_pope = {
+	value = -80
+	yearly_decay = 2
+}
+
+bismarck_nap_opinion_open_chapel = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_bounty = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_nap_opinion_second_candle = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_named_commander = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_tuscan_peace = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_apothecary = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_open_gate = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_adopted = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_nap_opinion_passed_over = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_adopted_twice = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_kept_promise = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_waits_for_will = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_gold_for_heel = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_heel_left = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_otranto = {
+	value = -75
+	yearly_decay = 2
+}
+
+bismarck_nap_opinion_punished_admiral = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_wedding = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_understood = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_took_glass = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_paid_ransom = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_thirteen_lost = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_apology = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_quiet_man = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_fish_paper = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_hides_painter = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_sent_painter = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_pardoned = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_no_pardon = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_sent_voice = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_nap_opinion_sent_doctor = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_banned_book = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_burned_book = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_civil_history = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_money_by_post = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_two_horses = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_nap_opinion_no_horse = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_copper = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_volcano = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_stood_by_us = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_broke_word = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_nap_opinion_grand_tour = {
+	value = 20
+	yearly_decay = 1
+}

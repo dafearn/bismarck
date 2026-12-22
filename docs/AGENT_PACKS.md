@@ -17,7 +17,7 @@ The core is the repository root (`in_game`, `main_menu`, `loading_screen`). It h
 | `bismarck_intrigue` | `submods/intrigue` | Art heists, return of stolen art, purge of foreign agents |
 | `bismarck_logistics` | `submods/logistics` | Supply carts, army food, sieges |
 | `bismarck_settlements` | `submods/settlements` | Settlement limits, Frontier Post |
-| `bismarck_flavor_italy` | `submods/flavor_italy` | Sicily, Savoy, Ferrara, Mantua, Urbino |
+| `bismarck_flavor_italy` | `submods/flavor_italy` | Milan, Naples, Genoa, Sicily, Savoy, Ferrara, Mantua, Urbino |
 | `bismarck_flavor_germany` | `submods/flavor_germany` | Dithmarschen, Saxe-Wittenberg, Württemberg, free imperial cities, prince-bishops |
 | `bismarck_flavor_danube` | `submods/flavor_danube` | Bohemia, Hungary, Austria |
 | `bismarck_flavor_ruthenia` | `submods/flavor_ruthenia` | Kyiv and Ruthenia |

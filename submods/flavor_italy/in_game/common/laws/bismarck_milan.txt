@@ -1,0 +1,43 @@
+﻿# Milan flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_mlo_census_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		has_or_had_tag = MLO
+	}
+
+	bismarck_mlo_census_oath = {
+		country_modifier = {
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_decentralization = societal_value_monthly_move
+		}
+		estate_preferences = { nobles_estate clergy_estate }
+		years = 2
+	}
+
+	bismarck_mlo_census_farmers = {
+		country_modifier = {
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_plutocracy = societal_value_monthly_move
+		}
+		estate_preferences = { burghers_estate }
+		years = 2
+	}
+
+	bismarck_mlo_census_measured = {
+		potential = { current_year >= 1700 }
+		country_modifier = {
+			tax_income_efficiency = 0.025
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_centralization = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate }
+		years = 2
+	}
+}

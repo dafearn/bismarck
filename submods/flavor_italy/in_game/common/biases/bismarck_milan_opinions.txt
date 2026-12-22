@@ -1,0 +1,216 @@
+﻿# Milan flavor opinions. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_mlo_opinion_bent_knee = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_bull_eaten = {
+	value = -75
+	yearly_decay = 2
+}
+
+bismarck_mlo_opinion_sent_cook = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_paid_dinner = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_mlo_opinion_refused_bill = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_war_loan = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_royal_match = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_mlo_opinion_refused_princess = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_slow_payer = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_called_bailiffs = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_gilded_feast = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_mlo_opinion_plain_feast = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_honored_body = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_let_it_rest = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_dead_duke = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_read_badly = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_stole_secretary = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_took_captain = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_sent_back = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_hired_deserter = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_good_customer = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_stole_choir = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_twelve_sacks = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_bronze_gift = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_hostile_letters = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_honest_uncle = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_opened_alps = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_took_loan = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_warned_us = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_told_secret = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_opened_alps_to_us = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_mlo_opinion_family_peace = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_threat_guns = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_grass_deal = {
+	value = 75
+	yearly_decay = 2
+}
+
+bismarck_mlo_opinion_sold_treasurer = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_warned_valley = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_mlo_opinion_valley_blood = {
+	value = -100
+	yearly_decay = 2
+}
+
+bismarck_mlo_opinion_valley_road = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_no_road = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_small_book = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_volta_letter = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_printed_letter = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_mlo_opinion_printed_first = {
+	value = -25
+	yearly_decay = 1
+}

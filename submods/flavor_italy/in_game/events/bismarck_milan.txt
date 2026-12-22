@@ -1,0 +1,3403 @@
+﻿# Milan flavor. Chains and event numbers are listed in docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+namespace = bismarck_milan
+
+bismarck_milan.101 = { # The Seal, the Parchment and the Silk Cord
+	type = country_event
+	title = bismarck_milan.101.title
+	desc = bismarck_milan.101.desc
+	outcome = negative
+	historical_info = bismarck_milan.101.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1360.1.1
+		to = 1385.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:rome.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+		owns = location:milano
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:rome.owner = { save_scope_as = bismarck_rome }
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.101.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_penalty }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		set_variable = { name = bismarck_mlo_ate_bull value = yes years = 40 }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_milan.102 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_milan.101.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		scope:bismarck_rome = { trigger_event_non_silently = { id = bismarck_milan.102 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_milan.101.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -5 }
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_rome modifier = bismarck_mlo_opinion_bent_knee }
+	}
+}
+
+bismarck_milan.102 = { # The Legates Are Unwell
+	type = country_event
+	title = bismarck_milan.102.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_milan ?= { has_variable = bismarck_mlo_ate_bull } }
+				desc = bismarck_milan.102.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_milan.102.desc.2
+			}
+		}
+	}
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_milan.102.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_casus_belli = { target = scope:bismarck_milan type = casus_belli:cb_humiliate years = 10 }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_bull_eaten } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_milan = { trigger_event_non_silently = { id = bismarck_milan.103 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.102.b
+		ai_chance = { base = 30 }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_bull_eaten } }
+		scope:bismarck_milan = { trigger_event_non_silently = { id = bismarck_milan.104 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.102.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_mild_penalty
+		add_diplomats = diplomats_weak_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_milan.103 = { # A Crusade with Our Name on It
+	type = country_event
+	title = bismarck_milan.103.title
+	desc = bismarck_milan.103.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.103.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -6 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_mlo_bought_crusade years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.103.b
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.103.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -3 }
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_mlo_opinion_sent_cook }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_milan.104 = { # The Bill for Dinner
+	type = country_event
+	title = bismarck_milan.104.title
+	desc = bismarck_milan.104.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_rome
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_milan.104.a
+		ai_chance = { base = 50 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_rome months = 8 }
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_mlo_opinion_paid_dinner }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.104.b
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_opinion = { target = scope:bismarck_rome modifier = bismarck_mlo_opinion_refused_bill }
+	}
+}
+
+bismarck_milan.111 = { # A Hound in Every Farmhouse
+	type = country_event
+	title = bismarck_milan.111.title
+	desc = bismarck_milan.111.desc
+	outcome = neutral
+	historical_info = bismarck_milan.111.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1354.1.1
+		to = 1386.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_milan.111.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_mlo_hound_levy years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.111.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_milan.111.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		location:lodi = { change_prosperity = prosperity_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+}
+
+bismarck_milan.121 = { # Forty Days
+	type = country_event
+	title = bismarck_milan.121.title
+	desc = bismarck_milan.121.desc
+	outcome = negative
+	historical_info = bismarck_milan.121.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1355.1.1
+		to = 1380.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_milan.121.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_mlo_forty_days years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.121.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_milan.121.c
+		ai_chance = { base = 20 }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+}
+
+bismarck_milan.131 = { # A Princess for a Ransom
+	type = country_event
+	title = bismarck_milan.131.title
+	desc = bismarck_milan.131.desc
+	outcome = neutral
+	historical_info = bismarck_milan.131.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1358.1.1
+		to = 1364.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.131.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		set_variable = { name = bismarck_mlo_princess_offer value = yes years = 5 }
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_milan.132 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_milan.131.b
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_paris modifier = bismarck_mlo_opinion_war_loan }
+		add_country_modifier = { modifier = bismarck_mlo_french_debtors years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.131.c
+		ai_chance = { base = 15 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_left }
+	}
+}
+
+bismarck_milan.132 = { # An Offer from Lombardy
+	type = country_event
+	title = bismarck_milan.132.title
+	desc = bismarck_milan.132.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_milan.132.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		add_prestige = prestige_mild_penalty
+		change_gold_effect = { scale = 5 }
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_royal_match }
+		scope:bismarck_milan = { trigger_event_non_silently = { id = bismarck_milan.133 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.132.b
+		ai_chance = { base = 40 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_refused_princess } }
+		scope:bismarck_milan = { trigger_event_non_silently = { id = bismarck_milan.134 days = 20 } }
+	}
+}
+
+bismarck_milan.133 = { # The Count of Virtue
+	type = country_event
+	title = bismarck_milan.133.title
+	desc = bismarck_milan.133.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_paris
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.133.a
+		historical_option = yes
+		ai_chance = { base = 60 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_paris months = 14 }
+		add_prestige = prestige_extreme_bonus
+		add_country_modifier = { modifier = bismarck_mlo_lilies_and_snake years = 30 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.133.b
+		ai_chance = { base = 40 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_paris months = 7 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion = { target = scope:bismarck_paris modifier = bismarck_mlo_opinion_slow_payer }
+	}
+}
+
+bismarck_milan.134 = { # Not by Weight
+	type = country_event
+	title = bismarck_milan.134.title
+	desc = bismarck_milan.134.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_paris
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.134.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -3 }
+		add_country_modifier = { modifier = bismarck_mlo_bailiffs_walls years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.134.b
+		ai_chance = { base = 50 }
+		add_opinion = { target = scope:bismarck_paris modifier = bismarck_mlo_opinion_called_bailiffs }
+		add_army_tradition = army_tradition_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+}
+
+bismarck_milan.141 = { # Thirty Courses, Each of Them Gilded
+	type = country_event
+	title = bismarck_milan.141.title
+	desc = bismarck_milan.141.desc
+	outcome = positive
+	historical_info = bismarck_milan.141.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1364.1.1
+		to = 1372.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+	}
+
+	option = {
+		name = bismarck_milan.141.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -7 }
+		add_prestige = prestige_extreme_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_mlo_opinion_gilded_feast }
+		trigger_event_silently = { id = bismarck_milan.142 days = { 120 160 } }
+	}
+
+	option = {
+		name = bismarck_milan.141.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_mlo_opinion_plain_feast }
+		trigger_event_silently = { id = bismarck_milan.142 days = { 120 160 } }
+	}
+
+	option = {
+		name = bismarck_milan.141.c
+		ai_chance = { base = 15 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+	}
+}
+
+bismarck_milan.142 = { # The Bridegroom Is Dead
+	type = country_event
+	title = bismarck_milan.142.title
+	desc = bismarck_milan.142.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_london
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.142.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_army_tradition = army_tradition_mild_bonus
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_milan.143 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_milan.142.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_mlo_opinion_honored_body }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_milan.142.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = { modifier = bismarck_mlo_dowry_knights years = 12 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_milan.143 = { # He Was Eating Well When We Last Heard
+	type = country_event
+	title = bismarck_milan.143.title
+	desc = bismarck_milan.143.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.143.a
+		ai_chance = { base = 45 }
+		add_diplomats = diplomats_weak_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_let_it_rest }
+	}
+
+	option = {
+		name = bismarck_milan.143.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 4 }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_dead_duke } }
+	}
+
+	option = {
+		name = bismarck_milan.143.c
+		ai_chance = { base = 25 }
+		add_casus_belli = { target = scope:bismarck_milan type = casus_belli:cb_insulted_us years = 8 }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_dead_duke } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_milan.151 = { # A Pious Nephew Passes Through
+	type = country_event
+	title = bismarck_milan.151.title
+	desc = bismarck_milan.151.desc
+	outcome = neutral
+	historical_info = bismarck_milan.151.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1380.1.1
+		to = 1392.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_mlo_first_gian_galeazzo
+			dynasty = dynasty:visconti_dynasty
+			birth_date = 1351.10.16
+			adm = 88
+			dip = 85
+			mil = 45
+			estate = estate_type:nobles_estate
+			culture = culture:lombard
+			birth_location = location:pavia
+			save_scope_as = bismarck_nephew
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_milan.151.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		scope:bismarck_nephew = { move_country = root }
+		add_government_power = government_power_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_mlo_one_court years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.151.b
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_nephew reason = execution }
+		add_stability = stability_severe_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.151.c
+		ai_chance = { base = 20 }
+		scope:bismarck_nephew = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_milan.161 = { # A Letter Worth a Thousand Horsemen
+	type = country_event
+	title = bismarck_milan.161.title
+	desc = bismarck_milan.161.desc
+	outcome = neutral
+	historical_info = bismarck_milan.161.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1388.1.1
+		to = 1402.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		location:florence.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+		location:florence.owner = { save_scope_as = bismarck_florence }
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.161.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_florence = { trigger_event_non_silently = { id = bismarck_milan.162 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_milan.161.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_mlo_peace_and_unity years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.161.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -5 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+}
+
+bismarck_milan.162 = { # An Invective from the Viper
+	type = country_event
+	title = bismarck_milan.162.title
+	desc = bismarck_milan.162.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_milan.162.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_mlo_heirs_of_brutus years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.162.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -1 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_read_badly } }
+	}
+
+	option = {
+		name = bismarck_milan.162.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -3 }
+		add_research_progress = research_progress_mild_bonus
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_stole_secretary } }
+	}
+}
+
+bismarck_milan.171 = { # The Crown Was Already Made
+	type = country_event
+	title = bismarck_milan.171.title
+	desc = bismarck_milan.171.desc
+	outcome = negative
+	historical_info = bismarck_milan.171.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/comet_sighted.dds"
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1395.1.1
+		to = 1410.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	option = {
+		name = bismarck_milan.171.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		add_government_power = government_power_severe_penalty
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		set_variable = { name = bismarck_mlo_captains_cities value = yes years = 25 }
+		trigger_event_silently = { id = bismarck_milan.172 days = { 400 900 } }
+	}
+
+	option = {
+		name = bismarck_milan.171.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -9 }
+		add_prestige = prestige_mild_penalty
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+	}
+
+	option = {
+		name = bismarck_milan.171.c
+		ai_chance = { base = 20 }
+		add_prestige = prestige_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_diplomats = diplomats_weak_penalty
+		add_country_modifier = { modifier = bismarck_mlo_viper_crown years = 15 mode = add_and_extend }
+		trigger_event_silently = { id = bismarck_milan.172 days = { 400 900 } }
+	}
+}
+
+bismarck_milan.172 = { # Captain Facino Has a Cough
+	type = country_event
+	title = bismarck_milan.172.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = bismarck_mlo_captains_cities }
+				desc = bismarck_milan.172.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_milan.172.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_mlo_first_facino
+			last_name = bismarck_mlo_cane
+			birth_date = 1360.1.1
+			adm = 35
+			dip = 45
+			mil = 88
+			estate = estate_type:nobles_estate
+			culture = culture:lombard
+			birth_location = location:casale
+			save_scope_as = bismarck_facino
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_milan.172.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		kill_character = { target = scope:bismarck_facino reason = fever }
+		change_gold_effect = { scale = 8 }
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		set_variable = { name = bismarck_mlo_widow_dowry value = yes }
+		trigger_event_silently = { id = bismarck_milan.173 days = { 1200 2200 } }
+	}
+
+	option = {
+		name = bismarck_milan.172.b
+		ai_chance = { base = 30 }
+		scope:bismarck_facino = { move_country = root }
+		add_army_tradition = army_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_milan.172.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_facino reason = battle }
+		change_gold_effect = { scale = -5 }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+}
+
+bismarck_milan.173 = { # The Lute in the Duchess's Rooms
+	type = country_event
+	title = bismarck_milan.173.title
+	desc = bismarck_milan.173.desc
+	outcome = negative
+	historical_info = bismarck_milan.173.historical_info
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = bismarck_mlo_first_beatrice
+			last_name = bismarck_mlo_di_tenda
+			birth_date = 1372.1.1
+			adm = 85
+			dip = 78
+			mil = 40
+			estate = estate_type:nobles_estate
+			culture = culture:ligurian
+			female = yes
+			save_scope_as = bismarck_beatrice
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_milan.173.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		kill_character = { target = scope:bismarck_beatrice reason = beheading }
+		change_gold_effect = { scale = 5 }
+		add_prestige = prestige_severe_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		add_country_modifier = { modifier = bismarck_mlo_binasco years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.173.b
+		ai_chance = { base = 45 }
+		scope:bismarck_beatrice = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_mlo_mother_of_veterans years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.173.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		hidden_effect = { kill_character_silently = scope:bismarck_beatrice }
+	}
+}
+
+bismarck_milan.181 = { # A Peasant's Son in Gilded Armor
+	type = country_event
+	title = bismarck_milan.181.title
+	desc = bismarck_milan.181.desc
+	outcome = neutral
+	historical_info = bismarck_milan.181.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1418.1.1
+		to = 1432.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		location:venice.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:venice.owner = { save_scope_as = bismarck_venice }
+		create_character = {
+			first_name = bismarck_mlo_first_francesco
+			last_name = bismarck_mlo_bussone_da_carmagnola
+			birth_date = 1385.1.1
+			adm = 35
+			dip = 40
+			mil = 92
+			estate = estate_type:peasants_estate
+			culture = culture:piedmontese
+			birth_location = location:carmagnola
+			save_scope_as = bismarck_carmagnola
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.181.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		add_army_tradition = army_tradition_severe_penalty
+		add_opinion = { target = scope:bismarck_venice modifier = bismarck_mlo_opinion_took_captain }
+		set_variable = { name = bismarck_mlo_captain_left value = yes years = 30 }
+		scope:bismarck_venice = { trigger_event_non_silently = { id = bismarck_milan.182 days = 20 } }
+		hidden_effect = { kill_character_silently = scope:bismarck_carmagnola }
+	}
+
+	option = {
+		name = bismarck_milan.181.b
+		ai_chance = { base = 40 }
+		scope:bismarck_carmagnola = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_army_tradition = army_tradition_severe_bonus
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.181.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_army_tradition = army_tradition_mild_penalty
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		hidden_effect = { kill_character_silently = scope:bismarck_carmagnola }
+	}
+}
+
+bismarck_milan.182 = { # The Captain at the Water Gate
+	type = country_event
+	title = bismarck_milan.182.title
+	desc = bismarck_milan.182.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		create_character = {
+			first_name = bismarck_mlo_first_francesco
+			last_name = bismarck_mlo_bussone_da_carmagnola
+			birth_date = 1385.1.1
+			adm = 35
+			dip = 40
+			mil = 92
+			estate = estate_type:peasants_estate
+			culture = culture:piedmontese
+			save_scope_as = bismarck_carmagnola
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_milan.182.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_carmagnola = { move_country = root }
+		change_gold_effect = { scale = -5 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_country_modifier = { modifier = bismarck_mlo_watched_captain years = 10 mode = add_and_extend }
+		trigger_event_silently = { id = bismarck_milan.183 days = { 900 1700 } }
+		scope:bismarck_milan = { trigger_event_non_silently = { id = bismarck_milan.184 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.182.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		kill_character = { target = scope:bismarck_carmagnola reason = vanished }
+		add_research_progress = research_progress_weak_bonus
+		scope:bismarck_milan = { trigger_event_non_silently = { id = bismarck_milan.184 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.182.c
+		ai_chance = { base = 20 }
+		kill_character = { target = scope:bismarck_carmagnola reason = vanished }
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_sent_back }
+	}
+}
+
+bismarck_milan.183 = { # He Wins Beautifully and Lets Them Go
+	type = country_event
+	title = bismarck_milan.183.title
+	desc = bismarck_milan.183.desc
+	outcome = negative
+	historical_info = bismarck_milan.183.historical_info
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.183.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_government_power = government_power_mild_bonus
+		add_army_tradition = army_tradition_mild_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		custom_tooltip = bismarck_milan.183.a.tt
+		add_country_modifier = { modifier = bismarck_mlo_captains_wary years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.183.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -6 }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+
+	option = {
+		name = bismarck_milan.183.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_milan.184 = { # His House Is Empty
+	type = country_event
+	title = bismarck_milan.184.title
+	desc = bismarck_milan.184.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_venice
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.184.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = { modifier = bismarck_mlo_new_locks years = 12 mode = add_and_extend }
+		add_stability = stability_weak_penalty
+	}
+
+	option = {
+		name = bismarck_milan.184.b
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		add_opinion = { target = scope:bismarck_venice modifier = bismarck_mlo_opinion_hired_deserter }
+	}
+
+	option = {
+		name = bismarck_milan.184.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_milan.191 = { # The Duke Who Could Not Be Seen
+	type = country_event
+	title = bismarck_milan.191.title
+	desc = bismarck_milan.191.desc
+	outcome = neutral
+	historical_info = bismarck_milan.191.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1428.1.1
+		to = 1447.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_milan.191.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_diplomats = diplomats_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_mlo_the_curtain years = 20 mode = add_and_extend }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.191.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.191.c
+		ai_chance = { base = 25 }
+		add_research_progress = research_progress_mild_bonus
+		add_prestige = prestige_mild_penalty
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		location:milano = {
+			create_art = {
+				key = bismarck_mlo_duke_portrait
+				quality = 60
+				type = work_of_art_type:chronicle
+			}
+		}
+	}
+}
+
+bismarck_milan.201 = { # Armor for Four Thousand Horsemen
+	type = country_event
+	title = bismarck_milan.201.title
+	desc = bismarck_milan.201.desc
+	outcome = neutral
+	historical_info = bismarck_milan.201.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1427.1.1
+		to = 1480.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		location:venice.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		location:venice.owner = { save_scope_as = bismarck_venice }
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.201.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -6 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		unlock_estate_privilege_effect = { type = bismarck_mlo_armorers }
+		custom_tooltip = bismarck_milan.201.a.tt
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.201.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+		unlock_estate_privilege_effect = { type = bismarck_mlo_armorers }
+		custom_tooltip = bismarck_milan.201.b.tt
+		scope:bismarck_venice = { trigger_event_non_silently = { id = bismarck_milan.202 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_milan.201.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = { modifier = bismarck_mlo_castle_forge years = 15 mode = add_and_extend }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+}
+
+bismarck_milan.202 = { # The Mark of the Missaglia
+	type = country_event
+	title = bismarck_milan.202.title
+	desc = bismarck_milan.202.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.202.a
+		ai_chance = { base = 50 }
+		bismarck_ita_pay_effect = { target = scope:bismarck_milan months = 3 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_mlo_milanese_plate years = 12 mode = add_and_extend }
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_good_customer }
+	}
+
+	option = {
+		name = bismarck_milan.202.b
+		ai_chance = { base = 30 }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.202.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+	}
+}
+
+bismarck_milan.211 = { # Rules for Reading Other People's Letters
+	type = country_event
+	title = bismarck_milan.211.title
+	desc = bismarck_milan.211.desc
+	outcome = neutral
+	historical_info = bismarck_milan.211.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/event/backgrounds/special/espionage.dds"
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1450.1.1
+		to = 1480.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		create_character = {
+			first_name = bismarck_mlo_first_cicco
+			last_name = bismarck_mlo_simonetta
+			birth_date = 1410.1.1
+			adm = 95
+			dip = 85
+			mil = 20
+			estate = estate_type:burghers_estate
+			culture = culture:neapolitan
+			save_scope_as = bismarck_cicco
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_milan.211.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		scope:bismarck_cicco = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		add_diplomats = diplomats_severe_bonus
+		unlock_government_reform_effect = { type = bismarck_mlo_secret_chancery }
+		custom_tooltip = bismarck_milan.211.a.tt
+		add_country_modifier = { modifier = bismarck_mlo_resident_envoys years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.211.b
+		ai_chance = { base = 35 }
+		scope:bismarck_cicco = { move_country = root }
+		change_gold_effect = { scale = -2 }
+		unlock_government_reform_effect = { type = bismarck_mlo_secret_chancery }
+		custom_tooltip = bismarck_milan.211.b.tt
+		add_research_progress = research_progress_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_milan.211.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		kill_character = { target = scope:bismarck_cicco reason = vanished }
+	}
+}
+
+bismarck_milan.221 = { # The Best Choir Money Can Steal
+	type = country_event
+	title = bismarck_milan.221.title
+	desc = bismarck_milan.221.desc
+	outcome = neutral
+	historical_info = bismarck_milan.221.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1466.1.1
+		to = 1477.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:naples.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:naples.owner = { save_scope_as = bismarck_naples }
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.221.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -5 }
+		add_prestige = prestige_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_country_modifier = { modifier = bismarck_mlo_stolen_choir years = 20 mode = add_and_extend }
+		scope:bismarck_naples = { trigger_event_non_silently = { id = bismarck_milan.222 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.221.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_research_progress = research_progress_weak_bonus
+	}
+
+	option = {
+		name = bismarck_milan.221.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+bismarck_milan.222 = { # A Silence in the Chapel
+	type = country_event
+	title = bismarck_milan.222.title
+	desc = bismarck_milan.222.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.222.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_diplomats = diplomats_weak_penalty
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_stole_choir } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.222.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_stole_choir } }
+	}
+
+	option = {
+		name = bismarck_milan.222.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -2 }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+bismarck_milan.231 = { # Twelve Sacks of Rice
+	type = country_event
+	title = bismarck_milan.231.title
+	desc = bismarck_milan.231.desc
+	outcome = neutral
+	historical_info = bismarck_milan.231.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1466.1.1
+		to = 1500.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		location:ferrara.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		location:ferrara.owner = { save_scope_as = bismarck_ferrara }
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.231.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		location:lomello = { change_prosperity = prosperity_mild_bonus }
+		location:lomello = { add_location_modifier = { modifier = bismarck_mlo_rice_fields years = 40 mode = add_and_extend } }
+		location:pavia = { add_location_modifier = { modifier = bismarck_mlo_rice_fields years = 40 mode = add_and_extend } }
+		location:novara = { add_location_modifier = { modifier = bismarck_mlo_rice_fields years = 40 mode = add_and_extend } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_ferrara = { trigger_event_non_silently = { id = bismarck_milan.232 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_milan.231.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -3 }
+		location:lomello = { add_location_modifier = { modifier = bismarck_mlo_rice_fields years = 40 mode = add_and_extend } }
+		location:pavia = { add_location_modifier = { modifier = bismarck_mlo_rice_fields years = 40 mode = add_and_extend } }
+		add_country_modifier = { modifier = bismarck_mlo_rice_monopoly years = 20 mode = add_and_extend }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.231.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		location:lomello = { add_location_modifier = { modifier = bismarck_mlo_rice_far years = 40 mode = add_and_extend } }
+	}
+}
+
+bismarck_milan.232 = { # A Present You Have to Boil
+	type = country_event
+	title = bismarck_milan.232.title
+	desc = bismarck_milan.232.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_milan.232.a
+		historical_option = yes
+		ai_chance = { base = 55 }
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = { modifier = bismarck_mlo_gift_of_rice years = 25 mode = add_and_extend }
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_twelve_sacks }
+	}
+
+	option = {
+		name = bismarck_milan.232.b
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_weak_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_twelve_sacks }
+	}
+}
+
+bismarck_milan.241 = { # Saint Stephen's Day
+	type = country_event
+	title = bismarck_milan.241.title
+	desc = bismarck_milan.241.desc
+	outcome = negative
+	historical_info = bismarck_milan.241.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/disaster/coup_attempt.dds"
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1470.1.1
+		to = 1485.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_milan.241.a
+		ai_chance = { base = 40 }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_weak_bonus
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.241.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_milan.241.c
+		historical_option = yes
+		ai_chance = { base = 30 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		custom_tooltip = bismarck_milan.241.c.tt
+		hidden_effect = {
+			random_list = {
+				50 = { trigger_event_non_silently = { id = bismarck_milan.242 days = { 5 20 } } }
+				50 = { trigger_event_non_silently = { id = bismarck_milan.243 days = { 5 20 } } }
+			}
+		}
+	}
+}
+
+bismarck_milan.242 = { # They Lost Their Nerve
+	type = country_event
+	title = bismarck_milan.242.title
+	desc = bismarck_milan.242.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_milan.242.a
+		ai_chance = { base = 60 }
+		add_prestige = prestige_severe_bonus
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.242.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_milan.243 = { # Blood on a Red Coat
+	type = country_event
+	title = bismarck_milan.243.title
+	desc = bismarck_milan.243.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_milan.243.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		add_stability = stability_mild_penalty
+		add_country_modifier = { modifier = bismarck_mlo_saint_stephen years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.243.b
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_penalty
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_milan.251 = { # Seventy Tons of Bronze
+	type = country_event
+	title = bismarck_milan.251.title
+	desc = bismarck_milan.251.desc
+	outcome = neutral
+	historical_info = bismarck_milan.251.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1484.1.1
+		to = 1499.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		location:ferrara.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:ferrara.owner = { save_scope_as = bismarck_ferrara }
+	}
+
+	option = {
+		name = bismarck_milan.251.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_mlo_horse_guns years = 20 mode = add_and_extend }
+		add_opinion_mutual_effect = { target = scope:bismarck_ferrara modifier = bismarck_mlo_opinion_bronze_gift }
+		culture = { add_cultural_influence = cultural_influence_mild_penalty }
+		culture = { add_cultural_tradition = cultural_tradition_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_milan.251.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -9 }
+		add_prestige = prestige_extreme_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		location:milano = {
+			create_art = {
+				key = bismarck_mlo_great_horse
+				quality = 95
+				type = work_of_art_type:statue
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_milan.251.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_army_tradition = army_tradition_weak_bonus
+		add_prestige = prestige_weak_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_milan.261 = { # An Invitation over the Alps
+	type = country_event
+	title = bismarck_milan.261.title
+	desc = bismarck_milan.261.desc
+	outcome = neutral
+	historical_info = bismarck_milan.261.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/government/diplomacy_illustration.dds"
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1488.1.1
+		to = 1496.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:paris.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:naples.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+		location:paris.owner = { save_scope_as = bismarck_paris }
+		location:naples.owner = { save_scope_as = bismarck_naples }
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.261.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		set_variable = { name = bismarck_mlo_opened_passes value = yes years = 15 }
+		change_gold_effect = { scale = 4 }
+		add_opinion = { target = scope:bismarck_naples modifier = bismarck_mlo_opinion_hostile_letters }
+		scope:bismarck_paris = { trigger_event_non_silently = { id = bismarck_milan.262 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.261.b
+		ai_chance = { base = 35 }
+		add_diplomats = diplomats_mild_bonus
+		scope:bismarck_naples = { trigger_event_non_silently = { id = bismarck_milan.264 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.261.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_severe_bonus
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_mlo_opinion_honest_uncle }
+	}
+}
+
+bismarck_milan.262 = { # All of Italy, Marked with Chalk
+	type = country_event
+	title = bismarck_milan.262.title
+	desc = bismarck_milan.262.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.262.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_casus_belli = { target = scope:bismarck_naples type = casus_belli:cb_claim_throne years = 10 }
+		add_country_modifier = { modifier = bismarck_mlo_chalk years = 5 mode = add_and_extend }
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_opened_alps }
+		scope:bismarck_naples = { trigger_event_non_silently = { id = bismarck_milan.263 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_milan.262.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 5 }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_took_loan } }
+	}
+
+	option = {
+		name = bismarck_milan.262.c
+		ai_chance = { base = 20 }
+		add_prestige = prestige_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_naples modifier = bismarck_mlo_opinion_warned_us }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_told_secret } }
+	}
+}
+
+bismarck_milan.263 = { # Uninvited Guests
+	type = country_event
+	title = bismarck_milan.263.title
+	desc = bismarck_milan.263.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_paris
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.263.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -6 }
+		add_country_modifier = { modifier = bismarck_mlo_ugly_walls years = 25 mode = add_and_extend }
+		add_opinion = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_opened_alps_to_us }
+	}
+
+	option = {
+		name = bismarck_milan.263.b
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_severe_bonus
+		add_opinion = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_opened_alps_to_us }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.263.c
+		ai_chance = { base = 25 }
+		add_casus_belli = { target = scope:bismarck_milan type = casus_belli:cb_insulted_us years = 10 }
+		add_opinion = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_opened_alps_to_us }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+}
+
+bismarck_milan.264 = { # A Letter That Mentions Guns
+	type = country_event
+	title = bismarck_milan.264.title
+	desc = bismarck_milan.264.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.264.a
+		ai_chance = { base = 50 }
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_family_peace }
+		add_diplomats = diplomats_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = bismarck_milan.264.b
+		ai_chance = { base = 50 }
+		add_casus_belli = { target = scope:bismarck_milan type = casus_belli:cb_humiliate years = 8 }
+		add_army_tradition = army_tradition_mild_bonus
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_threat_guns } }
+	}
+}
+
+bismarck_milan.271 = { # The Swiss Send a Bill
+	type = country_event
+	title = bismarck_milan.271.title
+	desc = bismarck_milan.271.desc
+	outcome = neutral
+	historical_info = bismarck_milan.271.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1498.1.1
+		to = 1520.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		location:schwyz.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+		OR = { owns = location:bellinzona owns = location:locarno owns = location:lugano }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		location:schwyz.owner = { save_scope_as = bismarck_swiss }
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.271.a
+		ai_chance = { base = 35 }
+		if = { limit = { owns = location:bellinzona } bismarck_ita_cede_location_effect = { location = bellinzona target = scope:bismarck_swiss } }
+		add_opinion_mutual_effect = { target = scope:bismarck_swiss modifier = bismarck_mlo_opinion_grass_deal }
+		add_manpower = { value = root.monthly_manpower multiply = 2 }
+		add_country_modifier = { modifier = bismarck_mlo_swiss_guard years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		scope:bismarck_swiss = { trigger_event_non_silently = { id = bismarck_milan.272 days = 15 } }
+	}
+
+	option = {
+		name = bismarck_milan.271.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -9 }
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_milan.271.c
+		historical_option = yes
+		ai_chance = { base = 25 }
+		custom_tooltip = bismarck_milan.271.c.tt
+		hidden_effect = {
+			random_list = {
+				40 = { trigger_event_non_silently = { id = bismarck_milan.273 days = { 20 60 } } }
+				60 = { trigger_event_non_silently = { id = bismarck_milan.274 days = { 20 60 } } }
+			}
+		}
+	}
+}
+
+bismarck_milan.272 = { # Grass South of the Pass
+	type = country_event
+	title = bismarck_milan.272.title
+	desc = bismarck_milan.272.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_milan.272.a
+		ai_chance = { base = 60 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_milan.272.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_country_modifier = { modifier = bismarck_mlo_three_castles years = 30 mode = add_and_extend }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_milan.273 = { # Next Month, Then
+	type = country_event
+	title = bismarck_milan.273.title
+	desc = bismarck_milan.273.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.273.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -5 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+	}
+
+	option = {
+		name = bismarck_milan.273.b
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_army_tradition = army_tradition_weak_bonus
+	}
+}
+
+bismarck_milan.274 = { # A Man Too Fat for a Pikeman
+	type = country_event
+	title = bismarck_milan.274.title
+	desc = bismarck_milan.274.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_milan.274.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -6 }
+		add_prestige = prestige_severe_penalty
+		add_army_tradition = army_tradition_mild_penalty
+	}
+
+	option = {
+		name = bismarck_milan.274.b
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_penalty
+		add_army_tradition = army_tradition_severe_penalty
+		add_opinion = { target = scope:bismarck_swiss modifier = bismarck_mlo_opinion_sold_treasurer }
+		custom_tooltip = bismarck_milan.274.b.tt
+	}
+}
+
+bismarck_milan.281 = { # The Archbishop Comes to Live Here
+	type = country_event
+	title = bismarck_milan.281.title
+	desc = bismarck_milan.281.desc
+	outcome = neutral
+	historical_info = bismarck_milan.281.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1562.1.1
+		to = 1570.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+		owns = location:milano
+		religion = religion:catholic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+		create_character = {
+			first_name = bismarck_mlo_first_carlo
+			last_name = bismarck_mlo_borromeo
+			birth_date = 1538.10.2
+			adm = 95
+			dip = 70
+			mil = 20
+			estate = estate_type:clergy_estate
+			culture = culture:lombard
+			birth_location = location:arona
+			save_scope_as = bismarck_borromeo
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_milan.281.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_borromeo = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_country_modifier = { modifier = bismarck_mlo_borromeo_reform years = 25 mode = add_and_extend }
+		set_variable = { name = bismarck_mlo_borromeo value = yes years = 20 }
+		trigger_event_silently = { id = bismarck_milan.282 days = { 900 1500 } }
+	}
+
+	option = {
+		name = bismarck_milan.281.b
+		ai_chance = { base = 35 }
+		scope:bismarck_borromeo = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_religious_influence_if_valid = { VALUE = religious_influence_extreme_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		set_variable = { name = bismarck_mlo_borromeo value = yes years = 20 }
+		trigger_event_silently = { id = bismarck_milan.282 days = { 900 1500 } }
+	}
+
+	option = {
+		name = bismarck_milan.281.c
+		ai_chance = { base = 25 }
+		kill_character = { target = scope:bismarck_borromeo reason = vanished }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+	}
+}
+
+bismarck_milan.282 = { # A Shot during Vespers
+	type = country_event
+	title = bismarck_milan.282.title
+	desc = bismarck_milan.282.desc
+	outcome = negative
+	historical_info = bismarck_milan.282.historical_info
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_milan.282.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 7 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.282.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_mlo_humble_houses years = 30 mode = add_and_extend }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.282.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_milan.283 = { # The Year the Governor Left
+	type = country_event
+	title = bismarck_milan.283.title
+	desc = bismarck_milan.283.desc
+	outcome = negative
+	historical_info = bismarck_milan.283.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/situation/black_death.dds"
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1575.1.1
+		to = 1578.1.1
+		monthly_chance = 40
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+		owns = location:milano
+	}
+
+	option = {
+		name = bismarck_milan.283.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		location:milano = { change_prosperity = prosperity_mild_penalty }
+		add_country_modifier = { modifier = bismarck_mlo_purple_coats years = 15 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.283.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		location:milano = { add_location_modifier = { modifier = bismarck_mlo_shut_doors years = 15 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_milan.283.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		location:milano = { change_prosperity = prosperity_weak_penalty }
+	}
+}
+
+bismarck_milan.291 = { # Gentlemen of No Fixed Employment
+	type = country_event
+	title = bismarck_milan.291.title
+	desc = bismarck_milan.291.desc
+	outcome = negative
+	historical_info = bismarck_milan.291.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1580.1.1
+		to = 1632.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_milan.291.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_government_power = government_power_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_gold_effect = { scale = 1 }
+	}
+
+	option = {
+		name = bismarck_milan.291.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_government_power = government_power_severe_bonus
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.291.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_mlo_bravi_regiment years = 12 mode = add_and_extend }
+	}
+}
+
+bismarck_milan.301 = { # The Lady of Monza
+	type = country_event
+	title = bismarck_milan.301.title
+	desc = bismarck_milan.301.desc
+	outcome = negative
+	historical_info = bismarck_milan.301.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1600.1.1
+		to = 1609.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_milan.301.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.301.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_mlo_no_forced_vows years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.301.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_milan.311 = { # A Library with the Door Open
+	type = country_event
+	title = bismarck_milan.311.title
+	desc = bismarck_milan.311.desc
+	outcome = positive
+	historical_info = bismarck_milan.311.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1603.1.1
+		to = 1612.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		create_character = {
+			first_name = bismarck_mlo_first_federico
+			last_name = bismarck_mlo_borromeo
+			birth_date = 1564.8.18
+			adm = 80
+			dip = 65
+			mil = 10
+			estate = estate_type:clergy_estate
+			culture = culture:lombard
+			birth_location = location:milano
+			save_scope_as = bismarck_federico
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_milan.311.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_federico = { move_country = root }
+		change_gold_effect = { scale = -5 }
+		add_research_progress = research_progress_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_country_modifier = { modifier = bismarck_mlo_open_library years = 40 mode = add_and_extend }
+		location:milano = {
+			create_art = {
+				key = bismarck_mlo_ambrosiana
+				quality = 80
+				type = work_of_art_type:mansion
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_milan.311.b
+		ai_chance = { base = 30 }
+		scope:bismarck_federico = { move_country = root }
+		change_gold_effect = { scale = -3 }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.311.c
+		ai_chance = { base = 20 }
+		scope:bismarck_federico = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		location:milano = { change_prosperity = prosperity_mild_bonus }
+	}
+}
+
+bismarck_milan.321 = { # The Bakery at the Sign of the Crutches
+	type = country_event
+	title = bismarck_milan.321.title
+	desc = bismarck_milan.321.desc
+	outcome = negative
+	historical_info = bismarck_milan.321.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1626.1.1
+		to = 1630.1.1
+		monthly_chance = 40
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+		owns = location:milano
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_milan.321.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_inflation = inflation_mild_bonus
+		set_variable = { name = bismarck_mlo_cheap_bread value = yes years = 5 }
+		trigger_event_silently = { id = bismarck_milan.322 days = { 400 700 } }
+	}
+
+	option = {
+		name = bismarck_milan.321.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		location:milano = { change_prosperity = prosperity_weak_bonus }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		trigger_event_silently = { id = bismarck_milan.322 days = { 400 700 } }
+	}
+
+	option = {
+		name = bismarck_milan.321.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_mlo_martinmas
+			save_scope_as = bismarck_mlo_martinmas_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_mlo_martinmas_scope }
+			scope:bismarck_mlo_martinmas_scope = { add_rebel_progress = 0.25 }
+		}
+		trigger_event_silently = { id = bismarck_milan.322 days = { 400 700 } }
+	}
+}
+
+bismarck_milan.322 = { # Yellow Stains on the Wall
+	type = country_event
+	title = bismarck_milan.322.title
+	desc = bismarck_milan.322.desc
+	outcome = negative
+	historical_info = bismarck_milan.322.historical_info
+	image = "gfx/interface/illustrations/event/backgrounds/special/devastation.dds"
+
+	trigger = {
+		owns = location:milano
+	}
+
+	option = {
+		name = bismarck_milan.322.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_mild_penalty
+		location:milano = { change_prosperity = prosperity_severe_penalty }
+		set_variable = { name = bismarck_mlo_column value = yes }
+		add_country_modifier = { modifier = bismarck_mlo_column_infamy years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.322.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_penalty
+		location:milano = { change_prosperity = prosperity_severe_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		add_research_progress = research_progress_mild_bonus
+	}
+
+	option = {
+		name = bismarck_milan.322.c
+		ai_chance = { base = 25 }
+		add_army_tradition = army_tradition_mild_penalty
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		location:milano = { change_prosperity = prosperity_mild_penalty }
+	}
+}
+
+bismarck_milan.331 = { # The Road through the Valtellina
+	type = country_event
+	title = bismarck_milan.331.title
+	desc = bismarck_milan.331.desc
+	outcome = neutral
+	historical_info = bismarck_milan.331.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1615.1.1
+		to = 1640.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:chur.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+		owns = location:milano
+		NOT = { owns = location:tresivio }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		location:chur.owner = { save_scope_as = bismarck_grisons }
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.331.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_severe_penalty
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		set_variable = { name = bismarck_mlo_valley_blood value = yes years = 20 }
+		scope:bismarck_grisons = { trigger_event_non_silently = { id = bismarck_milan.332 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.331.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		set_variable = { name = bismarck_mlo_valley_lease value = yes years = 20 }
+		scope:bismarck_grisons = { trigger_event_non_silently = { id = bismarck_milan.332 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.331.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_grisons modifier = bismarck_mlo_opinion_warned_valley }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_milan.332 = { # The Bells in the Valley
+	type = country_event
+	title = bismarck_milan.332.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_milan ?= { has_variable = bismarck_mlo_valley_blood } }
+				desc = bismarck_milan.332.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_milan.332.desc.2
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_milan.332.a
+		ai_chance = { base = 40 }
+		trigger = { scope:bismarck_milan ?= { has_variable = bismarck_mlo_valley_blood } }
+		add_casus_belli = { target = scope:bismarck_milan type = casus_belli:cb_humiliate years = 15 }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_valley_blood } }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+
+	option = {
+		name = bismarck_milan.332.b
+		ai_chance = { base = 30 }
+		trigger = { scope:bismarck_milan ?= { has_variable = bismarck_mlo_valley_blood } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_valley_blood } }
+	}
+
+	option = {
+		name = bismarck_milan.332.c
+		ai_chance = { base = 60 }
+		trigger = { scope:bismarck_milan ?= { has_variable = bismarck_mlo_valley_lease } }
+		change_gold_effect = { scale = 5 }
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_valley_road }
+		scope:bismarck_milan = { trigger_event_non_silently = { id = bismarck_milan.333 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.332.d
+		ai_chance = { base = 40 }
+		trigger = { scope:bismarck_milan ?= { has_variable = bismarck_mlo_valley_lease } }
+		add_prestige = prestige_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_no_road } }
+	}
+}
+
+bismarck_milan.333 = { # A Fortnight to the Danube
+	type = country_event
+	title = bismarck_milan.333.title
+	desc = bismarck_milan.333.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_grisons
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_milan.333.a
+		ai_chance = { base = 60 }
+		change_gold_effect = { scale = 5 }
+		add_diplomats = diplomats_mild_bonus
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_milan.333.b
+		ai_chance = { base = 40 }
+		add_country_modifier = { modifier = bismarck_mlo_short_road years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_milan.341 = { # Every Field, Every Mulberry Tree
+	type = country_event
+	title = bismarck_milan.341.title
+	desc = bismarck_milan.341.desc
+	outcome = neutral
+	historical_info = bismarck_milan.341.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/scientific_revolution.dds"
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1715.1.1
+		to = 1760.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	option = {
+		name = bismarck_milan.341.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_mlo_the_survey years = 30 mode = add_and_extend }
+		set_variable = { name = bismarck_mlo_surveyed value = yes }
+	}
+
+	option = {
+		name = bismarck_milan.341.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_mlo_soft_survey years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.341.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 9 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+	}
+}
+
+bismarck_milan.351 = { # The Witch of the Curves
+	type = country_event
+	title = bismarck_milan.351.title
+	desc = bismarck_milan.351.desc
+	outcome = positive
+	historical_info = bismarck_milan.351.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1746.1.1
+		to = 1752.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		create_character = {
+			first_name = bismarck_mlo_first_maria_gaetana
+			last_name = bismarck_mlo_agnesi
+			birth_date = 1718.5.16
+			adm = 85
+			dip = 60
+			mil = 5
+			estate = estate_type:clergy_estate
+			culture = culture:lombard
+			female = yes
+			birth_location = location:milano
+			artist = scientist
+			save_scope_as = bismarck_agnesi
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_milan.351.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		add_prestige = prestige_severe_bonus
+		add_research_progress = research_progress_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		location:milano = {
+			create_art = {
+				artist = scope:bismarck_agnesi
+				key = bismarck_mlo_institutions_analytical
+				quality = 85
+				type = work_of_art_type:treatise
+			}
+		}
+		hidden_effect = { kill_character_silently = scope:bismarck_agnesi }
+	}
+
+	option = {
+		name = bismarck_milan.351.b
+		ai_chance = { base = 35 }
+		scope:bismarck_agnesi = { move_country = root }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_research_progress = research_progress_mild_bonus
+		location:milano = { add_location_modifier = { modifier = bismarck_mlo_agnesi_house years = 30 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_milan.351.c
+		ai_chance = { base = 25 }
+		scope:bismarck_agnesi = { move_country = root }
+		add_research_progress = research_progress_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_mlo_agnesi_school years = 20 mode = add_and_extend }
+	}
+}
+
+bismarck_milan.361 = { # The Academy of Fists
+	type = country_event
+	title = bismarck_milan.361.title
+	desc = bismarck_milan.361.desc
+	outcome = neutral
+	historical_info = bismarck_milan.361.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1761.1.1
+		to = 1768.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		create_character = {
+			first_name = bismarck_mlo_first_cesare
+			last_name = bismarck_mlo_beccaria
+			birth_date = 1738.3.15
+			adm = 80
+			dip = 55
+			mil = 5
+			estate = estate_type:nobles_estate
+			culture = culture:lombard
+			birth_location = location:milano
+			artist = jurist
+			save_scope_as = bismarck_beccaria
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_milan.361.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		scope:bismarck_beccaria = { move_country = root }
+		change_gold_effect = { scale = -2 }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		set_variable = { name = bismarck_mlo_beccaria_book value = yes }
+		trigger_event_silently = { id = bismarck_milan.362 days = { 200 500 } }
+	}
+
+	option = {
+		name = bismarck_milan.361.b
+		ai_chance = { base = 35 }
+		scope:bismarck_beccaria = { move_country = root }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_mild_penalty
+		add_country_modifier = { modifier = bismarck_mlo_no_rope years = 40 mode = add_and_extend }
+		set_variable = { name = bismarck_mlo_beccaria_book value = yes }
+		trigger_event_silently = { id = bismarck_milan.362 days = { 200 500 } }
+	}
+
+	option = {
+		name = bismarck_milan.361.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+		add_government_power = government_power_mild_bonus
+		hidden_effect = { kill_character_silently = scope:bismarck_beccaria }
+	}
+}
+
+bismarck_milan.362 = { # Every Court Has Read It
+	type = country_event
+	title = bismarck_milan.362.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = bismarck_mlo_column }
+				desc = bismarck_milan.362.desc.1
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = bismarck_milan.362.desc.2
+			}
+		}
+	}
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = bismarck_ruler }
+	}
+
+	option = {
+		name = bismarck_milan.362.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -2 }
+		add_prestige = prestige_severe_bonus
+		hidden_effect = { save_scope_as = bismarck_milan }
+		custom_tooltip = bismarck_milan.362.a.tt
+		hidden_effect = { every_known_country = { limit = { this != root is_subject = no country_rank_level >= 2 capital ?= { continent = continent:europe } } trigger_event_non_silently = { id = bismarck_milan.363 days = { 10 60 } } } }
+	}
+
+	option = {
+		name = bismarck_milan.362.b
+		historical_option = yes
+		ai_chance = { base = 30 }
+		trigger = { has_variable = bismarck_mlo_column }
+		if = { limit = { has_country_modifier = bismarck_mlo_column_infamy } remove_country_modifier = bismarck_mlo_column_infamy }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_milan.362.c
+		ai_chance = { base = 20 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_milan.363 = { # A Small Book from Milan
+	type = country_event
+	title = bismarck_milan.363.title
+	desc = bismarck_milan.363.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.363.a
+		ai_chance = { base = 40 }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_small_book }
+	}
+
+	option = {
+		name = bismarck_milan.363.b
+		ai_chance = { base = 35 }
+		add_prestige = prestige_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+	}
+
+	option = {
+		name = bismarck_milan.363.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+	}
+}
+
+bismarck_milan.371 = { # Ninety Families Buy a Box
+	type = country_event
+	title = bismarck_milan.371.title
+	desc = bismarck_milan.371.desc
+	outcome = positive
+	historical_info = bismarck_milan.371.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1774.1.1
+		to = 1782.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_milan.371.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_country_modifier = { modifier = bismarck_mlo_la_scala years = 40 mode = add_and_extend }
+		location:milano = {
+			create_art = {
+				key = bismarck_mlo_la_scala_house
+				quality = 90
+				type = work_of_art_type:mansion
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_milan.371.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -7 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_milan.371.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_milan.381 = { # Silver, Zinc and Salt Water
+	type = country_event
+	title = bismarck_milan.381.title
+	desc = bismarck_milan.381.desc
+	outcome = positive
+	historical_info = bismarck_milan.381.historical_info
+	fire_only_once = yes
+	image = "gfx/interface/illustrations/institutions/scientific_revolution.dds"
+
+	dynamic_historical_event = {
+		tag = MLO
+		tag = ITA
+		from = 1796.1.1
+		to = 1805.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_or_had_tag = MLO
+	}
+
+	immediate = {
+		location:london.owner = { save_scope_as = bismarck_london }
+		create_character = {
+			first_name = bismarck_mlo_first_alessandro
+			last_name = bismarck_mlo_volta
+			birth_date = 1745.2.18
+			adm = 85
+			dip = 60
+			mil = 10
+			estate = estate_type:nobles_estate
+			culture = culture:lombard
+			birth_location = location:como
+			artist = scientist
+			save_scope_as = bismarck_volta
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.381.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		scope:bismarck_volta = { move_country = root }
+		add_research_progress = research_progress_extreme_bonus
+		add_prestige = prestige_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_mlo_opinion_volta_letter }
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_milan.382 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_milan.381.b
+		ai_chance = { base = 30 }
+		scope:bismarck_volta = { move_country = root }
+		change_gold_effect = { scale = -6 }
+		add_research_progress = research_progress_extreme_bonus
+		add_country_modifier = { modifier = bismarck_mlo_the_pile years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.381.c
+		ai_chance = { base = 20 }
+		scope:bismarck_volta = { move_country = root }
+		add_army_tradition = army_tradition_mild_bonus
+		add_research_progress = research_progress_mild_bonus
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+	}
+}
+
+bismarck_milan.382 = { # A Letter in French, about a Frog
+	type = country_event
+	title = bismarck_milan.382.title
+	desc = bismarck_milan.382.desc
+	outcome = positive
+	image = "gfx/interface/illustrations/institutions/scientific_revolution.dds"
+
+	trigger = {
+		exists = scope:bismarck_milan
+	}
+
+	option = {
+		name = bismarck_milan.382.a
+		ai_chance = { base = 60 }
+		add_research_progress = research_progress_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_milan modifier = bismarck_mlo_opinion_printed_letter }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_milan.382.b
+		ai_chance = { base = 40 }
+		add_research_progress = research_progress_severe_bonus
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_milan = { add_opinion = { target = root modifier = bismarck_mlo_opinion_printed_first } }
+	}
+}
+
+bismarck_milan.601 = { # The Iron Crown
+	type = country_event
+	title = bismarck_milan.601.title
+	desc = bismarck_milan.601.desc
+	outcome = neutral
+	historical_info = bismarck_milan.601.historical_info
+	image = "gfx/interface/illustrations/disaster/struggle_for_royal_power.dds"
+
+	immediate = {
+		set_variable = { name = bismarck_mlo_italian_crown value = yes }
+	}
+
+	option = {
+		name = bismarck_milan.601.a
+		ai_chance = { base = 35 }
+		add_prestige = prestige_severe_bonus
+		add_government_power = government_power_severe_bonus
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_mlo_iron_crown years = 40 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_milan.601.b
+		ai_chance = { base = 35 }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = { modifier = bismarck_mlo_many_senates years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_milan.601.c
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_mlo_no_crown years = 40 mode = add_and_extend }
+	}
+}

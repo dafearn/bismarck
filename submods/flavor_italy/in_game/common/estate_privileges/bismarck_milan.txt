@@ -1,0 +1,15 @@
+﻿# Milan flavor. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_mlo_armorers = {
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = MLO
+		has_unlocked_estate_privilege_trigger = { type = bismarck_mlo_armorers }
+	}
+	country_modifier = {
+		global_weaponry_output_modifier = 0.1
+		army_heavy_cavalry_power = 0.05
+		global_burghers_estate_power = 0.05
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
+	}
+}

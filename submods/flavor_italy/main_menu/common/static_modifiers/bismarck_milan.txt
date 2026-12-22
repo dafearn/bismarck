@@ -1,0 +1,446 @@
+﻿# Milan flavor modifiers. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_mlo_bought_crusade = {
+	game_data = {
+		category = country
+	}
+
+	mercenary_maintenance_efficiency = 0.05
+	land_morale_modifier = 0.025
+}
+
+bismarck_mlo_hound_levy = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.025
+	peasants_estate_target_satisfaction = -0.025
+}
+
+bismarck_mlo_forty_days = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.05
+	monthly_prestige = -0.05
+}
+
+bismarck_mlo_french_debtors = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 0.5
+	monthly_prestige = 0.05
+}
+
+bismarck_mlo_lilies_and_snake = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.1
+	diplomatic_reputation = 0.5
+}
+
+bismarck_mlo_bailiffs_walls = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.05
+}
+
+bismarck_mlo_dowry_knights = {
+	game_data = {
+		category = country
+	}
+
+	army_heavy_cavalry_power = 0.05
+	mercenary_maintenance_efficiency = 0.05
+}
+
+bismarck_mlo_one_court = {
+	game_data = {
+		category = country
+	}
+
+	country_cabinet_efficiency = 0.05
+	global_max_control = 0.01
+}
+
+bismarck_mlo_peace_and_unity = {
+	game_data = {
+		category = country
+	}
+
+	global_integration_speed_modifier = 0.1
+	burghers_estate_target_satisfaction = 0.025
+}
+
+bismarck_mlo_heirs_of_brutus = {
+	game_data = {
+		category = country
+	}
+
+	cultural_influence_modifier = 0.1
+}
+
+bismarck_mlo_viper_crown = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.05
+	diplomatic_reputation = -0.5
+}
+
+bismarck_mlo_binasco = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = -0.05
+	global_crown_estate_power = 0.05
+}
+
+bismarck_mlo_mother_of_veterans = {
+	game_data = {
+		category = country
+	}
+
+	army_maintenance_efficiency = 0.05
+	country_cabinet_efficiency = 0.05
+}
+
+bismarck_mlo_watched_captain = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+	siege_ability = 0.05
+}
+
+bismarck_mlo_captains_wary = {
+	game_data = {
+		category = country
+	}
+
+	mercenary_maintenance_efficiency = -0.1
+	global_crown_estate_power = 0.05
+}
+
+bismarck_mlo_new_locks = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.05
+}
+
+bismarck_mlo_the_curtain = {
+	game_data = {
+		category = country
+	}
+
+	country_cabinet_efficiency = 0.05
+	monthly_legitimacy = -0.025
+}
+
+bismarck_mlo_castle_forge = {
+	game_data = {
+		category = country
+	}
+
+	global_weaponry_output_modifier = 0.1
+	army_maintenance_efficiency = 0.05
+}
+
+bismarck_mlo_milanese_plate = {
+	game_data = {
+		category = country
+	}
+
+	army_heavy_cavalry_power = 0.05
+}
+
+bismarck_mlo_resident_envoys = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 0.5
+	diplomatic_capacity_modifier = 0.05
+}
+
+bismarck_mlo_stolen_choir = {
+	game_data = {
+		category = country
+	}
+
+	cultural_influence_modifier = 0.1
+	monthly_prestige = 0.05
+}
+
+bismarck_mlo_rice_fields = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_food_modifier = 0.1
+	local_disease_resistance = -0.05
+}
+
+bismarck_mlo_rice_monopoly = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.025
+}
+
+bismarck_mlo_rice_far = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_food_modifier = 0.05
+}
+
+bismarck_mlo_gift_of_rice = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.025
+}
+
+bismarck_mlo_saint_stephen = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.05
+	monthly_prestige = -0.05
+}
+
+bismarck_mlo_horse_guns = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.05
+	siege_ability = 0.05
+}
+
+bismarck_mlo_chalk = {
+	game_data = {
+		category = country
+	}
+
+	army_logistics_distance_modifier = 0.1
+	siege_ability = 0.05
+}
+
+bismarck_mlo_ugly_walls = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.1
+}
+
+bismarck_mlo_swiss_guard = {
+	game_data = {
+		category = country
+	}
+
+	army_heavy_infantry_power = 0.1
+	land_morale_modifier = 0.05
+}
+
+bismarck_mlo_three_castles = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.05
+}
+
+bismarck_mlo_borromeo_reform = {
+	game_data = {
+		category = country
+	}
+
+	global_clergy_max_literacy = 2.5
+	tolerance_own = 0.5
+}
+
+bismarck_mlo_humble_houses = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_literacy = 0.005
+	burghers_estate_target_satisfaction = 0.025
+}
+
+bismarck_mlo_purple_coats = {
+	game_data = {
+		category = country
+	}
+
+	peasants_estate_target_satisfaction = 0.05
+}
+
+bismarck_mlo_shut_doors = {
+	game_data = {
+		category = location
+	}
+
+	local_disease_resistance = 0.1
+	local_monthly_prosperity = -0.0005
+}
+
+bismarck_mlo_bravi_regiment = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.05
+}
+
+bismarck_mlo_no_forced_vows = {
+	game_data = {
+		category = country
+	}
+
+	monthly_towards_humanist = 0.05
+	nobles_estate_target_satisfaction = -0.025
+}
+
+bismarck_mlo_open_library = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_literacy = 0.005
+	research_speed_modifier = 0.025
+}
+
+bismarck_mlo_column_infamy = {
+	game_data = {
+		category = country
+	}
+
+	monthly_towards_traditionalist = 0.05
+	stability_investment = 0.05
+}
+
+bismarck_mlo_short_road = {
+	game_data = {
+		category = country
+	}
+
+	army_movement_speed = 0.05
+	army_logistics_distance_modifier = 0.1
+}
+
+bismarck_mlo_the_survey = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.05
+	global_max_control = 0.01
+}
+
+bismarck_mlo_soft_survey = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.025
+}
+
+bismarck_mlo_agnesi_house = {
+	game_data = {
+		category = location
+	}
+
+	local_disease_resistance = 0.05
+	local_unrest = -0.5
+}
+
+bismarck_mlo_agnesi_school = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.025
+}
+
+bismarck_mlo_no_rope = {
+	game_data = {
+		category = country
+	}
+
+	global_estate_target_satisfaction = 0.015
+	monthly_towards_humanist = 0.05
+}
+
+bismarck_mlo_la_scala = {
+	game_data = {
+		category = country
+	}
+
+	cultural_influence_modifier = 0.1
+	monthly_prestige = 0.05
+}
+
+bismarck_mlo_the_pile = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+}
+
+bismarck_mlo_iron_crown = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.05
+	global_crown_estate_power = 0.05
+}
+
+bismarck_mlo_many_senates = {
+	game_data = {
+		category = country
+	}
+
+	global_integration_speed_modifier = 0.1
+	nobles_estate_target_satisfaction = 0.025
+}
+
+bismarck_mlo_no_crown = {
+	game_data = {
+		category = country
+	}
+
+	cultural_influence_modifier = 0.1
+	monthly_towards_free_subjects = 0.05
+}
+
+bismarck_mlo_first_among_cities = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 0.5
+	monthly_prestige = 0.05
+}

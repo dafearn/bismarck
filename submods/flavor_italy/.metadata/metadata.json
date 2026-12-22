@@ -1,9 +1,9 @@
 ﻿{
-	"name": "Bismarck: Flavor - Italian Minors",
+	"name": "Bismarck: Flavor - Italy",
 	"id": "bismarck_flavor_italy",
 	"version": "3.1.1",
 	"supported_game_version": "1.4.*",
-	"short_description": "Events, reforms, privileges and decisions for Sicily, Savoy, Ferrara, Mantua and Urbino.",
+	"short_description": "Events, reforms, privileges and decisions for Milan, Naples, Genoa, Sicily, Savoy, Ferrara, Mantua and Urbino.",
 	"tags": [
 		"Events",
 		"Historical"

@@ -1,0 +1,244 @@
+﻿# Genoa flavor modifiers. See docs/AGENT_ITALIAN_POWERS_FLAVOR.md.
+
+bismarck_gen_the_taster = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.025
+	monthly_prestige = -0.05
+}
+
+bismarck_gen_famagusta_walls = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.05
+}
+
+bismarck_gen_genoese_quarter = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = -0.05
+	diplomatic_reputation = 0.25
+}
+
+bismarck_gen_lord_of_genoa = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.1
+}
+
+bismarck_gen_sea_loans = {
+	game_data = {
+		category = country
+	}
+
+	global_merchant_capacity_modifier = 0.05
+}
+
+bismarck_gen_pammatone = {
+	game_data = {
+		category = location
+	}
+
+	local_disease_resistance = 0.1
+}
+
+bismarck_gen_divine_love = {
+	game_data = {
+		category = country
+	}
+
+	clergy_estate_target_satisfaction = 0.025
+	tolerance_own = 0.5
+}
+
+bismarck_gen_corsair_coast = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = -0.001
+}
+
+bismarck_gen_dragut_returns = {
+	game_data = {
+		category = country
+	}
+
+	navy_galley_power = 0.1
+}
+
+bismarck_gen_red_coral = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.05
+}
+
+bismarck_gen_new_laws = {
+	game_data = {
+		category = country
+	}
+
+	legislative_efficiency = 0.05
+	nobles_estate_target_satisfaction = 0.025
+}
+
+bismarck_gen_genoese_farms = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = -0.025
+}
+
+bismarck_gen_queen_of_genoa = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.1
+	tolerance_own = 0.5
+	tolerance_heretic = -0.5
+}
+
+bismarck_gen_senators_lotto = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.025
+	peasants_estate_target_satisfaction = -0.01
+}
+
+bismarck_gen_albergo = {
+	game_data = {
+		category = location
+	}
+
+	local_disease_resistance = 0.1
+	local_unrest = -0.5
+}
+
+bismarck_gen_corsican_justice = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -2
+	local_max_control = 0.05
+}
+
+bismarck_gen_portoria = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.05
+	land_morale_modifier = 0.025
+}
+
+bismarck_gen_no_more_names = {
+	game_data = {
+		category = country
+	}
+
+	burghers_estate_target_satisfaction = 0.05
+	nobles_estate_target_satisfaction = -0.05
+}
+
+bismarck_gen_one_more_week = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.15
+}
+
+bismarck_gen_blue_cloth = {
+	game_data = {
+		category = location
+	}
+
+	local_cloth_output_modifier = 0.1
+	local_burghers_desired_pop = 0.01
+}
+
+bismarck_gen_lantern = {
+	game_data = {
+		category = country
+	}
+
+	naval_range_modifier = 0.05
+}
+
+bismarck_gen_free_port = {
+	game_data = {
+		category = country
+	}
+
+	global_merchant_capacity_modifier = 0.05
+	tax_income_efficiency = -0.025
+}
+
+bismarck_gen_open_harbor = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_heathen = 1
+	tolerance_heretic = 1
+	global_merchant_capacity_modifier = 0.05
+	clergy_estate_target_satisfaction = -0.05
+}
+
+bismarck_gen_bank_rule = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.02
+	local_unrest = 1
+}
+
+bismarck_gen_paper_fairs = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.025
+}
+
+bismarck_gen_new_walls = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+}
+
+bismarck_gen_four_trees = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_food_modifier = 0.1
+	local_unrest = 0.5
+}
+
+bismarck_gen_coast_towers = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.1
+	local_monthly_prosperity = 0.0005
+}
