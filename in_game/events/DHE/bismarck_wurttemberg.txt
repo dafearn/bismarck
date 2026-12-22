@@ -1,0 +1,1418 @@
+﻿namespace = bismarck_wur
+
+# Bismarck: Württemberg, the counts against the cities (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_wur.1 = { #A Count Without Money
+	type = country_event
+	title = bismarck_wur.1.title
+	desc = bismarck_wur.1.desc
+	historical_info = bismarck_wur.1.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1338.1.1
+		to = 1355.1.1
+		monthly_chance = 8
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		is_subject = no
+		country_exists = c:TUB
+		c:TUB = {
+			has_ruler = yes
+			num_locations <= 2
+			NOT = { is_subject_of = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		c:TUB = {
+			save_scope_as = target_country
+			ruler = { save_scope_as = target_ruler }
+		}
+	}
+
+	option = {
+		name = bismarck_wur.1.a
+		historical_option = yes
+		change_gold_effect = { scale = -3 }
+		c:TUB = {
+			trigger_event_non_silently = { id = bismarck_wur.2 days = { 2 10 } }
+		}
+	}
+
+	option = {
+		name = bismarck_wur.1.b
+		change_gold_effect = { scale = -1 }
+		c:TUB = {
+			change_gold_effect = { scale = 1 }
+			add_opinion = { target = root modifier = bismarck_wur_fair_buyer }
+		}
+		add_casus_belli = { target = c:TUB type = casus_belli:cb_subjugation }
+	}
+
+	option = {
+		name = bismarck_wur.1.c
+		add_stability = stability_weak_bonus
+		change_gold_effect = { scale = 0.5 }
+	}
+}
+
+bismarck_wur.2 = { #The Cart at the Gate
+	type = country_event
+	hide_portraits = yes
+	title = bismarck_wur.2.title
+	desc = bismarck_wur.2.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		country_exists = c:WUR
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		c:WUR = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_wur.2.a
+		historical_option = yes
+		trigger = { is_human = no }
+		c:WUR = { annex_country_diplomatically = { country = c:TUB } }
+	}
+
+	option = {
+		name = bismarck_wur.2.b
+		change_gold_effect = { scale = 3 }
+		make_subject_of = { target = c:WUR type = subject_type:vassal }
+		add_opinion = { target = c:WUR modifier = bismarck_wur_fair_buyer }
+	}
+
+	option = {
+		name = bismarck_wur.2.c
+		add_prestige = prestige_severe_bonus
+		add_legitimacy = legitimacy_mild_bonus
+		add_opinion = { target = c:WUR modifier = bismarck_wur_pressed_us }
+		c:WUR = {
+			change_gold_effect = { scale = 3 }
+		}
+	}
+}
+
+bismarck_wur.3 = { #Surprise at the Baths
+	type = country_event
+	title = bismarck_wur.3.title
+	desc = bismarck_wur.3.desc
+	historical_info = bismarck_wur.3.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1360.1.1
+		to = 1380.1.1
+		monthly_chance = 6
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	trigger = {
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		ruler = { save_scope_as = target_ruler }
+	}
+
+	option = {
+		name = bismarck_wur.3.a
+		historical_option = yes
+		add_prestige = prestige_weak_penalty
+		add_country_modifier = { modifier = bismarck_wur_shepherds_path years = 20 mode = add_and_extend }
+		change_gold_effect = { scale = -0.5 }
+		custom_tooltip = bismarck_wur.3.a.tt
+	}
+
+	option = {
+		name = bismarck_wur.3.b
+		change_gold_effect = { scale = -1 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_wur_walled_baths years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_wur.3.c
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_mild_penalty
+		add_country_modifier = { modifier = bismarck_wur_knights_in_service years = 15 mode = add_and_extend }
+	}
+}
+
+bismarck_wur.4 = { #The League under the Minster
+	type = country_event
+	title = bismarck_wur.4.title
+	desc = bismarck_wur.4.desc
+	historical_info = bismarck_wur.4.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1370.1.1
+		to = 1390.1.1
+		monthly_chance = 6
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = angry
+	}
+
+	trigger = {
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = target_ruler }
+	}
+
+	option = {
+		name = bismarck_wur.4.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_grumbler years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		every_known_country = {
+			limit = { bismarck_wur_is_swabian_city = yes }
+			add_opinion = { target = root modifier = bismarck_wur_city_enemy }
+			trigger_event_non_silently = { id = bismarck_wur.5 days = { 3 15 } }
+		}
+		trigger_event_non_silently = { id = bismarck_wur.6 days = { 200 500 } }
+		custom_tooltip = bismarck_wur.4.a.tt
+	}
+
+	option = {
+		name = bismarck_wur.4.b
+		change_gold_effect = { scale = -1 }
+		add_country_modifier = { modifier = bismarck_wur_swabian_peace years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		every_known_country = {
+			limit = { bismarck_wur_is_swabian_city = yes }
+			add_opinion = { target = root modifier = bismarck_wur_city_friend }
+		}
+	}
+}
+
+bismarck_wur.5 = { #The Grumbler Is Coming
+	type = country_event
+	hide_portraits = yes
+	title = bismarck_wur.5.title
+	desc = bismarck_wur.5.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	trigger = {
+		country_exists = c:WUR
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		c:WUR = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_wur.5.a
+		historical_option = yes
+		change_gold_effect = { scale = -0.5 }
+		add_manpower = { value = monthly_manpower multiply = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		add_casus_belli = { target = c:WUR type = casus_belli:cb_border_war }
+		every_known_country = {
+			limit = {
+				bismarck_wur_is_swabian_city = yes
+				NOT = { this = root }
+			}
+			add_opinion = { target = root modifier = bismarck_wur_city_friend }
+		}
+	}
+
+	option = {
+		name = bismarck_wur.5.b
+		change_gold_effect = { scale = -1 }
+		add_opinion_mutual_effect = { target = c:WUR modifier = bismarck_wur_city_friend }
+		c:WUR = {
+			change_gold_effect = { scale = 1 }
+		}
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_wur.6 = { #The Tablecloth
+	type = country_event
+	title = bismarck_wur.6.title
+	desc = bismarck_wur.6.desc
+	historical_info = bismarck_wur.6.historical_info
+	outcome = negative
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = interior
+		10 = angry
+	}
+
+	trigger = {
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = target_ruler }
+		capital = { save_scope_as = target_location }
+		if = {
+			limit = { has_heir = yes }
+			heir = { save_scope_as = target_character }
+		}
+		else = {
+			create_character = {
+				first_name = name_ulrick
+				last_name = bismarck_wur_of_stuttgart
+				age = 30
+				adm = { 30 60 }
+				dip = { 30 60 }
+				mil = { 60 85 }
+				birth_location = scope:target_location
+				estate = estate_type:nobles_estate
+				save_scope_as = target_character
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_wur.6.a
+		historical_option = yes
+		add_prestige = prestige_mild_penalty
+		add_country_modifier = { modifier = bismarck_wur_cut_tablecloth years = 15 mode = add_and_extend }
+		scope:target_character = { add_mil = 10 }
+		trigger_event_non_silently = { id = bismarck_wur.7 days = { 1500 4000 } }
+	}
+
+	option = {
+		name = bismarck_wur.6.b
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_mild_bonus
+		add_prestige = prestige_mild_penalty
+		scope:target_character = { add_dip = 5 }
+		trigger_event_non_silently = { id = bismarck_wur.7 days = { 1500 4000 } }
+	}
+
+	option = {
+		name = bismarck_wur.6.c
+		add_country_modifier = { modifier = bismarck_wur_swabian_peace years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		every_known_country = {
+			limit = { bismarck_wur_is_swabian_city = yes }
+			add_opinion = { target = root modifier = bismarck_wur_city_friend }
+		}
+	}
+}
+
+bismarck_wur.7 = { #The Churchyard at Döffingen
+	type = country_event
+	title = bismarck_wur.7.title
+	desc = bismarck_wur.7.desc
+	historical_info = bismarck_wur.7.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	trigger = {
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = target_ruler }
+		capital = { save_scope_as = target_location }
+		if = {
+			limit = { has_heir = yes }
+			heir = { save_scope_as = target_character }
+		}
+		else = {
+			ruler = { save_scope_as = target_character }
+		}
+	}
+
+	option = {
+		name = bismarck_wur.7.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_doffingen years = 25 mode = add_and_extend }
+		add_prestige = prestige_extreme_bonus
+		add_army_tradition = army_tradition_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		if = {
+			limit = { NOT = { scope:target_character = scope:target_ruler } }
+			kill_character = { target = scope:target_character reason = battle }
+		}
+		else = {
+			add_war_exhaustion = war_exhaustion_mild_penalty
+		}
+		every_known_country = {
+			limit = { bismarck_wur_is_swabian_city = yes }
+			add_prestige = prestige_mild_penalty
+			add_opinion = { target = root modifier = bismarck_wur_city_enemy }
+		}
+	}
+
+	option = {
+		name = bismarck_wur.7.b
+		add_prestige = prestige_severe_penalty
+		add_legitimacy = legitimacy_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		every_known_country = {
+			limit = { bismarck_wur_is_swabian_city = yes }
+			add_prestige = prestige_mild_bonus
+		}
+		custom_tooltip = bismarck_wur.7.b.tt
+	}
+}
+
+bismarck_wur.8 = { #Three Kings in Heimsheim
+	type = country_event
+	title = bismarck_wur.8.title
+	desc = bismarck_wur.8.desc
+	historical_info = bismarck_wur.8.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1393.1.1
+		to = 1402.1.1
+		monthly_chance = 10
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_wur.8.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_heimsheim years = 30 mode = add_and_extend }
+		change_gold_effect = { scale = 1.5 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_wur.8.b
+		add_country_modifier = { modifier = bismarck_wur_knights_in_service years = 30 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_gold_effect = { scale = -0.5 }
+	}
+}
+
+bismarck_wur.9 = { #A Bride of Three Counties
+	type = country_event
+	title = bismarck_wur.9.title
+	desc = bismarck_wur.9.desc
+	historical_info = bismarck_wur.9.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1395.1.1
+		to = 1412.1.1
+		monthly_chance = 6
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	trigger = {
+		country_exists = c:MTB
+		c:MTB = { is_subject = no }
+		is_subject = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		c:MTB = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_wur.9.a
+		historical_option = yes
+		change_gold_effect = { scale = -1 }
+		add_opinion_mutual_effect = { target = c:MTB modifier = bismarck_wur_montbeliard }
+		c:MTB = {
+			trigger_event_non_silently = { id = bismarck_wur.10 days = { 5 30 } }
+		}
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_wur.9.b
+		add_stability = stability_weak_bonus
+		change_societal_value = { type = outward_vs_inward value = societal_value_minor_move_to_right }
+	}
+}
+
+bismarck_wur.10 = { #Henriette's Dowry
+	type = country_event
+	hide_portraits = yes
+	title = bismarck_wur.10.title
+	desc = bismarck_wur.10.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		country_exists = c:WUR
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		c:WUR = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_wur.10.a
+		historical_option = yes
+		make_subject_of = { target = c:WUR type = subject_type:vassal }
+		change_gold_effect = { scale = 1.5 }
+		add_opinion_mutual_effect = { target = c:WUR modifier = bismarck_wur_montbeliard }
+	}
+
+	option = {
+		name = bismarck_wur.10.b
+		change_gold_effect = { scale = 0.5 }
+		add_prestige = prestige_mild_bonus
+		add_opinion_mutual_effect = { target = c:WUR modifier = bismarck_wur_montbeliard }
+	}
+}
+
+bismarck_wur.11 = { #Two Brothers, One Wine Cellar
+	type = country_event
+	title = bismarck_wur.11.title
+	desc = bismarck_wur.11.desc
+	historical_info = bismarck_wur.11.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1435.1.1
+		to = 1460.1.1
+		monthly_chance = 5
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_wur.11.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_two_courts years = 60 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 1 }
+	}
+
+	option = {
+		name = bismarck_wur.11.b
+		add_country_modifier = { modifier = bismarck_wur_joint_rule years = 25 mode = add_and_extend }
+		add_stability = stability_mild_penalty
+		add_legitimacy = legitimacy_mild_bonus
+	}
+}
+
+bismarck_wur.12 = { #Count Beardless Comes Home Bearded
+	type = country_event
+	title = bismarck_wur.12.title
+	desc = bismarck_wur.12.desc
+	historical_info = bismarck_wur.12.historical_info
+	outcome = positive
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1465.1.1
+		to = 1480.1.1
+		monthly_chance = 6
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = happy
+	}
+
+	trigger = {
+		has_ruler = yes
+		ruler = { is_adult = yes }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = target_ruler }
+	}
+
+	option = {
+		name = bismarck_wur.12.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_attempto years = 30 mode = add_and_extend }
+		add_legitimacy = legitimacy_severe_bonus
+		add_prestige = prestige_mild_bonus
+		scope:target_ruler = {
+			add_adm = 10
+			add_dip = 5
+		}
+	}
+
+	option = {
+		name = bismarck_wur.12.b
+		change_gold_effect = { scale = 1.5 }
+		add_stability = stability_mild_bonus
+		scope:target_ruler = { add_adm = 10 }
+	}
+}
+
+bismarck_wur.13 = { #A Gonzaga in Urach
+	type = country_event
+	title = bismarck_wur.13.title
+	desc = bismarck_wur.13.desc
+	historical_info = bismarck_wur.13.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1470.1.1
+		to = 1485.1.1
+		monthly_chance = 8
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:crown_estate }
+		capital = { save_scope_as = target_location }
+		create_character = {
+			first_name = name_barbara
+			dynasty = dynasty:gonzaga_dynasty
+			female = yes
+			age = 18
+			adm = { 60 80 }
+			dip = { 75 90 }
+			mil = { 10 30 }
+			birth_location = scope:target_location
+			estate = estate_type:nobles_estate
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_wur.13.a
+		historical_option = yes
+		change_gold_effect = { scale = -1 }
+		add_country_modifier = { modifier = bismarck_wur_mantuan_court years = 30 mode = add_and_extend }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		c:MAN ?= {
+			add_opinion_mutual_effect = { target = root modifier = bismarck_wur_gonzaga }
+			add_prestige = prestige_weak_bonus
+		}
+	}
+
+	option = {
+		name = bismarck_wur.13.b
+		change_gold_effect = { scale = 3 }
+		c:MAN ?= {
+			add_opinion = { target = root modifier = bismarck_wur_pressed_us }
+		}
+	}
+}
+
+bismarck_wur.14 = { #Tübingen Shall Have a University
+	type = country_event
+	title = bismarck_wur.14.title
+	desc = bismarck_wur.14.desc
+	historical_info = bismarck_wur.14.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1475.1.1
+		to = 1500.1.1
+		monthly_chance = 10
+	}
+
+	image = "gfx/interface/illustrations/institutions/renaissance.dds"
+
+	trigger = {
+		OR = {
+			owns = location:tubingen
+			owns = location:stuttgart
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { owns = location:tubingen }
+			location:tubingen = { save_scope_as = target_location }
+		}
+		else = {
+			location:stuttgart = { save_scope_as = target_location }
+		}
+	}
+
+	option = {
+		name = bismarck_wur.14.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = { modifier = bismarck_wur_tubingen_university_mod years = 50 mode = add_and_extend }
+		scope:target_location = {
+			change_building_level_in_location = { building = building_type:university value = 1 }
+			change_development = development_severe_bonus
+		}
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_wur.14.b
+		change_gold_effect = { scale = -0.5 }
+		add_research_progress = research_progress_mild_bonus
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_wur.15 = { #The Treaty in the Market Hall
+	type = country_event
+	title = bismarck_wur.15.title
+	desc = bismarck_wur.15.desc
+	historical_info = bismarck_wur.15.historical_info
+	outcome = positive
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1480.1.1
+		to = 1494.1.1
+		monthly_chance = 10
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		has_country_modifier = bismarck_wur_two_courts
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_wur.15.a
+		historical_option = yes
+		remove_country_modifier = bismarck_wur_two_courts
+		add_country_modifier = { modifier = bismarck_wur_munsingen years = 60 mode = add_and_extend }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_left }
+		add_legitimacy = legitimacy_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_wur.15.b
+		remove_country_modifier = bismarck_wur_two_courts
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+}
+
+bismarck_wur.16 = { #The Richest Prince
+	type = country_event
+	title = bismarck_wur.16.title
+	desc = bismarck_wur.16.desc
+	historical_info = bismarck_wur.16.historical_info
+	outcome = positive
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1495.1.1
+		to = 1505.1.1
+		monthly_chance = 25
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	trigger = {
+		has_ruler = yes
+		is_member_of_international_organization = international_organization:hre
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:crown_estate }
+		ruler = { save_scope_as = target_ruler }
+	}
+
+	option = {
+		name = bismarck_wur.16.a
+		historical_option = yes
+		set_country_rank_effect = { rank = country_rank:rank_duchy }
+		add_country_modifier = { modifier = bismarck_wur_richest_prince years = 40 mode = add_and_extend }
+		add_prestige = prestige_extreme_bonus
+		add_legitimacy = legitimacy_severe_bonus
+	}
+
+	option = {
+		name = bismarck_wur.16.b
+		change_gold_effect = { scale = 3 }
+		add_prestige = prestige_mild_bonus
+		set_country_rank_effect = { rank = country_rank:rank_duchy }
+	}
+}
+
+bismarck_wur.17 = { #Poor Conrad Weighs the Weights
+	type = country_event
+	title = bismarck_wur.17.title
+	desc = bismarck_wur.17.desc
+	historical_info = bismarck_wur.17.historical_info
+	outcome = negative
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1512.1.1
+		to = 1520.1.1
+		monthly_chance = 12
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_wur.17.a
+		historical_option = yes
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		change_gold_effect = { scale = -0.5 }
+		trigger_event_non_silently = { id = bismarck_wur.18 days = { 20 60 } }
+	}
+
+	option = {
+		name = bismarck_wur.17.b
+		add_country_modifier = { modifier = bismarck_wur_false_weights years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		change_gold_effect = { scale = 2 }
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_wur_poor_conrad
+			save_scope_as = target_rebel
+		}
+		scope:target_rebel ?= { add_rebel_progress = 0.4 }
+	}
+}
+
+bismarck_wur.18 = { #The Treaty of Tübingen
+	type = country_event
+	title = bismarck_wur.18.title
+	desc = bismarck_wur.18.desc
+	historical_info = bismarck_wur.18.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_wur.18.a
+		historical_option = yes
+		unlock_government_reform_effect = { type = bismarck_wur_landschaft }
+		add_reform = government_reform:bismarck_wur_landschaft
+		add_country_modifier = { modifier = bismarck_wur_good_old_law years = 60 mode = add_and_extend }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_severe_penalty
+	}
+
+	option = {
+		name = bismarck_wur.18.b
+		change_gold_effect = { scale = 5 }
+		add_country_modifier = { modifier = bismarck_wur_ducal_arsenal years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_left }
+	}
+}
+
+bismarck_wur.19 = { #The Forest near Böblingen
+	type = country_event
+	title = bismarck_wur.19.title
+	desc = bismarck_wur.19.desc
+	historical_info = bismarck_wur.19.historical_info
+	outcome = negative
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1514.8.1
+		to = 1525.1.1
+		monthly_chance = 8
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = angry
+	}
+
+	trigger = {
+		has_ruler = yes
+		ruler = {
+			is_adult = yes
+			is_female = no
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = target_ruler }
+	}
+
+	option = {
+		name = bismarck_wur.19.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_wanted_duke years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_prestige = prestige_severe_penalty
+		set_variable = { name = bismarck_wur_murder value = yes }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		scope:target_ruler = { add_mil = 10 }
+		international_organization:hre.leader_country ?= {
+			add_opinion = { target = root modifier = bismarck_wur_murderer }
+		}
+		trigger_event_non_silently = { id = bismarck_wur.20 days = { 700 1500 } }
+	}
+
+	option = {
+		name = bismarck_wur.19.b
+		change_gold_effect = { scale = -1 }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:target_ruler = { add_dip = 5 }
+	}
+}
+
+bismarck_wur.20 = { #The Duke Without a Friend
+	type = country_event
+	title = bismarck_wur.20.title
+	desc = bismarck_wur.20.desc
+	outcome = negative
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	trigger = {
+		has_variable = bismarck_wur_murder
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		ruler = { save_scope_as = target_ruler }
+	}
+
+	option = {
+		name = bismarck_wur.20.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_ducal_arsenal years = 10 mode = add_and_extend }
+		add_army_tradition = army_tradition_severe_bonus
+		add_manpower = { value = monthly_manpower multiply = 12 }
+		c:HAB ?= {
+			trigger_event_non_silently = { id = bismarck_wur.21 days = { 10 40 } }
+		}
+		trigger_event_non_silently = { id = bismarck_wur.22 days = { 800 2000 } }
+	}
+
+	option = {
+		name = bismarck_wur.20.b
+		change_gold_effect = { scale = -2 }
+		remove_country_modifier = bismarck_wur_wanted_duke
+		add_government_power = government_power_severe_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_legitimacy = legitimacy_mild_penalty
+	}
+}
+
+bismarck_wur.21 = { #A Duchy without a Protector
+	type = country_event
+	hide_portraits = yes
+	title = bismarck_wur.21.title
+	desc = bismarck_wur.21.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		country_exists = c:WUR
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:crown_estate }
+		c:WUR = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_wur.21.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		add_casus_belli = { target = c:WUR type = casus_belli:cb_subjugation }
+		add_opinion = { target = c:WUR modifier = bismarck_wur_murderer }
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = bismarck_wur.21.b
+		add_prestige = prestige_mild_bonus
+		add_opinion_mutual_effect = { target = c:WUR modifier = bismarck_wur_fair_buyer }
+	}
+}
+
+bismarck_wur.22 = { #The Landgrave Has an Army
+	type = country_event
+	hide_portraits = yes
+	title = bismarck_wur.22.title
+	desc = bismarck_wur.22.desc
+	historical_info = bismarck_wur.22.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = interior
+		10 = armed
+	}
+
+	trigger = {
+		country_exists = c:HES
+		NOT = { is_at_war_with = c:HES }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		c:HES = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_wur.22.a
+		historical_option = yes
+		c:HES = {
+			trigger_event_non_silently = { id = bismarck_wur.23 days = { 3 12 } }
+		}
+		add_prestige = prestige_weak_penalty
+	}
+
+	option = {
+		name = bismarck_wur.22.b
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		add_legitimacy = legitimacy_mild_bonus
+	}
+}
+
+bismarck_wur.23 = { #Württemberg Calls
+	type = country_event
+	hide_portraits = yes
+	title = bismarck_wur.23.title
+	desc = bismarck_wur.23.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = armed
+	}
+
+	trigger = {
+		country_exists = c:WUR
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		c:WUR = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_wur.23.a
+		historical_option = yes
+		change_gold_effect = { scale = -1 }
+		add_prestige = prestige_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		c:WUR = {
+			add_country_modifier = { modifier = bismarck_wur_restoration years = 20 mode = add_and_extend }
+			remove_country_modifier = bismarck_wur_wanted_duke
+			add_manpower = { value = monthly_manpower multiply = 12 }
+			change_gold_effect = { scale = 1 }
+			add_opinion = { target = root modifier = bismarck_wur_restored_us }
+		}
+		c:HAB ?= {
+			add_opinion = { target = root modifier = bismarck_wur_backed_exile }
+		}
+		if = {
+			limit = { alliance_can_exist = { first = root second = c:WUR } }
+			create_alliance = { target = c:WUR }
+		}
+	}
+
+	option = {
+		name = bismarck_wur.23.b
+		add_prestige = prestige_mild_penalty
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_wur.24 = { #Thirteen Empty Abbeys
+	type = country_event
+	title = bismarck_wur.24.title
+	desc = bismarck_wur.24.desc
+	historical_info = bismarck_wur.24.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1535.1.1
+		to = 1570.1.1
+		monthly_chance = 8
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		is_protestant = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_wur.24.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_cloister_schools years = 80 mode = add_and_extend }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_large_move_to_right }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		change_gold_effect = { scale = -1 }
+	}
+
+	option = {
+		name = bismarck_wur.24.b
+		change_gold_effect = { scale = 6 }
+		add_country_modifier = { modifier = bismarck_wur_church_goods years = 30 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+	}
+}
+
+bismarck_wur.25 = { #The Astronomer's Mother
+	type = country_event
+	title = bismarck_wur.25.title
+	desc = bismarck_wur.25.desc
+	historical_info = bismarck_wur.25.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1615.1.1
+		to = 1625.1.1
+		monthly_chance = 12
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		capital = { save_scope_as = target_location }
+		create_character = {
+			first_name = bismarck_name_johannes
+			last_name = bismarck_wur_kepler
+			age = 48
+			adm = { 90 100 }
+			dip = { 50 70 }
+			mil = { 5 20 }
+			birth_location = scope:target_location
+			estate = estate_type:burghers_estate
+			save_scope_as = target_character
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_wur.25.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_harmony years = 30 mode = add_and_extend }
+		add_research_progress = research_progress_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+		add_prestige = prestige_mild_bonus
+		scope:target_character = { move_country = root }
+	}
+
+	option = {
+		name = bismarck_wur.25.b
+		add_country_modifier = { modifier = bismarck_wur_witch_fires years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_prestige = prestige_mild_penalty
+		hidden_effect = { kill_character_silently = scope:target_character }
+	}
+}
+
+bismarck_wur.26 = { #The Iron Cage
+	type = country_event
+	title = bismarck_wur.26.title
+	desc = bismarck_wur.26.desc
+	historical_info = bismarck_wur.26.historical_info
+	outcome = negative
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1733.1.1
+		to = 1745.1.1
+		monthly_chance = 12
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_wur.26.a
+		historical_option = yes
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 2 }
+		add_country_modifier = { modifier = bismarck_wur_shame_of_stuttgart years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_wur.26.b
+		add_country_modifier = { modifier = bismarck_wur_rule_of_law years = 40 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_legitimacy = legitimacy_mild_bonus
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_wur.26.c
+		add_country_modifier = { modifier = bismarck_wur_cabinet_finance years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_extreme_penalty }
+		add_government_power = government_power_severe_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+}
+
+bismarck_wur.27 = { #A Regimental Surgeon Writes a Play
+	type = country_event
+	title = bismarck_wur.27.title
+	desc = bismarck_wur.27.desc
+	historical_info = bismarck_wur.27.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1775.1.1
+		to = 1795.1.1
+		monthly_chance = 8
+	}
+
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	immediate = {
+		capital = { save_scope_as = target_location }
+		create_character = {
+			first_name = name_frederick
+			last_name = bismarck_wur_schiller
+			age = 22
+			adm = { 60 80 }
+			dip = { 80 95 }
+			mil = { 20 40 }
+			birth_location = scope:target_location
+			estate = estate_type:burghers_estate
+			artist = artist_type:writer
+			save_scope_as = target_character
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_wur.27.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_karlsschule years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_mild_penalty
+		add_government_power = government_power_mild_bonus
+		custom_tooltip = bismarck_wur.27.a.tt
+		hidden_effect = { kill_character_silently = scope:target_character }
+	}
+
+	option = {
+		name = bismarck_wur.27.b
+		scope:target_character = { move_country = root }
+		add_country_modifier = { modifier = bismarck_wur_robbers years = 30 mode = add_and_extend }
+		change_gold_effect = { scale = -1 }
+		add_government_power = government_power_mild_penalty
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_large_move_to_right }
+		capital = {
+			create_art = {
+				quality = 95
+				type = work_of_art_type:play
+				artist = scope:target_character
+				key = bismarck_wur_the_robbers
+			}
+		}
+	}
+}
+
+bismarck_wur.28 = { #Three Boys in One Room
+	type = country_event
+	title = bismarck_wur.28.title
+	desc = bismarck_wur.28.desc
+	historical_info = bismarck_wur.28.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = WUR
+		from = 1788.1.1
+		to = 1800.1.1
+		monthly_chance = 20
+	}
+
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	option = {
+		name = bismarck_wur.28.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_wur_seminarians years = 40 mode = add_and_extend }
+		add_research_progress = research_progress_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_penalty }
+	}
+
+	option = {
+		name = bismarck_wur.28.b
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_bonus
+		add_research_progress = research_progress_mild_penalty
+	}
+}

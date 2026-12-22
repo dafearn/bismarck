@@ -1,0 +1,41 @@
+﻿# Bismarck: Dithmarschen, the peasant republic (docs/AGENT_GERMAN_FLAVOR.md)
+
+yearly_country_pulse = { on_actions = { bismarck_dit_yearly_pulse } }
+on_battle_won = { on_actions = { bismarck_dit_battle_won } }
+# State-driven events: they follow the republic's size rather than the calendar, and survive a tag change.
+bismarck_dit_yearly_pulse = {
+	trigger = { has_or_had_tag = DIT }
+	random_events = {
+		chance_to_happen = 35
+		100 = bismarck_dit.40
+		100 = bismarck_dit.41
+		100 = bismarck_dit.42
+		100 = bismarck_dit.43
+		100 = bismarck_dit.46
+	}
+}
+# Any large invader beaten on Dithmarscher soil plays the part the Danes played in 1500.
+bismarck_dit_battle_won = {
+	trigger = {
+		exists = scope:actor
+		exists = scope:target
+		scope:lost_land_units > 0
+		scope:actor.owner ?= {
+			has_or_had_tag = DIT
+			NOT = { has_variable = bismarck_dit_hemmingstedt_done }
+		}
+		scope:target.owner ?= {
+			num_locations > scope:actor.owner.num_locations
+			government_type = government_type:monarchy
+		}
+		scope:actor.unit_location ?= { owner ?= scope:actor.owner }
+	}
+	effect = {
+		scope:actor.owner = {
+			set_variable = { name = bismarck_dit_hemmingstedt_done value = yes }
+			set_variable = { name = bismarck_dit_beaten value = scope:target.owner }
+			set_variable = { name = bismarck_dit_battlefield value = scope:actor.unit_location }
+			trigger_event_non_silently = { id = bismarck_dit.18 days = 1 }
+		}
+	}
+}

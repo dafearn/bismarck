@@ -1,0 +1,102 @@
+﻿# Bismarck: Württemberg, the counts against the cities (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_wur_call_the_landschaft = { #Ask the Landschaft for Money
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = WUR
+		has_reform = government_reform:bismarck_wur_landschaft
+	}
+
+	allow = {
+		at_war = no
+		"estate_satisfaction(estate_type:burghers_estate)" > 0.4
+		custom_tooltip = {
+			text = bismarck_wur_call_the_landschaft.tt
+			NOT = { has_variable = bismarck_wur_landschaft_cooldown }
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_wur_call_the_landschaft.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_wur_landschaft_cooldown value = yes years = 10 }
+			change_gold_effect = { scale = 4 }
+			add_country_modifier = { modifier = bismarck_wur_granted_taxes years = 10 mode = add_and_extend }
+			add_government_power = government_power_mild_penalty
+		}
+	}
+}
+
+bismarck_wur_build_ludwigsburg = { #Build at Ludwigsburg
+	decision_category = country_specific_decisions
+	historical_info = bismarck_wur_build_ludwigsburg.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = WUR
+	}
+
+	allow = {
+		current_age_or_later = { age = age_5_absolutism }
+		government_type = government_type:monarchy
+		owns = location:stuttgart
+		gold > 1000
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = happy
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:crown_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_wur_build_ludwigsburg.a
+		ai_chance = { value = 100 }
+		effect = {
+			change_gold_effect = { scale = -8 }
+			add_country_modifier = { modifier = bismarck_wur_ludwigsburg years = 100 mode = add_and_extend }
+			add_prestige = prestige_extreme_bonus
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+			location:stuttgart = {
+				change_development = development_severe_bonus
+				create_art = {
+					quality = 88
+					type = work_of_art_type:palace
+					key = bismarck_wur_ludwigsburg_palace
+				}
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_wur_build_ludwigsburg.b
+		ai_chance = { value = 0 }
+		effect = {
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+			add_stability = stability_mild_bonus
+		}
+	}
+}

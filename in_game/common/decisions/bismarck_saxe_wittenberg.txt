@@ -1,0 +1,99 @@
+﻿# Bismarck: Saxe-Wittenberg, the Arch-Marshal's electorate (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_swb_sell_the_vote = { #Put the Saxon Vote on the Table
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = SWB
+		is_elector = yes
+	}
+
+	allow = {
+		is_subject = no
+		custom_tooltip = {
+			text = bismarck_swb_sell_the_vote.tt
+			NOT = { has_variable = bismarck_swb_vote_cooldown }
+		}
+	}
+
+	ai_will_do = {
+		value = 40
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_swb_sell_the_vote.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_swb_vote_cooldown value = yes years = 15 }
+			add_country_modifier = { modifier = bismarck_swb_vote_for_sale years = 10 mode = add_and_extend }
+			every_known_country = {
+				limit = {
+					NOT = { this = root }
+					is_subject = no
+					is_member_of_international_organization = international_organization:hre
+					OR = {
+						is_human = yes
+						is_leader_of_international_organization = international_organization:hre
+						country_rank_level >= 3
+					}
+				}
+				trigger_event_non_silently = { id = bismarck_swb.5 days = { 3 20 } }
+			}
+			custom_tooltip = bismarck_swb_sell_the_vote.a.tt
+		}
+	}
+}
+
+bismarck_swb_act_as_vicar = { #Proclaim the Imperial Vicariate
+	decision_category = country_specific_decisions
+	historical_info = bismarck_swb_act_as_vicar.historical_info
+
+	potential = {
+		has_or_had_tag = SWB
+		is_elector = yes
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = bismarck_swb_act_as_vicar.tt
+			OR = {
+				NOT = { exists = international_organization:hre.leader_country }
+				international_organization:hre.leader_country ?= { has_regent = yes }
+			}
+		}
+		NOT = { has_country_modifier = bismarck_swb_vicar }
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:crown_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_swb_act_as_vicar.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_country_modifier = { modifier = bismarck_swb_vicar years = 5 mode = add_and_extend }
+			change_gold_effect = { scale = 2 }
+			add_prestige = prestige_severe_bonus
+			add_legitimacy = legitimacy_mild_bonus
+		}
+	}
+}

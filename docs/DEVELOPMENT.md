@@ -21,6 +21,7 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Settlements](AGENT_SETTLEMENTS.md): catch-up settlement limits, the split Frontier Post, and test evidence.
 - [Fort spacing](AGENT_FORT_SPACING.md): builder and subject rules, gameplay tests, final checksums, and limits.
 - [Italian minors flavor](AGENT_ITALIAN_FLAVOR.md): events, reforms, privileges and decisions for Sicily, Savoy, Ferrara, Mantua and Urbino; runtime unverified.
+- [German minors flavor](AGENT_GERMAN_FLAVOR.md): Dithmarschen, Saxe-Wittenberg, Württemberg, free imperial city and prince-bishop event packs, player hooks, and in-game checks still to do.
 - [Vanilla overrides](AGENT_OVERRIDE_AUDIT.md) documents the targeted replacements and game checks.
 - [Found a new house](AGENT_FOUND_HOUSE.md): player-only decision to found or join a house; untested.
 - [Staggered Court and Country](AGENT_COURT_AND_COUNTRY.md): yearly roll spreads the Age 5 crisis across players; untested.

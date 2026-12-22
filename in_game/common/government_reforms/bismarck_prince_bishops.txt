@@ -1,0 +1,28 @@
+﻿# Bismarck: the prince-bishops (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_pb_chapter_state = {
+	age = age_1_traditions
+	unique = yes
+	government = theocracy
+	potential = { has_unlocked_government_reform_trigger = { type = bismarck_pb_chapter_state } }
+	country_modifier = {
+		clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+		nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+		stability_investment = standard_stability_investment
+		global_crown_estate_power = -0.05
+	}
+	years = 2
+}
+
+bismarck_pb_sovereign_bishop = {
+	age = age_1_traditions
+	unique = yes
+	government = theocracy
+	potential = { has_unlocked_government_reform_trigger = { type = bismarck_pb_sovereign_bishop } }
+	country_modifier = {
+		global_crown_estate_power = 0.15
+		country_cabinet_efficiency = 0.05
+		land_morale_modifier = 0.05
+	}
+	years = 2
+}

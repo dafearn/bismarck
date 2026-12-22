@@ -1,0 +1,51 @@
+﻿# Bismarck: Dithmarschen, the peasant republic (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_dit_unpaid_tribute = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_dit_tribute_kept = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_dit_slain_lord = {
+	value = -75
+	yearly_decay = 1
+}
+
+bismarck_dit_captured_banner = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_dit_returned_banner = {
+	value = 60
+	yearly_decay = 1
+}
+
+bismarck_dit_preachers = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_dit_brotherhood = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_dit_martyr = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_dit_wreckers = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_dit_shore_treaty = {
+	value = 35
+	yearly_decay = 1
+}
