@@ -1,0 +1,28 @@
+﻿# Set only by events in the Bohemia, Austria and Hungary flavor pack.
+rebel_demand_bismarck_boh_confederation = {
+	trigger = { always = no }
+	concession_effect = {
+		pacify_rebel_pops = yes
+		owner = {
+			unlock_government_reform_effect = { type = bismarck_boh_confederation }
+			add_reform = government_reform:bismarck_boh_confederation
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+			add_legitimacy = legitimacy_severe_penalty
+			add_stability = stability_mild_bonus
+		}
+	}
+}
+
+rebel_demand_bismarck_hun_kuruc = {
+	trigger = { always = no }
+	concession_effect = {
+		pacify_rebel_pops = yes
+		owner = {
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+			change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_right }
+			add_legitimacy = legitimacy_severe_penalty
+			add_stability = stability_mild_bonus
+		}
+	}
+}

@@ -1,0 +1,9 @@
+﻿# Ranks foreign courts when an event in the Bohemia, Austria and Hungary pack
+# needs a partner. A human player always comes before the AI.
+bismarck_danube_court_weight = {
+	value = great_power_score
+	if = {
+		limit = { is_ai = no }
+		add = 100000
+	}
+}

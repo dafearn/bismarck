@@ -1,0 +1,136 @@
+﻿# Bismarck flavor pack: Austria.
+
+bismarck_hab_brno_pact = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hab_family_quarrel = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_hab_took_trieste = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_hab_left_the_sea = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_hab_closed_our_harbour = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_hab_kept_the_boy = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_hab_gave_the_boy = {
+	value = 50
+	yearly_decay = 2
+}
+
+bismarck_hab_our_cousin_reigns = {
+	value = 80
+	yearly_decay = 3
+}
+
+bismarck_hab_rescued_us = {
+	value = 80
+	yearly_decay = 3
+}
+
+bismarck_hab_charged_us = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_hab_armed_our_mob = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_hab_pawnbroker = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_hab_hanged_the_governor = {
+	value = -50
+	yearly_decay = 2
+}
+
+bismarck_hab_double_wedding = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_hab_silver_dish = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_hab_honourable_gift = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hab_no_more_gifts = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_hab_interlopers = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_hab_company_closed = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hab_seized_our_ships = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_hab_signed_the_sanction = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_hab_would_not_sign = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_hab_kept_their_word = {
+	value = 100
+	yearly_decay = 4
+}
+
+bismarck_hab_forgot_their_word = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_hab_robber_in_evening_dress = {
+	value = -120
+	yearly_decay = 4
+}
+
+bismarck_hab_common_chest_opinion = {
+	value = 50
+	yearly_decay = 2
+}
+
+bismarck_hab_kept_the_chest = {
+	value = -40
+	yearly_decay = 1
+}
