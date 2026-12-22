@@ -1,0 +1,57 @@
+﻿# Ruthenia flavor. See docs/AGENT_RUTHENIA_FLAVOR.md.
+
+bismarck_rut_crown = {
+	age = age_1_traditions
+	unique = yes
+	government = monarchy
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+		has_unlocked_government_reform_trigger = { type = bismarck_rut_crown }
+	}
+	country_modifier = {
+		monthly_legitimacy = 0.1
+		diplomatic_reputation = 1
+		global_integration_speed_modifier = 0.1
+		cultural_influence_modifier = 0.1
+	}
+	years = 2
+}
+
+bismarck_rut_hetmanate = {
+	age = age_4_reformation
+	unique = yes
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+		has_unlocked_government_reform_trigger = { type = bismarck_rut_hetmanate }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_rut_constitution } }
+	country_modifier = {
+		global_manpower_modifier = 0.15
+		army_light_cavalry_power = 0.1
+		discipline = 0.025
+		global_cossacks_estate_power = 0.15
+		global_nobles_estate_power = -0.1
+		cossacks_estate_target_satisfaction = medium_permanent_target_satisfaction
+		monthly_towards_free_subjects = societal_value_monthly_move
+	}
+	years = 2
+}
+
+bismarck_rut_constitution = {
+	age = age_5_absolutism
+	unique = yes
+	potential = {
+		OR = { has_or_had_tag = KIE has_or_had_tag = UKR }
+		has_unlocked_government_reform_trigger = { type = bismarck_rut_constitution }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_rut_hetmanate } }
+	country_modifier = {
+		parliament_base_support = 0.1
+		stability_decay = -0.1
+		tax_income_efficiency = 0.05
+		global_estate_target_satisfaction = 0.025
+		global_crown_estate_power = -0.1
+		monthly_towards_liberalism = societal_value_monthly_move
+	}
+	years = 2
+}

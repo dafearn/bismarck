@@ -1,0 +1,23 @@
+﻿# Georgia flavor. See docs/AGENT_GEORGIA_FLAVOR.md.
+
+yearly_country_pulse = { on_actions = { bismarck_geo_yearly_pulse bismarck_geo_empire_pulse } }
+
+bismarck_geo_yearly_pulse = {
+	trigger = { has_or_had_tag = GEO }
+	random_events = {
+		chance_to_happen = 10
+		100 = bismarck_georgia.321
+	}
+}
+
+# Events that follow what Georgia holds, not the calendar. Each fires once.
+bismarck_geo_empire_pulse = {
+	trigger = { has_or_had_tag = GEO }
+	random_events = {
+		chance_to_happen = 60
+		100 = bismarck_georgia.501
+		100 = bismarck_georgia.502
+		100 = bismarck_georgia.503
+		100 = bismarck_georgia.504
+	}
+}

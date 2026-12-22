@@ -1,0 +1,21 @@
+﻿# Ruthenia flavor. See docs/AGENT_RUTHENIA_FLAVOR.md.
+
+yearly_country_pulse = { on_actions = { bismarck_rut_yearly_pulse bismarck_rut_banner_pulse } }
+
+# Raids come back for as long as there are neighbors to raid. Each event has its own cooldown.
+bismarck_rut_yearly_pulse = {
+	trigger = { OR = { has_or_had_tag = KIE has_or_had_tag = UKR } }
+	random_events = {
+		chance_to_happen = 14
+		100 = bismarck_ruthenia.221
+		100 = bismarck_ruthenia.231
+	}
+}
+
+bismarck_rut_banner_pulse = {
+	trigger = {
+		tag = UKR
+		NOT = { has_variable = bismarck_rut_banner }
+	}
+	events = { bismarck_ruthenia.611 }
+}

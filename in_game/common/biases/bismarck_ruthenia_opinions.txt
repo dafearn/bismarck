@@ -1,0 +1,356 @@
+﻿# Ruthenia flavor opinions. See docs/AGENT_RUTHENIA_FLAVOR.md.
+
+bismarck_rut_opinion_uncanonical = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_chair_restored = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_simony = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_refused_chair = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_kept_metropolitan = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_freed_metropolitan = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_jailer = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_honest_count = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_lost_baskak = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_tribute_riders = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_lenient_khan = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_blue_waters = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_proud_coin = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_khans_quarrel = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_reckless = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_florentine = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_refused_florence = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_papal_help = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_papal_letter = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_haggled = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_warned_moscow = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_sold_out = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_prince_of_novgorod = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_novgorod_meddler = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_better_post = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_outbid = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_no_wolves = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_did_the_job = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_did_not_come = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_poor_falcons = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_took_the_falcons = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_chalice = {
+	value = -80
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_paid_falcons = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_baida_hook = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_lost_prince = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_returned_prince = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_baida_freed = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_roxelana = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_cold_reply = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_burned_boats = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_sent_heads = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_paid_for_raid = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_fish = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_let_go = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_took_silver = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_bland_letter = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_the_letter = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_shared_joke = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_union_brest = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_refused_brest = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_greek_college = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_chose_moscow = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_chose_another = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_sworn_both = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_our_word = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_no_oath = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_gave_monk = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_bad_cipher = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_sold_monk = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_cipher_friends = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_cold_monk = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_anathema = {
+	value = -100
+	yearly_decay = 2
+}
+
+bismarck_rut_opinion_exiled_host = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_harbored_host = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_no_host = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_patriarch_crown = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_changed_subject = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_students = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_hussars = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_hussars_home = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_rut_opinion_gathering = {
+	value = -30
+	yearly_decay = 1
+}

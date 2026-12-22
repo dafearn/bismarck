@@ -1,0 +1,85 @@
+﻿# Georgia flavor. See docs/AGENT_GEORGIA_FLAVOR.md.
+
+bismarck_geo_code = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		has_or_had_tag = GEO
+		has_unlocked_law_trigger = { type = bismarck_geo_code }
+	}
+
+	bismarck_geo_code_one_price = {
+		country_modifier = {
+			global_max_control = 0.05
+			burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_free_subjects = societal_value_monthly_move
+		}
+		estate_preferences = { burghers_estate peasants_estate }
+		years = 2
+	}
+
+	bismarck_geo_code_by_rank = {
+		country_modifier = {
+			nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+			global_manpower_modifier = 0.1
+			monthly_legitimacy = 0.05
+			monthly_towards_aristocracy = societal_value_monthly_move
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+
+	bismarck_geo_code_canon = {
+		country_modifier = {
+			tolerance_own = 1
+			monthly_religious_influence = 0.1
+			clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+			monthly_towards_spiritualist = societal_value_monthly_move
+		}
+		estate_preferences = { clergy_estate }
+		years = 2
+	}
+}
+
+bismarck_geo_faiths_law = {
+	unique = yes
+	law_category = religious
+	potential = {
+		has_or_had_tag = GEO
+		religion.group = religion_group:christian
+	}
+
+	bismarck_geo_faiths_one_capital = {
+		country_modifier = {
+			tolerance_heathen = 1
+			tolerance_heretic = 1
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_humanist = societal_value_monthly_move
+		}
+		estate_preferences = { burghers_estate }
+		years = 2
+	}
+
+	bismarck_geo_faiths_nino = {
+		country_modifier = {
+			tolerance_own = 1
+			global_pop_conversion_speed_modifier = 0.15
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_spiritualist = societal_value_monthly_move
+		}
+		estate_preferences = { clergy_estate }
+		years = 2
+	}
+
+	bismarck_geo_faiths_service = {
+		country_modifier = {
+			global_manpower_modifier = 0.1
+			tolerance_heathen = 2
+			clergy_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+			monthly_towards_belligerent = societal_value_minor_monthly_move
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+}

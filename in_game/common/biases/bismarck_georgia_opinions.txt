@@ -1,0 +1,296 @@
+﻿# Georgia flavor opinions. See docs/AGENT_GEORGIA_FLAVOR.md.
+
+bismarck_geo_opinion_kept_daughter = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_imperial_match = {
+	value = 100
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_next_spring = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_crusade_friends = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_dinner_only = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_divided_georgia = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_caucasus_and_nile = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_two_ends = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_drew_the_line = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_chose_other_side = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_seventh_article = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_polite_tribute = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_seven_towers = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_simon_home = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_lured_guards = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_walnuts = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_guards_moved = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_forged_walnuts = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_queens_gifts = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_really_hunted = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_silk_tribute = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_the_carts = {
+	value = -150
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_empty_houses = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_ketevan_home = {
+	value = 100
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_ketevan_martyr = {
+	value = -100
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_the_box = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_kept_the_box = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_first_type = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_stolen_type = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_no_soldiers = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_good_doctors = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_good_dictionary = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_insulting_verse = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_two_hats = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_one_hat = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_open_gate = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_new_toll = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_stood_up = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_kept_appointment = {
+	value = 100
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_sent_cannon = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_left_waiting = {
+	value = -80
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_two_months = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_grandmother = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_the_market = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_priests_visit = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_pear_tree = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_over_the_mountains = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_sent_totleben = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_sent_icons = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_refused_paper = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_kept_treaty = {
+	value = 100
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_paper_treaty = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_refused_treaty = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_note_on_passes = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_submission = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_spared_tbilisi = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_burned_tbilisi = {
+	value = -150
+	yearly_decay = 2
+}
+
+bismarck_geo_opinion_pilgrims = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_geo_opinion_tamars_charters = {
+	value = -30
+	yearly_decay = 1
+}

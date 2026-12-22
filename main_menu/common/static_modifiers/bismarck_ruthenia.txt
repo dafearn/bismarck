@@ -1,0 +1,1021 @@
+﻿# Ruthenia flavor modifiers. See docs/AGENT_RUTHENIA_FLAVOR.md.
+
+bismarck_rut_own_metropolitan = {
+	game_data = {
+		category = country
+	}
+
+	monthly_religious_influence = 0.1
+	global_clergy_estate_power = 0.1
+	cultural_influence_modifier = 0.1
+	diplomatic_reputation = -1
+}
+
+bismarck_rut_chair_restored = {
+	game_data = {
+		category = country
+	}
+
+	monthly_religious_influence = 0.15
+	monthly_prestige = 0.1
+	tolerance_own = 1
+	global_clergy_estate_power = 0.1
+}
+
+bismarck_rut_saint_sophia_roofed = {
+	game_data = {
+		category = location
+	}
+
+	local_cultural_influence = 0.1
+	local_migration_attraction = 0.1
+}
+
+bismarck_rut_chair_salaried = {
+	game_data = {
+		category = country
+	}
+
+	monthly_religious_influence = 0.1
+	monthly_prestige = 0.05
+	monthly_towards_centralization = 0.1
+}
+
+bismarck_rut_chair_bought = {
+	game_data = {
+		category = country
+	}
+
+	monthly_religious_influence = 0.1
+	monthly_prestige = 0.05
+	tolerance_own = 1
+}
+
+bismarck_rut_refused_simony = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.1
+	monthly_towards_spiritualist = 0.1
+	stability_decay = -0.1
+}
+
+bismarck_rut_captive_metropolitan = {
+	game_data = {
+		category = country
+	}
+
+	monthly_religious_influence = 0.1
+	cultural_influence_modifier = 0.1
+}
+
+bismarck_rut_ransom_walls = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.15
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_rut_braced_walls = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+	local_garrison_size = 0.25
+}
+
+bismarck_rut_false_tablets = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.05
+	monthly_towards_decentralization = 0.1
+}
+
+bismarck_rut_vanished_baskak = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.1
+	land_morale_modifier = 0.05
+}
+
+bismarck_rut_yarlyk = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.1
+	global_estate_max_tax = 0.025
+}
+
+bismarck_rut_blue_waters_alone = {
+	game_data = {
+		category = country
+	}
+
+	discipline = 0.05
+	land_morale_modifier = 0.1
+	levy_combat_efficiency_modifier = 0.1
+}
+
+bismarck_rut_blue_waters = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.1
+	army_light_cavalry_power = 0.1
+	monthly_prestige = 0.05
+}
+
+bismarck_rut_own_coin = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.1
+	trade_income = 0.05
+	monthly_towards_centralization = 0.1
+}
+
+bismarck_rut_khans_script = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.1
+	global_merchant_capacity_modifier = 0.05
+}
+
+bismarck_rut_trident_coin = {
+	game_data = {
+		category = country
+	}
+
+	cultural_influence_modifier = 0.1
+	monthly_legitimacy = 0.05
+}
+
+bismarck_rut_khan_in_exile = {
+	game_data = {
+		category = country
+	}
+
+	army_light_cavalry_power = 0.15
+	global_manpower_modifier = 0.1
+	diplomatic_reputation = 1
+}
+
+bismarck_rut_vorskla_banner = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.1
+	land_morale_modifier = 0.05
+}
+
+bismarck_rut_edigu_paid = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_rut_florentine_union = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_heretic = 2
+	diplomatic_reputation = 1
+	monthly_towards_humanist = 0.1
+	global_clergy_estate_power = -0.05
+}
+
+bismarck_rut_refused_florence = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_own = 1
+	monthly_religious_influence = 0.1
+	global_heretic_pop_conversion_speed_modifier = 0.1
+}
+
+bismarck_rut_kyivan_prince = {
+	game_data = {
+		category = country
+	}
+
+	discipline = 0.025
+	land_morale_modifier = 0.1
+	global_burghers_estate_power = 0.05
+}
+
+bismarck_rut_sacked = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = -0.002
+	local_max_control = -0.1
+}
+
+bismarck_rut_the_chalice = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.1
+	land_morale_modifier = 0.05
+	monthly_towards_belligerent = 0.1
+}
+
+bismarck_rut_magdeburg = {
+	game_data = {
+		category = location
+	}
+
+	local_merchant_capacity_modifier = 0.1
+	local_monthly_development = 0.0025
+	local_migration_attraction = 0.15
+	local_max_control = -0.05
+}
+
+bismarck_rut_town_clock = {
+	game_data = {
+		category = location
+	}
+
+	local_merchant_capacity_modifier = 0.05
+}
+
+bismarck_rut_cherkasy_men = {
+	game_data = {
+		category = country
+	}
+
+	army_light_cavalry_power = 0.1
+	global_levy_size_modifier = 0.1
+	global_cossacks_estate_power = 0.05
+}
+
+bismarck_rut_first_register = {
+	game_data = {
+		category = country
+	}
+
+	discipline = 0.025
+	global_manpower_modifier = 0.05
+	monthly_towards_centralization = 0.1
+}
+
+bismarck_rut_khortytsia = {
+	game_data = {
+		category = country
+	}
+
+	army_light_infantry_power = 0.05
+	land_morale_modifier = 0.05
+	global_hostile_attrition = 1
+}
+
+bismarck_rut_island_fort = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.3
+	local_max_control = 0.05
+}
+
+bismarck_rut_baida_song = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+	cultural_influence_modifier = 0.1
+	monthly_towards_belligerent = 0.1
+}
+
+bismarck_rut_ransom_brothers = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0005
+	tolerance_own = 1
+}
+
+bismarck_rut_watch_rohatyn = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.1
+	local_monthly_control = 0.001
+}
+
+bismarck_rut_sapling = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0005
+	diplomatic_reputation = 1
+	trade_income = 0.05
+}
+
+bismarck_rut_sea_banner = {
+	game_data = {
+		category = country
+	}
+
+	navy_galley_power = 0.1
+	naval_morale_modifier = 0.1
+	global_sailors_modifier = 0.1
+}
+
+bismarck_rut_coast_watch = {
+	game_data = {
+		category = country
+	}
+
+	navy_galley_power = 0.1
+	blockade_efficiency = 0.1
+	global_defensive = 0.05
+}
+
+bismarck_rut_watchtowers = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.15
+	local_levy_size_modifier = 0.2
+	local_monthly_control = 0.001
+}
+
+bismarck_rut_host_brotherhood = {
+	game_data = {
+		category = country
+	}
+
+	discipline = 0.025
+	tolerance_own = 1
+	global_monthly_literacy = 0.005
+	global_cossacks_estate_power = 0.05
+}
+
+bismarck_rut_brotherhood_school = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 5
+	local_monthly_literacy = 0.01
+}
+
+bismarck_rut_kaffa_again = {
+	game_data = {
+		category = country
+	}
+
+	siege_ability = 0.1
+	land_morale_modifier = 0.05
+}
+
+bismarck_rut_cossack_letter = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+	cultural_influence_modifier = 0.15
+	diplomatic_reputation = -1
+}
+
+bismarck_rut_ostroh_academy = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_literacy = 0.005
+	research_speed_modifier = 0.025
+	cultural_influence_modifier = 0.1
+}
+
+bismarck_rut_primers = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_literacy = 0.015
+}
+
+bismarck_rut_union_of_brest = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_heretic = 2
+	diplomatic_reputation = 1
+	research_speed_modifier = 0.025
+	tolerance_own = -1
+}
+
+bismarck_rut_shield_of_orthodoxy = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_own = 2
+	monthly_religious_influence = 0.1
+	land_morale_modifier = 0.025
+	tolerance_heretic = -1
+}
+
+bismarck_rut_two_altars = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_heretic = 1
+	tolerance_own = 1
+	monthly_towards_humanist = 0.1
+	global_clergy_estate_power = -0.05
+}
+
+bismarck_rut_mohylas_sophia = {
+	game_data = {
+		category = location
+	}
+
+	local_cultural_influence = 0.2
+	local_migration_attraction = 0.1
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_rut_orthodox_confession = {
+	game_data = {
+		category = country
+	}
+
+	monthly_religious_influence = 0.15
+	cultural_influence_modifier = 0.15
+	diplomatic_reputation = 1
+}
+
+bismarck_rut_kodak = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+	local_max_control = 0.15
+}
+
+bismarck_rut_beauplans_map = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 1
+	army_movement_speed = 0.05
+	cultural_influence_modifier = 0.05
+}
+
+bismarck_rut_french_engineer = {
+	game_data = {
+		category = country
+	}
+
+	siege_ability = 0.1
+	global_defensive = 0.05
+}
+
+bismarck_rut_justice_done = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.1
+	global_nobles_estate_power = -0.05
+	monthly_towards_free_subjects = 0.1
+}
+
+bismarck_rut_forty_thousand = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.15
+	discipline = 0.025
+	army_light_cavalry_power = 0.1
+	global_nobles_estate_power = -0.1
+}
+
+bismarck_rut_bohdans_embassy = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 2
+	spy_network_construction = 0.1
+}
+
+bismarck_rut_twenty_thousand = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.075
+	army_light_cavalry_power = 0.05
+}
+
+bismarck_rut_zboriv = {
+	game_data = {
+		category = country
+	}
+
+	global_cossacks_estate_power = 0.15
+	global_manpower_modifier = 0.15
+	land_morale_modifier = 0.05
+	global_max_control = -0.05
+}
+
+bismarck_rut_crown_army = {
+	game_data = {
+		category = country
+	}
+
+	discipline = 0.05
+	land_morale_modifier = 0.1
+}
+
+bismarck_rut_batko_bohdan = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.1
+	global_manpower_modifier = 0.2
+	monthly_towards_free_subjects = 0.1
+}
+
+bismarck_rut_three_embassies = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 2
+	diplomatic_capacity_modifier = 0.1
+	global_defensive = 0.1
+}
+
+bismarck_rut_the_oath = {
+	game_data = {
+		category = country
+	}
+
+	stability_decay = -0.1
+	land_morale_modifier = 0.05
+	diplomatic_reputation = 1
+}
+
+bismarck_rut_no_masters = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.1
+	land_morale_modifier = 0.05
+	global_hostile_attrition = 1
+}
+
+bismarck_rut_two_banks = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.05
+	stability_decay = -0.1
+	monthly_towards_conciliatory = 0.1
+}
+
+bismarck_rut_the_ruin = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_prosperity = -0.0005
+	global_cossacks_estate_power = -0.15
+	global_nobles_estate_power = -0.1
+	global_crown_estate_power = 0.1
+}
+
+bismarck_rut_cossack_baroque = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.15
+	cultural_influence_modifier = 0.2
+	tolerance_own = 1
+	artist_monthly_start_chance = 0.05
+}
+
+bismarck_rut_golden_domes = {
+	game_data = {
+		category = location
+	}
+
+	local_cultural_influence = 0.2
+	local_migration_attraction = 0.15
+}
+
+bismarck_rut_mazepas_academy = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+	global_monthly_literacy = 0.01
+}
+
+bismarck_rut_poltava_gamble = {
+	game_data = {
+		category = country
+	}
+
+	discipline = 0.05
+	land_morale_modifier = 0.1
+	army_food_gathering_modifier = 0.1
+}
+
+bismarck_rut_full_granaries = {
+	game_data = {
+		category = country
+	}
+
+	global_food_capacity_modifier = 0.2
+	global_defensive = 0.1
+}
+
+bismarck_rut_carolean_drill = {
+	game_data = {
+		category = country
+	}
+
+	army_heavy_infantry_power = 0.05
+	army_light_infantry_power = 0.05
+	discipline = 0.025
+}
+
+bismarck_rut_public_purse = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.05
+	monthly_inflation = -0.0005
+}
+
+bismarck_rut_dnieper_opera = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.1
+	artist_monthly_start_chance = 0.1
+	global_monthly_literacy = 0.01
+}
+
+bismarck_rut_rozumovskys_courts = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.05
+	discipline = 0.025
+	monthly_towards_centralization = 0.1
+}
+
+bismarck_rut_skovoroda = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.025
+	global_monthly_literacy = 0.005
+	stability_decay = -0.05
+}
+
+bismarck_rut_walls_of_uman = {
+	game_data = {
+		category = country
+	}
+
+	global_burghers_pop_growth = 0.0005
+	tolerance_heathen = 1
+	tolerance_heretic = 1
+}
+
+bismarck_rut_dues_abolished = {
+	game_data = {
+		category = country
+	}
+
+	monthly_towards_free_subjects = 0.1
+	global_nobles_estate_power = -0.1
+	global_peasants_estate_power = 0.1
+	global_population_growth = 0.0002
+}
+
+bismarck_rut_shame_of_uman = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = -0.1
+	global_burghers_pop_growth = -0.0002
+	diplomatic_reputation = -1
+}
+
+bismarck_rut_eternal_sich = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.1
+	army_light_cavalry_power = 0.1
+	global_max_control = -0.025
+	monthly_towards_decentralization = 0.1
+}
+
+bismarck_rut_host_regiments = {
+	game_data = {
+		category = country
+	}
+
+	discipline = 0.05
+	global_manpower_modifier = 0.1
+	army_light_cavalry_power = 0.05
+	monthly_towards_centralization = 0.1
+}
+
+bismarck_rut_plowed_steppe = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_development = 0.002
+	global_max_control = 0.05
+	global_cossacks_estate_power = -0.3
+}
+
+bismarck_rut_danubian_sich = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.05
+	navy_galley_power = 0.1
+	tolerance_heathen = 1
+}
+
+bismarck_rut_peoples_tongue = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_literacy = 0.02
+	cultural_influence_modifier = 0.2
+	global_pop_assimilation_speed_modifier = 0.1
+}
+
+bismarck_rut_closed_gates = {
+	game_data = {
+		category = location
+	}
+
+	local_bubonic_plague_resistance_modifier = 0.25
+	local_monthly_prosperity = -0.002
+}
+
+bismarck_rut_open_gates = {
+	game_data = {
+		category = location
+	}
+
+	local_bubonic_plague_growth_modifier = 0.1
+}
+
+bismarck_rut_lords_of_the_caves = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_own = 1
+	monthly_religious_influence = 0.1
+}
+
+bismarck_rut_chumak_road = {
+	game_data = {
+		category = country
+	}
+
+	trade_land_efficiency = 0.1
+	global_salt_output_modifier = 0.15
+	trade_income = 0.05
+}
+
+bismarck_rut_one_toll = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+	monthly_towards_mercantilism = 0.1
+}
+
+bismarck_rut_wagon_fort = {
+	game_data = {
+		category = country
+	}
+
+	army_logistics_distance_modifier = 0.1
+	army_food_gathering_modifier = 0.1
+	army_light_infantry_power = 0.05
+}
+
+bismarck_rut_kobzars = {
+	game_data = {
+		category = country
+	}
+
+	cultural_influence_modifier = 0.1
+	cultural_tradition_modifier = 0.1
+	levy_combat_efficiency_modifier = 0.05
+}
+
+bismarck_rut_crown_latin = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 1
+	tolerance_heretic = 1
+	monthly_legitimacy = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_rut_crown_greek = {
+	game_data = {
+		category = country
+	}
+
+	tolerance_own = 1
+	monthly_religious_influence = 0.1
+	monthly_legitimacy = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_rut_crown_own = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.15
+	monthly_towards_absolutism = 0.1
+	global_crown_estate_power = 0.1
+	monthly_legitimacy = 0.05
+}
+
+bismarck_rut_idea_kingdom = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.05
+	global_integration_speed_modifier = 0.1
+	global_nobles_estate_power = 0.05
+}
+
+bismarck_rut_idea_host = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.1
+	land_morale_modifier = 0.05
+	monthly_towards_free_subjects = 0.05
+}
+
+bismarck_rut_idea_schools = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+	global_monthly_literacy = 0.01
+	cultural_influence_modifier = 0.1
+}
+
+bismarck_rut_georgian_hussars = {
+	game_data = {
+		category = location
+	}
+
+	local_manpower_modifier = 0.15
+	local_monthly_development = 0.0025
+}
+
+bismarck_rut_mountain_hussars = {
+	game_data = {
+		category = country
+	}
+
+	army_light_cavalry_power = 0.1
+}
+
+bismarck_rut_sich = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+	local_levy_size_modifier = 0.5
+	local_migration_attraction = 0.25
+	local_max_control = -0.1
+}
+
+bismarck_rut_sich_founded = {
+	game_data = {
+		category = country
+	}
+
+	army_light_cavalry_power = 0.1
+	global_manpower_modifier = 0.1
+	monthly_towards_belligerent = 0.1
+}
+
+bismarck_rut_crown_sich = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.3
+	local_max_control = 0.1
+	local_manpower_modifier = 0.2
+}
+
+bismarck_rut_gathering = {
+	game_data = {
+		category = country
+	}
+
+	global_integration_speed_modifier = 0.1
+	monthly_towards_belligerent = 0.05
+}
+
+bismarck_rut_academy_open = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+	cultural_influence_modifier = 0.2
+	diplomatic_reputation = 1
+	global_monthly_literacy = 0.01
+}
+
+bismarck_rut_students_everywhere = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_development = 0.0025
+	local_migration_attraction = 0.2
+	local_max_literacy = 10
+}
+
+bismarck_rut_host_called = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+	army_light_cavalry_power = 0.1
+	army_movement_speed = 0.05
+}

@@ -1,0 +1,215 @@
+﻿# Georgia flavor. See docs/AGENT_GEORGIA_FLAVOR.md.
+
+bismarck_geo_sea_to_sea = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_geo_sea_to_sea.historical_info
+	only_once = yes
+
+	potential = { has_or_had_tag = GEO }
+
+	allow = {
+		is_subject = no
+		at_war = no
+		stability >= 20
+		owns_or_non_sovereign_subject_owns = location:tbilisi
+		owns_or_non_sovereign_subject_owns = location:kutaisi
+		owns_or_non_sovereign_subject_owns = location:akhaltsikhe
+		owns_or_non_sovereign_subject_owns = location:sukhumi
+		owns_or_non_sovereign_subject_owns = location:derbent
+		owns_or_non_sovereign_subject_owns = location:yerevan
+	}
+
+	ai_will_do = { value = 100 }
+
+	illustration_tags = { 10 = interior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate } }
+
+	option = {
+		name = bismarck_geo_sea_to_sea.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_prestige = prestige_severe_bonus
+			unlock_government_reform_effect = { type = bismarck_geo_king_of_kings }
+			custom_tooltip = bismarck_geo_sea_to_sea.tt
+			trigger_event_non_silently = { id = bismarck_georgia.511 }
+		}
+	}
+}
+
+bismarck_geo_hold_the_crowns = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_geo_hold_the_crowns.historical_info
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GEO
+		current_year < 1490
+	}
+
+	allow = {
+		is_subject = no
+		stability >= 25
+		legitimacy >= 70
+		gold >= 100
+	}
+
+	ai_will_do = { value = 30 }
+
+	illustration_tags = { 10 = interior 10 = angry }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate } }
+
+	option = {
+		name = bismarck_geo_hold_the_crowns.a
+		ai_chance = { value = 50 }
+		effect = {
+			change_gold_effect = { scale = -4 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+			change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+			custom_tooltip = bismarck_geo_hold_the_crowns.tt
+			add_country_modifier = { modifier = bismarck_geo_bailiffs years = 40 mode = add_and_extend }
+		}
+	}
+	option = {
+		name = bismarck_geo_hold_the_crowns.b
+		ai_chance = { value = 50 }
+		effect = {
+			change_gold_effect = { scale = -4 }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+			unlock_government_reform_effect = { type = bismarck_geo_darbazi }
+			custom_tooltip = bismarck_geo_hold_the_crowns.tt2
+		}
+	}
+}
+
+bismarck_geo_pilgrims = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_geo_pilgrims.historical_info
+
+	potential = {
+		has_or_had_tag = GEO
+		religion.group = religion_group:christian
+		NOT = { owns = location:jerusalem }
+	}
+
+	allow = {
+		gold >= 75
+		location:jerusalem.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		custom_tooltip = {
+			text = bismarck_geo_pilgrims.cd
+			NOT = { has_variable = bismarck_geo_pilgrims_cd }
+		}
+	}
+
+	ai_will_do = { value = 20 }
+
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate } }
+
+	option = {
+		name = bismarck_geo_pilgrims.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_geo_pilgrims_cd value = yes years = 50 }
+			change_gold_effect = { scale = -3 }
+			location:jerusalem.owner = { save_scope_as = bismarck_jerusalem }
+			scope:bismarck_jerusalem = { change_gold_effect = { scale = 2 } }
+			add_opinion_mutual_effect = { target = scope:bismarck_jerusalem modifier = bismarck_geo_opinion_pilgrims }
+			trigger_event_non_silently = { id = bismarck_georgia.521 days = 60 }
+		}
+	}
+}
+
+bismarck_geo_buy_back = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_geo_buy_back.historical_info
+
+	potential = {
+		has_or_had_tag = GEO
+		current_year >= 1500
+	}
+
+	allow = {
+		gold >= 100
+		at_war = no
+		custom_tooltip = {
+			text = bismarck_geo_buy_back.cd
+			NOT = { has_variable = bismarck_geo_buy_back_cd }
+		}
+	}
+
+	ai_will_do = { value = 20 }
+
+	illustration_tags = { 10 = exterior 10 = happy }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate } }
+
+	option = {
+		name = bismarck_geo_buy_back.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_geo_buy_back_cd value = yes years = 30 }
+			change_gold_effect = { scale = -5 }
+			add_manpower = { value = root.monthly_manpower multiply = 2 }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+			add_country_modifier = { modifier = bismarck_geo_bought_back years = 20 mode = add_and_extend }
+		}
+	}
+}
+
+bismarck_geo_lands_of_tamar = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_geo_lands_of_tamar.historical_info
+
+	potential = { has_or_had_tag = GEO }
+
+	allow = {
+		is_subject = no
+		stability >= 10
+		custom_tooltip = {
+			text = bismarck_geo_lands_of_tamar.cd
+			NOT = { has_variable = bismarck_geo_tamar_cd }
+		}
+		custom_tooltip = {
+			text = bismarck_geo_lands_of_tamar.nb
+			any_neighbor_country = {
+				NOT = { is_allied_with = { target = root } }
+				NOT = { overlord ?= root }
+				any_owned_location = { region = region:caucasus_region }
+			}
+		}
+	}
+
+	ai_will_do = { value = 50 }
+
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = { event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate } }
+
+	option = {
+		name = bismarck_geo_lands_of_tamar.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = bismarck_geo_tamar_cd value = yes years = 20 }
+			change_gold_effect = { scale = -2 }
+			custom_tooltip = bismarck_geo_lands_of_tamar.tt
+			hidden_effect = {
+				every_neighbor_country = {
+					limit = {
+						NOT = { is_allied_with = { target = root } }
+						NOT = { overlord ?= root }
+						any_owned_location = { region = region:caucasus_region }
+					}
+					save_scope_as = bismarck_holder
+					random_owned_location = {
+						limit = { region = region:caucasus_region }
+						province = { save_scope_as = bismarck_claimed_province }
+					}
+					scope:bismarck_holder = { add_opinion = { target = root modifier = bismarck_geo_opinion_tamars_charters } }
+					root = { add_casus_belli = { target = scope:bismarck_holder type = casus_belli:cb_conquer_province province = scope:bismarck_claimed_province years = 15 } }
+				}
+			}
+			add_country_modifier = { modifier = bismarck_geo_tamars_banner years = 15 mode = add_and_extend }
+		}
+	}
+}
