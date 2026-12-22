@@ -14,7 +14,7 @@ bismarck_sic_mero_e_misto = {
 	}
 	country_modifier = {
 		global_nobles_estate_power = 0.25
-		nobles_estate_target_satisfaction = large_privilege_target_satisfaction
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
 		nobles_estate_levy_size = 0.25
 		stability_investment = standard_stability_investment
 		global_max_control = -0.025

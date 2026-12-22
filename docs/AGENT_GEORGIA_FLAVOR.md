@@ -4,6 +4,8 @@ Events, decisions, reforms, laws and more for Georgia (`GEO`). Added December 20
 
 **Status: not verified in the game.** Nothing here has been run in EU5. See "Validation" and "Limitations".
 
+Values and durations were tuned on December 22, 2026 to keep these countries near 75 to 85 percent of the big majors. See [Flavor pack strength](AGENT_FLAVOR_BALANCE.md) for the numbers, the bugs fixed and the remaining checks.
+
 Everything is new content in new files, so there is no baseline commit. No vanilla object is replaced. The only shared hook is an entry added to `yearly_country_pulse`.
 
 ## Files

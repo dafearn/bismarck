@@ -52,6 +52,7 @@ Pushing a `v*` tag makes a GitHub release with a zip of every mod. The old singl
 3. To hook a vanilla on_action from a pack, use its own file with `<on_action> = { on_actions = { <ours> } }`, as the existing files do.
 4. A new pack needs `submods/<name>/.metadata/metadata.json` with the id `bismarck_<name>`, the core's version, and the core as a dependency. Nothing else has to be registered. The build uses the core's thumbnail.
 5. When the core's version changes, change it in every pack too.
+6. A flavor pack should leave its country at about 75 to 85 percent of the big majors. See [Flavor pack strength](AGENT_FLAVOR_BALANCE.md).
 
 `scripts/check_mod.py` enforces 1, 2 and 4 and the matching versions.
 

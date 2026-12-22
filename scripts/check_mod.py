@@ -4,7 +4,7 @@
     python3 scripts/check_mod.py
     python3 scripts/check_mod.py --vanilla "C:/.../Europa Universalis V/game"
 
-Always checked: script syntax (braces, dangling operators), UTF-8 BOMs, duplicate
+Always checked: script syntax (braces, dangling operators, stray !), UTF-8 BOMs, duplicate
 localization keys, message types for our diplomatic actions, unbalanced localization
 markup, and events that script triggers but nothing defines.
 
@@ -82,6 +82,16 @@ def walk(entries, path=()):
         yield key, value, line, path
         if isinstance(value, list):
             yield from walk(value, path + (key,))
+
+
+def stray_macros(entries):
+    """Lines of generator macros such as "!mod" that were never expanded."""
+    for key, value, line in entries:
+        # The tokenizer splits "!mod" into "!" and "mod".
+        if "!" in (key, value):
+            yield line
+        if isinstance(value, list):
+            yield from stray_macros(value)
 
 
 def content(roots, pattern):
@@ -221,6 +231,9 @@ def main():
             trees[path] = parse(read(path))
         except SyntaxError as error:
             report(path, str(error))
+            continue
+        for line in stray_macros(trees[path]):
+            report(path, "stray !, probably an unexpanded generator macro", line)
 
     loc = localization(roots)
     for path in content(roots, "**/localization/**/*.yml"):
