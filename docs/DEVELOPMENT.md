@@ -14,6 +14,8 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Map sharing](AGENT_MAP_SHARING.md): the two player-to-player map actions and their messages.
 - [Tea in the Columbian Exchange](AGENT_TEA_EXCHANGE.md): goods injection, planting rules, and historical validation.
 - [Fort spacing](AGENT_FORT_SPACING.md): MP fort rule build gate (same owner, one fort next to the capital), gameplay tests, checksums, and limits.
+- [Vision alliance](AGENT_VISION_ALLIANCE.md): consensual spectator pact, proxy coverage, final production checks, and the unverified any-distance offer (issue #9).
+- [Anti-raiding pacts](AGENT_ANTI_RAIDING.md): player pact and peace term that keep privateers and coastal raids out of a country's waters; unverified in game.
 - [Fort spacing](AGENT_FORT_SPACING.md): builder and subject rules, gameplay tests, final checksums, and limits.
 - [Supply carts and army food](AGENT_SUPPLY_CARTS.md): logistics food curve, bigger carts, smaller retreat food loss, naval invasion and siege foraging; not yet tested in game.
 - [Settlements](AGENT_SETTLEMENTS.md): catch-up settlement limits, the split Frontier Post, and test evidence.
@@ -25,7 +27,9 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Announce intent to wage war](AGENT_WAR_INTENT.md): in-game record of the 6-month war notice rule; untested.
 - [Border incidents](AGENT_BORDER_INCIDENTS.md): peacetime clashes between neighbouring player armies with seven causes, reparations, feuds and a third player as judge.
 - [Spy network intrigue](AGENT_SPY_INTRIGUE.md): Steal Work of Art covert action, getting stolen art back, Purge Foreign Agents decision, and test status.
+- [War history](AGENT_WAR_HISTORY.md): save-stored chronicle of human wars, hooks, viewer decision, limits, and unverified test plan.
 - [Debug console](AGENT_DEBUG_CONSOLE.md): integrated debug shortcut, source attribution, scan-code input workflow, production checksums, and runtime evidence.
+- [Player diplomatic alerts](AGENT_PLAYER_DIPLO_ALERTS.md): blinking banner and sound for offers from human players, two-template GUI override, alternatives ruled out; unverified in game.
 
 Document each future mod change here, including what changed and why, affected files, runtime test setup and evidence, and anything not verified. Historical tests describe what was actually done; they are not precedents overriding the current testing requirements.
 
