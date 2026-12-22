@@ -1,0 +1,3644 @@
+﻿namespace = bismarck_hun
+
+# Bismarck flavor pack: Hungary.
+# See docs/AGENT_DANUBE_FLAVOR.md.
+
+# One and the Same Liberty
+bismarck_hun.1 = {
+	type = country_event
+	title = bismarck_hun.1.title
+	desc = bismarck_hun.1.desc
+	historical_info = bismarck_hun.1.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1348.1.1
+		to = 1375.1.1
+		monthly_chance = 8
+	}
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		has_ruler = yes
+		at_war = no
+		country_has_estate = estate_type:nobles_estate
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = target_ruler }
+	}
+
+	option = {
+		name = bismarck_hun.1.a
+		historical_option = yes
+		set_variable = bismarck_hun_laws_of_1351
+		grant_estate_privilege = estate_privilege:bismarck_hun_golden_bull
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
+		add_country_modifier = {
+			modifier = bismarck_hun_one_liberty
+			years = 40
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.1.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = {
+			modifier = bismarck_hun_free_land
+			years = 40
+			mode = add_and_extend
+		}
+		add_legitimacy = legitimacy_mild_bonus
+		custom_tooltip = bismarck_hun.1.b.tt
+	}
+
+	option = {
+		name = bismarck_hun.1.c
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+}
+
+# The Daughter Who Was Crowned King
+bismarck_hun.2 = {
+	type = country_event
+	title = bismarck_hun.2.title
+	desc = bismarck_hun.2.desc
+	historical_info = bismarck_hun.2.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1370.1.1
+		to = 1400.1.1
+		monthly_chance = 8
+	}
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		has_ruler = yes
+		ruler = { is_female = yes }
+		at_war = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		save_scope_as = bismarck_hun
+		ruler = { save_scope_as = target_ruler }
+		if = {
+			limit = { country_exists = c:NAP }
+			c:NAP = { save_scope_as = target_country }
+		}
+		create_character = {
+			first_name = name_nicholas
+			last_name = bismarck_name_garai
+			age = 52
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:nobles_estate
+			adm = { 65 80 }
+			dip = { 60 80 }
+			mil = { 55 70 }
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.2.a
+		historical_option = yes
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = -2 }
+		if = {
+			limit = { exists = scope:target_country }
+			scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.3 days = 20 } }
+			custom_tooltip = bismarck_hun.2.a.tt
+		}
+		else = { !leg severe_bonus }
+	}
+
+	option = {
+		name = bismarck_hun.2.b
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				government_type = government_type:monarchy is_subject = no NOT = { is_at_war_with = root } NOT = { this = scope:target_country }
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = bismarck_suitor
+		}
+		if = {
+			limit = { exists = scope:bismarck_suitor }
+			scope:bismarck_suitor = { save_scope_as = target_suitor_country }
+			add_opinion_mutual_effect = { target = scope:bismarck_suitor modifier = bismarck_hun_queens_wedding }
+		}
+		add_legitimacy = legitimacy_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = {
+			modifier = bismarck_hun_queen_and_consort
+			years = 15
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.2.c
+		add_prestige = prestige_severe_bonus
+		add_government_power = government_power_mild_bonus
+		add_stability = stability_severe_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = {
+			modifier = bismarck_hun_king_mary
+			years = 15
+			mode = add_and_extend
+		}
+	}
+}
+
+# An Invitation from the South of ...
+bismarck_hun.3 = {
+	type = country_event
+	title = bismarck_hun.3.title
+	desc = bismarck_hun.3.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = bismarck_claimant }
+	}
+
+	option = {
+		name = bismarck_hun.3.a
+		historical_option = yes
+		ai_will_select = { value = 45 }
+		add_casus_belli = { target = scope:bismarck_hun type = casus_belli:cb_claim_throne years = 10 }
+		add_prestige = prestige_severe_bonus
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_came_for_our_crown }
+		scope:bismarck_hun = { trigger_event_non_silently = { id = bismarck_hun.4 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_hun.3.b
+		ai_will_select = { value = 30 }
+		add_opinion_mutual_effect = { target = scope:bismarck_hun modifier = bismarck_hun_returned_the_letter }
+		add_stability = stability_mild_bonus
+		scope:bismarck_hun = { trigger_event_non_silently = { id = bismarck_hun.5 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_hun.3.c
+		ai_will_select = { value = 25 }
+		random_list = {
+			50 = {
+				add_prestige = prestige_extreme_bonus
+				add_casus_belli = { target = scope:bismarck_hun type = casus_belli:cb_claim_throne years = 25 }
+				add_opinion_mutual_effect = { target = scope:bismarck_hun modifier = bismarck_hun_returned_the_letter }
+			}
+			50 = {
+				kill_character = { target = scope:bismarck_claimant reason = assassination }
+				add_casus_belli = { target = scope:bismarck_hun type = casus_belli:cb_humiliate years = 15 }
+				reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_strong_door_opinion }
+			}
+		}
+		custom_tooltip = bismarck_hun.3.c.tt
+	}
+}
+
+# The Cousin Has Landed
+bismarck_hun.4 = {
+	type = country_event
+	title = bismarck_hun.4.title
+	desc = bismarck_hun.4.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_claimant
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.4.a
+		historical_option = yes
+		add_country_modifier = {
+			modifier = bismarck_hun_strong_door
+			years = 10
+			mode = add_and_extend
+		}
+		add_spy_network = { target = scope:target_country value = 20 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_hun.4.b
+		add_army_tradition = army_tradition_severe_bonus
+		add_casus_belli = { target = scope:target_country type = casus_belli:cb_humiliate years = 10 }
+		add_country_modifier = {
+			modifier = bismarck_hun_king_mary
+			years = 10
+			mode = add_and_extend
+		}
+	}
+}
+
+# A Letter Returned Unopened
+bismarck_hun.5 = {
+	type = country_event
+	title = bismarck_hun.5.title
+	desc = bismarck_hun.5.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.5.a
+		historical_option = yes
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_hun.5.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_stability = stability_severe_bonus
+	}
+}
+
+# Zadar, a Hundred Thousand Ducats
+bismarck_hun.6 = {
+	type = country_event
+	title = bismarck_hun.6.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { owns = location:zadar }
+				desc = bismarck_hun.6.desc.a
+			}
+			triggered_desc = {
+				desc = bismarck_hun.6.desc
+			}
+		}
+	}
+	historical_info = bismarck_hun.6.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1385.1.1
+		to = 1425.1.1
+		monthly_chance = 6
+	}
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		country_exists = c:VEN
+		NOT = { is_at_war_with = c:VEN }
+		is_subject = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		c:VEN = { save_scope_as = target_country }
+		location:zadar = { save_scope_as = target_location }
+	}
+
+	option = {
+		name = bismarck_hun.6.a
+		scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.7 days = 15 } }
+		add_prestige = prestige_severe_penalty
+		custom_tooltip = bismarck_hun.6.a.tt
+	}
+
+	option = {
+		name = bismarck_hun.6.b
+		historical_option = yes
+		add_prestige = prestige_severe_bonus
+		reverse_add_opinion = { target = scope:target_country modifier = bismarck_hun_would_not_sell }
+		add_opinion = { target = scope:target_country modifier = bismarck_hun_would_not_sell }
+		add_casus_belli = { target = scope:target_country type = casus_belli:cb_conquer_province province = location:zadar.province years = 15 }
+	}
+}
+
+# The Heavy Trunk
+bismarck_hun.7 = {
+	type = country_event
+	title = bismarck_hun.7.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:bismarck_hun = { owns = location:zadar } }
+				desc = bismarck_hun.7.desc.a
+			}
+			triggered_desc = {
+				desc = bismarck_hun.7.desc
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.7.a
+		historical_option = yes
+		ai_will_select = { value = 70 }
+		transfer_gold_effect_bounded = { target = scope:bismarck_hun scale = -12 min = 60 max = 5000 }
+		if = {
+			limit = { scope:bismarck_hun = { owns = location:zadar } }
+			location:zadar = { change_location_owner = root }
+		}
+		add_prestige = prestige_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_hun modifier = bismarck_hun_dalmatian_sale }
+	}
+
+	option = {
+		name = bismarck_hun.7.b
+		ai_will_select = { value = 30 }
+		add_prestige = prestige_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_would_not_sell }
+	}
+}
+
+# A Cross on the Danube
+bismarck_hun.8 = {
+	type = country_event
+	title = bismarck_hun.8.title
+	desc = bismarck_hun.8.desc
+	historical_info = bismarck_hun.8.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1385.1.1
+		to = 1420.1.1
+		monthly_chance = 8
+	}
+	major = yes
+	major_trigger = { religion = religion:catholic }
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		religion = religion:catholic
+		country_exists = c:TUR
+		has_ruler = yes
+		NOT = { is_at_war_with = c:TUR }
+		is_subject = no
+		any_owned_location = {
+			OR = { area = area:slavonia_area area = area:south_alfold_area area = area:transylvania_area }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		ruler = { save_scope_as = target_ruler }
+		c:TUR = { save_scope_as = bismarck_sultan_country }
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				religion = religion:catholic is_subject = no at_war = no NOT = { this = c:TUR }
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = bismarck_crusader_one
+		}
+		if = {
+			limit = { exists = scope:bismarck_crusader_one }
+			ordered_country = {
+				limit = {
+					NOT = { this = root }
+					within_diplomatic_range = root
+					religion = religion:catholic is_subject = no at_war = no NOT = { this = scope:bismarck_crusader_one }
+				}
+				order_by = bismarck_danube_court_weight
+				max = 1
+				check_range_bounds = no
+				save_scope_as = bismarck_crusader_two
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hun.8.a
+		historical_option = yes
+		add_casus_belli = { target = c:TUR type = casus_belli:cb_war_from_event years = 5 }
+		add_religious_influence = religious_influence_extreme_bonus
+		add_army_tradition = army_tradition_severe_bonus
+		if = {
+			limit = { exists = scope:bismarck_crusader_one }
+			scope:bismarck_crusader_one = { trigger_event_non_silently = { id = bismarck_hun.9 days = 15 } }
+		}
+		if = {
+			limit = { exists = scope:bismarck_crusader_two }
+			scope:bismarck_crusader_two = { trigger_event_non_silently = { id = bismarck_hun.9 days = 15 } }
+		}
+		custom_tooltip = bismarck_hun.8.a.tt
+	}
+
+	option = {
+		name = bismarck_hun.8.b
+		change_gold_effect = { scale = 4 }
+		add_prestige = prestige_mild_penalty
+		add_country_modifier = {
+			modifier = bismarck_hun_border_castles
+			years = 25
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.8.c
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_severe_penalty
+		add_religious_influence = religious_influence_severe_penalty
+		add_opinion_mutual_effect = { target = c:TUR modifier = bismarck_hun_border_truce }
+	}
+}
+
+# The King of ... Asks for Knights
+bismarck_hun.9 = {
+	type = country_event
+	title = bismarck_hun.9.title
+	desc = bismarck_hun.9.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_hun.9.a
+		historical_option = yes
+		ai_will_select = { value = 30 add = { value = "opinion(scope:bismarck_hun)" divide = 2 } min = 1 }
+		change_gold_effect = { scale = -3 }
+		add_yearly_manpower = -0.2
+		add_army_tradition = army_tradition_severe_bonus
+		add_religious_influence = religious_influence_severe_bonus
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_sent_crusaders }
+		scope:bismarck_hun = { trigger_event_non_silently = { id = bismarck_hun.10 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_hun.9.b
+		ai_will_select = { value = 40 }
+		change_gold_effect = { scale = -1 }
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_sent_velvet }
+		add_prestige = prestige_weak_penalty
+	}
+
+	option = {
+		name = bismarck_hun.9.c
+		ai_will_select = { value = 30 }
+		add_religious_influence = religious_influence_mild_penalty
+		add_stability = stability_weak_bonus
+	}
+}
+
+# Green Velvet Tents
+bismarck_hun.10 = {
+	type = country_event
+	title = bismarck_hun.10.title
+	desc = bismarck_hun.10.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.10.a
+		historical_option = yes
+		add_army_tradition = army_tradition_mild_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_western_knights
+			years = 5
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.10.b
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_western_knights
+			years = 3
+			mode = add_and_extend
+		}
+		add_army_tradition = army_tradition_severe_bonus
+	}
+}
+
+# The King Is in the Tower of ...
+bismarck_hun.11 = {
+	type = country_event
+	title = bismarck_hun.11.title
+	desc = bismarck_hun.11.desc
+	historical_info = bismarck_hun.11.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1395.1.1
+		to = 1420.1.1
+		monthly_chance = 7
+	}
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		has_ruler = yes
+		ruler = { is_adult = yes }
+		country_has_estate = estate_type:nobles_estate
+		"estate_satisfaction(estate_type:nobles_estate)" < 0.55
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = target_ruler }
+		create_character = {
+			first_name = name_john
+			last_name = bismarck_name_kanizsai
+			age = 40
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:clergy_estate
+			adm = { 65 80 }
+			dip = { 70 85 }
+			mil = { 20 35 }
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.11.a
+		historical_option = yes
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_legitimacy = legitimacy_severe_penalty
+		add_stability = stability_mild_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_league_of_barons
+			years = 25
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.11.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_severe_bonus
+		add_stability = stability_severe_penalty
+		change_gold_effect = { scale = 5 }
+	}
+
+	option = {
+		name = bismarck_hun.11.c
+		unlock_government_reform_effect = { type = bismarck_hun_two_crowns_diet }
+		add_reform = government_reform:bismarck_hun_two_crowns_diet
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		add_government_power = government_power_severe_penalty
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_right }
+	}
+}
+
+# The Sledge on the Frozen Danube
+bismarck_hun.14 = {
+	type = country_event
+	title = bismarck_hun.14.title
+	desc = bismarck_hun.14.desc
+	historical_info = bismarck_hun.14.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1435.1.1
+		to = 1460.1.1
+		monthly_chance = 10
+	}
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		religion = religion:catholic
+		is_subject = no
+		at_war = no
+		OR = { country_exists = c:HAB country_exists = c:BOH }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		if = {
+			limit = { country_exists = c:HAB }
+			c:HAB = { save_scope_as = target_country }
+		}
+		else = { c:BOH = { save_scope_as = target_country } }
+		create_character = {
+			first_name = name_helen
+			last_name = bismarck_name_kottanner
+			female = yes
+			age = 40
+			culture = culture:danube_bavarian
+			religion = religion:catholic
+			estate = estate_type:burghers_estate
+			adm = { 50 65 }
+			dip = { 70 85 }
+			mil = { 30 45 }
+			create_in_limbo = yes
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.14.a
+		historical_option = yes
+		add_legitimacy = legitimacy_extreme_penalty
+		add_prestige = prestige_severe_penalty
+		add_country_modifier = {
+			modifier = bismarck_hun_no_crown
+			months = -1
+			mode = add_and_extend
+		}
+		set_variable = bismarck_hun_crown_stolen
+		scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.15 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_hun.14.b
+		add_legitimacy = legitimacy_severe_penalty
+		add_religious_influence = religious_influence_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = {
+			modifier = bismarck_hun_no_crown
+			months = -1
+			mode = add_and_extend
+		}
+		set_variable = bismarck_hun_crown_stolen
+		scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.15 days = 20 } }
+		custom_tooltip = bismarck_hun.14.b.tt
+	}
+}
+
+# A Red Cushion
+bismarck_hun.15 = {
+	type = country_event
+	title = bismarck_hun.15.title
+	desc = bismarck_hun.15.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.15.a
+		historical_option = yes
+		ai_will_select = { value = 60 }
+		add_prestige = prestige_severe_bonus
+		set_variable = bismarck_holds_hungarian_crown
+		add_country_modifier = {
+			modifier = bismarck_hab_holds_the_crown
+			years = 40
+			mode = add_and_extend
+		}
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_has_our_crown }
+		scope:bismarck_hun = { trigger_event_non_silently = { id = bismarck_hun.16 days = { 1100 2500 } } }
+	}
+
+	option = {
+		name = bismarck_hun.15.b
+		ai_will_select = { value = 25 }
+		add_prestige = prestige_extreme_bonus
+		add_legitimacy = legitimacy_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_hun modifier = bismarck_hun_returned_our_crown }
+		scope:bismarck_hun = { trigger_event_non_silently = { id = bismarck_hun.18 days = 10 } }
+	}
+
+	option = {
+		name = bismarck_hun.15.c
+		ai_will_select = { value = 15 }
+		add_prestige = prestige_mild_bonus
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_has_our_crown }
+		add_casus_belli = { target = scope:bismarck_hun type = casus_belli:cb_claim_throne years = 25 }
+		set_variable = bismarck_holds_hungarian_crown
+		scope:bismarck_hun = { trigger_event_non_silently = { id = bismarck_hun.16 days = { 1100 2500 } } }
+		custom_tooltip = bismarck_hun.15.c.tt
+	}
+}
+
+# The Price of a Crown
+bismarck_hun.16 = {
+	type = country_event
+	title = bismarck_hun.16.title
+	desc = bismarck_hun.16.desc
+	historical_info = bismarck_hun.16.historical_info
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		has_variable = bismarck_hun_crown_stolen
+		scope:target_country = { has_variable = bismarck_holds_hungarian_crown }
+		NOT = { is_at_war_with = scope:target_country }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_hun.16.a
+		historical_option = yes
+		transfer_gold_effect_bounded = { target = scope:target_country scale = -10 min = 50 max = 5000 }
+		trigger_event_non_silently = { id = bismarck_hun.18 days = 20 }
+		scope:target_country = {
+			remove_variable = bismarck_holds_hungarian_crown
+			remove_country_modifier = bismarck_hab_holds_the_crown
+		}
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_crown_ransomed }
+	}
+
+	option = {
+		name = bismarck_hun.16.b
+		transfer_gold_effect_bounded = { target = scope:target_country scale = -4 min = 20 max = 5000 }
+		trigger_event_non_silently = { id = bismarck_hun.18 days = 20 }
+		scope:target_country = {
+			remove_variable = bismarck_holds_hungarian_crown
+			remove_country_modifier = bismarck_hab_holds_the_crown
+			trigger_event_non_silently = { id = bismarck_hun.17 days = 5 }
+		}
+	}
+
+	option = {
+		name = bismarck_hun.16.c
+		add_casus_belli = { target = scope:target_country type = casus_belli:cb_humiliate years = 15 }
+		add_casus_belli = { target = scope:target_country type = casus_belli:cb_war_from_event years = 15 }
+		add_prestige = prestige_severe_bonus
+		add_army_tradition = army_tradition_mild_bonus
+		trigger_event_non_silently = { id = bismarck_hun.19 days = { 1500 3000 } }
+	}
+}
+
+# The Little Clause
+bismarck_hun.17 = {
+	type = country_event
+	title = bismarck_hun.17.title
+	desc = bismarck_hun.17.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.17.a
+		historical_option = yes
+		add_legitimacy = legitimacy_severe_bonus
+		add_casus_belli = { target = scope:bismarck_hun type = casus_belli:cb_claim_throne years = 60 }
+		add_country_modifier = {
+			modifier = bismarck_hab_succession_clause
+			years = 60
+			mode = add_and_extend
+		}
+	}
+}
+
+# The Bells of ...
+bismarck_hun.18 = {
+	type = country_event
+	title = bismarck_hun.18.title
+	desc = bismarck_hun.18.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.18.a
+		historical_option = yes
+		add_legitimacy = legitimacy_extreme_bonus
+		add_prestige = prestige_severe_bonus
+		add_stability = stability_severe_bonus
+		remove_country_modifier = bismarck_hun_no_crown
+		remove_variable = bismarck_hun_crown_stolen
+		add_country_modifier = {
+			modifier = bismarck_hun_crown_returned
+			years = 25
+			mode = add_and_extend
+		}
+	}
+}
+
+# Who Has the Crown?
+bismarck_hun.19 = {
+	type = country_event
+	hide_portraits = yes
+	title = bismarck_hun.19.title
+	desc = bismarck_hun.19.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		has_variable = bismarck_hun_crown_stolen
+		exists = scope:target_country
+		NOT = { is_at_war_with = scope:target_country }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.19.a
+		historical_option = yes
+		transfer_gold_effect_bounded = { target = scope:target_country scale = -10 min = 50 max = 5000 }
+		trigger_event_non_silently = { id = bismarck_hun.18 days = 20 }
+		scope:target_country = {
+			remove_variable = bismarck_holds_hungarian_crown
+			remove_country_modifier = bismarck_hab_holds_the_crown
+		}
+	}
+
+	option = {
+		name = bismarck_hun.19.b
+		remove_country_modifier = bismarck_hun_no_crown
+		remove_variable = bismarck_hun_crown_stolen
+		add_legitimacy = legitimacy_mild_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_severe_bonus
+	}
+}
+
+# Four Strokes
+bismarck_hun.22 = {
+	type = country_event
+	title = bismarck_hun.22.title
+	desc = bismarck_hun.22.desc
+	historical_info = bismarck_hun.22.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1450.1.1
+		to = 1475.1.1
+		monthly_chance = 10
+	}
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		has_ruler = yes
+		is_subject = no
+		NOT = { ruler.dynasty ?= dynasty:hunyadi_dynasty }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = target_ruler }
+		create_character = {
+			first_name = bismarck_name_laszlo
+			dynasty = dynasty:hunyadi_dynasty
+			birth_date = 1431.4.10
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:nobles_estate
+			adm = { 50 65 }
+			dip = { 50 65 }
+			mil = { 65 80 }
+			save_scope_as = target_character
+		}
+		create_character = {
+			first_name = name_matthias
+			dynasty = dynasty:hunyadi_dynasty
+			birth_date = 1443.2.23
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:nobles_estate
+			adm = { 85 95 }
+			dip = { 80 92 }
+			mil = { 80 92 }
+			script = bismarck_hun_matthias
+			save_scope_as = target_heir
+		}
+	}
+
+	option = {
+		name = bismarck_hun.22.a
+		historical_option = yes
+		kill_character = { target = scope:target_character reason = beheading }
+		add_legitimacy = legitimacy_extreme_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_stability = stability_severe_penalty
+		set_variable = bismarck_hun_fourth_stroke
+		trigger_event_non_silently = { id = bismarck_hun.23 days = { 200 500 } }
+	}
+
+	option = {
+		name = bismarck_hun.22.b
+		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_mercy_on_the_scaffold
+			years = 20
+			mode = add_and_extend
+		}
+		add_army_tradition = army_tradition_mild_bonus
+	}
+}
+
+# On the Ice
+bismarck_hun.23 = {
+	type = country_event
+	title = bismarck_hun.23.title
+	desc = bismarck_hun.23.desc
+	historical_info = bismarck_hun.23.historical_info
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		has_variable = bismarck_hun_fourth_stroke
+		exists = character:bismarck_hun_matthias
+		character:bismarck_hun_matthias = { is_alive = yes }
+		is_subject = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		character:bismarck_hun_matthias = { save_scope_as = target_character }
+		ruler ?= { save_scope_as = target_ruler }
+		save_scope_as = bismarck_hun
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				is_neighbor_of = root is_subject = no government_type = government_type:monarchy
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = target_country
+		}
+	}
+
+	option = {
+		name = bismarck_hun.23.a
+		historical_option = yes
+		set_new_ruler = character:bismarck_hun_matthias
+		add_legitimacy = legitimacy_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_raven_king
+			years = 40
+			mode = add_and_extend
+		}
+		unlock_government_reform_effect = { type = bismarck_hun_standing_host }
+		custom_tooltip = bismarck_hun.23.a.tt
+	}
+
+	option = {
+		name = bismarck_hun.23.b
+		trigger = {
+			exists = scope:target_country
+		}
+		scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.24 days = 15 } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_stability = stability_severe_penalty
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_offered_the_crown }
+	}
+
+	option = {
+		name = bismarck_hun.23.c
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_stability = stability_severe_penalty
+	}
+}
+
+# The Barons of ... Would Prefer You
+bismarck_hun.24 = {
+	type = country_event
+	title = bismarck_hun.24.title
+	desc = bismarck_hun.24.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = target_ruler }
+	}
+
+	option = {
+		name = bismarck_hun.24.a
+		historical_option = yes
+		ai_will_select = { value = 55 }
+		add_casus_belli = { target = scope:bismarck_hun type = casus_belli:cb_claim_throne years = 15 }
+		add_prestige = prestige_severe_bonus
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_came_for_our_crown }
+	}
+
+	option = {
+		name = bismarck_hun.24.b
+		ai_will_select = { value = 45 }
+		add_stability = stability_mild_bonus
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_returned_the_letter }
+	}
+}
+
+# The King Is Digging Your Vineyard
+bismarck_hun.25 = {
+	type = country_event
+	title = bismarck_hun.25.title
+	desc = bismarck_hun.25.desc
+	historical_info = bismarck_hun.25.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1458.1.1
+		to = 1495.1.1
+		monthly_chance = 7
+	}
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		has_ruler = yes
+		ruler = { is_adult = yes is_female = no }
+		at_war = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		ruler = { save_scope_as = target_ruler }
+	}
+
+	option = {
+		name = bismarck_hun.25.a
+		historical_option = yes
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_stability = stability_severe_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_matthias_the_just
+			years = 30
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.25.b
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_hun.25.c
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+# A Princess from Naples, and Her Forks
+bismarck_hun.26 = {
+	type = country_event
+	title = bismarck_hun.26.title
+	desc = bismarck_hun.26.desc
+	historical_info = bismarck_hun.26.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1465.1.1
+		to = 1500.1.1
+		monthly_chance = 7
+	}
+	image = "gfx/interface/illustrations/institutions/renaissance.dds"
+
+	trigger = {
+		has_ruler = yes
+		country_exists = c:NAP
+		NOT = { is_at_war_with = c:NAP }
+		ruler = { is_adult = yes is_female = no is_married = no }
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hun
+		ruler = { save_scope_as = target_ruler }
+		c:NAP = { save_scope_as = target_country }
+		create_character = {
+			first_name = name_beatrix
+			last_name = bismarck_name_aragona
+			female = yes
+			birth_date = 1457.11.14
+			culture = culture:neapolitan
+			religion = religion:catholic
+			estate = estate_type:crown_estate
+			adm = { 55 70 }
+			dip = { 70 85 }
+			mil = { 15 30 }
+			create_in_limbo = yes
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.26.a
+		historical_option = yes
+		change_gold_effect = { scale = -5 }
+		ruler = { marry_character = scope:target_character }
+		add_prestige = prestige_extreme_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_renaissance_court
+			years = 40
+			mode = add_and_extend
+		}
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_queens_wedding }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		location:buda = {
+			add_location_modifier = {
+				modifier = bismarck_hun_corvina
+				years = 60
+				mode = add_and_extend
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hun.26.b
+		ruler = { marry_character = scope:target_character }
+		add_prestige = prestige_severe_bonus
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_queens_wedding }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_hun.26.c
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_mild_penalty
+		reverse_add_opinion = { target = scope:target_country modifier = bismarck_hun_sent_back_the_bride }
+	}
+}
+
+# The Prisoner of Visegrád
+bismarck_hun.27 = {
+	type = country_event
+	title = bismarck_hun.27.title
+	desc = bismarck_hun.27.desc
+	historical_info = bismarck_hun.27.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1455.1.1
+		to = 1480.1.1
+		monthly_chance = 8
+	}
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		country_exists = c:WAL
+		is_subject = no
+		NOT = { c:WAL = { is_at_war_with = root } }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		c:WAL = { save_scope_as = target_country }
+		if = {
+			limit = {
+				exists = character:wal_vlad_tepes
+				character:wal_vlad_tepes = { is_alive = yes }
+			}
+			character:wal_vlad_tepes = { save_scope_as = target_character }
+		}
+		else = {
+			create_character = {
+				first_name = name_vlad
+				dynasty = dynasty:basarab_dynasty
+				birth_date = 1431.11.1
+				culture = culture:wallachian
+				religion = religion:orthodox
+				estate = estate_type:nobles_estate
+				adm = { 50 65 }
+				dip = { 20 35 }
+				mil = { 85 95 }
+				create_in_limbo = yes
+				save_scope_as = target_character
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hun.27.a
+		historical_option = yes
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_the_impalers_chair
+			years = 12
+			mode = add_and_extend
+		}
+		reverse_add_opinion = { target = scope:target_country modifier = bismarck_hun_gaoler }
+		trigger_event_non_silently = { id = bismarck_hun.28 days = { 1500 3500 } }
+	}
+
+	option = {
+		name = bismarck_hun.27.b
+		scope:target_country = {
+			add_yearly_manpower = 0.5
+			add_army_tradition = army_tradition_severe_bonus
+		}
+		change_gold_effect = { scale = -4 }
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_voivodes_ally }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+}
+
+# Mice on Small Sticks
+bismarck_hun.28 = {
+	type = country_event
+	title = bismarck_hun.28.title
+	desc = bismarck_hun.28.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:target_character
+		scope:target_character = { is_alive = yes }
+		country_exists = c:WAL
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.28.a
+		historical_option = yes
+		add_army_tradition = army_tradition_severe_bonus
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_voivodes_ally }
+		scope:target_country = {
+			add_yearly_manpower = 0.3
+			if = {
+				limit = { exists = c:TUR }
+				add_casus_belli = { target = c:TUR type = casus_belli:cb_humiliate years = 10 }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hun.28.b
+		add_stability = stability_weak_bonus
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+# Thirty Months without Pay
+bismarck_hun.29 = {
+	type = country_event
+	title = bismarck_hun.29.title
+	desc = bismarck_hun.29.desc
+	historical_info = bismarck_hun.29.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1475.1.1
+		to = 1510.1.1
+		monthly_chance = 7
+	}
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		at_war = no
+		army_size > 5
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = name_paul
+			last_name = bismarck_name_kinizsi
+			birth_date = 1432.1.1
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:nobles_estate
+			adm = { 20 35 }
+			dip = { 20 35 }
+			mil = { 85 95 }
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.29.a
+		historical_option = yes
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_yearly_manpower = -1
+		add_army_tradition = army_tradition_extreme_penalty
+		set_variable = bismarck_hun_black_army_gone
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
+		add_country_modifier = {
+			modifier = bismarck_hun_barons_peace
+			years = 30
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.29.b
+		change_gold_effect = { scale = -12 }
+		unlock_government_reform_effect = { type = bismarck_hun_standing_host }
+		add_reform = government_reform:bismarck_hun_standing_host
+		add_army_tradition = army_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		set_variable = bismarck_hun_black_army_kept
+	}
+
+	option = {
+		name = bismarck_hun.29.c
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				is_subject = no at_war = yes NOT = { is_at_war_with = root }
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = bismarck_employer
+		}
+		save_scope_as = bismarck_hun
+		if = {
+			limit = { exists = scope:bismarck_employer }
+			scope:bismarck_employer = { trigger_event_non_silently = { id = bismarck_hun.30 days = 10 } }
+		}
+		else = { !gold 3 }
+		add_army_tradition = army_tradition_mild_penalty
+		custom_tooltip = bismarck_hun.29.c.tt
+	}
+}
+
+# Black Breastplates for Hire
+bismarck_hun.30 = {
+	type = country_event
+	title = bismarck_hun.30.title
+	desc = bismarck_hun.30.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.30.a
+		historical_option = yes
+		ai_will_select = { value = 60 }
+		transfer_gold_effect_bounded = { target = scope:bismarck_hun scale = -6 min = 30 max = 5000 }
+		add_yearly_manpower = 1
+		add_country_modifier = {
+			modifier = bismarck_hun_black_army_abroad
+			years = 8
+			mode = add_and_extend
+		}
+		add_opinion_mutual_effect = { target = scope:bismarck_hun modifier = bismarck_hun_sent_crusaders }
+	}
+
+	option = {
+		name = bismarck_hun.30.b
+		ai_will_select = { value = 40 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+# No Foreigner Shall Wear It
+bismarck_hun.31 = {
+	type = country_event
+	title = bismarck_hun.31.title
+	desc = bismarck_hun.31.desc
+	historical_info = bismarck_hun.31.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1490.1.1
+		to = 1526.1.1
+		monthly_chance = 7
+	}
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		country_has_estate = estate_type:nobles_estate
+		at_war = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		create_character = {
+			first_name = name_stephen
+			last_name = bismarck_name_werboczy
+			birth_date = 1458.1.1
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:nobles_estate
+			adm = { 75 85 }
+			dip = { 65 80 }
+			mil = { 20 35 }
+			save_scope_as = target_character
+		}
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				is_neighbor_of = root is_subject = no government_type = government_type:monarchy
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = target_country
+		}
+	}
+
+	option = {
+		name = bismarck_hun.31.a
+		historical_option = yes
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+		add_country_modifier = {
+			modifier = bismarck_hun_rakos_resolution
+			years = 40
+			mode = add_and_extend
+		}
+		if = {
+			limit = { exists = scope:target_country }
+			reverse_add_opinion = { target = scope:target_country modifier = bismarck_hun_shut_the_door }
+		}
+		add_legitimacy = legitimacy_mild_bonus
+	}
+
+	option = {
+		name = bismarck_hun.31.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_word_is_kept
+			years = 25
+			mode = add_and_extend
+		}
+		if = {
+			limit = { exists = scope:target_country }
+			add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_kept_a_promise }
+		}
+	}
+}
+
+# The Fuggers' Copper
+bismarck_hun.32 = {
+	type = country_event
+	title = bismarck_hun.32.title
+	desc = bismarck_hun.32.desc
+	historical_info = bismarck_hun.32.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1490.1.1
+		to = 1530.1.1
+		monthly_chance = 7
+	}
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		owns = location:banska_bystrica
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+		location:banska_bystrica = { save_scope_as = target_location }
+		create_character = {
+			first_name = name_john
+			last_name = bismarck_name_thurzo
+			birth_date = 1437.4.30
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:burghers_estate
+			adm = { 85 95 }
+			dip = { 60 75 }
+			mil = { 10 25 }
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.32.a
+		historical_option = yes
+		change_gold_effect = { scale = 15 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = {
+			modifier = bismarck_hun_fugger_boycott
+			years = 20
+			mode = add_and_extend
+		}
+		add_stability = stability_mild_penalty
+	}
+
+	option = {
+		name = bismarck_hun.32.b
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		location:banska_bystrica = {
+			add_location_modifier = {
+				modifier = bismarck_hun_copper_cellar
+				years = 60
+				mode = add_and_extend
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hun.32.c
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		location:banska_bystrica = {
+			add_location_modifier = {
+				modifier = bismarck_hun_copper_cellar
+				years = 60
+				mode = add_and_extend
+			}
+		}
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_left }
+	}
+}
+
+# The Bloody Sword
+bismarck_hun.35 = {
+	type = country_event
+	title = bismarck_hun.35.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = bismarck_hun_black_army_gone }
+				desc = bismarck_hun.35.desc.a
+			}
+			triggered_desc = {
+				trigger = { has_variable = bismarck_hun_black_army_kept }
+				desc = bismarck_hun.35.desc.b
+			}
+			triggered_desc = {
+				desc = bismarck_hun.35.desc
+			}
+		}
+	}
+	historical_info = bismarck_hun.35.historical_info
+	outcome = negative
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1500.1.1
+		to = 1560.1.1
+		monthly_chance = 14
+	}
+	major = yes
+	major_trigger = { OR = { religion.group = religion_group:christian is_at_war_with = scope:from } }
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		country_exists = c:TUR
+		is_at_war_with = c:TUR
+		has_ruler = yes
+		ruler = { is_adult = yes }
+		is_subject = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		ruler = { save_scope_as = target_ruler }
+		c:TUR = { save_scope_as = bismarck_sultan_country }
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				religion.group = religion_group:christian is_subject = no NOT = { is_at_war_with = root }
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = target_country
+		}
+		create_character = {
+			first_name = name_paul
+			last_name = bismarck_name_tomori
+			birth_date = 1475.1.1
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:clergy_estate
+			adm = { 45 60 }
+			dip = { 30 45 }
+			mil = { 65 80 }
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.35.a
+		historical_option = yes
+		add_army_tradition = army_tradition_extreme_bonus
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_mohacs_now
+			years = 2
+			mode = add_and_extend
+		}
+		if = {
+			limit = { has_variable = bismarck_hun_black_army_kept }
+			add_country_modifier = {
+				modifier = bismarck_hun_black_army_abroad
+				years = 3
+				mode = add_and_extend
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		set_variable = bismarck_hun_mohacs
+		random_list = {
+			65 = {
+				scope:target_ruler = { add_character_modifier = { modifier = bismarck_hun_survivor months = -1 mode = add_and_extend } }
+			}
+			35 = { kill_character = { target = scope:target_ruler reason = drowning_river } }
+		}
+		trigger_event_non_silently = { id = bismarck_hun.37 days = { 200 500 } }
+		custom_tooltip = bismarck_hun.35.a.tt
+	}
+
+	option = {
+		name = bismarck_hun.35.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_prestige = prestige_severe_penalty
+		add_country_modifier = {
+			modifier = bismarck_hun_scorched_plain
+			years = 4
+			mode = add_and_extend
+		}
+		add_stability = stability_mild_penalty
+	}
+
+	option = {
+		name = bismarck_hun.35.c
+		trigger = {
+			exists = scope:target_country
+		}
+		scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.36 days = 10 } }
+		add_prestige = prestige_mild_penalty
+		add_country_modifier = {
+			modifier = bismarck_hun_scorched_plain
+			years = 2
+			mode = add_and_extend
+		}
+	}
+}
+
+# 'We Are Christendom's Shield, and the Shield Is Cracked'
+bismarck_hun.36 = {
+	type = country_event
+	title = bismarck_hun.36.title
+	desc = bismarck_hun.36.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.36.a
+		historical_option = yes
+		ai_will_select = { value = 30 add = { value = "opinion(scope:bismarck_hun)" divide = 2 } min = 1 }
+		transfer_gold_effect_bounded = { target = scope:bismarck_hun scale = -6 min = 30 max = 5000 }
+		add_yearly_manpower = -0.3
+		scope:bismarck_hun = { add_yearly_manpower = 0.4 }
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_sent_crusaders }
+		add_religious_influence = religious_influence_severe_bonus
+		add_prestige = prestige_severe_bonus
+	}
+
+	option = {
+		name = bismarck_hun.36.b
+		ai_will_select = { value = 40 }
+		add_religious_influence = religious_influence_mild_bonus
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_sent_velvet }
+	}
+
+	option = {
+		name = bismarck_hun.36.c
+		ai_will_select = { value = 25 }
+		add_casus_belli = { target = scope:bismarck_hun type = casus_belli:cb_claim_throne years = 15 }
+		add_prestige = prestige_mild_penalty
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_came_for_our_crown }
+	}
+}
+
+# Two Kings
+bismarck_hun.37 = {
+	type = country_event
+	title = bismarck_hun.37.title
+	desc = bismarck_hun.37.desc
+	historical_info = bismarck_hun.37.historical_info
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		has_variable = bismarck_hun_mohacs
+		is_subject = no
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		ruler_or_regent = { save_scope_as = target_ruler }
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				is_neighbor_of = root religion.group = religion_group:christian is_subject = no government_type = government_type:monarchy
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = target_country
+		}
+		create_character = {
+			first_name = name_john
+			last_name = bismarck_name_szapolyai
+			birth_date = 1487.2.2
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:nobles_estate
+			adm = { 55 70 }
+			dip = { 55 70 }
+			mil = { 60 75 }
+			script = bismarck_hun_szapolyai
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.37.a
+		historical_option = yes
+		set_new_ruler = scope:target_character
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		add_legitimacy = legitimacy_severe_penalty
+		add_country_modifier = {
+			modifier = bismarck_hun_national_king
+			years = 25
+			mode = add_and_extend
+		}
+		if = {
+			limit = { exists = scope:target_country }
+			scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.24 days = 15 } }
+		}
+	}
+
+	option = {
+		name = bismarck_hun.37.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		location:alba_iulia = {
+			add_location_modifier = {
+				modifier = bismarck_hun_voivodes_court
+				years = 60
+				mode = add_and_extend
+			}
+		}
+		add_government_power = government_power_severe_penalty
+		add_stability = stability_severe_bonus
+		set_variable = bismarck_hun_voivode_settled
+	}
+
+	option = {
+		name = bismarck_hun.37.c
+		kill_character = { target = scope:target_character reason = execution }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_stability = stability_severe_penalty
+	}
+}
+
+# The White Friar
+bismarck_hun.38 = {
+	type = country_event
+	title = bismarck_hun.38.title
+	desc = bismarck_hun.38.desc
+	historical_info = bismarck_hun.38.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1530.1.1
+		to = 1560.1.1
+		monthly_chance = 7
+	}
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		country_exists = c:TUR
+		OR = {
+			has_variable = bismarck_hun_mohacs
+			has_variable = bismarck_hun_voivode_settled
+			is_neighbor_of = c:TUR
+		}
+		is_subject = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		c:TUR = { save_scope_as = target_country }
+		create_character = {
+			first_name = name_george
+			last_name = bismarck_name_martinuzzi
+			birth_date = 1482.1.1
+			culture = culture:croatian
+			religion = root.religion
+			estate = estate_type:clergy_estate
+			adm = { 92 100 }
+			dip = { 92 100 }
+			mil = { 55 70 }
+			script = bismarck_hun_martinuzzi
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.38.a
+		historical_option = yes
+		add_country_modifier = {
+			modifier = bismarck_hun_the_friars_balance
+			years = 20
+			mode = add_and_extend
+		}
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_border_truce }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_hun.38.b
+		add_religious_influence = religious_influence_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		reverse_add_opinion = { target = scope:target_country modifier = bismarck_hun_two_faced_friar }
+		add_country_modifier = {
+			modifier = bismarck_hun_border_castles
+			years = 20
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.38.c
+		kill_character = { target = scope:target_character reason = assassination }
+		add_religious_influence = religious_influence_extreme_penalty
+		add_government_power = government_power_severe_bonus
+		change_gold_effect = { scale = 8 }
+		add_stability = stability_mild_penalty
+	}
+}
+
+# The Women on the Wall
+bismarck_hun.39 = {
+	type = country_event
+	title = bismarck_hun.39.title
+	desc = bismarck_hun.39.desc
+	historical_info = bismarck_hun.39.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1540.1.1
+		to = 1600.1.1
+		monthly_chance = 10
+	}
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		owns = location:eger
+		is_at_war = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		location:eger = { save_scope_as = target_location }
+		create_character = {
+			first_name = name_stephen
+			last_name = bismarck_name_dobo
+			birth_date = 1502.1.1
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:nobles_estate
+			adm = { 55 70 }
+			dip = { 40 55 }
+			mil = { 80 92 }
+			script = bismarck_hun_dobo
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.39.a
+		historical_option = yes
+		add_army_tradition = army_tradition_extreme_bonus
+		add_prestige = prestige_extreme_bonus
+		location:eger = {
+			add_location_modifier = {
+				modifier = bismarck_hun_stars_of_eger
+				years = 60
+				mode = add_and_extend
+			}
+		}
+		add_country_modifier = {
+			modifier = bismarck_hun_eger_holds
+			years = 10
+			mode = add_and_extend
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+	}
+
+	option = {
+		name = bismarck_hun.39.b
+		add_prestige = prestige_severe_penalty
+		add_stability = stability_mild_bonus
+		add_war_exhaustion = war_exhaustion_severe_bonus
+	}
+}
+
+# The Last Sortie
+bismarck_hun.40 = {
+	type = country_event
+	title = bismarck_hun.40.title
+	desc = bismarck_hun.40.desc
+	historical_info = bismarck_hun.40.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1555.1.1
+		to = 1610.1.1
+		monthly_chance = 9
+	}
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		is_at_war = yes
+		country_exists = c:TUR
+		any_owned_location = { area = area:transdanubia_area }
+		NOT = { has_variable = bismarck_hun_zrinyi }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		create_character = {
+			first_name = name_nicholas
+			dynasty = dynasty:zrinski_dynasty
+			birth_date = 1508.1.1
+			culture = culture:croatian
+			religion = root.religion
+			estate = estate_type:nobles_estate
+			adm = { 45 60 }
+			dip = { 50 65 }
+			mil = { 82 93 }
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.40.a
+		historical_option = yes
+		kill_character = { target = scope:target_character reason = battle }
+		add_prestige = prestige_extreme_bonus
+		add_army_tradition = army_tradition_extreme_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_szigetvar
+			years = 15
+			mode = add_and_extend
+		}
+		set_variable = bismarck_hun_zrinyi
+		if = {
+			limit = { is_at_war_with = c:TUR }
+			c:TUR = {
+				add_war_exhaustion = war_exhaustion_severe_penalty
+				add_prestige = prestige_mild_penalty
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hun.40.b
+		add_prestige = prestige_severe_penalty
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+# The Diet of Torda
+bismarck_hun.41 = {
+	type = country_event
+	title = bismarck_hun.41.title
+	desc = bismarck_hun.41.desc
+	historical_info = bismarck_hun.41.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		tag = TRA
+		from = 1545.1.1
+		to = 1590.1.1
+		monthly_chance = 9
+	}
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		any_owned_location = {
+			area = area:transylvania_area
+		}
+		religion.group = religion_group:christian
+		at_war = no
+		is_subject = no
+		NOT = { has_global_variable = bismarck_torda_edict }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		ruler_or_regent ?= { save_scope_as = target_ruler }
+		create_character = {
+			first_name = name_francis
+			last_name = bismarck_name_david
+			birth_date = 1510.1.1
+			artist = philosopher
+			artist_skill = 0.75
+			culture = culture:transylvanian
+			religion = root.religion
+			estate = estate_type:clergy_estate
+			adm = { 60 75 }
+			dip = { 80 92 }
+			mil = { 5 15 }
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.41.a
+		historical_option = yes
+		set_global_variable = bismarck_torda_edict
+		unlock_government_reform_effect = { type = bismarck_hun_religious_concord }
+		add_reform = government_reform:bismarck_hun_religious_concord
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_large_move_to_right }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_prestige = prestige_severe_bonus
+	}
+
+	option = {
+		name = bismarck_hun.41.b
+		set_global_variable = bismarck_torda_edict
+		add_country_modifier = {
+			modifier = bismarck_hun_four_churches
+			years = 40
+			mode = add_and_extend
+		}
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_hun.41.c
+		add_religious_influence = religious_influence_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_extreme_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+	}
+}
+
+# The Drovers' War
+bismarck_hun.45 = {
+	type = country_event
+	title = bismarck_hun.45.title
+	desc = bismarck_hun.45.desc
+	historical_info = bismarck_hun.45.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		tag = TRA
+		from = 1590.1.1
+		to = 1625.1.1
+		monthly_chance = 8
+	}
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		country_has_estate = estate_type:peasants_estate
+		is_subject = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = name_stephen
+			dynasty = dynasty:bocskai_dynasty
+			birth_date = 1557.1.1
+			culture = culture:hungarian
+			religion = religion:calvinist
+			estate = estate_type:nobles_estate
+			adm = { 65 80 }
+			dip = { 75 88 }
+			mil = { 65 78 }
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.45.a
+		historical_option = yes
+		set_variable = bismarck_hun_hajdu_settled
+		grant_estate_privilege = estate_privilege:bismarck_hun_hajdu_liberty
+		add_yearly_manpower = 1
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		location:hajduszoboszlo = {
+			if = {
+				limit = { owner ?= root }
+				add_location_modifier = { modifier = bismarck_hun_hajdu_town years = 100 mode = add_and_extend }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hun.45.b
+		change_gold_effect = { scale = -5 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_hun.45.c
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		add_stability = stability_mild_penalty
+		add_yearly_manpower = -0.3
+	}
+}
+
+# The Lady of Čachtice
+bismarck_hun.46 = {
+	type = country_event
+	title = bismarck_hun.46.title
+	desc = bismarck_hun.46.desc
+	historical_info = bismarck_hun.46.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1600.1.1
+		to = 1620.1.1
+		monthly_chance = 10
+	}
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		country_has_estate = estate_type:nobles_estate
+		any_owned_location = { area = area:slovakia_area }
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		ruler_or_regent ?= { save_scope_as = target_ruler }
+		create_character = {
+			first_name = name_elizabeth
+			last_name = bismarck_name_bathory
+			female = yes
+			birth_date = 1560.8.7
+			culture = culture:hungarian
+			religion = religion:calvinist
+			estate = estate_type:nobles_estate
+			adm = { 60 75 }
+			dip = { 40 55 }
+			mil = { 60 75 }
+			script = bismarck_hun_bathory_erzsebet
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.46.a
+		historical_option = yes
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 4 }
+		kill_character = { target = scope:target_character reason = sickly_death }
+		custom_tooltip = bismarck_hun.46.a.tt
+	}
+
+	option = {
+		name = bismarck_hun.46.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_government_power = government_power_severe_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_law_reaches_castles
+			years = 25
+			mode = add_and_extend
+		}
+		kill_character = { target = scope:target_character reason = beheading }
+	}
+
+	option = {
+		name = bismarck_hun.46.c
+		change_gold_effect = { scale = -8 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_legitimacy = legitimacy_mild_bonus
+	}
+}
+
+# A Ban Who Writes Verses
+bismarck_hun.47 = {
+	type = country_event
+	title = bismarck_hun.47.title
+	desc = bismarck_hun.47.desc
+	historical_info = bismarck_hun.47.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		tag = CRO
+		from = 1640.1.1
+		to = 1670.1.1
+		monthly_chance = 9
+	}
+	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+
+	trigger = {
+		any_owned_location = { OR = { area = area:croatia_area area = area:slavonia_area area = area:transdanubia_area } }
+	}
+
+	immediate = {
+		create_character = {
+			first_name = name_nicholas
+			dynasty = dynasty:zrinski_dynasty
+			birth_date = 1620.5.1
+			artist = author
+			artist_skill = 0.92
+			culture = culture:croatian
+			religion = root.religion
+			estate = estate_type:nobles_estate
+			adm = { 70 82 }
+			dip = { 75 88 }
+			mil = { 82 94 }
+			script = bismarck_hun_zrinyi_poet
+			save_scope_as = target_artist
+		}
+	}
+
+	option = {
+		name = bismarck_hun.47.a
+		historical_option = yes
+		change_gold_effect = { scale = -6 }
+		add_yearly_manpower = 0.6
+		add_army_tradition = army_tradition_extreme_bonus
+		unlock_government_reform_effect = { type = bismarck_hun_standing_host }
+		add_country_modifier = {
+			modifier = bismarck_hun_do_not_harm
+			years = 40
+			mode = add_and_extend
+		}
+		capital = {
+			add_location_modifier = {
+				modifier = bismarck_hun_siege_of_sziget
+				years = 60
+				mode = add_and_extend
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hun.47.b
+		add_prestige = prestige_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		capital = {
+			add_location_modifier = {
+				modifier = bismarck_hun_siege_of_sziget
+				years = 60
+				mode = add_and_extend
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hun.47.c
+		kill_character = { target = scope:target_artist reason = wild_animal }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_country_modifier = {
+			modifier = bismarck_hun_nobody_believed_the_boar
+			years = 15
+			mode = add_and_extend
+		}
+	}
+}
+
+# The Ambassador's Garden
+bismarck_hun.48 = {
+	type = country_event
+	title = bismarck_hun.48.title
+	desc = bismarck_hun.48.desc
+	historical_info = bismarck_hun.48.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1655.1.1
+		to = 1685.1.1
+		monthly_chance = 9
+	}
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		country_has_estate = estate_type:nobles_estate
+		OR = {
+			is_subject = yes
+			"estate_satisfaction(estate_type:nobles_estate)" < 0.55
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		ruler_or_regent ?= { save_scope_as = target_ruler }
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				is_subject = no NOT = { is_subject_of = root }
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = target_country
+		}
+	}
+
+	option = {
+		name = bismarck_hun.48.a
+		historical_option = yes
+		change_gold_effect = { scale = 12 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_government_power = government_power_extreme_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_left }
+		add_country_modifier = {
+			modifier = bismarck_hun_the_martyrs
+			years = 30
+			mode = add_and_extend
+		}
+		set_variable = bismarck_hun_martyrs
+	}
+
+	option = {
+		name = bismarck_hun.48.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_government_power = government_power_severe_bonus
+		add_stability = stability_severe_bonus
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {
+		name = bismarck_hun.48.c
+		trigger = {
+			exists = scope:target_country
+		}
+		scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.49 days = 15 } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+# Your Friends in the Garden
+bismarck_hun.49 = {
+	type = country_event
+	title = bismarck_hun.49.title
+	desc = bismarck_hun.49.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.49.a
+		historical_option = yes
+		add_opinion_mutual_effect = { target = scope:bismarck_hun modifier = bismarck_hun_ribbon }
+		add_prestige = prestige_mild_penalty
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_hun.49.b
+		add_spy_network = { target = scope:bismarck_hun value = 30 }
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_plotted }
+		add_prestige = prestige_mild_bonus
+		add_casus_belli = { target = scope:bismarck_hun type = casus_belli:cb_humiliate years = 10 }
+	}
+}
+
+# The Grass over the Plain
+bismarck_hun.50 = {
+	type = country_event
+	title = bismarck_hun.50.title
+	desc = bismarck_hun.50.desc
+	historical_info = bismarck_hun.50.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1650.1.1
+		to = 1730.1.1
+		monthly_chance = 6
+	}
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		at_war = no
+		any_owned_location = {
+			OR = { area = area:south_alfold_area area = area:north_alfold_area }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_hun.50.a
+		historical_option = yes
+		change_gold_effect = { scale = -6 }
+		custom_tooltip = {
+			text = bismarck_hun.50.a.swabians_tt
+			ordered_owned_location = {
+				limit = { OR = { area = area:south_alfold_area area = area:north_alfold_area area = area:transdanubia_area } }
+				order_by = "population"
+				max = 6
+				check_range_bounds = no
+				add_location_modifier = { modifier = bismarck_hun_new_village years = 40 mode = add_and_extend }
+				change_prosperity = prosperity_severe_bonus
+			}
+		}
+		add_country_modifier = {
+			modifier = bismarck_hun_schwabenzug
+			years = 30
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.50.b
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = {
+			modifier = bismarck_hun_sons_of_the_hills
+			years = 30
+			mode = add_and_extend
+		}
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_hun.50.c
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_left }
+		add_country_modifier = {
+			modifier = bismarck_hun_great_estates
+			years = 30
+			mode = add_and_extend
+		}
+	}
+}
+
+# Forty Thousand Families and a Patriarch
+bismarck_hun.51 = {
+	type = country_event
+	title = bismarck_hun.51.title
+	desc = bismarck_hun.51.desc
+	historical_info = bismarck_hun.51.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1680.1.1
+		to = 1740.1.1
+		monthly_chance = 9
+	}
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		any_owned_location = { OR = { area = area:south_alfold_area area = area:slavonia_area } }
+		country_exists = c:TUR
+		religion.group = religion_group:christian
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		c:TUR = { save_scope_as = target_country }
+		create_character = {
+			first_name = bismarck_name_arsenije
+			last_name = bismarck_name_crnojevic
+			birth_date = 1633.1.1
+			culture = culture:serbian
+			religion = religion:orthodox
+			estate = estate_type:clergy_estate
+			adm = { 60 75 }
+			dip = { 70 85 }
+			mil = { 30 45 }
+			create_in_limbo = yes
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.51.a
+		historical_option = yes
+		add_country_modifier = {
+			modifier = bismarck_hun_patriarchs_people
+			years = 50
+			mode = add_and_extend
+		}
+		add_yearly_manpower = 0.8
+		add_religious_influence = religious_influence_severe_penalty
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		reverse_add_opinion = { target = scope:target_country modifier = bismarck_hun_took_our_subjects }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		unlock_law_effect = { type = hab_military_frontier }
+	}
+
+	option = {
+		name = bismarck_hun.51.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		add_country_modifier = {
+			modifier = bismarck_hun_sons_of_the_hills
+			years = 20
+			mode = add_and_extend
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_yearly_manpower = 0.3
+	}
+
+	option = {
+		name = bismarck_hun.51.c
+		add_religious_influence = religious_influence_severe_penalty
+		add_stability = stability_mild_bonus
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_border_truce }
+	}
+}
+
+# With God, for Country and Liberty
+bismarck_hun.52 = {
+	type = country_event
+	title = bismarck_hun.52.title
+	desc = bismarck_hun.52.desc
+	historical_info = bismarck_hun.52.historical_info
+	outcome = negative
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		tag = HAB
+		from = 1695.1.1
+		to = 1720.1.1
+		monthly_chance = 12
+	}
+	major = yes
+	major_trigger = { is_neighbor_of = scope:from }
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		any_owned_location = { area = area:slovakia_area }
+		any_owned_location = { area = area:north_alfold_area }
+		in_civil_war = no
+		is_subject = no
+		NOT = { has_global_variable = bismarck_rakoczi_war }
+		OR = {
+			tag = HAB
+			"estate_satisfaction(estate_type:peasants_estate)" < 0.55
+			"estate_satisfaction(estate_type:nobles_estate)" < 0.55
+			has_variable = bismarck_hun_martyrs
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		set_global_variable = bismarck_rakoczi_war
+		create_character = {
+			first_name = name_francis
+			dynasty = dynasty:rakoczi_dynasty
+			birth_date = 1676.3.27
+			culture = culture:hungarian
+			religion = religion:catholic
+			estate = estate_type:nobles_estate
+			adm = { 70 82 }
+			dip = { 80 92 }
+			mil = { 60 72 }
+			script = bismarck_hun_rakoczi
+			save_scope_as = target_character
+		}
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				is_subject = no OR = { is_rival_of = root is_at_war_with = root }
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = target_country
+		}
+		if = {
+			limit = { NOT = { exists = scope:target_country } }
+			ordered_country = {
+				limit = {
+					NOT = { this = root }
+					within_diplomatic_range = root
+					is_subject = no NOT = { is_neighbor_of = root }
+				}
+				order_by = bismarck_danube_court_weight
+				max = 1
+				check_range_bounds = no
+				save_scope_as = target_country
+			}
+		}
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_kuruc_army
+			rebel_demand = rebel_demand_bismarck_hun_kuruc
+			save_scope_as = bismarck_kuruc
+		}
+	}
+
+	option = {
+		name = bismarck_hun.52.a
+		historical_option = yes
+		add_stability = stability_severe_penalty
+		custom_tooltip = {
+			text = bismarck_hun.52.a.rise_tt
+			every_owned_location = {
+				limit = { OR = { area = area:slovakia_area area = area:north_alfold_area area = area:transylvania_area area = area:south_alfold_area } }
+				every_pop = {
+					limit = { owner = root OR = { culture = culture:hungarian culture = culture:slovak } }
+					add_pop_satisfaction = pop_satisfaction_extreme_penalty
+					change_pop_allegiance = scope:bismarck_kuruc
+				}
+			}
+		}
+		scope:bismarck_kuruc = { add_rebel_progress = 0.5 }
+		set_variable = bismarck_hun_kuruc_war
+		if = {
+			limit = { exists = scope:target_country }
+			scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.53 days = 20 } }
+		}
+		trigger_event_non_silently = { id = bismarck_hun.54 days = { 1500 2900 } }
+	}
+
+	option = {
+		name = bismarck_hun.52.b
+		apply_rebel_demands = scope:bismarck_kuruc
+		destroy_rebel = scope:bismarck_kuruc
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_peace_of_szatmar
+			years = 30
+			mode = add_and_extend
+		}
+	}
+}
+
+# A Prince in Need of a King
+bismarck_hun.53 = {
+	type = country_event
+	title = bismarck_hun.53.title
+	desc = bismarck_hun.53.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.53.a
+		historical_option = yes
+		ai_will_select = { value = 40 }
+		change_gold_effect = { scale = -4 }
+		scope:bismarck_kuruc ?= { add_rebel_progress = 0.25 }
+		add_spy_network = { target = scope:bismarck_hun value = 30 }
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_paid_the_kuruc }
+		add_country_modifier = {
+			modifier = bismarck_hun_hussar_instructors
+			years = 25
+			mode = add_and_extend
+		}
+		custom_tooltip = bismarck_hun.53.a.tt
+	}
+
+	option = {
+		name = bismarck_hun.53.b
+		ai_will_select = { value = 20 }
+		add_casus_belli = { target = scope:bismarck_hun type = casus_belli:cb_war_from_event years = 5 }
+		add_prestige = prestige_severe_bonus
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_paid_the_kuruc }
+		add_country_modifier = {
+			modifier = bismarck_hun_hussar_instructors
+			years = 25
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.53.c
+		ai_will_select = { value = 40 }
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_returned_the_letter }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+# A Hundred and Forty-Nine Flags
+bismarck_hun.54 = {
+	type = country_event
+	title = bismarck_hun.54.title
+	desc = bismarck_hun.54.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		has_variable = bismarck_hun_kuruc_war
+		in_civil_war = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.54.a
+		historical_option = yes
+		add_stability = stability_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = {
+			modifier = bismarck_hun_peace_of_szatmar
+			years = 40
+			mode = add_and_extend
+		}
+		remove_variable = bismarck_hun_kuruc_war
+	}
+
+	option = {
+		name = bismarck_hun.54.b
+		add_government_power = government_power_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_left }
+		add_stability = stability_mild_bonus
+		remove_variable = bismarck_hun_kuruc_war
+	}
+}
+
+# Our Life and Our Blood
+bismarck_hun.55 = {
+	type = country_event
+	title = bismarck_hun.55.title
+	desc = bismarck_hun.55.desc
+	historical_info = bismarck_hun.55.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		tag = HAB
+		from = 1735.1.1
+		to = 1765.1.1
+		monthly_chance = 12
+	}
+	image = "gfx/interface/illustrations/disaster/struggle_for_royal_power.dds"
+
+	trigger = {
+		is_at_war = yes
+		has_ruler = yes
+		ruler = { is_female = yes }
+		any_owned_location = { area = area:slovakia_area }
+		is_subject = no
+	}
+
+	immediate = {
+		ruler = { save_scope_as = target_ruler }
+		location:bratislava = { save_scope_as = target_location }
+	}
+
+	option = {
+		name = bismarck_hun.55.a
+		historical_option = yes
+		add_yearly_manpower = 1.5
+		add_army_tradition = army_tradition_severe_bonus
+		add_legitimacy = legitimacy_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		add_country_modifier = {
+			modifier = bismarck_hun_vitam_et_sanguinem
+			years = 8
+			mode = add_and_extend
+		}
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_hun.55.b
+		change_gold_effect = { scale = 10 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_yearly_manpower = 0.4
+		add_government_power = government_power_severe_bonus
+	}
+}
+
+# A Turk Who Plays Chess
+bismarck_hun.56 = {
+	type = country_event
+	title = bismarck_hun.56.title
+	desc = bismarck_hun.56.desc
+	historical_info = bismarck_hun.56.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		tag = HAB
+		from = 1765.1.1
+		to = 1800.1.1
+		monthly_chance = 9
+	}
+	image = "gfx/interface/illustrations/institutions/scientific_revolution.dds"
+
+	trigger = {
+		any_owned_location = { area = area:slovakia_area }
+		NOT = { has_global_variable = bismarck_kempelen }
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hun
+		set_global_variable = bismarck_kempelen
+		ruler_or_regent ?= { save_scope_as = target_ruler }
+		create_character = {
+			first_name = name_wolfgang
+			last_name = bismarck_name_kempelen
+			birth_date = 1734.1.23
+			artist = scientist
+			artist_skill = 0.85
+			culture = culture:hungarian
+			religion = root.religion
+			estate = estate_type:burghers_estate
+			adm = { 80 92 }
+			dip = { 65 80 }
+			mil = { 25 40 }
+			save_scope_as = target_character
+		}
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				is_subject = no at_war = no
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = target_country
+		}
+	}
+
+	option = {
+		name = bismarck_hun.56.a
+		historical_option = yes
+		add_prestige = prestige_severe_bonus
+		if = {
+			limit = { exists = scope:target_country }
+			scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.57 days = 25 } }
+		}
+		add_country_modifier = {
+			modifier = bismarck_hun_the_turk
+			years = 15
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.56.b
+		change_gold_effect = { scale = -3 }
+		add_research_progress = research_progress_extreme_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_speaking_machine
+			years = 25
+			mode = add_and_extend
+		}
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_hun.56.c
+		add_stability = stability_weak_bonus
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		custom_tooltip = bismarck_hun.56.c.tt
+	}
+}
+
+# Check
+bismarck_hun.57 = {
+	type = country_event
+	title = bismarck_hun.57.title
+	desc = bismarck_hun.57.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+		has_ruler = yes
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		ruler_or_regent = { save_scope_as = bismarck_player }
+	}
+
+	option = {
+		name = bismarck_hun.57.a
+		historical_option = yes
+		random_list = {
+			70 = {
+				add_prestige = prestige_mild_penalty
+				add_research_progress = research_progress_mild_bonus
+			}
+			30 = {
+				add_prestige = prestige_extreme_bonus
+				reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_chess_partner }
+			}
+		}
+		custom_tooltip = bismarck_hun.57.a.tt
+	}
+
+	option = {
+		name = bismarck_hun.57.b
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_hun modifier = bismarck_hun_chess_partner }
+	}
+
+	option = {
+		name = bismarck_hun.57.c
+		add_prestige = prestige_severe_penalty
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_shot_the_turk }
+		add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_shot_the_turk }
+		add_stability = stability_weak_bonus
+	}
+}
+
+# The Wine of Kings
+bismarck_hun.58 = {
+	type = country_event
+	title = bismarck_hun.58.title
+	desc = bismarck_hun.58.desc
+	historical_info = bismarck_hun.58.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		tag = HAB
+		tag = TRA
+		from = 1690.1.1
+		to = 1780.1.1
+		monthly_chance = 5
+	}
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		owns = location:satoraljaujhely
+		at_war = no
+		NOT = { has_global_variable = bismarck_tokaj }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+		save_scope_as = bismarck_hun
+		set_global_variable = bismarck_tokaj
+		location:satoraljaujhely = { save_scope_as = target_location }
+		ordered_country = {
+			limit = {
+				NOT = { this = root }
+				within_diplomatic_range = root
+				is_subject = no
+			}
+			order_by = bismarck_danube_court_weight
+			max = 1
+			check_range_bounds = no
+			save_scope_as = target_country
+		}
+		if = {
+			limit = { exists = scope:target_country }
+			ordered_country = {
+				limit = {
+					NOT = { this = root }
+					within_diplomatic_range = root
+					is_subject = no NOT = { this = scope:target_country }
+				}
+				order_by = bismarck_danube_court_weight
+				max = 1
+				check_range_bounds = no
+				save_scope_as = target_suitor_country
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hun.58.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = {
+			modifier = bismarck_hun_wine_diplomacy
+			years = 40
+			mode = add_and_extend
+		}
+		if = {
+			limit = { exists = scope:target_country }
+			scope:target_country = { trigger_event_non_silently = { id = bismarck_hun.59 days = 15 } }
+		}
+		if = {
+			limit = { exists = scope:target_suitor_country }
+			scope:target_suitor_country = { trigger_event_non_silently = { id = bismarck_hun.59 days = 15 } }
+		}
+	}
+
+	option = {
+		name = bismarck_hun.58.b
+		location:satoraljaujhely = {
+			add_location_modifier = {
+				modifier = bismarck_hun_tokaj_cellars
+				months = -1
+				mode = add_and_extend
+			}
+		}
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_hun.58.c
+		location:satoraljaujhely = {
+			add_location_modifier = {
+				modifier = bismarck_hun_tokaj_classified
+				months = -1
+				mode = add_and_extend
+			}
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+# A Small Case, Packed in Straw
+bismarck_hun.59 = {
+	type = country_event
+	title = bismarck_hun.59.title
+	desc = bismarck_hun.59.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hun
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hun.59.a
+		historical_option = yes
+		add_opinion_mutual_effect = { target = scope:bismarck_hun modifier = bismarck_hun_the_right_people }
+		add_stability = stability_weak_bonus
+	}
+
+	option = {
+		name = bismarck_hun.59.b
+		add_research_progress = research_progress_mild_bonus
+		reverse_add_opinion = { target = scope:bismarck_hun modifier = bismarck_hun_sent_velvet }
+		custom_tooltip = bismarck_hun.59.b.tt
+	}
+}
+
+# The Farewell
+bismarck_hun.60 = {
+	type = country_event
+	title = bismarck_hun.60.title
+	desc = bismarck_hun.60.desc
+	historical_info = bismarck_hun.60.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		tag = HAB
+		from = 1760.1.1
+		to = 1800.1.1
+		monthly_chance = 8
+	}
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	trigger = {
+		at_war = no
+		country_has_estate = estate_type:nobles_estate
+		any_owned_location = { area = area:transdanubia_area }
+		NOT = { has_global_variable = bismarck_haydn_farewell }
+	}
+
+	immediate = {
+		set_global_variable = bismarck_haydn_farewell
+		if = {
+			limit = { exists = character:hab_haydn }
+			character:hab_haydn = { save_scope_as = target_artist }
+		}
+		else = {
+			create_character = {
+				first_name = name_joseph
+				last_name = bismarck_name_haydn
+				birth_date = 1732.3.31
+				artist = composer
+				artist_skill = 0.98
+				culture = culture:danube_bavarian
+				religion = religion:catholic
+				estate = estate_type:burghers_estate
+				create_in_limbo = yes
+				save_scope_as = target_artist
+			}
+		}
+		create_character = {
+			first_name = name_nicholas
+			last_name = bismarck_name_eszterhazy
+			birth_date = 1714.12.18
+			culture = culture:hungarian
+			religion = religion:catholic
+			estate = estate_type:nobles_estate
+			adm = { 50 65 }
+			dip = { 60 75 }
+			mil = { 55 70 }
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.60.a
+		historical_option = yes
+		add_prestige = prestige_extreme_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_music_in_the_swamp
+			years = 40
+			mode = add_and_extend
+		}
+		capital = {
+			create_art = { artist = scope:target_artist type = work_of_art_type:symphony quality = 95 key = bismarck_art_farewell }
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_hun.60.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_prestige = prestige_severe_bonus
+		ordered_owned_non_rural_location = {
+			order_by = development
+			max = 2
+			check_range_bounds = no
+			change_prosperity = prosperity_severe_bonus
+		}
+		add_country_modifier = {
+			modifier = bismarck_hun_music_in_the_swamp
+			years = 20
+			mode = add_and_extend
+		}
+	}
+}
+
+# What Language Does the Kingdom Speak?
+bismarck_hun.61 = {
+	type = country_event
+	title = bismarck_hun.61.title
+	desc = bismarck_hun.61.desc
+	historical_info = bismarck_hun.61.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		tag = HAB
+		from = 1780.1.1
+		to = 1830.1.1
+		monthly_chance = 8
+	}
+	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+
+	trigger = {
+		any_owned_location = { area = area:transdanubia_area }
+		at_war = no
+		NOT = { has_global_variable = bismarck_hungarian_language }
+	}
+
+	immediate = {
+		set_global_variable = bismarck_hungarian_language
+		create_character = {
+			first_name = name_francis
+			last_name = bismarck_name_kazinczy
+			birth_date = 1759.10.27
+			artist = author
+			artist_skill = 0.8
+			culture = culture:hungarian
+			religion = religion:calvinist
+			estate = estate_type:nobles_estate
+			adm = { 60 72 }
+			dip = { 70 85 }
+			mil = { 20 35 }
+			save_scope_as = target_character
+		}
+	}
+
+	option = {
+		name = bismarck_hun.61.a
+		historical_option = yes
+		culture:hungarian = {
+			add_cultural_influence = cultural_influence_extreme_bonus
+			add_cultural_tradition = cultural_tradition_severe_bonus
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		add_country_modifier = {
+			modifier = bismarck_hun_language_renewal
+			years = 40
+			mode = add_and_extend
+		}
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+		add_stability = stability_mild_penalty
+	}
+
+	option = {
+		name = bismarck_hun.61.b
+		add_government_power = government_power_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_large_move_to_left }
+		add_country_modifier = {
+			modifier = bismarck_hun_german_ledgers
+			years = 25
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.61.c
+		add_stability = stability_severe_bonus
+		add_country_modifier = {
+			modifier = bismarck_hun_grandmothers_tongue
+			years = 40
+			mode = add_and_extend
+		}
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+	}
+}
+
+# The Smell of the Tar Pans
+bismarck_hun.62 = {
+	type = country_event
+	title = bismarck_hun.62.title
+	desc = bismarck_hun.62.desc
+	historical_info = bismarck_hun.62.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		from = 1337.1.1
+		to = 1360.1.1
+		monthly_chance = 7
+	}
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = character:hun_karoly_robert
+		ruler ?= character:hun_karoly_robert
+		at_war = no
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		character:hun_karoly_robert = { save_scope_as = target_ruler }
+		character:hun_lajos_i ?= { save_scope_as = target_heir }
+	}
+
+	option = {
+		name = bismarck_hun.62.a
+		historical_option = yes
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_country_modifier = {
+			modifier = bismarck_hun_the_kings_fear
+			years = 15
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = bismarck_hun.62.b
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_bonus }
+		add_stability = stability_mild_bonus
+		add_government_power = government_power_mild_penalty
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_hun.62.c
+		change_gold_effect = { scale = -2 }
+		add_religious_influence = religious_influence_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+# The Banner of the Sultan's Vassal
+bismarck_hun.63 = {
+	type = country_event
+	title = bismarck_hun.63.title
+	desc = bismarck_hun.63.desc
+	historical_info = bismarck_hun.63.historical_info
+	outcome = neutral
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = HUN
+		tag = TRA
+		from = 1540.1.1
+		to = 1700.1.1
+		monthly_chance = 3
+	}
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		country_exists = c:TUR
+		is_neighbor_of = c:TUR
+		is_subject = no
+		has_ruler = yes
+		NOT = { is_at_war_with = c:TUR }
+		c:TUR = { great_power_score > root.great_power_score }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hun
+		c:TUR = { save_scope_as = target_country }
+		ruler = { save_scope_as = target_ruler }
+	}
+
+	option = {
+		name = bismarck_hun.63.a
+		transfer_gold_effect_bounded = { target = scope:target_country scale = -3 min = 15 max = 5000 }
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_hun_wore_the_robe }
+		add_country_modifier = {
+			modifier = bismarck_hun_robe_with_tulips
+			years = 20
+			mode = add_and_extend
+		}
+		add_religious_influence = religious_influence_severe_penalty
+		add_prestige = prestige_mild_penalty
+	}
+
+	option = {
+		name = bismarck_hun.63.b
+		historical_option = yes
+		add_prestige = prestige_severe_bonus
+		add_religious_influence = religious_influence_severe_bonus
+		reverse_add_opinion = { target = scope:target_country modifier = bismarck_hun_sent_back_the_robe }
+		add_country_modifier = {
+			modifier = bismarck_hun_border_castles
+			years = 20
+			mode = add_and_extend
+		}
+	}
+}
