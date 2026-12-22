@@ -1,0 +1,17 @@
+﻿# Georgia flavor. See docs/AGENT_GEORGIA_FLAVOR.md.
+
+bismarck_geo_a_monaspa = {
+	copy_from = a_age_2_renaissance_heavy_cavalry
+	is_special = yes
+	upgrades_to = a_lancers
+	buildable = yes
+	maintenance_demand = heavy_cavalry_maintenance
+	construction_demand = heavy_cavalry_construction
+	country_potential = {
+		has_unlocked_unit_trigger = { type = bismarck_geo_a_monaspa }
+	}
+	strength_damage_done = 0.15
+	morale_damage_done = 0.1
+
+	gfx_tags = { heavy_tag }
+}
