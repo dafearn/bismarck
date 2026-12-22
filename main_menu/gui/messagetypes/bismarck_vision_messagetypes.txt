@@ -1,0 +1,36 @@
+﻿WE_PERFORM_bismarck_offer_vision_alliance_any_range_ACTION = {
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+ACTION_bismarck_offer_vision_alliance_any_range_PERFORMED_ON_US = {
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+WE_PERFORM_bismarck_end_vision_alliance_any_range_ACTION = {
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+ACTION_bismarck_end_vision_alliance_any_range_PERFORMED_ON_US = {
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}

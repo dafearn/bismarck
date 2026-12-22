@@ -1,0 +1,11 @@
+﻿# Country scope: forget an announced war against TARGET.
+bismarck_clear_war_intent = {
+	if = {
+		limit = { is_target_in_variable_list = { name = bismarck_war_intents target = $TARGET$ } }
+		remove_list_variable = { name = bismarck_war_intents target = $TARGET$ }
+	}
+	if = {
+		limit = { is_target_in_variable_list = { name = bismarck_war_notice target = $TARGET$ } }
+		remove_list_variable = { name = bismarck_war_notice target = $TARGET$ }
+	}
+}

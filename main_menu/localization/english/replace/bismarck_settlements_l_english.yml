@@ -1,0 +1,2 @@
+﻿l_english:
+ settlement_building_desc: "This represents creating a new settlement with basics such as stores and basic construction support, so that a thinly settled location grows faster. Only small locations far below their population capacity can build one, and it is removed once the location passes 15% of its capacity or 15,000 pops."

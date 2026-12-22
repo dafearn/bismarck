@@ -1,0 +1,29 @@
+# Regexes for error.log lines already seen without our change (vanilla,
+# companion mods, or pre-existing Bismarck warnings). One per line; # starts a
+# comment. Add a pattern only after confirming the line also appears in a run
+# without the change, and say where in the feature doc. Test-Eu5Logs.ps1
+# counts these separately; it does not prove they are harmless.
+
+# Vanilla 1.4.7 invalid religious_figure references (docs/AGENT_DEBUG_CONSOLE.md)
+character_triggers\.txt:87
+# Map-sharing message types also missing in vanilla/upstream (docs/AGENT_SPY_INTRIGUE.md on its branch)
+Failed to find message type: WE_PERFORM_share_(all_)?maps_with_player
+# Database size notices seen on every launch
+[Dd]atabase.*size
+
+# First lab run 2026-12-16 (EU5 1.4.10, Bismarck Test playset). Each line names
+# a file that is not in Bismarck: launcher/store, CMF (3692202776) or Faster
+# Universalis (3662193478) files, or vanilla GUI. See docs/AGENT_TEST_LAB.md.
+Could not find item in store backend
+version 1\.3\.\* does not match game version
+ImportExportMarker|gui/map_markers\.gui
+IsReligiousOrderSetup|cmf_multiplayer_lobby_vanilla_types\.gui
+fum_hud_topbar\.gui:\d+ - 'use_global_input_instance'
+create_colonial_charter:Inject in the file common/generic_actions/fum_generic_actions\.txt
+gui/agenda_view\.gui:6(22|64|65)
+gui/multiplayer_lobby\.gui:3166 - 'basic_dialog_phoenix'
+gui/tooltip\.gui:302 - Could not find registered property 'tooltip_verticalbehavior'
+gui/shared/main_menu_cooltip_types\.gui:1615 - Could not find registered property 'layoutpolicy_horizontal'
+# Same root cause as WE_PERFORM above (Bismarck's share-maps interactions have no
+# message types); also in error.1-5.log from earlier sessions.
+(ACTION_share_(all_)?maps_with_player_PERFORMED_ON_US|INCOMING_OFFER_TITLE_share_(all_)?maps_with_player)

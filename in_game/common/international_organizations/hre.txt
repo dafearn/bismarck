@@ -353,6 +353,7 @@
 	}
 
 	can_join_trigger = {
+		is_rebel_country = no
 		scope:recipient = {
 			international_organization_has_leader = yes
 		}
@@ -372,8 +373,11 @@
 				NOT = { international_organization_has_policy = policy:sc_leave_the_hre }
 			}
 		}
-		NOT = {
-			has_variable = gag_left_hre_guelph_victory
+		custom_tooltip = {
+			text = variable_gag_left_hre_guelph_victory_tt
+			NOT = {
+				has_variable = gag_left_hre_guelph_victory
+			}
 		}
 	}
 	

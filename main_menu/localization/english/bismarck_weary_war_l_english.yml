@@ -1,0 +1,9 @@
+﻿l_english:
+ bismarck_weary_war.1.title: "A War Without End"
+ bismarck_weary_war.1.desc: "Five years have passed since the [bismarck_weary_war.GetName] began. Fields lie untilled, the recruiters come back with boys, and in the taverns men ask what the fighting was ever for."
+ bismarck_weary_war.1.a: "We will see it through."
+ bismarck_weary_war.1.a.tt: "Until this war ends, its leaders gain #R +0.15#! [war_exhaustion|e] a month and everyone else in it gains #R +0.25#!. Both double once the war has lasted ten years."
+ bismarck_weary_war.2.title: "A Generation at War"
+ bismarck_weary_war.2.desc: "The [bismarck_weary_war.GetName] is ten years old. Children have grown up knowing nothing else, and even our loyal captains now speak openly of peace."
+ bismarck_weary_war.2.a: "How much longer can this last?"
+ bismarck_weary_war.2.a.tt: "Until this war ends, its leaders gain #R +0.30#! [war_exhaustion|e] a month and everyone else in it gains #R +0.50#!."

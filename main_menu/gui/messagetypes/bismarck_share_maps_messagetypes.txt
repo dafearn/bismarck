@@ -1,0 +1,42 @@
+﻿# Message types for the two map-sharing actions. Without these, startup logs
+# "Failed to find message type". Same fields as vanilla request_loan.
+
+WE_PERFORM_share_maps_with_player_ACTION = {
+log=yes
+onmap=no
+popup=no
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+ACTION_share_maps_with_player_PERFORMED_ON_US = {
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+WE_PERFORM_share_all_maps_with_player_ACTION = {
+log=yes
+onmap=no
+popup=no
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+ACTION_share_all_maps_with_player_PERFORMED_ON_US = {
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}

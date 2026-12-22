@@ -1,0 +1,59 @@
+﻿# Bismarck intrigue: give back, without a war, everything we were caught stealing from
+# another country. Clears the opinion hit and the casus belli the theft caused.
+bismarck_return_stolen_art = {
+	type = diplomacy
+	category = CATEGORY_FRIENDLY_ACTIONS
+
+	ai_tick = never
+	block_when_at_war = no
+
+	potential = {
+		scope:actor = {
+			is_ai = no
+			any_work_of_art_in_country = {
+				has_variable = bismarck_art_stolen_from
+			}
+		}
+	}
+
+	allow = {
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		column = {
+			data = name
+		}
+		visible = {
+			NOT = { this = scope:actor }
+			scope:actor = {
+				any_work_of_art_in_country = {
+					bismarck_art_was_stolen_from = { OWNER = root }
+				}
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = bismarck_return_stolen_art_effect_tt
+		hidden_effect = {
+			bismarck_return_stolen_art = { HOLDER = scope:actor OWNER = scope:recipient }
+		}
+		scope:recipient = {
+			remove_opinion = {
+				modifier = opinion_bismarck_stole_our_art
+				target = scope:actor
+			}
+			add_opinion = {
+				modifier = opinion_bismarck_returned_our_art
+				target = scope:actor
+			}
+			remove_casus_belli = {
+				target = scope:actor
+				type = casus_belli:cb_bismarck_stolen_treasure
+			}
+		}
+	}
+}

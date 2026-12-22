@@ -1,0 +1,15 @@
+﻿#root is country
+#scope:target is the target
+
+# Granted to the victim of a traced art theft (bismarck_steal_work_of_art).
+cb_bismarck_stolen_treasure = {
+	years = 10
+	create_visible = {
+		always = no
+	}
+	create_enabled = {
+		always = no
+	}
+
+	war_goal_type = humiliate
+}

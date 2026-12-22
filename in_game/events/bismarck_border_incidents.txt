@@ -1,0 +1,640 @@
+﻿namespace = bismarck_border_incident
+
+# Border incidents between player countries. See docs/AGENT_BORDER_INCIDENTS.md.
+# Saved scopes: bismarck_incident_instigator, bismarck_incident_rival,
+# bismarck_incident_location (optional), bismarck_incident_reparations (value),
+# and when a third court judges: bismarck_incident_arbiter, _winner and _loser.
+#
+# What the clash was about is bismarck_border_incident_cause on the instigator:
+#   1 patrols  2 smugglers  3 deserters  4 cattle raid  5 shrine (different religion)
+#   6 surveyors (Age of Discovery on)  7 an old feud between the same two countries
+
+# The clash, sent to the instigating player.
+bismarck_border_incident.1 = {
+	type = country_event
+	title = bismarck_border_incident.1.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { bismarck_border_incident_cause_is = { CAUSE = 7 } }
+				desc = bismarck_border_incident.1.desc.feud
+			}
+			triggered_desc = {
+				trigger = { bismarck_border_incident_cause_is = { CAUSE = 6 } }
+				desc = bismarck_border_incident.1.desc.surveyors
+			}
+			triggered_desc = {
+				trigger = { bismarck_border_incident_cause_is = { CAUSE = 5 } }
+				desc = bismarck_border_incident.1.desc.shrine
+			}
+			triggered_desc = {
+				trigger = { bismarck_border_incident_cause_is = { CAUSE = 4 } }
+				desc = bismarck_border_incident.1.desc.cattle
+			}
+			triggered_desc = {
+				trigger = { bismarck_border_incident_cause_is = { CAUSE = 3 } }
+				desc = bismarck_border_incident.1.desc.deserters
+			}
+			triggered_desc = {
+				trigger = { bismarck_border_incident_cause_is = { CAUSE = 2 } }
+				desc = bismarck_border_incident.1.desc.smugglers
+			}
+			triggered_desc = {
+				desc = bismarck_border_incident.1.desc
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		bismarck_border_incident_can_instigate = yes
+	}
+
+	immediate = {
+		save_scope_as = bismarck_incident_instigator
+		random_neighbor_country = {
+			limit = { bismarck_border_incident_valid_rival = yes }
+			save_scope_as = bismarck_incident_rival
+			random_army = {
+				limit = { unit_location ?= { is_neighbor_of = root } }
+				unit_location = { save_scope_as = bismarck_incident_location }
+			}
+		}
+		bismarck_border_incident_pick_cause = yes
+		# The most prestigious player court with no stake in the quarrel.
+		ordered_country = {
+			limit = { bismarck_border_incident_valid_arbiter = yes }
+			order_by = prestige
+			max = 1
+			check_range_bounds = no
+			save_scope_as = bismarck_incident_arbiter
+		}
+		set_variable = { name = bismarck_border_incident_cooldown years = 3 }
+		scope:bismarck_incident_rival = {
+			set_variable = { name = bismarck_border_incident_cooldown years = 3 }
+		}
+	}
+
+	# Apologise: we take the blame.
+	option = {
+		name = bismarck_border_incident.1.a
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_incident_rival = {
+			add_opinion = { target = root modifier = bismarck_border_incident_apology }
+			bismarck_border_incident_end_feud = { OTHER = root }
+			trigger_event_non_silently = bismarck_border_incident.2
+		}
+	}
+
+	# Demand reparations: they decide whether to pay.
+	option = {
+		name = bismarck_border_incident.1.b
+		custom_tooltip = bismarck_border_incident.1.b.tt
+		scope:bismarck_incident_rival = {
+			trigger_event_non_silently = bismarck_border_incident.3
+		}
+	}
+
+	# Escalate: claim a Border Feud against them.
+	option = {
+		name = bismarck_border_incident.1.c
+		bismarck_border_incident_claim_feud = { AGAINST = scope:bismarck_incident_rival }
+		scope:bismarck_incident_rival = {
+			add_opinion = { target = root modifier = bismarck_border_incident_provoked }
+			trigger_event_non_silently = bismarck_border_incident.4
+		}
+	}
+
+	# Ask an uninvolved player to judge.
+	option = {
+		name = bismarck_border_incident.1.d
+		trigger = { exists = scope:bismarck_incident_arbiter }
+		custom_tooltip = bismarck_border_incident.1.d.tt
+		scope:bismarck_incident_arbiter = {
+			trigger_event_non_silently = bismarck_border_incident.7
+		}
+	}
+
+	# One more way out, depending on the cause.
+	option = {
+		name = bismarck_border_incident.1.patrols
+		trigger = { bismarck_border_incident_cause_is = { CAUSE = 1 } }
+		add_army_tradition = army_tradition_weak_penalty
+		scope:bismarck_incident_rival = {
+			add_opinion = { target = root modifier = bismarck_border_incident_settled }
+			trigger_event_non_silently = bismarck_border_incident.8
+		}
+	}
+	option = {
+		name = bismarck_border_incident.1.smugglers
+		trigger = { bismarck_border_incident_cause_is = { CAUSE = 2 } }
+		add_gold = bismarck_border_incident_small_sum
+		scope:bismarck_incident_rival = {
+			add_opinion = { target = root modifier = bismarck_border_incident_smuggling }
+			trigger_event_non_silently = bismarck_border_incident.9
+		}
+	}
+	option = {
+		name = bismarck_border_incident.1.deserters
+		trigger = { bismarck_border_incident_cause_is = { CAUSE = 3 } }
+		add_gold = { value = bismarck_border_incident_small_sum multiply = -1 }
+		add_manpower = { value = monthly_manpower multiply = 6 }
+		scope:bismarck_incident_rival = {
+			add_gold = root.bismarck_border_incident_small_sum
+			trigger_event_non_silently = bismarck_border_incident.8
+		}
+	}
+	option = {
+		name = bismarck_border_incident.1.cattle
+		trigger = { bismarck_border_incident_cause_is = { CAUSE = 4 } }
+		custom_tooltip = bismarck_border_incident.1.cattle.tt
+		hidden_effect = {
+			random_list = {
+				60 = {
+					save_scope_value_as = {
+						name = bismarck_incident_raid_spoils
+						value = scope:bismarck_incident_rival.bismarck_border_incident_small_sum
+					}
+					scope:bismarck_incident_rival = {
+						trigger_event_non_silently = bismarck_border_incident.10
+					}
+					trigger_event_non_silently = bismarck_border_incident.11
+				}
+				40 = {
+					trigger_event_non_silently = bismarck_border_incident.12
+					scope:bismarck_incident_rival = {
+						trigger_event_non_silently = bismarck_border_incident.13
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = bismarck_border_incident.1.shrine
+		trigger = { bismarck_border_incident_cause_is = { CAUSE = 5 } }
+		add_gold = { value = bismarck_border_incident_small_sum multiply = -1 }
+		add_religious_influence = religious_influence_weak_penalty
+		scope:bismarck_incident_rival = {
+			add_religious_influence = religious_influence_weak_bonus
+			add_opinion = { target = root modifier = bismarck_border_incident_settled }
+			trigger_event_non_silently = bismarck_border_incident.8
+		}
+	}
+	option = {
+		name = bismarck_border_incident.1.surveyors
+		trigger = { bismarck_border_incident_cause_is = { CAUSE = 6 } }
+		custom_tooltip = bismarck_border_incident.1.surveyors.tt
+		add_gold = { value = bismarck_border_incident_small_sum multiply = -1 }
+		add_opinion = { target = scope:bismarck_incident_rival modifier = bismarck_border_incident_settled }
+		set_variable = { name = bismarck_border_incident_cooldown years = 10 }
+		scope:bismarck_incident_rival = {
+			add_opinion = { target = root modifier = bismarck_border_incident_settled }
+			set_variable = { name = bismarck_border_incident_cooldown years = 10 }
+			trigger_event_non_silently = bismarck_border_incident.8
+		}
+	}
+	option = {
+		name = bismarck_border_incident.1.feud
+		trigger = { bismarck_border_incident_cause_is = { CAUSE = 7 } }
+		custom_tooltip = bismarck_border_incident.1.feud.tt
+		scope:bismarck_incident_rival = {
+			trigger_event_non_silently = bismarck_border_incident.14
+		}
+	}
+}
+
+# The rival hears the instigator apologised.
+bismarck_border_incident.2 = {
+	type = country_event
+	title = bismarck_border_incident.2.title
+	desc = bismarck_border_incident.2.desc
+	outcome = positive
+
+	option = {
+		name = bismarck_border_incident.2.a
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# The rival is asked to pay reparations.
+bismarck_border_incident.3 = {
+	type = country_event
+	title = bismarck_border_incident.3.title
+	desc = bismarck_border_incident.3.desc
+	outcome = neutral
+
+	immediate = {
+		save_scope_value_as = {
+			name = bismarck_incident_reparations
+			value = {
+				value = bismarck_border_incident_reparations
+				# A feud makes the bill bigger.
+				if = {
+					limit = {
+						bismarck_border_incident_has_feud_with = { OTHER = scope:bismarck_incident_instigator }
+					}
+					multiply = 2
+				}
+			}
+		}
+	}
+
+	# Pay.
+	option = {
+		name = bismarck_border_incident.3.a
+		add_gold = {
+			value = scope:bismarck_incident_reparations
+			multiply = -1
+		}
+		scope:bismarck_incident_instigator = {
+			add_gold = scope:bismarck_incident_reparations
+			add_opinion = { target = root modifier = bismarck_border_incident_reparations_paid }
+			bismarck_border_incident_end_feud = { OTHER = root }
+			trigger_event_non_silently = bismarck_border_incident.5
+		}
+	}
+
+	# Refuse: the instigator gains a Border Feud against us.
+	option = {
+		name = bismarck_border_incident.3.b
+		scope:bismarck_incident_instigator = {
+			bismarck_border_incident_claim_feud = { AGAINST = root }
+			add_opinion = { target = root modifier = bismarck_border_incident_refused }
+			trigger_event_non_silently = bismarck_border_incident.6
+		}
+	}
+}
+
+# The rival learns the instigator escalated.
+bismarck_border_incident.4 = {
+	type = country_event
+	title = bismarck_border_incident.4.title
+	desc = bismarck_border_incident.4.desc
+	outcome = negative
+
+	# Answer in kind.
+	option = {
+		name = bismarck_border_incident.4.a
+		bismarck_border_incident_claim_feud = { AGAINST = scope:bismarck_incident_instigator }
+	}
+
+	# Let them come.
+	option = {
+		name = bismarck_border_incident.4.b
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# The instigator receives reparations.
+bismarck_border_incident.5 = {
+	type = country_event
+	title = bismarck_border_incident.5.title
+	desc = bismarck_border_incident.5.desc
+	outcome = positive
+
+	option = {
+		name = bismarck_border_incident.5.a
+	}
+}
+
+# The instigator's demand was refused.
+bismarck_border_incident.6 = {
+	type = country_event
+	title = bismarck_border_incident.6.title
+	desc = bismarck_border_incident.6.desc
+	outcome = negative
+
+	option = {
+		name = bismarck_border_incident.6.a
+	}
+}
+
+# The third court judges. Each side hears the ruling.
+bismarck_border_incident.7 = {
+	type = country_event
+	title = bismarck_border_incident.7.title
+	desc = bismarck_border_incident.7.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_border_incident.7.a
+		custom_tooltip = bismarck_border_incident.7.ruling.tt
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_incident_instigator = { save_scope_as = bismarck_incident_winner }
+		scope:bismarck_incident_rival = { save_scope_as = bismarck_incident_loser }
+		bismarck_border_incident_give_ruling = yes
+	}
+	option = {
+		name = bismarck_border_incident.7.b
+		custom_tooltip = bismarck_border_incident.7.ruling.tt
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_incident_rival = { save_scope_as = bismarck_incident_winner }
+		scope:bismarck_incident_instigator = { save_scope_as = bismarck_incident_loser }
+		bismarck_border_incident_give_ruling = yes
+	}
+	# Blame both and make them shake hands.
+	option = {
+		name = bismarck_border_incident.7.c
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_incident_instigator = {
+			add_opinion = { target = scope:bismarck_incident_rival modifier = bismarck_border_incident_settled }
+			bismarck_border_incident_end_feud = { OTHER = scope:bismarck_incident_rival }
+			trigger_event_non_silently = bismarck_border_incident.18
+		}
+		scope:bismarck_incident_rival = {
+			add_opinion = { target = scope:bismarck_incident_instigator modifier = bismarck_border_incident_settled }
+			trigger_event_non_silently = bismarck_border_incident.18
+		}
+	}
+	# Stay out of it: the instigator falls back on demanding reparations.
+	option = {
+		name = bismarck_border_incident.7.d
+		custom_tooltip = bismarck_border_incident.7.d.tt
+		scope:bismarck_incident_rival = {
+			trigger_event_non_silently = bismarck_border_incident.3
+		}
+	}
+}
+
+# The rival hears the matter was settled quietly.
+bismarck_border_incident.8 = {
+	type = country_event
+	title = bismarck_border_incident.8.title
+	desc = bismarck_border_incident.8.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_border_incident.8.a
+	}
+}
+
+# The rival finds the instigator taxing the smugglers instead of stopping them.
+bismarck_border_incident.9 = {
+	type = country_event
+	title = bismarck_border_incident.9.title
+	desc = bismarck_border_incident.9.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_border_incident.9.a
+	}
+}
+
+# The rival was raided in return.
+bismarck_border_incident.10 = {
+	type = country_event
+	title = bismarck_border_incident.10.title
+	desc = bismarck_border_incident.10.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_border_incident.10.a
+		add_gold = { value = scope:bismarck_incident_raid_spoils multiply = -1 }
+		add_opinion = { target = scope:bismarck_incident_instigator modifier = bismarck_border_incident_raided }
+		bismarck_border_incident_start_feud = { OTHER = scope:bismarck_incident_instigator }
+	}
+}
+
+# The instigator's raid came home with the herds.
+bismarck_border_incident.11 = {
+	type = country_event
+	title = bismarck_border_incident.11.title
+	desc = bismarck_border_incident.11.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_border_incident.11.a
+		add_gold = scope:bismarck_incident_raid_spoils
+	}
+}
+
+# The instigator's raid was caught.
+bismarck_border_incident.12 = {
+	type = country_event
+	title = bismarck_border_incident.12.title
+	desc = bismarck_border_incident.12.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_border_incident.12.a
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+# The rival caught the instigator's raid.
+bismarck_border_incident.13 = {
+	type = country_event
+	title = bismarck_border_incident.13.title
+	desc = bismarck_border_incident.13.desc
+	outcome = positive
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_border_incident.13.a
+		add_prestige = prestige_weak_bonus
+		add_opinion = { target = scope:bismarck_incident_instigator modifier = bismarck_border_incident_raided }
+		bismarck_border_incident_start_feud = { OTHER = scope:bismarck_incident_instigator }
+	}
+}
+
+# The instigator offers the rival to bury an old feud.
+bismarck_border_incident.14 = {
+	type = country_event
+	title = bismarck_border_incident.14.title
+	desc = bismarck_border_incident.14.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_border_incident.14.a
+		add_opinion = { target = scope:bismarck_incident_instigator modifier = bismarck_border_incident_feud_buried }
+		add_stability = stability_weak_bonus
+		bismarck_border_incident_end_feud = { OTHER = scope:bismarck_incident_instigator }
+		scope:bismarck_incident_instigator = {
+			add_opinion = { target = root modifier = bismarck_border_incident_feud_buried }
+			add_stability = stability_weak_bonus
+			trigger_event_non_silently = bismarck_border_incident.15
+		}
+	}
+	# Refuse and take a casus belli of our own.
+	option = {
+		name = bismarck_border_incident.14.b
+		bismarck_border_incident_claim_feud = { AGAINST = scope:bismarck_incident_instigator }
+		scope:bismarck_incident_instigator = {
+			add_opinion = { target = root modifier = bismarck_border_incident_refused }
+			trigger_event_non_silently = bismarck_border_incident.16
+		}
+	}
+}
+
+# The feud is over.
+bismarck_border_incident.15 = {
+	type = country_event
+	title = bismarck_border_incident.15.title
+	desc = bismarck_border_incident.15.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_border_incident.15.a
+	}
+}
+
+# The offer to end the feud was thrown back.
+bismarck_border_incident.16 = {
+	type = country_event
+	title = bismarck_border_incident.16.title
+	desc = bismarck_border_incident.16.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_border_incident.16.a
+	}
+}
+
+# The loser of the judgment: pay, or defy the arbiter in front of everyone.
+bismarck_border_incident.17 = {
+	type = country_event
+	title = bismarck_border_incident.17.title
+	desc = bismarck_border_incident.17.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	immediate = {
+		save_scope_value_as = {
+			name = bismarck_incident_reparations
+			value = bismarck_border_incident_reparations
+		}
+	}
+
+	option = {
+		name = bismarck_border_incident.17.a
+		add_gold = { value = scope:bismarck_incident_reparations multiply = -1 }
+		bismarck_border_incident_end_feud = { OTHER = scope:bismarck_incident_winner }
+		scope:bismarck_incident_winner = {
+			add_gold = scope:bismarck_incident_reparations
+			trigger_event_non_silently = bismarck_border_incident.19
+		}
+	}
+	option = {
+		name = bismarck_border_incident.17.b
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_incident_arbiter = {
+			add_opinion = { target = root modifier = bismarck_border_incident_defied_ruling }
+			trigger_event_non_silently = bismarck_border_incident.21
+		}
+		scope:bismarck_incident_winner = {
+			bismarck_border_incident_claim_feud = { AGAINST = root }
+			add_opinion = { target = root modifier = bismarck_border_incident_refused }
+			trigger_event_non_silently = bismarck_border_incident.20
+		}
+	}
+}
+
+# Both sides: the arbiter blamed both.
+bismarck_border_incident.18 = {
+	type = country_event
+	title = bismarck_border_incident.18.title
+	desc = bismarck_border_incident.18.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_border_incident.18.a
+	}
+}
+
+# The winner is paid.
+bismarck_border_incident.19 = {
+	type = country_event
+	title = bismarck_border_incident.19.title
+	desc = bismarck_border_incident.19.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_border_incident.19.a
+	}
+}
+
+# The winner: the ruling was defied.
+bismarck_border_incident.20 = {
+	type = country_event
+	title = bismarck_border_incident.20.title
+	desc = bismarck_border_incident.20.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_border_incident.20.a
+	}
+}
+
+# The arbiter: the ruling was defied.
+bismarck_border_incident.21 = {
+	type = country_event
+	title = bismarck_border_incident.21.title
+	desc = bismarck_border_incident.21.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_border_incident.21.a
+	}
+}

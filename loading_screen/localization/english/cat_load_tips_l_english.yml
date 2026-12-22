@@ -1,5 +1,5 @@
 ﻿l_english:
- LOADING_TIP_0: " #T \"Server Lost...\""
+ LOADING_TIP_0: " #T \"Server Lost...\"#!"
  LOADING_TIP_1: " #T \"rehost?\"#! \n #tooltip_subheading — Said Everyone but the host#!"
  LOADING_TIP_2: " #T \"Wait... the Aztecs just declared war on me AGAIN?!\"#! \n #tooltip_subheading — Dwarr#!"
  LOADING_TIP_3: " #T \"yea i know its your capital but i need it for my mission!\"#! \n #tooltip_subheading — Potentialpit#!"
