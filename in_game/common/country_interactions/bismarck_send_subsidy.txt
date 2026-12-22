@@ -36,11 +36,11 @@ bismarck_send_subsidy = {
 			value = scope:actor.monthly_income_total
 			min = 1
 		}
+		# Kept well below max: in the lab a default that landed on max opened the slider at 1.
 		default = {
-			value = scope:actor.monthly_income_total
-			multiply = 12
+			value = scope:actor.gold
+			multiply = 0.25
 			min = 1
-			max = scope:actor.gold
 		}
 		ai_override_value = {
 			value = 0
@@ -53,7 +53,11 @@ bismarck_send_subsidy = {
 
 	effect = {
 		if = {
-			limit = { exists = scope:target_value }
+			limit = {
+				exists = scope:target_value
+				# A human can take months to answer. If the treasury is spent by then, nothing is sent.
+				scope:actor = { gold >= scope:target_value }
+			}
 			scope:actor = {
 				add_gold = {
 					value = scope:target_value
@@ -62,6 +66,21 @@ bismarck_send_subsidy = {
 			}
 			scope:recipient = {
 				add_gold = scope:target_value
+				add_opinion = {
+					modifier = bismarck_subsidy_received
+					target = scope:actor
+					# +10 for each half year of the recipient's income, up to +50.
+					scale = {
+						value = scope:target_value
+						divide = {
+							value = scope:recipient.monthly_income_total
+							multiply = 6
+							min = 6
+						}
+						min = 0.1
+						max = 5
+					}
+				}
 			}
 		}
 	}

@@ -6,23 +6,31 @@ The server's RP rules require a player war to be announced in in-game chat at le
 
 ## Behavior
 
-- A new hostile diplomatic action, **Announce Intent to Wage War**, for human actors. The target is any country we are not already at war with. The cooldown is 6 months.
+- A new hostile diplomatic action, **Announce Intent to Wage War**, for human actors. The target is any country we are not already at war with and have not already announced against. Several announcements can run at once, one per target.
 - Every human country gets the event **War Is Coming**, naming the actor and the target.
-- The actor stores `bismarck_war_intent_target` (the target country) for 2 years, so a moderator can check it in the console or a save.
-- It does not block, delay or unlock war declarations. Enforcement stays with the server rules.
+- An announcement lasts 2 years. The actor carries two variable lists of targets, which a moderator can check in the console or a save: `bismarck_war_intents` (2 years) and `bismarck_war_notice` (the first 6 months).
+- After 6 months both sides get **The Notice Has Run Out**, so nobody has to count the months.
+- **Withdraw Intent to Wage War** calls an announcement off, for example after a settlement. Every player is told.
+- When a human country declares war on another, every player is told if it was never announced, or if the 6 months are not up. Wars that were announced properly pass without comment. A declaration uses up the announcement.
+- Joining as an ally isn't checked, only the declaring country and its target.
+- It does not block, delay or unlock war declarations. There is no penalty: enforcement stays with the server rules.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `in_game/common/country_interactions/bismarck_announce_war_intent.txt` | The action |
-| `in_game/events/bismarck_war_intent.txt` | `bismarck_war_intent.1`, shown to every human |
+| `in_game/common/country_interactions/bismarck_announce_war_intent.txt` | The announce and withdraw actions |
+| `in_game/events/bismarck_war_intent.txt` | `.1` announced, `.2` notice ran out, `.3` withdrawn, `.4` war without announcement, `.5` war too early |
+| `in_game/common/on_action/bismarck_war_intent.txt` | Check on `on_war_declared` |
+| `in_game/common/scripted_effects/bismarck_war_intent.txt` | `bismarck_clear_war_intent` |
 | `main_menu/localization/english/bismarck_war_intent_l_english.yml` | Action and event text |
 | `main_menu/gui/messagetypes/bismarck_messagetypes.txt` | Message types for the action's log and popup (shared by Send a Subsidy and Announce Intent) |
 
 These are new files, so there is no baseline commit.
 
 ## Validation
+
+**Changed December 22, 2026: the changes in this revision have not been run in EU5.** They were checked statically: every trigger and effect exists in the 1.4.10 script docs, braces balance, and no localization key is missing. The runs recorded below are of earlier revisions. Checksums for this revision are unknown.
 
 **Unverified. Not yet run in EU5.** Checksums are unknown.
 
@@ -50,5 +58,5 @@ Points to check in game:
 
 ## Limits
 
-- An announcement can't be withdrawn, but it expires after 2 years.
+- A war fought through a proxy or an AI subject isn't checked.
 - A diplomatic action normally asks the recipient to accept. `accept = 1000` makes AI targets accept at once. A human target may see an incoming-offer popup first, which needs checking in multiplayer.

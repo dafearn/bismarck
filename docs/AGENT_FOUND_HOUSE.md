@@ -14,7 +14,7 @@ A diagnosis of the "Kyiv Mendle Crash #8" saves (1429 to 1704) showed players re
   - **Name it for the ruler's birthplace**: the same, at the ruler's birth location, when it differs from the capital.
   - **Take the house of their mother**: joins the mother's existing dynasty, when it differs from the ruler's.
   - **Keep the old name**: does nothing, and the decision stays available.
-- Founding or joining a house moves the ruler and each of their children still in the old house, costs `prestige_mild_penalty`, and marks the ruler (`bismarck_founded_house`), so each ruler can do it once. The next ruler can do it again.
+- Founding or joining a house moves the ruler and each of their children and grandchildren still in the old house (so an heir through a dead child isn't left behind), costs `prestige_mild_penalty`, and marks the ruler (`bismarck_founded_house`), so each ruler can do it once. The next ruler can do it again.
 - With the `change_countries_dynastic_naming` game rule on, a country named after its dynasty may take the new house's name. That is the vanilla rule's behavior, not something this script does.
 
 Script cannot take typed text, so there is no free-text rename. First names can still be changed in the normal character UI.
@@ -25,12 +25,14 @@ Script cannot take typed text, so there is no free-text rename. First names can 
 |---|---|
 | `in_game/common/decisions/bismarck_found_house.txt` | Human-only decision that opens the event |
 | `in_game/events/bismarck_found_house.txt` | Choice event, `bismarck_house.1` |
-| `in_game/common/scripted_effects/bismarck_found_house.txt` | Creating the house and moving the ruler and children |
+| `in_game/common/scripted_effects/bismarck_found_house.txt` | Creating the house and moving the ruler, children and grandchildren |
 | `main_menu/localization/english/bismarck_found_house_l_english.yml` | Decision, event and tooltip text |
 
 All four are new files. No vanilla code is overridden, so there is no baseline commit.
 
 ## Validation
+
+Grandchildren were added on December 22, 2026 and have not been checked in EU5. The runs below cover the ruler and children only.
 
 **Unverified. Not yet run in EU5.** The script was written in a cloud sandbox without the game, using the 1.4 effect, trigger and event-target lists (Europa-Universalis-5-Modding-Co-op/modding-digests `current_docs`) and vanilla usages of `create_dynasty_from_location`, `last_dynasty_in_location` and `change_dynasty` in `common/character_interactions/ennoble.txt` and `common/scripted_effects/country_effects.txt` (HLJSXK/eu5-modding-base mirror). Braces balance in every file. Checksums: unknown, because no build has been loaded.
 

@@ -7,8 +7,11 @@ Player treasuries in Kyiv Mendle Crash #8 piled up with nothing to buy. The Papa
 ## Behavior
 
 - A new diplomatic action, **Send a Subsidy**, under economy actions, for human actors only. The recipient can be any other country, AI or human.
-- A slider picks the amount, from 1 to the whole treasury. The step is one month of the actor's total income. The script asks for a default of 12 months, but in game the slider starts at 1.
+- A slider picks the amount, from 1 to the whole treasury. The step is one month of the actor's total income. It opens on a quarter of the treasury. (The first version asked for 12 months of income, which was more than the treasury, and the game opened at 1.)
 - The recipient always accepts. The actor loses the gold and the recipient gains it.
+- The recipient's opinion of the actor rises: +10 for each half year of the recipient's income, up to +50, fading by 2 a year. A month's pocket money buys little and a war chest is remembered.
+- The treasury is checked again when a human recipient accepts. If the gold has been spent meanwhile, nothing is sent, so the action can't push anyone into debt.
+- The messages to both sides, and the offer popup, state the amount.
 - No cooldown. The AI never uses it.
 
 ## Files
@@ -16,12 +19,15 @@ Player treasuries in Kyiv Mendle Crash #8 piled up with nothing to buy. The Papa
 | File | Purpose |
 |---|---|
 | `in_game/common/country_interactions/bismarck_send_subsidy.txt` | The interaction, with the amount slider modeled on vanilla `incite_desertion` |
+| `in_game/common/biases/` | `bismarck_subsidy_received`, the opinion bonus |
 | `main_menu/localization/english/bismarck_send_subsidy_l_english.yml` | Name, slider and message text |
 | `main_menu/gui/messagetypes/bismarck_messagetypes.txt` | Message types for the action's log and popup (shared by Send a Subsidy and Announce Intent) |
 
 These are new files, so there is no baseline commit.
 
 ## Validation
+
+**Changed December 22, 2026: the changes in this revision have not been run in EU5.** They were checked statically: every trigger and effect exists in the 1.4.10 script docs, braces balance, and no localization key is missing. The runs recorded below are of earlier revisions. Checksums for this revision are unknown.
 
 **Unverified. Not yet run in EU5.** Checksums are unknown.
 
@@ -44,7 +50,7 @@ Points to check in game:
 **Playtest lab UI run, December 16 to 17, 2026.** Batch `6012cac` (main plus PRs 4, 5, 6 at `82c5fb0`, 7, 8, 9 and 11), EU5 1.4.10. Main-menu checksum **b83b** with debug on. The in-game session also loaded PR 8's test fixture, checksum **0e9d** with debug on. Debug-off checksums for this build weren't captured, so they're unknown. A clean unpaused stability run for this build is still to come.
 
 - It works. Sending 109.20 gold took the treasury from 573.33 to 464.13. The step is about 54 gold (one month of income).
-- The slider starts at 1.00, not the 12 months of income that `default` asks for. The game seems to ignore `default` here. Set the amount by hand.
+- The slider starts at 1.00, not the 12 months of income that `default` asks for. That `default` was capped at the treasury and landed on the maximum; the current revision asks for 25% instead. Check it.
 - Like other diplomatic actions, it uses a diplomat for about a month. The recipient's side (Castile) wasn't checked.
 
 ## Limits

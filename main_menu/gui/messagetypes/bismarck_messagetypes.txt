@@ -41,3 +41,23 @@ option=yes
 pausepopup=no
 message_category = diplomacy
 }
+
+WE_PERFORM_bismarck_withdraw_war_intent_ACTION={
+log=yes
+onmap=no
+popup=no
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+ACTION_bismarck_withdraw_war_intent_PERFORMED_ON_US={
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}

@@ -8,7 +8,9 @@ The server's rules force peace at 19 war exhaustion, but in practice war exhaust
 
 - A war counts when it has lasted at least 5 years and has a human country on each side.
 - Each month, every participant in such a war gains war exhaustion: **+0.15** for war leaders and **+0.25** for everyone else. That covers AI participants too, since the server rules treat AI allies of players like players.
-- A war leader goes from 0 to the 19 threshold about 10.5 years after the 5-year mark, and a called-in ally in about 6.3 years. Normal war exhaustion decay and gains still apply on top.
+- **After 10 years both rates double**, to +0.30 and +0.50.
+- Counting only this gain, a war leader goes from 0 to the 19 threshold about 7.8 years after the 5-year mark, and a called-in ally in about 5.7 years. Vanilla decay is only 0.025 a month. Normal war exhaustion decay and gains still apply on top.
+- Every player in the war gets an event at 5 years (**A War Without End**) and at 10 (**A Generation at War**) that states the rates.
 - A country in several qualifying wars gains the amount once per war.
 
 ## Files
@@ -16,11 +18,16 @@ The server's rules force peace at 19 war exhaustion, but in practice war exhaust
 | File | Purpose |
 |---|---|
 | `in_game/common/on_action/bismarck_player_war_exhaustion.txt` | Monthly pulse that adds the war exhaustion |
+| `in_game/common/scripted_effects/bismarck_weary_war.txt` | Sends an event to every player in the war |
+| `in_game/events/bismarck_weary_war.txt` | The 5-year and 10-year events |
+| `main_menu/localization/english/bismarck_weary_war_l_english.yml` | Event text |
 | `in_game/common/scripted_triggers/bismarck_war_triggers.txt` | `bismarck_long_player_war` (war scope) |
 
 These are new files, so there is no baseline commit.
 
 ## Validation
+
+**Changed December 22, 2026: the changes in this revision have not been run in EU5.** They were checked statically: every trigger and effect exists in the 1.4.10 script docs, braces balance, and no localization key is missing. The runs recorded below are of earlier revisions. Checksums for this revision are unknown.
 
 **Unverified. Not yet run in EU5.** Checksums are unknown.
 
