@@ -1,0 +1,46 @@
+﻿# Bismarck: Württemberg, the counts against the cities (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_wur_fair_buyer = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_wur_pressed_us = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_wur_city_enemy = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_wur_city_friend = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_wur_montbeliard = {
+	value = 60
+	yearly_decay = 1
+}
+
+bismarck_wur_gonzaga = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_wur_murderer = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_wur_restored_us = {
+	value = 80
+	yearly_decay = 1
+}
+
+bismarck_wur_backed_exile = {
+	value = -60
+	yearly_decay = 1
+}

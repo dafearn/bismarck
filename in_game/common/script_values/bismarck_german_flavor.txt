@@ -1,0 +1,10 @@
+﻿# Bismarck: helpers for the German flavor packs (docs/AGENT_GERMAN_FLAVOR.md)
+
+# Ordering key for picking the other country in a shared event: players first, then the larger country.
+bismarck_fic_player_first = {
+	value = num_locations
+	if = {
+		limit = { is_human = yes }
+		add = 10000
+	}
+}
