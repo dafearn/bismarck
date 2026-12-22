@@ -19,7 +19,6 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [Anti-raiding pacts](AGENT_ANTI_RAIDING.md): player pact and peace term that keep privateers and coastal raids out of a country's waters; unverified in game.
 - [Supply carts and army food](AGENT_SUPPLY_CARTS.md): logistics food curve, bigger carts, smaller retreat food loss, naval invasion and siege foraging; not yet tested in game.
 - [Settlements](AGENT_SETTLEMENTS.md): catch-up settlement limits, the split Frontier Post, and test evidence.
-- [Fort spacing](AGENT_FORT_SPACING.md): builder and subject rules, gameplay tests, final checksums, and limits.
 - [Italian minors flavor](AGENT_ITALIAN_FLAVOR.md): events, reforms, privileges and decisions for Sicily, Savoy, Ferrara, Mantua and Urbino; runtime unverified.
 - [German minors flavor](AGENT_GERMAN_FLAVOR.md): Dithmarschen, Saxe-Wittenberg, Württemberg, free imperial city and prince-bishop event packs, player hooks, and in-game checks still to do.
 - [Ruthenia flavor](AGENT_RUTHENIA_FLAVOR.md) and [Georgia flavor](AGENT_GEORGIA_FLAVOR.md): events, decisions, reforms and laws for `KIE`/`UKR` and `GEO`, which other players each story asks, and the open game checks.
