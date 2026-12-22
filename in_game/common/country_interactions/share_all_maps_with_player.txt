@@ -20,6 +20,14 @@
 		}
 		visible = {
             is_ai = no
+            NOT = { this = scope:actor }
+            # Only players we have something to show.
+            any_area = {
+                scope:actor = { has_discovered_area = prev }
+                NOT = {
+                    root = { has_discovered_area = prev }
+                }
+            }
 		}
         enabled = {
 		}
