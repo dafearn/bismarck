@@ -1,0 +1,65 @@
+﻿# Bismarck: the free imperial cities (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_fic_gleven = {
+	age = age_1_traditions
+	icon = trade_caravans
+	potential = { has_or_had_tag = NUR }
+	requires = feudalism_advance
+	selling_efficiency = small_selling_efficiency_bonus
+	land_morale_modifier = 0.025
+}
+
+bismarck_fic_nuremberg_ware = {
+	age = age_2_renaissance
+	icon = guilds
+	potential = { has_or_had_tag = NUR }
+	global_production_efficiency = medium_production_efficiency_bonus
+	research_speed_modifier = 0.025
+}
+
+bismarck_fic_golden_counting_house = {
+	age = age_3_discovery
+	icon = banking_advance
+	potential = { has_or_had_tag = AGC }
+	bank_interest = -0.02
+	tax_income_efficiency = medium_tax_income_efficiency_bonus
+}
+
+bismarck_fic_augsburg_silver = {
+	age = age_5_absolutism
+	icon = patron_of_art
+	potential = { has_or_had_tag = AGC }
+	global_production_efficiency = medium_production_efficiency_bonus
+	skill_of_new_artists = 0.1
+}
+
+bismarck_fic_two_fairs = {
+	age = age_1_traditions
+	icon = expansion_of_trade_contacts
+	potential = { has_or_had_tag = FRN }
+	requires = feudalism_advance
+	selling_efficiency = medium_selling_efficiency_bonus
+}
+
+bismarck_fic_fustian = {
+	age = age_1_traditions
+	icon = fla_cloth
+	potential = { has_or_had_tag = ULM }
+	requires = feudalism_advance
+	global_production_efficiency = medium_production_efficiency_bonus
+}
+
+bismarck_fic_minster_clock = {
+	age = age_4_reformation
+	icon = swiss_clockwork
+	potential = { has_or_had_tag = SFC }
+	research_speed_modifier = 0.05
+	global_monthly_literacy = 0.02
+}
+
+bismarck_fic_brass_and_needles = {
+	age = age_2_renaissance
+	icon = efficient_mining
+	potential = { has_or_had_tag = AAC }
+	global_production_efficiency = medium_production_efficiency_bonus
+}

@@ -1,0 +1,29 @@
+﻿# Bismarck: the free imperial cities (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_fic_guild_constitution = {
+	age = age_1_traditions
+	unique = yes
+	government = republic
+	potential = { has_unlocked_government_reform_trigger = { type = bismarck_fic_guild_constitution } }
+	country_modifier = {
+		global_production_efficiency = medium_production_efficiency_bonus
+		burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+		levy_recovery_modifier = 0.1
+		parliament_base_support = 0.1
+	}
+	years = 2
+}
+
+bismarck_fic_patrician_council = {
+	age = age_1_traditions
+	unique = yes
+	government = republic
+	potential = { has_unlocked_government_reform_trigger = { type = bismarck_fic_patrician_council } }
+	country_modifier = {
+		monthly_republican_tradition = 0.05
+		selling_efficiency = medium_selling_efficiency_bonus
+		bank_interest = -0.02
+		global_crown_estate_power = 0.05
+	}
+	years = 2
+}

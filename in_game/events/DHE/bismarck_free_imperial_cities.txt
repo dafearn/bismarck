@@ -1,0 +1,1523 @@
+﻿namespace = bismarck_fic
+
+# Bismarck: the free imperial cities (docs/AGENT_GERMAN_FLAVOR.md)
+
+bismarck_fic.1 = { #The Butchers Have Brought Their Axes
+	type = country_event
+	title = bismarck_fic.1.title
+	desc = bismarck_fic.1.desc
+	historical_info = bismarck_fic.1.historical_info
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = angry
+	}
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_1_seen }
+		current_date < 1500.1.1
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		set_variable = bismarck_fic_1_seen
+	}
+
+	option = {
+		name = bismarck_fic.1.a
+		historical_option = yes
+		unlock_government_reform_effect = { type = bismarck_fic_guild_constitution }
+		add_country_modifier = { modifier = bismarck_fic_guild_banners years = 25 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_gold_effect = { scale = -0.5 }
+	}
+
+	option = {
+		name = bismarck_fic.1.b
+		unlock_government_reform_effect = { type = bismarck_fic_patrician_council }
+		add_country_modifier = { modifier = bismarck_fic_council_of_families years = 25 mode = add_and_extend }
+		add_republican_tradition = republican_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		change_gold_effect = { scale = -1 }
+	}
+
+	option = {
+		name = bismarck_fic.1.c
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_penalty
+	}
+}
+
+bismarck_fic.2 = { #A Year and a Day
+	type = country_event
+	title = bismarck_fic.2.title
+	desc = bismarck_fic.2.desc
+	historical_info = bismarck_fic.2.historical_info
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_2_seen }
+		current_date < 1650.1.1
+		any_neighbor_country = { country_type = location }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+		set_variable = bismarck_fic_2_seen
+		ordered_neighbor_country = {
+			limit = { country_type = location }
+			order_by = bismarck_fic_player_first
+			save_scope_as = target_country
+		}
+	}
+
+	option = {
+		name = bismarck_fic.2.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_fic_city_air years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		scope:target_country = {
+			add_opinion = { target = root modifier = bismarck_fic_stolen_serf }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.2.b
+		change_gold_effect = { scale = 0.5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_fic_returned_serf }
+	}
+
+	option = {
+		name = bismarck_fic.2.c
+		change_gold_effect = { scale = -0.5 }
+		add_prestige = prestige_mild_bonus
+		scope:target_country = {
+			change_gold_effect = { scale = 0.3 }
+			add_opinion = { target = root modifier = bismarck_fic_returned_serf }
+		}
+	}
+}
+
+bismarck_fic.3 = { #The Foundation Stone
+	type = country_event
+	title = bismarck_fic.3.title
+	desc = bismarck_fic.3.desc
+	historical_info = bismarck_fic.3.historical_info
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = happy
+	}
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_3_seen }
+		current_date < 1520.1.1
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+		set_variable = bismarck_fic_3_seen
+		capital = { save_scope_as = target_location }
+	}
+
+	option = {
+		name = bismarck_fic.3.a
+		historical_option = yes
+		change_gold_effect = { scale = -3 }
+		add_country_modifier = { modifier = bismarck_fic_great_tower years = 100 mode = add_and_extend }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:target_location = { create_art = { quality = 85 type = work_of_art_type:temple_tower key = bismarck_fic_minster } }
+		every_known_country = {
+			limit = {
+				bismarck_is_free_imperial_city = yes
+				NOT = { this = root }
+			}
+			add_opinion = { target = root modifier = bismarck_fic_taller_tower }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.3.b
+		change_gold_effect = { scale = -1 }
+		add_country_modifier = { modifier = bismarck_fic_long_scaffold years = 60 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_fic.3.c
+		change_gold_effect = { scale = -0.5 }
+		add_country_modifier = { modifier = bismarck_fic_league_oath years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_fic.4 = { #The Knight Who Lives off Pepper
+	type = country_event
+	title = bismarck_fic.4.title
+	desc = bismarck_fic.4.desc
+	historical_info = bismarck_fic.4.historical_info
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_4_seen }
+		current_date < 1550.1.1
+		any_neighbor_country = { country_type = location }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		set_variable = bismarck_fic_4_seen
+		ordered_neighbor_country = {
+			limit = { country_type = location }
+			order_by = bismarck_fic_player_first
+			save_scope_as = target_country
+		}
+	}
+
+	option = {
+		name = bismarck_fic.4.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_fic_strong_escorts years = 20 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		scope:target_country = {
+			add_opinion = { target = root modifier = bismarck_fic_hanged_noble }
+		}
+		every_known_country = {
+			limit = {
+				bismarck_is_free_imperial_city = yes
+				NOT = { this = root }
+			}
+			add_opinion = { target = root modifier = bismarck_fic_safe_roads }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.4.b
+		change_gold_effect = { scale = 1.5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		scope:target_country = {
+			change_gold_effect = { scale = -0.3 }
+			add_opinion = { target = root modifier = bismarck_fic_returned_serf }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.4.c
+		add_army_tradition = army_tradition_mild_bonus
+		change_gold_effect = { scale = -0.5 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_fic.5 = { #The Oath of the Cities
+	type = country_event
+	title = bismarck_fic.5.title
+	desc = bismarck_fic.5.desc
+	historical_info = bismarck_fic.5.historical_info
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_5_seen }
+		current_date < 1520.1.1
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		set_variable = bismarck_fic_5_seen
+		save_scope_as = bismarck_fic_founder
+	}
+
+	option = {
+		name = bismarck_fic.5.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_fic_league_oath years = 25 mode = add_and_extend }
+		change_gold_effect = { scale = -0.5 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		every_known_country = {
+			limit = {
+				bismarck_is_free_imperial_city = yes
+				NOT = { this = root }
+			}
+			add_opinion_mutual_effect = { target = root modifier = bismarck_fic_sworn_city }
+		}
+		random_known_country = {
+			limit = {
+				bismarck_is_free_imperial_city = yes
+				NOT = { this = root }
+				is_human = yes
+			}
+			trigger_event_non_silently = { id = bismarck_fic.6 days = { 5 20 } }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.5.b
+		add_stability = stability_weak_bonus
+		change_gold_effect = { scale = 0.5 }
+		random_known_country = {
+			limit = {
+				bismarck_is_free_imperial_city = yes
+				NOT = { this = root }
+			}
+			add_opinion = { target = root modifier = bismarck_fic_broke_league }
+		}
+	}
+}
+
+bismarck_fic.6 = { #A Seal with Room beside It
+	type = country_event
+	hide_portraits = yes
+	title = bismarck_fic.6.title
+	desc = bismarck_fic.6.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_fic_founder
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_fic.6.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_fic_league_oath years = 25 mode = add_and_extend }
+		change_gold_effect = { scale = -0.5 }
+		add_opinion_mutual_effect = { target = scope:bismarck_fic_founder modifier = bismarck_fic_sworn_city }
+		if = {
+			limit = { alliance_can_exist = { first = root second = scope:bismarck_fic_founder } }
+			create_alliance = { target = scope:bismarck_fic_founder }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.6.b
+		change_gold_effect = { scale = 0.3 }
+		scope:bismarck_fic_founder = {
+			add_opinion = { target = root modifier = bismarck_fic_broke_league }
+		}
+	}
+}
+
+bismarck_fic.7 = { #The Emperor Is Coming to Stay
+	type = country_event
+	title = bismarck_fic.7.title
+	desc = bismarck_fic.7.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = happy
+	}
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_7_seen }
+		current_date < 1700.1.1
+		exists = international_organization:hre.leader_country
+		NOT = { international_organization:hre.leader_country = root }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:crown_estate background = estate_type:burghers_estate }
+		set_variable = bismarck_fic_7_seen
+		international_organization:hre.leader_country = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_fic.7.a
+		historical_option = yes
+		change_gold_effect = { scale = -1.5 }
+		add_prestige = prestige_severe_bonus
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_fic_hosted_emperor }
+		scope:target_country = {
+			add_prestige = prestige_weak_bonus
+			add_legitimacy = legitimacy_weak_bonus
+		}
+	}
+
+	option = {
+		name = bismarck_fic.7.b
+		change_gold_effect = { scale = 0.5 }
+		add_republican_tradition = republican_tradition_mild_bonus
+		scope:target_country = {
+			change_gold_effect = { scale = -0.3 }
+			add_opinion = { target = root modifier = bismarck_fic_unhosted_emperor }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.7.c
+		add_prestige = prestige_mild_penalty
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_fic.8 = { #The Pledge
+	type = country_event
+	title = bismarck_fic.8.title
+	desc = bismarck_fic.8.desc
+	historical_info = bismarck_fic.8.historical_info
+	outcome = negative
+
+	illustration_tags = {
+		10 = interior
+		10 = angry
+	}
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_8_seen }
+		current_date < 1500.1.1
+		exists = international_organization:hre.leader_country
+		NOT = { international_organization:hre.leader_country = root }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:crown_estate }
+		set_variable = bismarck_fic_8_seen
+		international_organization:hre.leader_country = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_fic.8.a
+		historical_option = yes
+		change_gold_effect = { scale = -3 }
+		scope:target_country = {
+			change_gold_effect = { scale = 1 }
+		}
+		add_country_modifier = { modifier = bismarck_fic_redeemed years = 60 mode = add_and_extend }
+		add_republican_tradition = republican_tradition_severe_bonus
+	}
+
+	option = {
+		name = bismarck_fic.8.b
+		add_army_tradition = army_tradition_mild_bonus
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = { modifier = bismarck_fic_league_oath years = 10 mode = add_and_extend }
+		add_opinion = { target = scope:target_country modifier = bismarck_fic_pawned_city }
+		scope:target_country = {
+			add_opinion = { target = root modifier = bismarck_fic_unhosted_emperor }
+			change_imperial_authority = { value = imperial_authority_weak_penalty }
+		}
+	}
+}
+
+bismarck_fic.9 = { #A King Asks for Credit
+	type = country_event
+	title = bismarck_fic.9.title
+	desc = bismarck_fic.9.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_9_seen }
+		current_date > 1420.1.1
+		gold > 100
+		NOT = { has_variable = bismarck_fic_debtor }
+		any_known_country = {
+			country_type = location
+			government_type = government_type:monarchy
+			has_ruler = yes
+			country_rank_level >= 3
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:crown_estate }
+		set_variable = bismarck_fic_9_seen
+		ordered_known_country = {
+			limit = {
+				country_type = location
+				government_type = government_type:monarchy
+				has_ruler = yes
+				country_rank_level >= 3
+			}
+			order_by = bismarck_fic_player_first
+			save_scope_as = target_country
+			ruler = { save_scope_as = target_ruler }
+		}
+		save_scope_as = bismarck_fic_bank
+	}
+
+	option = {
+		name = bismarck_fic.9.a
+		historical_option = yes
+		change_gold_effect = { scale = -4 }
+		set_variable = { name = bismarck_fic_debtor value = scope:target_country }
+		add_country_modifier = { modifier = bismarck_fic_great_house years = 15 mode = add_and_extend }
+		scope:target_country = {
+			change_gold_effect = { scale = 0.5 }
+			add_opinion = { target = root modifier = bismarck_fic_good_creditor }
+			trigger_event_non_silently = { id = bismarck_fic.10 days = { 2500 4500 } }
+		}
+		custom_tooltip = bismarck_fic.9.a.tt
+	}
+
+	option = {
+		name = bismarck_fic.9.b
+		change_gold_effect = { scale = -1 }
+		add_prestige = prestige_mild_bonus
+		scope:target_country = {
+			change_gold_effect = { scale = 0.1 }
+			add_opinion = { target = root modifier = bismarck_fic_refused_loan }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.9.c
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_fic.10 = { #The Note Falls Due
+	type = country_event
+	hide_portraits = yes
+	title = bismarck_fic.10.title
+	desc = bismarck_fic.10.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		exists = scope:bismarck_fic_bank
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:crown_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_fic.10.a
+		historical_option = yes
+		change_gold_effect = { scale = -0.8 }
+		add_prestige = prestige_mild_bonus
+		add_legitimacy = legitimacy_weak_bonus
+		scope:bismarck_fic_bank = {
+			change_gold_effect = { scale = 7 }
+			add_opinion = { target = root modifier = bismarck_fic_paid_note }
+			remove_variable = bismarck_fic_debtor
+			trigger_event_non_silently = { id = bismarck_fic.11 days = 5 }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.10.b
+		change_gold_effect = { scale = -0.3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		scope:bismarck_fic_bank = {
+			change_gold_effect = { scale = 4 }
+			add_opinion = { target = root modifier = bismarck_fic_good_creditor }
+			remove_variable = bismarck_fic_debtor
+			trigger_event_non_silently = { id = bismarck_fic.11 days = 5 }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.10.c
+		add_prestige = prestige_severe_penalty
+		add_inflation = inflation_mild_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		scope:bismarck_fic_bank = {
+			add_opinion = { target = root modifier = bismarck_fic_defaulted }
+			set_variable = bismarck_fic_bad_debt
+			remove_variable = bismarck_fic_debtor
+			trigger_event_non_silently = { id = bismarck_fic.11 days = 5 }
+		}
+		every_known_country = {
+			limit = {
+				bismarck_is_free_imperial_city = yes
+				NOT = { this = scope:bismarck_fic_bank }
+			}
+			add_opinion = { target = root modifier = bismarck_fic_refused_loan }
+		}
+	}
+}
+
+bismarck_fic.11 = { #The Courier from Court
+	type = country_event
+	hide_portraits = yes
+	title = bismarck_fic.11.title
+	desc = bismarck_fic.11.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_fic.11.a
+		historical_option = yes
+		trigger = { NOT = { has_variable = bismarck_fic_bad_debt } }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+	}
+
+	option = {
+		name = bismarck_fic.11.b
+		trigger = { has_variable = bismarck_fic_bad_debt }
+		remove_country_modifier = bismarck_fic_great_house
+		remove_variable = bismarck_fic_bad_debt
+		add_country_modifier = { modifier = bismarck_fic_burned_fingers years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+bismarck_fic.12 = { #Disputation in the Town Hall
+	type = country_event
+	title = bismarck_fic.12.title
+	desc = bismarck_fic.12.desc
+	historical_info = bismarck_fic.12.historical_info
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_12_seen }
+		religion = religion:catholic
+		religion:lutheran = { is_religion_enabled = yes }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+		set_variable = bismarck_fic_12_seen
+	}
+
+	option = {
+		name = bismarck_fic.12.a
+		historical_option = yes
+		change_religion = religion:lutheran
+		add_country_modifier = { modifier = bismarck_fic_pious_town_council years = 40 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		change_gold_effect = { scale = 1.5 }
+		international_organization:hre.leader_country ?= {
+			if = {
+				limit = { religion = religion:catholic }
+				add_opinion = { target = prev modifier = bismarck_fic_unhosted_emperor }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_fic.12.b
+		add_country_modifier = { modifier = bismarck_fic_both_altars years = 80 mode = add_and_extend }
+		add_republican_tradition = republican_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_fic.12.c
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_fic.13 = { #Master Hans Wants to Test a Gun
+	type = country_event
+	title = bismarck_fic.13.title
+	desc = bismarck_fic.13.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_13_seen }
+		current_date > 1400.1.1
+		current_date < 1650.1.1
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		set_variable = bismarck_fic_13_seen
+	}
+
+	option = {
+		name = bismarck_fic.13.a
+		historical_option = yes
+		change_gold_effect = { scale = -1 }
+		add_country_modifier = { modifier = bismarck_fic_gunfounders years = 30 mode = add_and_extend }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+
+	option = {
+		name = bismarck_fic.13.b
+		add_country_modifier = { modifier = bismarck_fic_neutral_foundry years = 25 mode = add_and_extend }
+		change_gold_effect = { scale = 1 }
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+bismarck_fic.14 = { #The Donkey's Shadow
+	type = country_event
+	title = bismarck_fic.14.title
+	desc = bismarck_fic.14.desc
+	historical_info = bismarck_fic.14.historical_info
+	outcome = neutral
+
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	trigger = {
+		NOT = { has_variable = bismarck_fic_14_seen }
+		current_date > 1740.1.1
+	}
+
+	immediate = {
+		set_variable = bismarck_fic_14_seen
+	}
+
+	option = {
+		name = bismarck_fic.14.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_fic_abdera years = 30 mode = add_and_extend }
+		add_prestige = prestige_severe_bonus
+		add_government_power = government_power_mild_penalty
+	}
+
+	option = {
+		name = bismarck_fic.14.b
+		add_country_modifier = { modifier = bismarck_fic_brisk_council years = 30 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		add_republican_tradition = republican_tradition_mild_penalty
+	}
+}
+
+bismarck_fic.20 = { #The Quarter by the Fish Stream
+	type = country_event
+	title = bismarck_fic.20.title
+	desc = bismarck_fic.20.desc
+	historical_info = bismarck_fic.20.historical_info
+	outcome = negative
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = NUR
+		from = 1348.6.1
+		to = 1350.6.1
+		monthly_chance = 60
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_fic.20.a
+		historical_option = yes
+		change_gold_effect = { scale = 3 }
+		add_country_modifier = { modifier = bismarck_fic_shaded_square years = 60 mode = add_and_extend }
+		add_prestige = prestige_mild_penalty
+		add_republican_tradition = republican_tradition_severe_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		custom_tooltip = bismarck_fic.20.a.tt
+	}
+
+	option = {
+		name = bismarck_fic.20.b
+		add_country_modifier = { modifier = bismarck_fic_kept_the_letter years = 60 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_republican_tradition = republican_tradition_mild_bonus
+		change_gold_effect = { scale = -1 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_fic.21 = { #The Crown Travels under Fish
+	type = country_event
+	title = bismarck_fic.21.title
+	desc = bismarck_fic.21.desc
+	historical_info = bismarck_fic.21.historical_info
+	outcome = positive
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = NUR
+		from = 1420.1.1
+		to = 1430.1.1
+		monthly_chance = 12
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_fic.21.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_fic_regalia_mod years = 200 mode = add_and_extend }
+		add_prestige = prestige_extreme_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = -0.5 }
+		capital = { create_art = { quality = 98 type = work_of_art_type:regalia key = bismarck_fic_imperial_regalia } }
+		international_organization:hre.leader_country ?= {
+			add_opinion = { target = root modifier = bismarck_fic_regalia }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.21.b
+		add_prestige = prestige_mild_bonus
+		change_gold_effect = { scale = 1 }
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_fic.22 = { #The Burgrave's Neighbours
+	type = country_event
+	title = bismarck_fic.22.title
+	desc = bismarck_fic.22.desc
+	historical_info = bismarck_fic.22.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = NUR
+		from = 1400.1.1
+		to = 1430.1.1
+		monthly_chance = 8
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	trigger = {
+		country_exists = c:ANS
+		c:ANS = { NOT = { is_subject_of = root } }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		c:ANS = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_fic.22.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		scope:target_country = {
+			change_gold_effect = { scale = 2 }
+			add_opinion = { target = root modifier = bismarck_fic_bought_castle }
+		}
+		add_country_modifier = { modifier = bismarck_fic_council_of_families years = 30 mode = add_and_extend }
+		add_republican_tradition = republican_tradition_mild_bonus
+	}
+
+	option = {
+		name = bismarck_fic.22.b
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		scope:target_country = {
+			add_opinion = { target = root modifier = bismarck_fic_burned_castle }
+			add_casus_belli = { target = root type = casus_belli:cb_border_war }
+		}
+	}
+}
+
+bismarck_fic.23 = { #Achilles in the Fishpond
+	type = country_event
+	title = bismarck_fic.23.title
+	desc = bismarck_fic.23.desc
+	historical_info = bismarck_fic.23.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = NUR
+		from = 1444.1.1
+		to = 1460.1.1
+		monthly_chance = 10
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	trigger = {
+		country_exists = c:ANS
+		c:ANS = { NOT = { is_subject_of = root } }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		c:ANS = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_fic.23.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_fic_margrave_beaten years = 25 mode = add_and_extend }
+		add_army_tradition = army_tradition_severe_bonus
+		add_prestige = prestige_severe_bonus
+		add_manpower = { value = monthly_manpower multiply = -3 }
+		change_gold_effect = { scale = -0.5 }
+		scope:target_country = {
+			add_prestige = prestige_mild_penalty
+			add_opinion = { target = root modifier = bismarck_fic_hanged_noble }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.23.b
+		change_gold_effect = { scale = 1 }
+		add_prestige = prestige_mild_penalty
+		add_research_progress = research_progress_mild_bonus
+		add_opinion_mutual_effect = { target = scope:target_country modifier = bismarck_fic_bought_castle }
+	}
+}
+
+bismarck_fic.24 = { #An Apple of the Earth
+	type = country_event
+	title = bismarck_fic.24.title
+	desc = bismarck_fic.24.desc
+	historical_info = bismarck_fic.24.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = NUR
+		from = 1490.1.1
+		to = 1496.1.1
+		monthly_chance = 25
+	}
+
+	image = "gfx/interface/illustrations/institutions/new_world.dds"
+
+	option = {
+		name = bismarck_fic.24.a
+		historical_option = yes
+		change_gold_effect = { scale = -0.3 }
+		add_country_modifier = { modifier = bismarck_fic_city_of_wits years = 30 mode = add_and_extend }
+		add_research_progress = research_progress_severe_bonus
+		capital = { create_art = { quality = 92 type = work_of_art_type:treatise key = bismarck_fic_erdapfel } }
+	}
+
+	option = {
+		name = bismarck_fic.24.b
+		change_gold_effect = { scale = 1 }
+		add_prestige = prestige_mild_bonus
+		c:POR ?= {
+			add_research_progress = research_progress_mild_bonus
+			add_opinion = { target = root modifier = bismarck_fic_good_creditor }
+		}
+	}
+}
+
+bismarck_fic.25 = { #The Lion on the Balcony
+	type = country_event
+	title = bismarck_fic.25.title
+	desc = bismarck_fic.25.desc
+	historical_info = bismarck_fic.25.historical_info
+	outcome = positive
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = NUR
+		from = 1648.10.1
+		to = 1655.1.1
+		monthly_chance = 30
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_fic.25.a
+		historical_option = yes
+		change_gold_effect = { scale = -1.5 }
+		add_country_modifier = { modifier = bismarck_fic_lion_and_wine years = 40 mode = add_and_extend }
+		add_war_exhaustion = war_exhaustion_extreme_penalty
+		add_prestige = prestige_severe_bonus
+		every_known_country = {
+			limit = { is_member_of_international_organization = international_organization:hre }
+			add_opinion = { target = root modifier = bismarck_fic_peace_banquet }
+			add_war_exhaustion = war_exhaustion_weak_penalty
+		}
+	}
+
+	option = {
+		name = bismarck_fic.25.b
+		change_gold_effect = { scale = -1 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_war_exhaustion = war_exhaustion_mild_penalty
+	}
+}
+
+bismarck_fic.30 = { #Eight Hundred and Fifty Thousand Gulden
+	type = country_event
+	title = bismarck_fic.30.title
+	desc = bismarck_fic.30.desc
+	historical_info = bismarck_fic.30.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = AGC
+		from = 1517.1.1
+		to = 1522.1.1
+		monthly_chance = 25
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_fic.30.a
+		historical_option = yes
+		change_gold_effect = { scale = -5 }
+		add_country_modifier = { modifier = bismarck_fic_king_maker years = 25 mode = add_and_extend }
+		add_prestige = prestige_severe_bonus
+		c:HAB ?= {
+			change_gold_effect = { scale = 1.5 }
+			add_prestige = prestige_severe_bonus
+			add_opinion = { target = root modifier = bismarck_fic_financed_election }
+		}
+		c:FRA ?= {
+			add_opinion = { target = root modifier = bismarck_fic_financed_rival }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.30.b
+		change_gold_effect = { scale = -5 }
+		add_country_modifier = { modifier = bismarck_fic_king_maker years = 25 mode = add_and_extend }
+		add_prestige = prestige_severe_bonus
+		c:FRA ?= {
+			change_gold_effect = { scale = 1 }
+			add_prestige = prestige_severe_bonus
+			add_opinion = { target = root modifier = bismarck_fic_financed_election }
+		}
+		c:HAB ?= {
+			add_opinion = { target = root modifier = bismarck_fic_financed_rival }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.30.c
+		change_gold_effect = { scale = 3 }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_fic.31 = { #Rent, One Gulden a Year
+	type = country_event
+	title = bismarck_fic.31.title
+	desc = bismarck_fic.31.desc
+	historical_info = bismarck_fic.31.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = AGC
+		from = 1514.1.1
+		to = 1525.1.1
+		monthly_chance = 15
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = happy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_fic.31.a
+		historical_option = yes
+		change_gold_effect = { scale = -1 }
+		add_country_modifier = { modifier = bismarck_fic_fuggerei_mod years = 100 mode = add_and_extend }
+		capital = { create_art = { quality = 80 type = work_of_art_type:monument key = bismarck_fic_fuggerei } }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_fic.31.b
+		change_gold_effect = { scale = 1.5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_penalty }
+	}
+}
+
+bismarck_fic.32 = { #Twenty-Eight Articles, Read Slowly
+	type = country_event
+	title = bismarck_fic.32.title
+	desc = bismarck_fic.32.desc
+	historical_info = bismarck_fic.32.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = AGC
+		from = 1529.1.1
+		to = 1532.1.1
+		monthly_chance = 40
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	trigger = {
+		religion:lutheran = { is_religion_enabled = yes }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_fic.32.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_fic_confession years = 60 mode = add_and_extend }
+		change_gold_effect = { scale = 1 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		every_known_country = {
+			limit = { is_protestant = yes }
+			add_opinion = { target = root modifier = bismarck_fic_peace_banquet }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.32.b
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		add_prestige = prestige_weak_penalty
+		add_opinion_mutual_effect = { target = international_organization:hre.leader_country modifier = bismarck_fic_hosted_emperor }
+	}
+}
+
+bismarck_fic.40 = { #Seven Princes and a Side Chapel
+	type = country_event
+	title = bismarck_fic.40.title
+	desc = bismarck_fic.40.desc
+	historical_info = bismarck_fic.40.historical_info
+	outcome = positive
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = FRN
+		from = 1356.1.1
+		to = 1380.1.1
+		monthly_chance = 10
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_fic.40.a
+		historical_option = yes
+		change_gold_effect = { scale = -1 }
+		add_country_modifier = { modifier = bismarck_fic_election_city years = 200 mode = add_and_extend }
+		add_prestige = prestige_severe_bonus
+	}
+
+	option = {
+		name = bismarck_fic.40.b
+		change_gold_effect = { scale = 2.5 }
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+bismarck_fic.41 = { #The Book Alley
+	type = country_event
+	title = bismarck_fic.41.title
+	desc = bismarck_fic.41.desc
+	historical_info = bismarck_fic.41.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = FRN
+		from = 1460.1.1
+		to = 1490.1.1
+		monthly_chance = 12
+	}
+
+	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+
+	option = {
+		name = bismarck_fic.41.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_fic_book_fair years = 80 mode = add_and_extend }
+		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_large_move_to_right }
+		c:MAI ?= {
+			add_opinion = { target = root modifier = bismarck_fic_refused_loan }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.41.b
+		change_gold_effect = { scale = 1 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = c:MAI modifier = bismarck_fic_hosted_emperor }
+	}
+}
+
+bismarck_fic.42 = { #The Gingerbread Baker
+	type = country_event
+	title = bismarck_fic.42.title
+	desc = bismarck_fic.42.desc
+	historical_info = bismarck_fic.42.historical_info
+	outcome = negative
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = FRN
+		from = 1610.1.1
+		to = 1618.1.1
+		monthly_chance = 25
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_fic.42.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_fic_mob_in_the_council years = 5 mode = add_and_extend }
+		add_prestige = prestige_severe_penalty
+		change_gold_effect = { scale = -1 }
+		add_stability = stability_mild_penalty
+		custom_tooltip = bismarck_fic.42.a.tt
+	}
+
+	option = {
+		name = bismarck_fic.42.b
+		add_country_modifier = { modifier = bismarck_fic_order_restored years = 50 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_prestige = prestige_severe_bonus
+		change_gold_effect = { scale = -1 }
+	}
+
+	option = {
+		name = bismarck_fic.42.c
+		add_republican_tradition = republican_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_fic_brisk_council years = 20 mode = add_and_extend }
+	}
+}
+
+bismarck_fic.50 = { #The Tailor of Ulm
+	type = country_event
+	title = bismarck_fic.50.title
+	desc = bismarck_fic.50.desc
+	historical_info = bismarck_fic.50.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = ULM
+		from = 1780.1.1
+		to = 1836.1.1
+		monthly_chance = 12
+	}
+
+	image = "gfx/interface/illustrations/institutions/industrialization.dds"
+
+	option = {
+		name = bismarck_fic.50.a
+		historical_option = yes
+		add_prestige = prestige_mild_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_research_progress = research_progress_weak_bonus
+		custom_tooltip = bismarck_fic.50.a.tt
+	}
+
+	option = {
+		name = bismarck_fic.50.b
+		add_prestige = prestige_extreme_bonus
+		add_research_progress = research_progress_extreme_bonus
+		change_gold_effect = { scale = -0.5 }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_large_move_to_right }
+		custom_tooltip = bismarck_fic.50.b.tt
+	}
+}
+
+bismarck_fic.51 = { #The King Must Sit Here First
+	type = country_event
+	title = bismarck_fic.51.title
+	desc = bismarck_fic.51.desc
+	historical_info = bismarck_fic.51.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = AAC
+		from = 1340.1.1
+		to = 1370.1.1
+		monthly_chance = 10
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:crown_estate }
+	}
+
+	option = {
+		name = bismarck_fic.51.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = { modifier = bismarck_fic_charlemagnes_chair years = 150 mode = add_and_extend }
+		add_prestige = prestige_severe_bonus
+		capital = { create_art = { quality = 93 type = work_of_art_type:monument key = bismarck_fic_glass_house } }
+	}
+
+	option = {
+		name = bismarck_fic.51.b
+		change_gold_effect = { scale = -0.5 }
+		add_country_modifier = { modifier = bismarck_fic_league_oath years = 30 mode = add_and_extend }
+	}
+}
+
+bismarck_fic.60 = { #Frau Troffea Cannot Stop
+	type = country_event
+	title = bismarck_fic.60.title
+	desc = bismarck_fic.60.desc
+	historical_info = bismarck_fic.60.historical_info
+	outcome = negative
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = SFC
+		from = 1518.7.1
+		to = 1520.1.1
+		monthly_chance = 60
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_fic.60.a
+		historical_option = yes
+		change_gold_effect = { scale = -0.5 }
+		add_country_modifier = { modifier = bismarck_fic_hired_drummers years = 2 mode = add_and_extend }
+		add_stability = stability_severe_penalty
+		add_research_progress = research_progress_mild_bonus
+		trigger_event_non_silently = { id = bismarck_fic.61 days = { 40 80 } }
+	}
+
+	option = {
+		name = bismarck_fic.60.b
+		change_gold_effect = { scale = -0.5 }
+		add_country_modifier = { modifier = bismarck_fic_dancers_shrine years = 15 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+	}
+}
+
+bismarck_fic.61 = { #Red Shoes
+	type = country_event
+	title = bismarck_fic.61.title
+	desc = bismarck_fic.61.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_fic.61.a
+		historical_option = yes
+		remove_country_modifier = bismarck_fic_hired_drummers
+		add_country_modifier = { modifier = bismarck_fic_dancers_shrine years = 15 mode = add_and_extend }
+		change_gold_effect = { scale = -0.5 }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_fic.61.b
+		add_research_progress = research_progress_severe_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_fic.62 = { #The King of France Is at the Bridge
+	type = country_event
+	title = bismarck_fic.62.title
+	desc = bismarck_fic.62.desc
+	historical_info = bismarck_fic.62.historical_info
+	outcome = neutral
+
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = SFC
+		from = 1670.1.1
+		to = 1690.1.1
+		monthly_chance = 10
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	trigger = {
+		country_exists = c:FRA
+		is_subject = no
+		owns = location:strasbourg
+		NOT = { is_at_war_with = c:FRA }
+		c:FRA = { num_locations > 50 }
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		c:FRA = { save_scope_as = target_country }
+	}
+
+	option = {
+		name = bismarck_fic.62.a
+		historical_option = yes
+		make_subject_of = { target = c:FRA type = subject_type:vassal }
+		change_gold_effect = { scale = 2 }
+		add_prestige = prestige_severe_penalty
+		add_opinion_mutual_effect = { target = c:FRA modifier = bismarck_fic_hosted_emperor }
+		c:FRA = {
+			add_prestige = prestige_severe_bonus
+		}
+		international_organization:hre.leader_country ?= {
+			change_imperial_authority = { value = imperial_authority_mild_penalty }
+		}
+	}
+
+	option = {
+		name = bismarck_fic.62.b
+		add_country_modifier = { modifier = bismarck_fic_unbowed_bridge years = 15 mode = add_and_extend }
+		add_manpower = { value = monthly_manpower multiply = 24 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		c:FRA = {
+			add_casus_belli = { target = root type = casus_belli:cb_subjugation }
+			add_opinion = { target = root modifier = bismarck_fic_unhosted_emperor }
+		}
+		international_organization:hre.leader_country ?= {
+			add_opinion = { target = root modifier = bismarck_fic_regalia }
+		}
+	}
+}
