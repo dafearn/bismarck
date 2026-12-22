@@ -32,3 +32,60 @@ bismarck_sav_statuta_sabaudiae = {
 	}
 	years = 2
 }
+
+
+# Ferrara and Modena
+bismarck_fer_double_investiture = {
+	unique = yes
+	content_priority = 700
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_fer_double_investiture }
+	}
+	allow = {
+		is_subject = no
+	}
+	country_modifier = {
+		diplomatic_capacity = 1
+		monthly_diplomats = 0.1
+		monthly_prestige = monthly_prestige_mild_bonus
+		clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+		global_max_control = 0.025
+	}
+	years = 2
+}
+
+
+# Mantua
+bismarck_man_armed_marquisate = {
+	unique = yes
+	content_priority = 700
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_man_armed_marquisate }
+	}
+	country_modifier = {
+		monthly_army_tradition = 0.1
+		army_heavy_cavalry_power = 0.1
+		monthly_prestige = monthly_prestige_mild_bonus
+		mercenary_maintenance_efficiency = 0.15
+		global_defensive = 0.1
+	}
+	years = 2
+}
+
+
+# Urbino
+bismarck_urb_captains_state = {
+	unique = yes
+	content_priority = 700
+	potential = {
+		has_unlocked_government_reform_trigger = { type = bismarck_urb_captains_state }
+	}
+	country_modifier = {
+		monthly_army_tradition = 0.15
+		land_morale_modifier = 0.05
+		mercenary_maintenance_efficiency = 0.2
+		peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+		global_levy_size_modifier = 0.1
+	}
+	years = 2
+}

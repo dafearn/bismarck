@@ -211,6 +211,19 @@ bismarck_ita_cede_location_effect = {
 	location:$location$ = { change_location_owner = $target$ add_core = $target$ }
 }
 
+# Move up to $count$ works of art, best first, from country $from$ to the capital of country $to$.
+bismarck_ita_move_art_effect = {
+	$from$ ?= {
+		ordered_work_of_art_in_country = {
+			order_by = art_quality
+			max = $count$
+			check_range_bounds = no
+			move_art = $to$.capital
+			set_art_owner = $to$
+		}
+	}
+}
+
 
 # Sicily
 # Start the 0-10 baron grip counter at 4. Safe to call repeatedly.

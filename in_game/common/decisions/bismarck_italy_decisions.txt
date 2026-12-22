@@ -221,3 +221,170 @@ bismarck_sav_statutes_decision = {
 		}
 	}
 }
+
+
+# Ferrara and Modena
+bismarck_fer_foundry_decision = {
+	decision_category = country_specific_decisions
+	potential = {
+		has_or_had_tag = FER
+		has_variable = bismarck_fer_foundry
+	}
+	allow = {
+		owns = location:ferrara
+		gold >= 100
+		custom_tooltip = {
+			text = bismarck_fer_recast_tt
+			NOT = { has_variable = bismarck_fer_recast }
+		}
+	}
+	ai_will_do = { value = 30 }
+	historical_info = bismarck_fer_foundry_decision.historical_info
+	option = {
+		name = bismarck_fer_foundry_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			change_gold_effect = { scale = -5 }
+			add_army_tradition = army_tradition_severe_bonus
+			add_prestige = prestige_mild_bonus
+			add_country_modifier = { modifier = bismarck_fer_dukes_foundry years = 10 mode = add_and_extend }
+			set_variable = { name = bismarck_fer_recast value = yes days = 3650 }
+			custom_tooltip = bismarck_fer_foundry_decision.a.tt1
+		}
+	}
+}
+
+
+# Mantua
+bismarck_man_coursers_decision = {
+	decision_category = country_specific_decisions
+	potential = {
+		has_or_had_tag = MAN
+	}
+	allow = {
+		is_subject = no
+		owns = location:mantova
+		gold >= 50
+		custom_tooltip = {
+			text = bismarck_man_mares_tt
+			NOT = { has_variable = bismarck_man_coursers }
+		}
+	}
+	ai_will_do = { value = 40 }
+	historical_info = bismarck_man_coursers_decision.historical_info
+	option = {
+		name = bismarck_man_coursers_decision.a
+		ai_chance = { value = 60 }
+		effect = {
+			change_gold_effect = { scale = -3 }
+			custom_tooltip = bismarck_man_coursers_decision.a.tt1
+			hidden_effect = {
+				set_variable = { name = bismarck_man_coursers value = yes days = 5475 }
+				save_scope_as = from_country
+				bismarck_ita_save_crown_effect = { scope_name = target_country }
+				scope:target_country ?= {
+					trigger_event_non_silently = {
+						id = bismarck_man.24
+						days = { 10 30 }
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = bismarck_man_coursers_decision.b
+		ai_chance = { value = 40 }
+		effect = {
+			change_gold_effect = { scale = -3 }
+			custom_tooltip = bismarck_man_coursers_decision.b.tt1
+			hidden_effect = {
+				set_variable = { name = bismarck_man_coursers value = yes days = 5475 }
+				save_scope_as = from_country
+				bismarck_ita_save_italian_effect = { scope_name = target_country }
+				scope:target_country ?= {
+					trigger_event_non_silently = {
+						id = bismarck_man.24
+						days = { 5 15 }
+					}
+				}
+			}
+		}
+	}
+}
+
+
+# Urbino
+bismarck_urb_palace_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+	potential = {
+		has_or_had_tag = URB
+		has_variable = bismarck_urb_duke
+	}
+	allow = {
+		owns = location:urbino
+		at_war = no
+		gold >= 150
+	}
+	ai_will_do = { value = 60 }
+	historical_info = bismarck_urb_palace_decision.historical_info
+	option = {
+		name = bismarck_urb_palace_decision.a
+		ai_chance = { value = 70 }
+		effect = {
+			change_gold_effect = { scale = -10 }
+			create_character = {
+				first_name = bismarck_name_luciano
+				last_name = bismarck_name_laurana
+				birth_date = 1420.1.1
+				culture = culture:romagnol
+				religion = root.religion
+				birth_location = location:urbino
+				estate = estate_type:burghers_estate
+				adm = 70
+				dip = 50
+				mil = 25
+				artist = architect
+				artist_skill = 0.93
+				save_scope_as = target_character
+				create_in_limbo = yes
+			}
+			scope:target_character = { move_country = root }
+			location:urbino = {
+				create_art = {
+					key = bismarck_art_palazzo_ducale
+					artist = scope:target_character
+					type = work_of_art_type:palace
+					quality = 100
+				}
+				change_development = development_extreme_bonus
+			}
+			location:urbino = {
+				add_location_modifier = { modifier = bismarck_urb_city_palace years = -1 mode = add_and_extend }
+			}
+			culture = {
+				add_cultural_influence = cultural_influence_extreme_bonus
+				add_cultural_tradition = cultural_tradition_extreme_bonus
+			}
+			add_prestige = prestige_extreme_bonus
+			if = {
+				limit = { has_variable = bismarck_urb_volterra }
+				custom_tooltip = bismarck_urb_palace_decision.a.tt1
+				add_research_progress = research_progress_severe_bonus
+			}
+		}
+	}
+	option = {
+		name = bismarck_urb_palace_decision.b
+		ai_chance = { value = 30 }
+		effect = {
+			change_gold_effect = { scale = -5 }
+			add_research_progress = research_progress_extreme_bonus
+			add_country_modifier = { modifier = bismarck_urb_thirty_scribes years = 50 mode = add_and_extend }
+			culture = {
+				add_cultural_influence = cultural_influence_severe_bonus
+				add_cultural_tradition = cultural_tradition_severe_bonus
+			}
+		}
+	}
+}

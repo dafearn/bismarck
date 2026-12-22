@@ -715,7 +715,7 @@ bismarck_sav.11 = {
 			type = estate_type:clergy_estate
 			value = estate_satisfaction_severe_bonus
 		}
-		add_religious_influence_if_valid = { value = religious_influence_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
 	}
 	option = {
 		name = bismarck_sav.11.c
@@ -1810,7 +1810,7 @@ bismarck_sav.27 = {
 		historical_option = yes
 		ai_will_select = { value = 70 }
 		location:turin = {
-			create_art = { key = bismarck_art_shroud type = work_of_art_type:regalia quality = 90 }
+			create_art = { key = bismarck_art_shroud type = work_of_art_type:holy_relic quality = 90 }
 			change_prosperity = prosperity_severe_bonus
 		}
 		location:turin = {
@@ -2376,7 +2376,12 @@ bismarck_sav.35 = {
 		change_gold_effect = { scale = -6 }
 		scope:target_character = { move_country = root }
 		location:turin = {
-			create_art = { key = bismarck_art_superga type = work_of_art_type:monument quality = 90 }
+			create_art = {
+				key = bismarck_art_superga
+				artist = scope:target_character
+				type = work_of_art_type:monument
+				quality = 90
+			}
 		}
 		add_estate_satisfaction = {
 			type = estate_type:clergy_estate
@@ -2394,11 +2399,21 @@ bismarck_sav.35 = {
 		change_gold_effect = { scale = -14 }
 		scope:target_character = { move_country = root }
 		location:turin = {
-			create_art = { key = bismarck_art_superga type = work_of_art_type:monument quality = 90 }
+			create_art = {
+				key = bismarck_art_superga
+				artist = scope:target_character
+				type = work_of_art_type:monument
+				quality = 90
+			}
 			change_development = development_extreme_bonus
 		}
 		location:turin = {
-			create_art = { key = bismarck_art_stupinigi type = work_of_art_type:palace quality = 85 }
+			create_art = {
+				key = bismarck_art_stupinigi
+				artist = scope:target_character
+				type = work_of_art_type:palace
+				quality = 85
+			}
 		}
 		location:turin = {
 			add_location_modifier = {

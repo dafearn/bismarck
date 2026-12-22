@@ -480,3 +480,401 @@ bismarck_sav_citadel_of_turin = {
 	local_fort_maintenance_efficiency = 0.25
 	local_monthly_development = 0.01
 }
+
+
+# Ferrara and Modena
+bismarck_fer_the_bucket = {
+	game_data = { category = country }
+	land_morale_modifier = 0.025
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_fer_parma_for_sale = {
+	game_data = { category = location }
+	local_max_control = -0.25
+	local_defensive = -0.15
+}
+
+bismarck_fer_castello_estense = {
+	game_data = { category = location }
+	local_defensive = 0.3
+	local_max_control = 0.1
+	local_burghers_estate_power = -0.1
+}
+
+bismarck_fer_good_marquis = {
+	game_data = { category = country }
+	peasants_estate_target_satisfaction = large_permanent_target_satisfaction
+	stability_investment = large_stability_investment
+}
+
+bismarck_fer_the_marble_marquis = {
+	game_data = { category = country }
+	global_crown_estate_power = 0.1
+	monthly_prestige = monthly_prestige_weak_penalty
+	country_cabinet_efficiency = 0.05
+}
+
+bismarck_fer_council_city = {
+	game_data = { category = country }
+	monthly_religious_influence = 0.3
+	monthly_prestige = monthly_prestige_mild_bonus
+	research_speed_modifier = 0.05
+	diplomatic_reputation = 0.5
+}
+
+bismarck_fer_second_court = {
+	game_data = { category = location }
+	local_max_control = 0.15
+	local_monthly_development = 0.01
+}
+
+bismarck_fer_saltworks = {
+	game_data = { category = location }
+	local_production_efficiency = huge_production_efficiency_bonus
+	local_max_control = 0.05
+	local_migration_attraction = 0.25
+}
+
+bismarck_fer_undersold = {
+	game_data = { category = location }
+	local_production_efficiency = huge_production_efficiency_penalty
+}
+
+bismarck_fer_salt_price_war = {
+	game_data = { category = country }
+	global_merchant_capacity_modifier = 0.1
+	tax_income_efficiency = small_tax_income_efficiency_penalty
+}
+
+bismarck_fer_terra_nuova = {
+	game_data = { category = location }
+	local_migration_attraction = 1
+	local_monthly_development = 0.03
+	local_max_control = 0.05
+}
+
+bismarck_fer_brick_walls = {
+	game_data = { category = location }
+	local_defensive = 0.35
+}
+
+bismarck_fer_lucrezias_court = {
+	game_data = { category = country }
+	tax_income_efficiency = medium_tax_income_efficiency_bonus
+	country_cabinet_efficiency = 0.05
+	monthly_diplomats = 0.1
+}
+
+bismarck_fer_dukes_foundry = {
+	game_data = { category = country }
+	army_artillery_power = 0.15
+	siege_ability = 0.15
+	monthly_army_tradition = 0.05
+}
+
+bismarck_fer_poet_governor = {
+	game_data = { category = location }
+	local_max_control = 0.1
+	local_cultural_influence = 0.1
+}
+
+bismarck_fer_renees_table = {
+	game_data = { category = country }
+	tolerance_heretic = 1
+	research_speed_modifier = 0.05
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_fer_house_that_stands = {
+	game_data = { category = country }
+	global_build_buildings_efficiency = 0.1
+	research_speed_modifier = 0.05
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_fer_emptied_quarter = {
+	game_data = { category = location }
+	local_production_efficiency = large_production_efficiency_penalty
+	local_migration_attraction = -0.5
+}
+
+bismarck_fer_ducal_modena = {
+	game_data = { category = location }
+	local_max_control = 0.15
+	local_monthly_development = 0.02
+	local_migration_attraction = 0.5
+	local_cultural_influence = 0.25
+}
+
+bismarck_fer_defiance = {
+	game_data = { category = country }
+	global_defensive = 0.2
+	land_morale_modifier = 0.1
+	monthly_religious_influence = -0.2
+}
+
+bismarck_fer_legitimate = {
+	game_data = { category = country }
+	monthly_legitimacy = 0.1
+	stability_investment = large_stability_investment
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_fer_este_gallery = {
+	game_data = { category = country }
+	monthly_prestige = monthly_prestige_mild_bonus
+	diplomatic_reputation = 0.5
+}
+
+
+# Mantua
+bismarck_man_one_captain = {
+	game_data = { category = country }
+	global_crown_estate_power = 0.1
+	country_cabinet_efficiency = 0.05
+	global_max_control = 0.025
+}
+
+bismarck_man_family_council = {
+	game_data = { category = country }
+	stability_investment = large_stability_investment
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_man_league_of_the_lakes = {
+	game_data = { category = country }
+	global_defensive = 0.15
+	land_morale_modifier = 0.05
+	diplomatic_reputation = 0.5
+}
+
+bismarck_man_dry_lakes = {
+	game_data = { category = location }
+	local_defensive = -0.35
+	local_disease_resistance = -0.2
+}
+
+bismarck_man_captains_of_the_people = {
+	game_data = { category = country }
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+	stability_investment = standard_stability_investment
+}
+
+bismarck_man_host_of_the_congress = {
+	game_data = { category = country }
+	diplomatic_reputation = 1
+	monthly_prestige = monthly_prestige_mild_bonus
+	monthly_diplomats = 0.1
+}
+
+bismarck_man_gonzaga_cardinal = {
+	game_data = { category = country }
+	monthly_religious_influence = 0.3
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_man_crusade_pledge = {
+	game_data = { category = country }
+	land_morale_modifier = 0.05
+	clergy_estate_target_satisfaction = large_permanent_target_satisfaction
+	global_levy_size_modifier = 0.05
+}
+
+bismarck_man_painted_room = {
+	game_data = { category = country }
+	diplomatic_reputation = 0.5
+	monthly_diplomats = 0.1
+	monthly_prestige = monthly_prestige_weak_bonus
+}
+
+bismarck_man_isabellas_government = {
+	game_data = { category = country }
+	country_cabinet_efficiency = 0.1
+	diplomatic_capacity = 1
+	monthly_diplomats = 0.15
+	tax_income_efficiency = medium_tax_income_efficiency_bonus
+}
+
+bismarck_man_the_te = {
+	game_data = { category = country }
+	monthly_prestige = monthly_prestige_mild_bonus
+	diplomatic_reputation = 0.5
+}
+
+bismarck_man_giulios_city = {
+	game_data = { category = location }
+	local_monthly_development = 0.02
+	local_disease_resistance = 0.1
+	local_max_control = 0.05
+}
+
+bismarck_man_montferrat_claim = {
+	game_data = { category = country }
+	diplomatic_capacity = 1
+	monthly_prestige = monthly_prestige_weak_bonus
+}
+
+bismarck_man_celestial_gallery = {
+	game_data = { category = country }
+	monthly_prestige = monthly_prestige_mild_bonus
+	monthly_diplomats = 0.05
+}
+
+bismarck_man_city_of_keys = {
+	game_data = { category = location }
+	local_defensive = 0.35
+	local_burghers_estate_power = 0.25
+}
+
+bismarck_man_gonzaga_horses = {
+	game_data = { category = country }
+	army_heavy_cavalry_power = 0.05
+	monthly_prestige = monthly_prestige_weak_bonus
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_man_friend_beyond_the_alps = {
+	game_data = { category = country }
+	diplomatic_reputation = 0.5
+	global_defensive = 0.05
+}
+
+
+# Urbino
+bismarck_urb_papal_vicar = {
+	game_data = { category = country }
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+	monthly_religious_influence = 0.1
+	monthly_diplomats = 0.05
+	stability_investment = standard_stability_investment
+}
+
+bismarck_urb_every_hill = {
+	game_data = { category = country }
+	global_defensive = 0.25
+	global_levy_size_modifier = 0.15
+	land_morale_modifier = 0.05
+}
+
+bismarck_urb_charter = {
+	game_data = { category = country }
+	stability_investment = large_stability_investment
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+	peasants_estate_target_satisfaction = large_permanent_target_satisfaction
+}
+
+bismarck_urb_federicos_company = {
+	game_data = { category = country }
+	land_morale_modifier = 0.1
+	monthly_army_tradition = 0.15
+	mercenary_maintenance_efficiency = 0.15
+}
+
+bismarck_urb_one_eye = {
+	game_data = { category = country }
+	land_morale_modifier = 0.05
+	siege_ability = 0.1
+	monthly_prestige = monthly_prestige_weak_bonus
+}
+
+bismarck_urb_papal_captain = {
+	game_data = { category = country }
+	land_morale_modifier = 0.05
+	mercenary_maintenance_efficiency = 0.2
+	monthly_religious_influence = 0.1
+}
+
+bismarck_urb_damned = {
+	game_data = { category = country }
+	land_morale_modifier = 0.1
+	global_defensive = 0.1
+	clergy_estate_target_satisfaction = large_permanent_target_satisfaction_penalty
+}
+
+bismarck_urb_word_of_the_captain = {
+	game_data = { category = country }
+	siege_ability = 0.2
+	diplomatic_reputation = 0.5
+	monthly_prestige = monthly_prestige_mild_bonus
+}
+
+bismarck_urb_sacked_volterra = {
+	game_data = { category = location }
+	local_production_efficiency = large_production_efficiency_penalty
+	local_max_control = -0.15
+}
+
+bismarck_urb_borgia_garrison = {
+	game_data = { category = location }
+	local_max_control = -0.3
+	local_production_efficiency = large_production_efficiency_penalty
+}
+
+bismarck_urb_duke_in_exile = {
+	game_data = { category = country }
+	peasants_estate_target_satisfaction = huge_permanent_target_satisfaction
+	global_levy_size_modifier = 0.2
+	land_morale_modifier = 0.05
+}
+
+bismarck_urb_the_courtier = {
+	game_data = { category = country }
+	diplomatic_reputation = 1
+	monthly_prestige = monthly_prestige_mild_bonus
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_urb_ambassador_castiglione = {
+	game_data = { category = country }
+	monthly_diplomats = 0.2
+	diplomatic_capacity = 1
+}
+
+bismarck_urb_raphaels_city = {
+	game_data = { category = country }
+	monthly_prestige = monthly_prestige_mild_bonus
+	monthly_diplomats = 0.05
+}
+
+bismarck_urb_oak_and_eagle = {
+	game_data = { category = country }
+	stability_investment = large_stability_investment
+	monthly_religious_influence = 0.1
+	monthly_legitimacy = 0.05
+}
+
+bismarck_urb_kilns = {
+	game_data = { category = location }
+	local_production_efficiency = huge_production_efficiency_bonus
+	local_monthly_development = 0.01
+	local_burghers_estate_power = 0.1
+}
+
+bismarck_urb_nine_heads = {
+	game_data = { category = country }
+	tax_income_efficiency = large_tax_income_efficiency_bonus
+	burghers_estate_target_satisfaction = large_permanent_target_satisfaction_penalty
+}
+
+bismarck_urb_little_vittoria = {
+	game_data = { category = country }
+	stability_investment = standard_stability_investment
+	peasants_estate_target_satisfaction = large_permanent_target_satisfaction
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+bismarck_urb_city_palace = {
+	game_data = { category = location }
+	local_max_control = 0.15
+	local_monthly_development = 0.02
+	local_cultural_influence = 0.3
+	local_migration_attraction = 0.5
+}
+
+bismarck_urb_thirty_scribes = {
+	game_data = { category = country }
+	research_speed_modifier = 0.1
+	monthly_prestige = monthly_prestige_weak_bonus
+}

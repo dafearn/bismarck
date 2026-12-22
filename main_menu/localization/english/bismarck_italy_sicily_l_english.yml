@@ -92,7 +92,7 @@
  bismarck_sic.7.a: "Ready the fleet. Sicily comes home."
  bismarck_sic.7.a.tt1: "[from_country.GetName] will hear that we are coming."
  bismarck_sic.7.b: "Sell the letter to the man it betrays."
- bismarck_sic.7.b.tt1: "[from_country.GetName] will have the names of the plotters."
+ bismarck_sic.7.b.tt1: "[from_country.GetName] will have the names of the plotters, and its barons will have fewer friends."
  bismarck_sic.7.c: "Traitors to one crown are traitors to two."
  STATIC_MODIFIER_NAME_bismarck_sic_chiaramonte_welcome: "Keys from the Chiaramonte"
  STATIC_MODIFIER_DESC_bismarck_sic_chiaramonte_welcome: "Friendly hands hold the gates of Palermo and Trapani."
