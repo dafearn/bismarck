@@ -1,0 +1,10 @@
+﻿# Savoy
+bismarck_sav_opinion_cheated = {
+	value = -75
+	yearly_decay = 3
+}
+
+bismarck_sav_opinion_antipope = {
+	value = -100
+	yearly_decay = 4
+}

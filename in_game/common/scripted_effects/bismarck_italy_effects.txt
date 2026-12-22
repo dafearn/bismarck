@@ -175,6 +175,42 @@ bismarck_ita_claim_province_effect = {
 	}
 }
 
+# Save the strongest European power outside Italy other than scope:$other$. Player countries always come before the AI.
+bismarck_ita_save_rival_crown_effect = {
+	ordered_known_country = {
+		limit = {
+			this != root
+			this != scope:$other$
+			is_subject = no
+			NOT = { is_at_war_with = root }
+			country_rank_level >= 2
+			capital ?= {
+				continent = continent:europe
+				NOT = { region = region:italy_region }
+			}
+		}
+		order_by = {
+			value = great_power_score
+			if = {
+				limit = { is_ai = no }
+				add = 100000
+			}
+			if = {
+				limit = { is_rival_of = scope:$other$ }
+				add = 2000
+			}
+		}
+		max = 1
+		check_range_bounds = no
+		save_scope_as = $scope_name$
+	}
+}
+
+# Hand location:$location$ and a core on it from its owner to $target$.
+bismarck_ita_cede_location_effect = {
+	location:$location$ = { change_location_owner = $target$ add_core = $target$ }
+}
+
 
 # Sicily
 # Start the 0-10 baron grip counter at 4. Safe to call repeatedly.

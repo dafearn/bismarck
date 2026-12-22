@@ -263,3 +263,220 @@ bismarck_sic_royal_demesne = {
 	tax_income_efficiency = large_tax_income_efficiency_bonus
 	monthly_legitimacy = 0.1
 }
+
+
+# Savoy
+bismarck_sav_two_guardians = {
+	game_data = { category = country }
+	stability_investment = large_stability_investment
+	country_cabinet_efficiency = 0.05
+	monthly_diplomats = 0.1
+}
+
+bismarck_sav_holds_the_keys = {
+	game_data = { category = country }
+	land_morale_modifier = 0.05
+	global_merchant_capacity_modifier = 0.05
+}
+
+bismarck_sav_toll_road = {
+	game_data = { category = country }
+	global_merchant_capacity_modifier = 0.1
+	tax_income_efficiency = medium_tax_income_efficiency_bonus
+	global_trade_protection_factor = 0.1
+}
+
+bismarck_sav_gate_forts = {
+	game_data = { category = country }
+	global_defensive = 0.15
+	fort_maintenance_efficiency = 0.15
+}
+
+bismarck_sav_turncoat = {
+	game_data = { category = country }
+	diplomatic_reputation = -1
+	monthly_diplomats = 0.2
+	mercenary_maintenance_efficiency = 0.1
+}
+
+bismarck_sav_clean_border = {
+	game_data = { category = country }
+	global_max_control = 0.025
+	global_defensive = 0.05
+	monthly_diplomats = 0.05
+}
+
+bismarck_sav_order_of_the_collar = {
+	game_data = { category = country }
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+	monthly_prestige = monthly_prestige_weak_bonus
+	monthly_army_tradition = 0.03
+}
+
+bismarck_sav_green_lances = {
+	game_data = { category = country }
+	land_morale_modifier = 0.075
+	monthly_army_tradition = 0.05
+}
+
+bismarck_sav_crusaders_debt = {
+	game_data = { category = country }
+	tax_income_efficiency = medium_tax_income_efficiency_penalty
+	land_morale_modifier = 0.1
+	naval_morale_modifier = 0.1
+}
+
+bismarck_sav_latin_volunteers = {
+	game_data = { category = country }
+	land_morale_modifier = 0.1
+	global_defensive = 0.1
+}
+
+bismarck_sav_arbiter = {
+	game_data = { category = country }
+	diplomatic_reputation = 1
+	monthly_diplomats = 0.1
+	monthly_prestige = monthly_prestige_weak_bonus
+}
+
+bismarck_sav_grimaldi_gates = {
+	game_data = { category = location }
+	local_max_control = -0.25
+	local_defensive = -0.25
+}
+
+bismarck_sav_new_governor = {
+	game_data = { category = location }
+	local_max_control = 0.1
+	local_defensive = 0.1
+}
+
+bismarck_sav_dedition = {
+	game_data = { category = location }
+	local_max_control = 0.2
+	local_burghers_estate_power = 0.25
+}
+
+bismarck_sav_galley_port = {
+	game_data = { category = location }
+	local_max_control = 0.1
+	local_production_efficiency = medium_production_efficiency_bonus
+	local_monthly_development = 0.01
+}
+
+bismarck_sav_papal_family = {
+	game_data = { category = country }
+	monthly_religious_influence = 0.5
+	monthly_prestige = monthly_prestige_mild_bonus
+	clergy_estate_target_satisfaction = large_permanent_target_satisfaction
+}
+
+bismarck_sav_golden_resignation = {
+	game_data = { category = country }
+	monthly_religious_influence = 0.3
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+	tax_income_efficiency = medium_tax_income_efficiency_bonus
+}
+
+bismarck_sav_armed_client = {
+	game_data = { category = country }
+	mercenary_maintenance_efficiency = 0.2
+	global_levy_size_modifier = 0.1
+	monthly_prestige = monthly_prestige_weak_penalty
+}
+
+bismarck_sav_iron_army = {
+	game_data = { category = country }
+	global_levy_size_modifier = 0.25
+	land_morale_modifier = 0.075
+	monthly_army_tradition = 0.1
+}
+
+bismarck_sav_iron_ministry = {
+	game_data = { category = country }
+	country_cabinet_efficiency = 0.15
+	tax_income_efficiency = large_tax_income_efficiency_bonus
+	global_max_control = 0.05
+}
+
+bismarck_sav_city_of_the_shroud = {
+	game_data = { category = location }
+	local_max_control = 0.05
+	local_monthly_prosperity = 0.002
+	local_migration_attraction = 0.25
+	local_clergy_estate_power = 0.25
+}
+
+bismarck_sav_forsaken_chambery = {
+	game_data = { category = location }
+	local_max_control = -0.05
+}
+
+bismarck_sav_rome_of_the_alps = {
+	game_data = { category = country }
+	monthly_religious_influence = 0.3
+	monthly_prestige = monthly_prestige_mild_bonus
+	clergy_estate_target_satisfaction = large_permanent_target_satisfaction
+}
+
+bismarck_sav_mere_royaume = {
+	game_data = { category = location }
+	local_defensive = 0.25
+	local_max_control = 0.05
+}
+
+bismarck_sav_patents_of_grace = {
+	game_data = { category = country }
+	tolerance_heretic = 1
+	global_levy_size_modifier = 0.05
+	stability_investment = standard_stability_investment
+}
+
+bismarck_sav_empty_valleys = {
+	game_data = { category = location }
+	local_production_efficiency = large_production_efficiency_penalty
+	local_max_control = 0.1
+	local_migration_attraction = -0.5
+}
+
+bismarck_sav_pietro_micca = {
+	game_data = { category = country }
+	land_morale_modifier = 0.1
+	global_defensive = 0.25
+}
+
+bismarck_sav_island_crown = {
+	game_data = { category = country }
+	monthly_legitimacy = 0.15
+	monthly_prestige = monthly_prestige_mild_bonus
+	global_crown_estate_power = 0.1
+}
+
+bismarck_sav_artichoke = {
+	game_data = { category = country }
+	land_morale_modifier = 0.05
+	siege_ability = 0.1
+	monthly_diplomats = 0.1
+}
+
+bismarck_sav_juvarras_city = {
+	game_data = { category = location }
+	local_monthly_development = 0.02
+	local_migration_attraction = 0.5
+	local_cultural_influence = 0.2
+}
+
+bismarck_sav_mont_blanc = {
+	game_data = { category = country }
+	research_speed_modifier = 0.05
+	monthly_prestige = monthly_prestige_weak_bonus
+	rural_migration_attraction = 0.1
+}
+
+bismarck_sav_citadel_of_turin = {
+	game_data = { category = location }
+	local_defensive = 0.5
+	local_max_control = 0.1
+	local_fort_maintenance_efficiency = 0.25
+	local_monthly_development = 0.01
+}

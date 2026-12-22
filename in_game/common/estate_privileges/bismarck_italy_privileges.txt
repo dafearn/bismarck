@@ -20,3 +20,20 @@ bismarck_sic_mero_e_misto = {
 		global_max_control = -0.025
 	}
 }
+
+
+# Savoy
+bismarck_sav_mountain_toll_lords = {
+	content_priority = 700
+	estate = nobles_estate
+	potential = {
+		has_or_had_tag = SAV
+	}
+	country_modifier = {
+		global_nobles_estate_power = 0.1
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_defensive = 0.1
+		global_merchant_capacity_modifier = 0.05
+		tax_income_efficiency = small_tax_income_efficiency_penalty
+	}
+}

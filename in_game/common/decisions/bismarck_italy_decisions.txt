@@ -99,3 +99,125 @@ bismarck_sic_ultra_farum_decision = {
 		}
 	}
 }
+
+
+# Savoy
+bismarck_sav_lease_decision = {
+	decision_category = country_specific_decisions
+	potential = {
+		has_or_had_tag = SAV
+	}
+	allow = {
+		is_subject = no
+		at_war = no
+		custom_tooltip = {
+			text = bismarck_sav_no_tenant_tt
+			NOT = { has_variable = bismarck_sav_tenant }
+			NOT = { has_variable = bismarck_sav_lease_offered }
+		}
+		OR = {
+			owns_or_has_subject_in = location:susa
+			owns_or_has_subject_in = location:saint_jean_de_maurienne
+		}
+	}
+	ai_will_do = { value = 60 }
+	option = {
+		name = bismarck_sav_lease_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			hidden_effect = {
+				set_variable = { name = bismarck_sav_lease_offered value = yes days = 730 }
+				save_scope_as = from_country
+				bismarck_ita_save_crown_effect = { scope_name = target_country }
+				scope:target_country ?= {
+					trigger_event_non_silently = {
+						id = bismarck_sav.2
+						days = { 5 20 }
+					}
+				}
+			}
+			custom_tooltip = bismarck_sav_lease_decision.a.tt1
+		}
+	}
+}
+
+bismarck_sav_turin_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+	potential = {
+		has_or_had_tag = SAV
+		NOT = { capital = location:turin }
+	}
+	allow = {
+		at_war = no
+		is_subject = no
+		owns = location:turin
+		current_age_or_later = { age = age_2_renaissance }
+		gold >= 100
+	}
+	ai_will_do = { value = 50 }
+	historical_info = bismarck_sav_turin_decision.historical_info
+	option = {
+		name = bismarck_sav_turin_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			change_gold_effect = { scale = -8 }
+			set_capital = location:turin
+			set_court_language = culture:piedmontese.dialect
+			location:turin = {
+				add_location_modifier = {
+					modifier = bismarck_sav_citadel_of_turin
+					years = -1
+					mode = add_and_extend
+				}
+			}
+			location:turin = { change_development = development_extreme_bonus }
+			location:chambery = {
+				add_location_modifier = {
+					modifier = bismarck_sav_forsaken_chambery
+					years = 25
+					mode = add_and_extend
+				}
+			}
+			c:FRA ?= {
+				add_opinion = { target = root modifier = opinion_irritated }
+			}
+			add_government_power = government_power_severe_bonus
+		}
+	}
+}
+
+bismarck_sav_statutes_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+	potential = {
+		has_or_had_tag = SAV
+		has_variable = bismarck_sav_duchy
+	}
+	allow = {
+		at_war = no
+		stability >= 20
+	}
+	ai_will_do = { value = 80 }
+	historical_info = bismarck_sav_statutes_decision.historical_info
+	option = {
+		name = bismarck_sav_statutes_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			unlock_government_reform_effect = { type = bismarck_sav_statuta_sabaudiae }
+			add_government_power = government_power_severe_bonus
+			add_estate_satisfaction = {
+				type = estate_type:nobles_estate
+				value = estate_satisfaction_mild_penalty
+			}
+			add_estate_satisfaction = {
+				type = estate_type:burghers_estate
+				value = estate_satisfaction_mild_bonus
+			}
+			change_societal_value = {
+				type = centralization_vs_decentralization
+				value = societal_value_move_to_left
+			}
+		}
+	}
+}
