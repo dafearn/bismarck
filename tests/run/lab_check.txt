@@ -1,0 +1,5 @@
+﻿# Lab check only: confirms `run bismarck_lab_check.txt` executes in the
+# player country scope. Adds 1 gold and a marker variable; use on disposable
+# test campaigns only.
+add_gold = 1
+set_variable = bismarck_lab_run_check
