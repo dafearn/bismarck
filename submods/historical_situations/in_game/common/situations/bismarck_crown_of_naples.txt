@@ -1,0 +1,402 @@
+﻿# See docs/AGENT_SITUATION_CROWN_OF_NAPLES.md.
+bismarck_crown_of_naples = {
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	hint_tag = hint_bismarck_crown_of_naples
+
+	can_start = {
+		current_date >= 1343.1.1
+		current_date < 1442.1.1
+		bismarck_hs_may_start = { key = bismarck_crown_of_naples }
+		c:NAP ?= {
+			is_subject = no
+			government_type = government_type:monarchy
+			owns = location:naples
+			bismarck_hs_nap_weak_succession = yes
+		}
+		any_country = { bismarck_hs_nap_can_claim = yes }
+		# At least one player on one side of the claim itself.
+		any_country = {
+			is_ai = no
+			OR = {
+				tag = NAP
+				bismarck_hs_nap_can_claim = yes
+			}
+		}
+		bismarck_hs_enough_players = { participant = bismarck_hs_nap_participant }
+	}
+
+	outcome = {
+		name = "bismarck_hs_nap_outcome_pope"
+		desc = "bismarck_hs_nap_outcome_pope_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_outcome_pope_when
+				has_global_variable = bismarck_hs_nap_result
+				global_var:bismarck_hs_nap_result = flag:pope
+			}
+		}
+		immediate = {
+			bismarck_hs_nap_tell_everyone = { id = bismarck_hs_nap.75 }
+		}
+	}
+	outcome = {
+		name = "bismarck_hs_nap_outcome_heir"
+		desc = "bismarck_hs_nap_outcome_heir_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_outcome_heir_when
+				has_global_variable = bismarck_hs_nap_result
+				global_var:bismarck_hs_nap_result = flag:heir
+			}
+		}
+		immediate = {
+			bismarck_hs_nap_tell_everyone = { id = bismarck_hs_nap.76 }
+		}
+	}
+	outcome = {
+		name = "bismarck_hs_nap_outcome_war"
+		desc = "bismarck_hs_nap_outcome_war_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_outcome_war_when
+				has_global_variable = bismarck_hs_nap_result
+				global_var:bismarck_hs_nap_result = flag:war
+			}
+		}
+		immediate = {
+			bismarck_hs_nap_tell_everyone = { id = bismarck_hs_nap.77 }
+		}
+	}
+	outcome = {
+		name = "bismarck_hs_nap_outcome_naples"
+		desc = "bismarck_hs_nap_outcome_naples_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_outcome_naples_when
+				has_global_variable = bismarck_hs_nap_result
+				global_var:bismarck_hs_nap_result = flag:naples
+			}
+		}
+		immediate = {
+			bismarck_hs_nap_tell_everyone = { id = bismarck_hs_nap.78 }
+		}
+	}
+	outcome = {
+		name = "bismarck_hs_nap_outcome_lapse"
+		desc = "bismarck_hs_nap_outcome_lapse_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_outcome_lapse_when
+				has_global_variable = bismarck_hs_nap_result
+				global_var:bismarck_hs_nap_result = flag:lapse
+			}
+		}
+		immediate = {
+			bismarck_hs_nap_tell_everyone = { id = bismarck_hs_nap.79 }
+		}
+	}
+	visible = { bismarck_hs_nap_participant = yes }
+
+	on_start = {
+		bismarck_hs_mark_started = { key = bismarck_crown_of_naples }
+		situation:bismarck_crown_of_naples = {
+			set_variable = { name = bismarck_hs_nap_loose value = 50 }
+			set_variable = { name = bismarck_hs_nap_pope_months value = 0 }
+			set_variable = { name = bismarck_hs_nap_naples_months value = 0 }
+		}
+		c:NAP = {
+			set_variable = { name = bismarck_hs_nap_barons value = 50 }
+			if = {
+				limit = { has_ruler = yes }
+				set_variable = { name = bismarck_hs_nap_reign value = ruler }
+			}
+			trigger_event_non_silently = { id = bismarck_hs_nap.1 }
+		}
+		every_country = {
+			limit = { bismarck_hs_nap_can_claim = yes }
+			bismarck_hs_nap_add_claimant = yes
+		}
+		bismarck_hs_nap_recount = yes
+		every_in_global_list = {
+			variable = bismarck_hs_nap_claimants
+			trigger_event_non_silently = { id = bismarck_hs_nap.2 }
+		}
+		every_country = {
+			limit = { bismarck_hs_nap_is_backer = yes }
+			trigger_event_non_silently = { id = bismarck_hs_nap.3 }
+		}
+		c:PAP ?= { trigger_event_non_silently = { id = bismarck_hs_nap.4 } }
+	}
+
+	on_monthly = {
+		if = {
+			limit = { bismarck_hs_nap_running = no }
+			bismarck_hs_nap_finish = { result = lapse }
+		}
+		else = {
+			# Claimants that became subjects or lost their crown drop out.
+			every_country = {
+				limit = {
+					bismarck_hs_nap_is_claimant = yes
+					OR = {
+						is_subject = yes
+						NOT = { government_type = government_type:monarchy }
+						in_union_with = c:NAP
+					}
+				}
+				bismarck_hs_nap_remove_claimant = yes
+			}
+			# Destroyed countries leave their baronies behind.
+			bismarck_hs_nap_recount = yes
+
+			# Towns held by a claimant's army bring in the barons around them.
+			every_in_global_list = {
+				variable = bismarck_hs_nap_claimants
+				save_scope_as = bismarck_hs_nap_occupier
+				if = {
+					limit = {
+						is_at_war_with = c:NAP
+						c:NAP = {
+							any_owned_location = {
+								count >= 5
+								controller ?= scope:bismarck_hs_nap_occupier
+							}
+						}
+					}
+					bismarck_hs_nap_win_barons = { amount = 3 }
+				}
+				else_if = {
+					limit = {
+						is_at_war_with = c:NAP
+						c:NAP = {
+							any_owned_location = { controller ?= scope:bismarck_hs_nap_occupier }
+						}
+					}
+					bismarck_hs_nap_win_barons = { amount = 1 }
+				}
+			}
+
+			# The Pope's word carries weight, slowly.
+			random = {
+				chance = 35
+				situation:bismarck_crown_of_naples.var:bismarck_hs_nap_candidate ?= { bismarck_hs_nap_win_barons = { amount = 1 } }
+			}
+
+			# A steady court in Naples wins the barons back. A shaken one loses them.
+			c:NAP = {
+				if = {
+					limit = {
+						stability > 0
+						has_regent = no
+					}
+					random = {
+						chance = 25
+						bismarck_hs_nap_win_barons = { amount = 1 }
+					}
+				}
+				else_if = {
+					limit = { stability < 0 }
+					random = {
+						chance = 25
+						bismarck_hs_nap_lose_barons = { amount = 1 }
+					}
+				}
+			}
+
+			# How long has the Pope's candidate been ahead of Naples?
+			if = {
+				limit = {
+					situation:bismarck_crown_of_naples.var:bismarck_hs_nap_candidate ?= {
+						bismarck_hs_nap_is_claimant = yes
+						var:bismarck_hs_nap_barons >= 45
+						var:bismarck_hs_nap_barons > c:NAP.var:bismarck_hs_nap_barons
+					}
+				}
+				situation:bismarck_crown_of_naples = { change_variable = { name = bismarck_hs_nap_pope_months add = 1 } }
+			}
+			else = {
+				situation:bismarck_crown_of_naples = { set_variable = { name = bismarck_hs_nap_pope_months value = 0 } }
+			}
+			if = {
+				limit = {
+					situation:bismarck_crown_of_naples.var:bismarck_hs_nap_pope_months >= 12
+					situation:bismarck_crown_of_naples = { NOT = { has_variable = bismarck_hs_nap_offer_made } }
+				}
+				situation:bismarck_crown_of_naples = { set_variable = { name = bismarck_hs_nap_offer_made value = yes years = 5 } }
+				situation:bismarck_crown_of_naples.var:bismarck_hs_nap_candidate = { save_scope_as = bismarck_hs_nap_claimant }
+				c:NAP = { trigger_event_non_silently = { id = bismarck_hs_nap.50 } }
+			}
+
+			# How long has Naples held three baronies in five?
+			if = {
+				limit = { c:NAP.var:bismarck_hs_nap_barons >= 60 }
+				situation:bismarck_crown_of_naples = { change_variable = { name = bismarck_hs_nap_naples_months add = 1 } }
+			}
+			else = {
+				situation:bismarck_crown_of_naples = { set_variable = { name = bismarck_hs_nap_naples_months value = 0 } }
+			}
+			if = {
+				limit = {
+					situation:bismarck_crown_of_naples.var:bismarck_hs_nap_naples_months >= 24
+					situation:bismarck_crown_of_naples = { years_since_situation_start >= 10 }
+				}
+				c:NAP = { trigger_event_non_silently = { id = bismarck_hs_nap.70 } }
+				bismarck_hs_nap_finish = { result = naples }
+			}
+
+			# A new ruler in Naples opens the testament.
+			c:NAP = {
+				if = {
+					limit = {
+						has_ruler = yes
+						NOT = { var:bismarck_hs_nap_reign ?= ruler }
+					}
+					set_variable = { name = bismarck_hs_nap_reign value = ruler }
+					if = {
+						limit = { exists = var:bismarck_hs_nap_heir }
+						var:bismarck_hs_nap_heir = { save_scope_as = bismarck_hs_nap_claimant }
+						if = {
+							limit = { exists = var:bismarck_hs_nap_second_heir }
+							var:bismarck_hs_nap_second_heir = { save_scope_as = bismarck_hs_nap_second }
+						}
+						trigger_event_non_silently = { id = bismarck_hs_nap.35 }
+					}
+					else = { bismarck_hs_nap_lose_barons = { amount = 5 } }
+				}
+			}
+
+			# A crown promised twice does not stay a secret.
+			random = {
+				chance = 4
+				c:NAP = {
+					if = {
+						limit = {
+							exists = var:bismarck_hs_nap_heir
+							exists = var:bismarck_hs_nap_second_heir
+							NOT = { has_variable = bismarck_hs_nap_found_out }
+						}
+						set_variable = { name = bismarck_hs_nap_found_out value = yes }
+						var:bismarck_hs_nap_heir = { save_scope_as = bismarck_hs_nap_claimant }
+						var:bismarck_hs_nap_second_heir = { save_scope_as = bismarck_hs_nap_second }
+						trigger_event_non_silently = { id = bismarck_hs_nap.32 }
+					}
+				}
+			}
+
+			# A story from the kingdom about every four years.
+			random = {
+				chance = 4
+				c:NAP = {
+					random_list = {
+						10 = {
+							trigger = { NOT = { has_variable = bismarck_hs_nap_story_60 } }
+							trigger_event_non_silently = { id = bismarck_hs_nap.60 }
+						}
+						10 = {
+							trigger = {
+								NOT = { has_variable = bismarck_hs_nap_story_61 }
+								any_in_global_list = {
+									variable = bismarck_hs_nap_claimants
+									is_at_war_with = c:NAP
+								}
+							}
+							trigger_event_non_silently = { id = bismarck_hs_nap.61 }
+						}
+						10 = {
+							trigger = { NOT = { has_variable = bismarck_hs_nap_story_62 } }
+							trigger_event_non_silently = { id = bismarck_hs_nap.62 }
+						}
+						10 = {
+							trigger = {
+								NOT = { has_variable = bismarck_hs_nap_story_63 }
+								location:palermo.owner ?= {
+									bismarck_hs_nap_is_claimant = yes
+									NOT = { is_at_war_with = c:NAP }
+								}
+							}
+							trigger_event_non_silently = { id = bismarck_hs_nap.63 }
+						}
+						10 = {
+							trigger = { NOT = { has_variable = bismarck_hs_nap_story_64 } }
+							trigger_event_non_silently = { id = bismarck_hs_nap.64 }
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					OR = {
+						NOT = { any_in_global_list = { variable = bismarck_hs_nap_claimants bismarck_hs_nap_is_claimant = yes } }
+						situation:bismarck_crown_of_naples = { years_since_situation_start >= 40 }
+					}
+				}
+				bismarck_hs_nap_finish = { result = lapse }
+			}
+		}
+	}
+
+	on_ended = {
+		every_country = {
+			limit = { has_variable = bismarck_hs_nap_barons }
+			remove_variable = bismarck_hs_nap_barons
+			remove_country_modifier = bismarck_hs_nap_papal_candidate
+		}
+		c:NAP ?= {
+			remove_variable = bismarck_hs_nap_heir
+			remove_variable = bismarck_hs_nap_second_heir
+			remove_variable = bismarck_hs_nap_reign
+			remove_variable = bismarck_hs_nap_found_out
+		}
+		clear_global_variable_list = bismarck_hs_nap_claimants
+		remove_global_variable = bismarck_hs_nap_result
+	}
+
+	tooltip = {
+		if = {
+			limit = { owner ?= c:NAP }
+			custom_tooltip = bismarck_hs_nap_map_naples_tt
+		}
+		else_if = {
+			limit = { owner ?= { bismarck_hs_nap_is_claimant = yes } }
+			custom_tooltip = bismarck_hs_nap_map_claimant_tt
+		}
+	}
+
+	map_color = {
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						this = c:NAP
+						bismarck_hs_nap_is_claimant = yes
+					}
+				}
+			}
+			value = owner.country_color
+		}
+		else = { value = define:NMapColors|DEFAULT_COLOR }
+	}
+
+	secondary_map_color = {
+		if = {
+			limit = {
+				owner ?= c:NAP
+				controller ?= { bismarck_hs_nap_is_claimant = yes }
+			}
+			value = controller.country_color
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					OR = {
+						this = c:NAP
+						bismarck_hs_nap_is_claimant = yes
+					}
+				}
+			}
+			value = owner.country_color
+		}
+		else = { value = define:NMapColors|DEFAULT_COLOR }
+	}
+}

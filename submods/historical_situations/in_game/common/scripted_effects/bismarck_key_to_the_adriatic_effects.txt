@@ -1,0 +1,234 @@
+﻿# The Key to the Adriatic. See docs/AGENT_SITUATION_KEY_TO_THE_ADRIATIC.md.
+
+# Situation scope: fill the lists and set the mood of the towns.
+# A town's mood runs from 0 (for Venice) to 100 (for Hungary).
+bismarck_hs_adr_set_up_map = {
+	hidden_effect = {
+		add_to_global_variable_list = { name = bismarck_hs_adr_key_ports target = location:pola }
+		add_to_global_variable_list = { name = bismarck_hs_adr_key_ports target = location:zadar }
+		add_to_global_variable_list = { name = bismarck_hs_adr_key_ports target = location:sibenik }
+		add_to_global_variable_list = { name = bismarck_hs_adr_key_ports target = location:split }
+		add_to_global_variable_list = { name = bismarck_hs_adr_key_ports target = location:dubrovnik }
+		add_to_global_variable_list = { name = bismarck_hs_adr_key_ports target = location:kotor }
+		add_to_global_variable_list = { name = bismarck_hs_adr_key_ports target = location:durres }
+		add_to_global_variable_list = { name = bismarck_hs_adr_key_ports target = location:corfu }
+		add_to_global_variable_list = { name = bismarck_hs_adr_towns target = location:zadar }
+		add_to_global_variable_list = { name = bismarck_hs_adr_towns target = location:sibenik }
+		add_to_global_variable_list = { name = bismarck_hs_adr_towns target = location:split }
+		add_to_global_variable_list = { name = bismarck_hs_adr_towns target = location:dubrovnik }
+		add_to_global_variable_list = { name = bismarck_hs_adr_towns target = location:kotor }
+		location:zadar = { set_variable = { name = bismarck_hs_adr_mood value = 65 } }
+		location:sibenik = { set_variable = { name = bismarck_hs_adr_mood value = 55 } }
+		location:split = { set_variable = { name = bismarck_hs_adr_mood value = 55 } }
+		location:dubrovnik = { set_variable = { name = bismarck_hs_adr_mood value = 50 } }
+		location:kotor = { set_variable = { name = bismarck_hs_adr_mood value = 50 } }
+	}
+}
+
+# Any scope: who holds how many key ports, and who keeps the toll. A port counts for
+# whoever controls it, so a siege moves the toll before the peace does.
+bismarck_hs_adr_count_ports = {
+	hidden_effect = {
+		every_country = {
+			limit = { has_variable = bismarck_hs_adr_ports }
+			remove_variable = bismarck_hs_adr_ports
+			remove_variable = bismarck_hs_adr_ports_bar
+		}
+		c:VEN ?= { set_variable = { name = bismarck_hs_adr_ports value = 0 } }
+		c:HUN ?= { set_variable = { name = bismarck_hs_adr_ports value = 0 } }
+		every_in_global_list = {
+			variable = bismarck_hs_adr_key_ports
+			controller ?= {
+				if = {
+					limit = {
+						OR = {
+							this = c:HUN
+							is_subject_or_below_of = c:HUN
+							in_union_with = c:HUN
+						}
+					}
+					c:HUN = { bismarck_hs_adr_add_port = yes }
+				}
+				else = {
+					top_overlord_or_this = { bismarck_hs_adr_add_port = yes }
+				}
+			}
+		}
+		# The harbor of Tenedos counts as a ninth place for its tenant.
+		situation:bismarck_key_to_the_adriatic.var:bismarck_hs_adr_tenant ?= { bismarck_hs_adr_add_port = yes }
+		every_country = {
+			limit = { has_variable = bismarck_hs_adr_ports }
+			set_variable = {
+				name = bismarck_hs_adr_ports_bar
+				value = {
+					value = var:bismarck_hs_adr_ports
+					multiply = 12.5
+					max = 100
+				}
+			}
+		}
+	}
+}
+
+# Country scope, helper.
+bismarck_hs_adr_add_port = {
+	if = {
+		limit = { NOT = { has_variable = bismarck_hs_adr_ports } }
+		set_variable = { name = bismarck_hs_adr_ports value = 0 }
+	}
+	change_variable = { name = bismarck_hs_adr_ports add = 1 }
+}
+
+# Location scope: the town leans $amount$ points towards Hungary.
+bismarck_hs_adr_lean_to_land = {
+	custom_tooltip = bismarck_hs_adr_lean_to_land_$amount$_tt
+	hidden_effect = {
+		if = {
+			limit = { has_variable = bismarck_hs_adr_mood }
+			set_variable = {
+				name = bismarck_hs_adr_mood
+				value = {
+					value = var:bismarck_hs_adr_mood
+					add = $amount$
+					max = 100
+				}
+			}
+		}
+	}
+}
+
+# Location scope: the town leans $amount$ points towards Venice.
+bismarck_hs_adr_lean_to_sea = {
+	custom_tooltip = bismarck_hs_adr_lean_to_sea_$amount$_tt
+	hidden_effect = {
+		if = {
+			limit = { has_variable = bismarck_hs_adr_mood }
+			set_variable = {
+				name = bismarck_hs_adr_mood
+				value = {
+					value = var:bismarck_hs_adr_mood
+					subtract = $amount$
+					min = 0
+				}
+			}
+		}
+	}
+}
+
+# Location scope: the place goes over to $to$. A country that would lose its capital
+# keeps its land and changes its overlord instead.
+bismarck_hs_adr_change_hands = {
+	if = {
+		limit = {
+			is_capital = yes
+			owner ?= { is_subject = yes }
+		}
+		owner = {
+			overlord ?= { cancel_subject = prev }
+			make_subject_of = { target = $to$ type = subject_type:vassal }
+		}
+	}
+	else_if = {
+		limit = { is_capital = no }
+		change_location_owner = $to$
+	}
+	hidden_effect = {
+		if = {
+			limit = { has_variable = bismarck_hs_adr_mood }
+			set_variable = { name = bismarck_hs_adr_mood value = 50 }
+		}
+	}
+}
+
+# Country scope: pay $amount$ gold to $to$.
+bismarck_hs_adr_pay = {
+	add_gold = {
+		value = $amount$
+		multiply = -1
+	}
+	$to$ ?= { add_gold = $amount$ }
+}
+
+# Country scope: warn $against$ over $port$. The casus belli comes six months later (event 21).
+bismarck_hs_adr_give_notice = {
+	custom_tooltip = bismarck_hs_adr_give_notice_tt
+	hidden_effect = {
+		save_scope_as = bismarck_hs_adr_attacker
+		$port$ = { save_scope_as = bismarck_hs_adr_port }
+		$against$ ?= { save_scope_as = bismarck_hs_adr_defender }
+		if = {
+			limit = {
+				exists = scope:bismarck_hs_adr_defender
+				NOT = { has_variable = bismarck_hs_adr_notice }
+			}
+			set_variable = { name = bismarck_hs_adr_notice value = scope:bismarck_hs_adr_defender years = 5 }
+			scope:bismarck_hs_adr_defender = { trigger_event_non_silently = { id = bismarck_hs_adr.20 } }
+			trigger_event_non_silently = { id = bismarck_hs_adr.21 months = 6 }
+		}
+	}
+}
+
+# Country scope: warn $against$ when no port is at stake. The casus belli comes six
+# months later (event 24) and is for a decisive victory, not for a province.
+bismarck_hs_adr_give_notice_at_sea = {
+	custom_tooltip = bismarck_hs_adr_give_notice_at_sea_tt
+	hidden_effect = {
+		save_scope_as = bismarck_hs_adr_attacker
+		$against$ ?= { save_scope_as = bismarck_hs_adr_defender }
+		if = {
+			limit = {
+				exists = scope:bismarck_hs_adr_defender
+				NOT = { has_variable = bismarck_hs_adr_notice }
+			}
+			set_variable = { name = bismarck_hs_adr_notice value = scope:bismarck_hs_adr_defender years = 5 }
+			scope:bismarck_hs_adr_defender = { trigger_event_non_silently = { id = bismarck_hs_adr.23 } }
+			trigger_event_non_silently = { id = bismarck_hs_adr.24 months = 6 }
+		}
+	}
+}
+
+# Country scope: pay $to$ a tenth of each year's income for $years$ years.
+bismarck_hs_adr_start_payments = {
+	custom_tooltip = bismarck_hs_adr_start_payments_$years$_tt
+	hidden_effect = {
+		$to$ ?= {
+			save_scope_as = bismarck_hs_adr_receiver
+			add_country_modifier = { modifier = bismarck_hs_adr_payments_received years = $years$ mode = add_and_extend }
+		}
+		set_variable = { name = bismarck_hs_adr_pays_to value = scope:bismarck_hs_adr_receiver years = $years$ }
+	}
+	add_country_modifier = { modifier = bismarck_hs_adr_payments_made years = $years$ mode = add_and_extend }
+}
+
+# Country scope: collect the toll of the gulf for $years$ years, whatever the ports say.
+bismarck_hs_adr_grant_toll = {
+	custom_tooltip = bismarck_hs_adr_grant_toll_$years$_tt
+	hidden_effect = {
+		set_global_variable = { name = bismarck_hs_adr_keeper value = this years = $years$ }
+		set_global_variable = { name = bismarck_hs_adr_toll_granted value = yes years = $years$ }
+	}
+	add_country_modifier = { modifier = bismarck_hs_adr_keeper_of_the_gulf years = $years$ mode = add_and_extend }
+}
+
+# Any scope: end the situation at the next monthly check, with the outcome of that name.
+bismarck_hs_adr_finish = {
+	hidden_effect = {
+		if = {
+			limit = {
+				is_situation_active = situation:bismarck_key_to_the_adriatic
+				NOT = { has_global_variable = bismarck_hs_adr_result }
+			}
+			set_global_variable = { name = bismarck_hs_adr_result value = flag:$result$ }
+		}
+	}
+}
+
+# Any scope: everyone with a role gets the event $id$.
+bismarck_hs_adr_tell_everyone = {
+	hidden_effect = {
+		every_country = {
+			limit = { bismarck_hs_adr_participant = yes }
+			trigger_event_non_silently = { id = $id$ }
+		}
+	}
+}

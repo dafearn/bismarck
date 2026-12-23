@@ -1,0 +1,89 @@
+﻿# The Crown of Naples: prices, in the scope of the country that pays.
+
+# Courting a great house costs more the more baronies the buyer already has.
+bismarck_hs_nap_court_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 4
+	multiply = {
+		value = 1
+		add = {
+			value = var:bismarck_hs_nap_barons
+			divide = 40
+		}
+	}
+	min = 50
+	max = 1500
+	round = yes
+}
+
+bismarck_hs_nap_papal_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 10
+
+	min = 100
+	max = 2000
+	round = yes
+}
+
+bismarck_hs_nap_heir_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 15
+
+	min = 150
+	max = 2500
+	round = yes
+}
+
+bismarck_hs_nap_claim_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 10
+
+	min = 100
+	max = 2000
+	round = yes
+}
+
+bismarck_hs_nap_captain_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 5
+
+	min = 60
+	max = 1000
+	round = yes
+}
+
+bismarck_hs_nap_passage_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 3
+
+	min = 40
+	max = 600
+	round = yes
+}
+
+bismarck_hs_nap_avignon_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 18
+
+	min = 250
+	max = 2500
+	round = yes
+}
+
+bismarck_hs_nap_fief_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 2
+
+	min = 25
+	max = 400
+	round = yes
+}
+
+bismarck_hs_nap_grain_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 2
+
+	min = 20
+	max = 300
+	round = yes
+}

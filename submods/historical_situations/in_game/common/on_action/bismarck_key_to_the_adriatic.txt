@@ -1,0 +1,39 @@
+﻿# The Key to the Adriatic: yearly payments and the toll, also after the situation has ended.
+yearly_country_pulse = {
+	on_actions = {
+		bismarck_hs_adr_yearly_payment
+		bismarck_hs_adr_yearly_toll
+	}
+}
+
+bismarck_hs_adr_yearly_payment = {
+	trigger = {
+		has_variable = bismarck_hs_adr_pays_to
+		exists = var:bismarck_hs_adr_pays_to
+	}
+	effect = {
+		transfer_yearly_gold = {
+			target = var:bismarck_hs_adr_pays_to
+			value = 0.1
+		}
+	}
+}
+
+bismarck_hs_adr_yearly_toll = {
+	trigger = {
+		has_global_variable = bismarck_hs_adr_keeper
+		exists = global_var:bismarck_hs_adr_keeper
+		is_subject = no
+		NOT = { this = global_var:bismarck_hs_adr_keeper }
+		NOT = { in_union_with = global_var:bismarck_hs_adr_keeper }
+		NOT = { has_variable = bismarck_hs_adr_free_passage }
+		NOT = { has_variable = bismarck_hs_adr_refuses_toll }
+		bismarck_hs_adr_adriatic_owner = yes
+	}
+	effect = {
+		transfer_yearly_gold = {
+			target = global_var:bismarck_hs_adr_keeper
+			value = 0.03
+		}
+	}
+}

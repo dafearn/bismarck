@@ -1,0 +1,361 @@
+﻿# See docs/AGENT_SITUATION_KEY_TO_THE_ADRIATIC.md.
+bismarck_key_to_the_adriatic = {
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	hint_tag = hint_bismarck_key_to_the_adriatic
+
+	can_start = {
+		current_date >= 1345.1.1
+		current_date < 1381.1.1
+		bismarck_hs_may_start = { key = bismarck_key_to_the_adriatic }
+		c:VEN ?= { is_subject = no }
+		c:HUN ?= { is_subject = no }
+		location:zadar = {
+			OR = {
+				bismarck_hs_adr_held_by = { who = c:VEN }
+				bismarck_hs_adr_held_by = { who = c:HUN }
+			}
+		}
+		# At least one of the two sides is a player.
+		any_country = {
+			is_ai = no
+			bismarck_hs_adr_is_side = yes
+		}
+		bismarck_hs_enough_players = { participant = bismarck_hs_adr_participant }
+	}
+
+	outcome = {
+		name = "bismarck_hs_adr_outcome_coast"
+		desc = "bismarck_hs_adr_outcome_coast_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_adr_outcome_coast_when
+				has_global_variable = bismarck_hs_adr_result
+				global_var:bismarck_hs_adr_result = flag:coast
+			}
+		}
+		immediate = {
+			bismarck_hs_adr_tell_everyone = { id = bismarck_hs_adr.80 }
+		}
+	}
+
+	outcome = {
+		name = "bismarck_hs_adr_outcome_peace"
+		desc = "bismarck_hs_adr_outcome_peace_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_adr_outcome_peace_when
+				has_global_variable = bismarck_hs_adr_result
+				global_var:bismarck_hs_adr_result = flag:peace
+			}
+		}
+		immediate = {
+			bismarck_hs_adr_tell_everyone = { id = bismarck_hs_adr.81 }
+		}
+	}
+
+	outcome = {
+		name = "bismarck_hs_adr_outcome_gulf"
+		desc = "bismarck_hs_adr_outcome_gulf_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_adr_outcome_gulf_when
+				has_global_variable = bismarck_hs_adr_result
+				global_var:bismarck_hs_adr_result = flag:gulf
+			}
+		}
+		immediate = {
+			bismarck_hs_adr_tell_everyone = { id = bismarck_hs_adr.82 }
+		}
+	}
+
+	outcome = {
+		name = "bismarck_hs_adr_outcome_lapse"
+		desc = "bismarck_hs_adr_outcome_lapse_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_adr_outcome_lapse_when
+				has_global_variable = bismarck_hs_adr_result
+				global_var:bismarck_hs_adr_result = flag:lapse
+			}
+		}
+		immediate = {
+			bismarck_hs_adr_tell_everyone = { id = bismarck_hs_adr.83 }
+		}
+	}
+
+	visible = { bismarck_hs_adr_participant = yes }
+
+	on_start = {
+		bismarck_hs_mark_started = { key = bismarck_key_to_the_adriatic }
+		situation:bismarck_key_to_the_adriatic = {
+			set_variable = { name = bismarck_hs_adr_gulf_months value = 0 }
+			bismarck_hs_adr_set_up_map = yes
+		}
+		bismarck_hs_adr_count_ports = yes
+		c:VEN = { trigger_event_non_silently = { id = bismarck_hs_adr.1 } }
+		c:HUN = { trigger_event_non_silently = { id = bismarck_hs_adr.2 } }
+		every_country = {
+			limit = {
+				bismarck_hs_adr_participant = yes
+				bismarck_hs_adr_is_side = no
+			}
+			trigger_event_non_silently = { id = bismarck_hs_adr.3 }
+		}
+	}
+
+	on_monthly = {
+		if = {
+			limit = { bismarck_hs_adr_running = no }
+			bismarck_hs_adr_finish = { result = lapse }
+		}
+		else = {
+			bismarck_hs_adr_count_ports = yes
+
+			# Whoever holds five of the places keeps the toll, unless a treaty just gave it away.
+			if = {
+				limit = {
+					NOT = { has_global_variable = bismarck_hs_adr_toll_granted }
+					any_country = {
+						has_variable = bismarck_hs_adr_ports
+						var:bismarck_hs_adr_ports >= 5
+					}
+				}
+				random_country = {
+					limit = {
+						has_variable = bismarck_hs_adr_ports
+						var:bismarck_hs_adr_ports >= 5
+					}
+					if = {
+						limit = { NOT = { global_var:bismarck_hs_adr_keeper ?= this } }
+						set_global_variable = { name = bismarck_hs_adr_keeper value = this }
+						save_scope_as = bismarck_hs_adr_toll_keeper
+						trigger_event_non_silently = { id = bismarck_hs_adr.10 }
+						every_country = {
+							limit = {
+								bismarck_hs_adr_adriatic_owner = yes
+								is_subject = no
+								NOT = { this = scope:bismarck_hs_adr_toll_keeper }
+								NOT = { in_union_with = scope:bismarck_hs_adr_toll_keeper }
+							}
+							trigger_event_non_silently = { id = bismarck_hs_adr.11 }
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_global_variable = bismarck_hs_adr_keeper
+					NOT = { has_global_variable = bismarck_hs_adr_toll_granted }
+				}
+				remove_global_variable = bismarck_hs_adr_keeper
+			}
+
+			# Ten years with seven places or more decides the matter.
+			if = {
+				limit = {
+					OR = {
+						c:VEN.var:bismarck_hs_adr_ports >= 7
+						c:HUN.var:bismarck_hs_adr_ports >= 7
+					}
+				}
+				situation:bismarck_key_to_the_adriatic = { change_variable = { name = bismarck_hs_adr_gulf_months add = 1 } }
+			}
+			else = {
+				situation:bismarck_key_to_the_adriatic = { set_variable = { name = bismarck_hs_adr_gulf_months value = 0 } }
+			}
+			if = {
+				limit = { situation:bismarck_key_to_the_adriatic.var:bismarck_hs_adr_gulf_months >= 120 }
+				if = {
+					limit = { c:VEN.var:bismarck_hs_adr_ports >= 7 }
+					c:VEN = { bismarck_hs_adr_grant_toll = { years = 20 } }
+				}
+				else = {
+					c:HUN = { bismarck_hs_adr_grant_toll = { years = 20 } }
+				}
+				bismarck_hs_adr_finish = { result = gulf }
+			}
+
+			# A lord at war is an expensive lord.
+			every_in_global_list = {
+				variable = bismarck_hs_adr_towns
+				if = {
+					limit = {
+						bismarck_hs_adr_held_by = { who = c:VEN }
+						c:VEN = { at_war = yes }
+					}
+					random = {
+						chance = 20
+						bismarck_hs_adr_lean_to_land = { amount = 3 }
+					}
+				}
+				else_if = {
+					limit = {
+						bismarck_hs_adr_held_by = { who = c:HUN }
+						c:HUN = { at_war = yes }
+					}
+					random = {
+						chance = 20
+						bismarck_hs_adr_lean_to_sea = { amount = 3 }
+					}
+				}
+
+				# A town that has had enough of its lord sends a deputation.
+				if = {
+					limit = {
+						NOT = { has_variable = bismarck_hs_adr_petitioned }
+						bismarck_hs_adr_can_change_hands = yes
+						OR = {
+							AND = {
+								var:bismarck_hs_adr_mood >= 80
+								NOT = { bismarck_hs_adr_held_by = { who = c:HUN } }
+							}
+							AND = {
+								var:bismarck_hs_adr_mood <= 20
+								NOT = { bismarck_hs_adr_held_by = { who = c:VEN } }
+							}
+						}
+					}
+					set_variable = { name = bismarck_hs_adr_petitioned value = yes years = 3 }
+					save_scope_as = bismarck_hs_adr_town
+					if = {
+						limit = { var:bismarck_hs_adr_mood >= 80 }
+						c:HUN = { save_scope_as = bismarck_hs_adr_suitor }
+					}
+					else = {
+						c:VEN = { save_scope_as = bismarck_hs_adr_suitor }
+					}
+					owner.top_overlord_or_this = { trigger_event_non_silently = { id = bismarck_hs_adr.30 } }
+				}
+			}
+
+			# A story from the coast about every four years.
+			random = {
+				chance = 4
+				random_list = {
+					10 = {
+						trigger = {
+							NOT = { has_global_variable = bismarck_hs_adr_story_70 }
+							location:pag ?= { bismarck_hs_adr_held_by = { who = c:VEN } }
+						}
+						set_global_variable = { name = bismarck_hs_adr_story_70 value = yes years = 15 }
+						c:VEN = { trigger_event_non_silently = { id = bismarck_hs_adr.70 } }
+					}
+					10 = {
+						trigger = {
+							NOT = { has_global_variable = bismarck_hs_adr_story_71 }
+							location:zadar = { bismarck_hs_adr_held_by = { who = c:HUN } }
+						}
+						set_global_variable = { name = bismarck_hs_adr_story_71 value = yes years = 15 }
+						c:HUN = { trigger_event_non_silently = { id = bismarck_hs_adr.71 } }
+					}
+					10 = {
+						trigger = {
+							NOT = { has_global_variable = bismarck_hs_adr_story_72 }
+							location:dubrovnik.owner ?= { is_subject = yes }
+						}
+						set_global_variable = { name = bismarck_hs_adr_story_72 value = yes years = 15 }
+						location:dubrovnik.owner.top_overlord_or_this = { trigger_event_non_silently = { id = bismarck_hs_adr.72 } }
+					}
+					10 = {
+						trigger = {
+							NOT = { has_global_variable = bismarck_hs_adr_story_73 }
+							c:VEN = { at_war = yes }
+						}
+						set_global_variable = { name = bismarck_hs_adr_story_73 value = yes years = 15 }
+						c:VEN = { trigger_event_non_silently = { id = bismarck_hs_adr.73 } }
+					}
+					10 = {
+						trigger = {
+							NOT = { has_global_variable = bismarck_hs_adr_story_74 }
+							always = yes
+						}
+						set_global_variable = { name = bismarck_hs_adr_story_74 value = yes years = 15 }
+						c:HUN = { trigger_event_non_silently = { id = bismarck_hs_adr.74 } }
+					}
+				}
+			}
+
+			if = {
+				limit = { situation:bismarck_key_to_the_adriatic = { years_since_situation_start >= 40 } }
+				bismarck_hs_adr_finish = { result = lapse }
+			}
+		}
+	}
+
+	on_ended = {
+		every_country = {
+			limit = { has_variable = bismarck_hs_adr_ports }
+			remove_variable = bismarck_hs_adr_ports
+			remove_variable = bismarck_hs_adr_ports_bar
+		}
+		every_in_global_list = {
+			variable = bismarck_hs_adr_towns
+			remove_variable = bismarck_hs_adr_mood
+		}
+		# A toll without a treaty behind it ends with the quarrel.
+		if = {
+			limit = {
+				has_global_variable = bismarck_hs_adr_keeper
+				NOT = { has_global_variable = bismarck_hs_adr_toll_granted }
+			}
+			remove_global_variable = bismarck_hs_adr_keeper
+		}
+		clear_global_variable_list = bismarck_hs_adr_key_ports
+		clear_global_variable_list = bismarck_hs_adr_towns
+		remove_global_variable = bismarck_hs_adr_result
+	}
+
+	tooltip = {
+		if = {
+			limit = {
+				is_target_in_global_variable_list = {
+					name = bismarck_hs_adr_key_ports
+					target = this
+				}
+			}
+			custom_tooltip = bismarck_hs_adr_map_port_tt
+		}
+	}
+
+	map_color = {
+		if = {
+			limit = { bismarck_hs_adr_held_by = { who = c:VEN } }
+			value = c:VEN.country_color
+		}
+		else_if = {
+			limit = { bismarck_hs_adr_held_by = { who = c:HUN } }
+			value = c:HUN.country_color
+		}
+		else_if = {
+			limit = {
+				is_target_in_global_variable_list = {
+					name = bismarck_hs_adr_key_ports
+					target = this
+				}
+			}
+			value = owner.country_color
+		}
+		else = { value = define:NMapColors|DEFAULT_COLOR }
+	}
+
+	secondary_map_color = {
+		if = {
+			limit = { bismarck_hs_adr_held_by = { who = c:VEN } }
+			value = c:VEN.country_color
+		}
+		else_if = {
+			limit = { bismarck_hs_adr_held_by = { who = c:HUN } }
+			value = c:HUN.country_color
+		}
+		else_if = {
+			limit = {
+				is_target_in_global_variable_list = {
+					name = bismarck_hs_adr_key_ports
+					target = this
+				}
+			}
+			value = owner.country_color
+		}
+		else = { value = define:NMapColors|DEFAULT_COLOR }
+	}
+}

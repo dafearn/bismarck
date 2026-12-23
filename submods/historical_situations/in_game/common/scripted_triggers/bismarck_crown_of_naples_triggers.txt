@@ -1,0 +1,85 @@
+﻿# The Crown of Naples. See docs/AGENT_SITUATION_CROWN_OF_NAPLES.md.
+# The list bismarck_hs_nap_claimants (global) holds the claimants. A country's share of the
+# 100 baronies is its variable bismarck_hs_nap_barons.
+
+# Country scope: a royal house that can put forward a claim to Naples.
+bismarck_hs_nap_can_claim = {
+	NOT = { tag = NAP }
+	is_subject = no
+	government_type = government_type:monarchy
+	religion.group = religion_group:christian
+	NOT = { has_variable = bismarck_hs_nap_gave_up_claim }
+	NOT = { in_union_with = c:NAP }
+	OR = {
+		tag = HUN
+		tag = FRA
+		owns = location:palermo
+		owns = location:barcelona
+		AND = {
+			has_ruler = yes
+			ruler = { has_dynasty = yes }
+			c:NAP ?= {
+				has_ruler = yes
+				ruler = { has_dynasty = yes }
+			}
+			ruler.dynasty = c:NAP.ruler.dynasty
+			# A junior crown claims through its senior, as Croatia does through Hungary.
+			NOT = { in_union_with = c:HUN }
+		}
+	}
+}
+
+# Country scope: a claimant in the running contest.
+bismarck_hs_nap_is_claimant = {
+	is_target_in_global_variable_list = {
+		name = bismarck_hs_nap_claimants
+		target = this
+	}
+}
+
+# Country scope: no claim, but captains, ships and roads to sell.
+bismarck_hs_nap_is_backer = {
+	is_subject = no
+	NOT = { tag = NAP }
+	NOT = { tag = PAP }
+	bismarck_hs_nap_can_claim = no
+	bismarck_hs_nap_is_claimant = no
+	OR = {
+		tag = VEN
+		tag = MLO
+		tag = GEN
+		tag = FLO
+		AND = {
+			is_ai = no
+			capital ?= { region = region:italy_region }
+		}
+	}
+}
+
+# Country scope: has a role. Used to count players and to show the panel.
+bismarck_hs_nap_participant = {
+	OR = {
+		tag = NAP
+		tag = PAP
+		bismarck_hs_nap_can_claim = yes
+		bismarck_hs_nap_is_claimant = yes
+		bismarck_hs_nap_is_backer = yes
+	}
+}
+
+# Country scope: a queen, a regency, or no grown heir.
+bismarck_hs_nap_weak_succession = {
+	OR = {
+		has_regent = yes
+		has_ruler = no
+		has_heir = no
+		ruler ?= { is_female = yes }
+		heir ?= { is_adult = no }
+	}
+}
+
+# Any scope: the contest is running and Naples can still take part in it.
+bismarck_hs_nap_running = {
+	is_situation_active = situation:bismarck_crown_of_naples
+	c:NAP ?= { is_subject = no }
+}

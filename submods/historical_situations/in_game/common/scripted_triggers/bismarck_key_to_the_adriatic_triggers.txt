@@ -1,0 +1,94 @@
+﻿# The Key to the Adriatic. See docs/AGENT_SITUATION_KEY_TO_THE_ADRIATIC.md.
+# Venice is the side of the sea, Hungary the side of the land. The global lists
+# bismarck_hs_adr_key_ports (8) and bismarck_hs_adr_towns (5, all key ports too) hold locations.
+
+# Location scope: $who$ owns the place, or its owner is a subject or union partner of $who$.
+bismarck_hs_adr_held_by = {
+	owner ?= {
+		OR = {
+			this = $who$
+			is_subject_or_below_of = $who$
+			AND = {
+				is_subject = no
+				in_union_with = $who$
+			}
+		}
+	}
+}
+
+# Country scope: one of the two sides.
+bismarck_hs_adr_is_side = {
+	OR = {
+		tag = VEN
+		tag = HUN
+	}
+}
+
+# Country scope: owns a place on the Adriatic that a toll would touch.
+bismarck_hs_adr_adriatic_owner = {
+	OR = {
+		owns = location:venice
+		owns = location:chioggia
+		owns = location:ancona
+		owns = location:rimini
+		owns = location:ravenna
+		owns = location:pesaro
+		owns = location:bari
+		owns = location:barletta
+		owns = location:brindisi
+		owns = location:rijeka
+		owns = location:senj
+		owns = location:trieste
+		owns = location:pola
+		owns = location:zadar
+		owns = location:sibenik
+		owns = location:split
+		owns = location:dubrovnik
+		owns = location:kotor
+		owns = location:durres
+		owns = location:corfu
+	}
+}
+
+# Country scope: has a role. Used to count players and to show the panel.
+bismarck_hs_adr_participant = {
+	OR = {
+		bismarck_hs_adr_is_side = yes
+		tag = BYZ
+		tag = GEN
+		tag = HAB
+		tag = NAP
+		tag = PAP
+		tag = SAV
+		tag = TTE
+		tag = RAG
+		bismarck_hs_adr_adriatic_owner = yes
+	}
+}
+
+# Country scope: may host a peace between the two sides.
+bismarck_hs_adr_can_host = {
+	bismarck_hs_adr_participant = yes
+	bismarck_hs_adr_is_side = no
+	is_subject = no
+	NOT = { is_at_war_with = c:VEN }
+	NOT = { is_at_war_with = c:HUN }
+	NOT = { in_union_with = c:HUN }
+	NOT = { in_union_with = c:VEN }
+}
+
+# Location scope: the place can change hands without wiping out a country. A capital
+# only changes its overlord, so its country must be a subject.
+bismarck_hs_adr_can_change_hands = {
+	OR = {
+		is_capital = no
+		owner ?= { is_subject = yes }
+	}
+}
+
+# Any scope: both sides are still there and independent.
+bismarck_hs_adr_running = {
+	is_situation_active = situation:bismarck_key_to_the_adriatic
+	c:VEN ?= { is_subject = no }
+	c:HUN ?= { is_subject = no }
+}

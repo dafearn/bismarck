@@ -1,0 +1,16 @@
+﻿bismarck_key_to_the_adriatic_list = {
+	potential = {
+		can_see_situation = situation:bismarck_key_to_the_adriatic
+	}
+	actions = {
+		bismarck_hs_adr_offer_charter
+		bismarck_hs_adr_ultimatum
+		bismarck_hs_adr_buy_passage
+		bismarck_hs_adr_refuse_toll
+		bismarck_hs_adr_protect_trieste
+		bismarck_hs_adr_lease_tenedos
+		bismarck_hs_adr_hire_out_galleys
+		bismarck_hs_adr_pay_for_the_coast
+		bismarck_hs_adr_host_peace
+	}
+}

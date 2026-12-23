@@ -1,0 +1,1423 @@
+﻿namespace = bismarck_hs_adr
+
+# The Key to the Adriatic. See docs/AGENT_SITUATION_KEY_TO_THE_ADRIATIC.md.
+# 1-3 opening  10-15 the toll  20-24 ultimatums  30-32 towns that want to leave
+# 40-43 Trieste  45-48 Tenedos  50 galleys  55-57 a coast for a payment
+# 60-63 hosted peace  70-74 stories  80-83 endings  90 unpaid treaty
+
+bismarck_hs_adr.1 = { # Venice: the quarrel opens
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.1.title
+	desc = bismarck_hs_adr.1.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.1.a
+		ai_chance = { base = 50 }
+		location:zadar = { bismarck_hs_adr_lean_to_sea = { amount = 10 } }
+	}
+	option = {
+		name = bismarck_hs_adr.1.b
+		ai_chance = { base = 50 }
+		add_country_modifier = { modifier = bismarck_hs_adr_war_galleys years = 2 mode = add_and_extend }
+	}
+}
+
+bismarck_hs_adr.2 = { # Hungary: the quarrel opens
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.2.title
+	desc = bismarck_hs_adr.2.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.2.a
+		ai_chance = { base = 50 }
+		location:zadar = { bismarck_hs_adr_lean_to_land = { amount = 10 } }
+	}
+	option = {
+		name = bismarck_hs_adr.2.b
+		ai_chance = { base = 50 }
+		add_army_tradition = 2
+	}
+}
+
+bismarck_hs_adr.3 = { # Others: the quarrel opens
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.3.title
+	desc = bismarck_hs_adr.3.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.3.a
+		ai_chance = { base = 50 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = 2 min = 15 max = 150 }
+	}
+	option = {
+		name = bismarck_hs_adr.3.b
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_adr.10 = { # Keeper: five ports
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.10.title
+	desc = bismarck_hs_adr.10.desc
+	outcome = positive
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.10.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_adr.11 = { # Payer: a toll on the gulf
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.11.title
+	desc = bismarck_hs_adr.11.desc
+	outcome = negative
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.11.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_toll_tt
+	}
+}
+
+bismarck_hs_adr.12 = { # Keeper: a payer refuses
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.12.title
+	desc = bismarck_hs_adr.12.desc
+	outcome = negative
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.12.a
+		trigger = {
+			is_situation_active = situation:bismarck_key_to_the_adriatic
+		}
+		ai_chance = { base = 45 }
+		if = {
+			limit = { any_in_global_list = { variable = bismarck_hs_adr_key_ports bismarck_hs_adr_held_by = { who = scope:bismarck_hs_adr_payer } } }
+			random_in_global_list = {
+				variable = bismarck_hs_adr_key_ports
+				limit = { bismarck_hs_adr_held_by = { who = scope:bismarck_hs_adr_payer } }
+				save_scope_as = bismarck_hs_adr_disputed_port
+			}
+			bismarck_hs_adr_give_notice = { against = scope:bismarck_hs_adr_payer port = scope:bismarck_hs_adr_disputed_port }
+		}
+		else = { bismarck_hs_adr_give_notice_at_sea = { against = scope:bismarck_hs_adr_payer } }
+	}
+	option = {
+		name = bismarck_hs_adr.12.b
+		ai_chance = { base = 55 }
+		scope:bismarck_hs_adr_payer = { add_opinion = { target = root modifier = bismarck_hs_adr_let_us_pass } }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_hs_adr.13 = { # Keeper: free passage requested
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.13.title
+	desc = bismarck_hs_adr.13.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.13.a
+		ai_chance = { base = 65 }
+		scope:bismarck_hs_adr_payer = {
+			bismarck_hs_adr_pay = { to = root amount = scope:bismarck_hs_adr_price }
+			set_variable = { name = bismarck_hs_adr_free_passage value = yes years = 10 }
+			trigger_event_non_silently = { id = bismarck_hs_adr.14 }
+		}
+	}
+	option = {
+		name = bismarck_hs_adr.13.b
+		ai_chance = { base = 35 }
+		scope:bismarck_hs_adr_payer = { trigger_event_non_silently = { id = bismarck_hs_adr.15 } }
+	}
+}
+
+bismarck_hs_adr.14 = { # Payer: free passage granted
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.14.title
+	desc = bismarck_hs_adr.14.desc
+	outcome = positive
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.14.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_free_passage_tt
+	}
+}
+
+bismarck_hs_adr.15 = { # Payer: free passage denied
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.15.title
+	desc = bismarck_hs_adr.15.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.15.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_no_change_tt
+	}
+}
+
+bismarck_hs_adr.20 = { # Target: an ultimatum over a port
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.20.title
+	desc = bismarck_hs_adr.20.desc
+	outcome = negative
+	illustration_tags = {
+		10 = military
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.20.a
+		trigger = {
+			scope:bismarck_hs_adr_port = {
+				bismarck_hs_adr_can_change_hands = yes
+				bismarck_hs_adr_held_by = { who = root }
+			}
+			exists = scope:bismarck_hs_adr_attacker
+		}
+		ai_chance = { base = 10 }
+		scope:bismarck_hs_adr_port = { bismarck_hs_adr_change_hands = { to = scope:bismarck_hs_adr_attacker } }
+		hidden_effect = {
+			scope:bismarck_hs_adr_attacker = {
+				set_variable = { name = bismarck_hs_adr_handed_over value = yes years = 1 }
+				trigger_event_non_silently = { id = bismarck_hs_adr.22 }
+			}
+		}
+	}
+	option = {
+		name = bismarck_hs_adr.20.b
+		ai_chance = { base = 45 }
+		add_army_tradition = 2
+	}
+	option = {
+		name = bismarck_hs_adr.20.c
+		ai_chance = { base = 45 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_hs_adr.21 = { # Attacker: the notice has run out
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.21.title
+	desc = bismarck_hs_adr.21.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = military
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.21.a
+		trigger = {
+			exists = scope:bismarck_hs_adr_defender
+			NOT = { has_variable = bismarck_hs_adr_handed_over }
+			scope:bismarck_hs_adr_port = { NOT = { bismarck_hs_adr_held_by = { who = root } } }
+		}
+		ai_chance = { base = 80 }
+		add_casus_belli = {
+			target = scope:bismarck_hs_adr_defender
+			type = casus_belli:bismarck_hs_adr_cb
+			province = scope:bismarck_hs_adr_port.province
+			years = 5
+		}
+	}
+	option = {
+		name = bismarck_hs_adr.21.b
+		ai_chance = { base = 20 }
+		remove_variable = bismarck_hs_adr_notice
+	}
+}
+
+bismarck_hs_adr.22 = { # Attacker: the port is handed over
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.22.title
+	desc = bismarck_hs_adr.22.desc
+	outcome = positive
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.22.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_adr.23 = { # Target: a warning at sea
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.23.title
+	desc = bismarck_hs_adr.23.desc
+	outcome = negative
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.23.a
+		ai_chance = { base = 50 }
+		add_army_tradition = 2
+	}
+	option = {
+		name = bismarck_hs_adr.23.b
+		ai_chance = { base = 50 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_hs_adr.24 = { # Attacker: the notice has run out
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.24.title
+	desc = bismarck_hs_adr.24.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.24.a
+		trigger = {
+			exists = scope:bismarck_hs_adr_defender
+		}
+		ai_chance = { base = 80 }
+		add_casus_belli = {
+			target = scope:bismarck_hs_adr_defender
+			type = casus_belli:bismarck_hs_adr_cb_at_sea
+			years = 5
+		}
+	}
+	option = {
+		name = bismarck_hs_adr.24.b
+		ai_chance = { base = 20 }
+		remove_variable = bismarck_hs_adr_notice
+	}
+}
+
+bismarck_hs_adr.30 = { # Lord: a town wants another lord
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.30.title
+	desc = bismarck_hs_adr.30.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.30.a
+		trigger = {
+			scope:bismarck_hs_adr_town = { bismarck_hs_adr_can_change_hands = yes }
+		}
+		ai_chance = { base = 8 }
+		scope:bismarck_hs_adr_town = { bismarck_hs_adr_change_hands = { to = scope:bismarck_hs_adr_suitor } }
+		scope:bismarck_hs_adr_suitor = { add_opinion = { target = root modifier = bismarck_hs_adr_let_town_go } }
+		add_stability = stability_weak_bonus
+		hidden_effect = {
+			scope:bismarck_hs_adr_suitor = { trigger_event_non_silently = { id = bismarck_hs_adr.31 } }
+		}
+	}
+	option = {
+		name = bismarck_hs_adr.30.b
+		ai_chance = { base = 50 }
+		scope:bismarck_hs_adr_town = {
+			add_location_modifier = { modifier = bismarck_hs_adr_town_charter years = 10 mode = add_and_extend }
+			if = {
+				limit = { scope:bismarck_hs_adr_suitor = { tag = HUN } }
+				bismarck_hs_adr_lean_to_sea = { amount = 40 }
+			}
+			else = { bismarck_hs_adr_lean_to_land = { amount = 40 } }
+		}
+	}
+	option = {
+		name = bismarck_hs_adr.30.c
+		trigger = {
+			gold >= bismarck_hs_adr_garrison_price
+		}
+		ai_chance = { base = 35 }
+		add_gold = {
+			value = bismarck_hs_adr_garrison_price
+			multiply = -1
+		}
+		scope:bismarck_hs_adr_town = {
+			add_location_modifier = { modifier = bismarck_hs_adr_town_garrison years = 5 mode = add_and_extend }
+			if = {
+				limit = { scope:bismarck_hs_adr_suitor = { tag = HUN } }
+				bismarck_hs_adr_lean_to_sea = { amount = 20 }
+			}
+			else = { bismarck_hs_adr_lean_to_land = { amount = 20 } }
+		}
+	}
+	option = {
+		name = bismarck_hs_adr.30.d
+		trigger = {
+			scope:bismarck_hs_adr_town = { bismarck_hs_adr_can_change_hands = yes }
+			NOT = { is_at_war_with = scope:bismarck_hs_adr_suitor }
+		}
+		ai_chance = { base = 10 }
+		scope:bismarck_hs_adr_suitor = { save_scope_value_as = { name = bismarck_hs_adr_price value = bismarck_hs_adr_town_price } }
+		save_scope_as = bismarck_hs_adr_seller
+		custom_tooltip = bismarck_hs_adr_sell_town_tt
+		hidden_effect = {
+			scope:bismarck_hs_adr_suitor = { trigger_event_non_silently = { id = bismarck_hs_adr.32 } }
+		}
+	}
+}
+
+bismarck_hs_adr.31 = { # Suitor: a town comes over
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.31.title
+	desc = bismarck_hs_adr.31.desc
+	outcome = positive
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.31.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_adr.32 = { # Suitor: a town for sale
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.32.title
+	desc = bismarck_hs_adr.32.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.32.a
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_adr_can_pay_tt
+				gold >= scope:bismarck_hs_adr_price
+			}
+			exists = scope:bismarck_hs_adr_seller
+			scope:bismarck_hs_adr_town = {
+				bismarck_hs_adr_can_change_hands = yes
+				bismarck_hs_adr_held_by = { who = scope:bismarck_hs_adr_seller }
+			}
+		}
+		ai_chance = { base = 65
+			modifier = {
+				factor = 0.2
+				gold < { value = scope:bismarck_hs_adr_price multiply = 1.5 }
+		} }
+		bismarck_hs_adr_pay = { to = scope:bismarck_hs_adr_seller amount = scope:bismarck_hs_adr_price }
+		scope:bismarck_hs_adr_town = { bismarck_hs_adr_change_hands = { to = root } }
+	}
+	option = {
+		name = bismarck_hs_adr.32.b
+		ai_chance = { base = 35 }
+		custom_tooltip = bismarck_hs_adr_no_change_tt
+	}
+}
+
+bismarck_hs_adr.40 = { # Trieste: choose a protector
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.40.title
+	desc = bismarck_hs_adr.40.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		if = {
+			limit = { exists = situation:bismarck_key_to_the_adriatic.var:bismarck_hs_adr_bidder }
+			situation:bismarck_key_to_the_adriatic.var:bismarck_hs_adr_bidder = { save_scope_as = bismarck_hs_adr_first }
+		}
+		if = {
+			limit = { exists = situation:bismarck_key_to_the_adriatic.var:bismarck_hs_adr_second_bidder }
+			situation:bismarck_key_to_the_adriatic.var:bismarck_hs_adr_second_bidder = { save_scope_as = bismarck_hs_adr_second }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_adr.40.a
+		trigger = {
+			exists = scope:bismarck_hs_adr_first
+			scope:bismarck_hs_adr_first = { is_subject = no }
+		}
+		ai_chance = { base = 40
+			modifier = {
+				factor = 2
+				opinion = { target = scope:bismarck_hs_adr_first value > 50 }
+			}
+			modifier = {
+				factor = 0.3
+				opinion = { target = scope:bismarck_hs_adr_first value < 0 }
+		} }
+		hidden_effect = {
+			situation:bismarck_key_to_the_adriatic = {
+				set_variable = bismarck_hs_adr_trieste_settled
+				remove_variable = bismarck_hs_adr_bidder
+				remove_variable = bismarck_hs_adr_second_bidder
+			}
+			if = {
+				limit = { is_subject = yes }
+				overlord = { save_scope_as = bismarck_hs_adr_old_lord }
+			}
+			if = {
+				limit = { exists = scope:bismarck_hs_adr_second }
+				scope:bismarck_hs_adr_second = { trigger_event_non_silently = { id = bismarck_hs_adr.42 } }
+			}
+		}
+		if = {
+			limit = { NOT = { is_subject_of = scope:bismarck_hs_adr_first } }
+			if = {
+				limit = { is_subject = yes }
+				overlord = { cancel_subject = prev }
+			}
+			make_subject_of = { target = scope:bismarck_hs_adr_first type = subject_type:vassal }
+			hidden_effect = {
+				if = {
+					limit = { exists = scope:bismarck_hs_adr_old_lord }
+					scope:bismarck_hs_adr_first = { save_scope_as = bismarck_hs_adr_protector }
+					scope:bismarck_hs_adr_old_lord = { trigger_event_non_silently = { id = bismarck_hs_adr.43 } }
+				}
+			}
+		}
+		scope:bismarck_hs_adr_first = {
+			trigger_event_non_silently = { id = bismarck_hs_adr.41 }
+		}
+		add_gold = scope:bismarck_hs_adr_first.var:bismarck_hs_adr_bid
+	}
+	option = {
+		name = bismarck_hs_adr.40.b
+		trigger = {
+			exists = scope:bismarck_hs_adr_second
+			scope:bismarck_hs_adr_second = { is_subject = no }
+		}
+		ai_chance = { base = 40
+			modifier = {
+				factor = 2
+				opinion = { target = scope:bismarck_hs_adr_second value > 50 }
+			}
+			modifier = {
+				factor = 0.3
+				opinion = { target = scope:bismarck_hs_adr_second value < 0 }
+		} }
+		hidden_effect = {
+			situation:bismarck_key_to_the_adriatic = {
+				set_variable = bismarck_hs_adr_trieste_settled
+				remove_variable = bismarck_hs_adr_bidder
+				remove_variable = bismarck_hs_adr_second_bidder
+			}
+			if = {
+				limit = { is_subject = yes }
+				overlord = { save_scope_as = bismarck_hs_adr_old_lord }
+			}
+			if = {
+				limit = { exists = scope:bismarck_hs_adr_first }
+				scope:bismarck_hs_adr_first = { trigger_event_non_silently = { id = bismarck_hs_adr.42 } }
+			}
+		}
+		if = {
+			limit = { NOT = { is_subject_of = scope:bismarck_hs_adr_second } }
+			if = {
+				limit = { is_subject = yes }
+				overlord = { cancel_subject = prev }
+			}
+			make_subject_of = { target = scope:bismarck_hs_adr_second type = subject_type:vassal }
+			hidden_effect = {
+				if = {
+					limit = { exists = scope:bismarck_hs_adr_old_lord }
+					scope:bismarck_hs_adr_second = { save_scope_as = bismarck_hs_adr_protector }
+					scope:bismarck_hs_adr_old_lord = { trigger_event_non_silently = { id = bismarck_hs_adr.43 } }
+				}
+			}
+		}
+		scope:bismarck_hs_adr_second = {
+			trigger_event_non_silently = { id = bismarck_hs_adr.41 }
+		}
+		add_gold = scope:bismarck_hs_adr_second.var:bismarck_hs_adr_bid
+	}
+	option = {
+		name = bismarck_hs_adr.40.c
+		ai_chance = { base = 30 }
+		add_stability = stability_weak_bonus
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:bismarck_hs_adr_first }
+				scope:bismarck_hs_adr_first = { trigger_event_non_silently = { id = bismarck_hs_adr.42 } }
+			}
+			if = {
+				limit = { exists = scope:bismarck_hs_adr_second }
+				scope:bismarck_hs_adr_second = { trigger_event_non_silently = { id = bismarck_hs_adr.42 } }
+			}
+			situation:bismarck_key_to_the_adriatic = {
+				remove_variable = bismarck_hs_adr_bidder
+				remove_variable = bismarck_hs_adr_second_bidder
+			}
+		}
+	}
+}
+
+bismarck_hs_adr.41 = { # Protector: Trieste accepts
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.41.title
+	desc = bismarck_hs_adr.41.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.41.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_adr.42 = { # Bidder: Trieste declines
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.42.title
+	desc = bismarck_hs_adr.42.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.42.a
+		ai_chance = { base = 50 }
+		if = {
+			limit = { has_variable = bismarck_hs_adr_bid }
+			add_gold = var:bismarck_hs_adr_bid
+			remove_variable = bismarck_hs_adr_bid
+		}
+	}
+}
+
+bismarck_hs_adr.43 = { # Former lord: Trieste has left
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.43.title
+	desc = bismarck_hs_adr.43.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.43.a
+		trigger = {
+			exists = scope:bismarck_hs_adr_protector
+		}
+		ai_chance = { base = 45 }
+		bismarck_hs_adr_give_notice = { against = scope:bismarck_hs_adr_protector port = location:trieste }
+	}
+	option = {
+		name = bismarck_hs_adr.43.b
+		ai_chance = { base = 55 }
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_hs_adr_protector ?= { add_opinion = { target = root modifier = bismarck_hs_adr_let_town_go } }
+	}
+}
+
+bismarck_hs_adr.45 = { # Tenant: the lease of Tenedos
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.45.title
+	desc = bismarck_hs_adr.45.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.45.a
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_adr_can_pay_tt
+				gold >= scope:bismarck_hs_adr_price
+			}
+			situation:bismarck_key_to_the_adriatic = {
+				situation_is_active = yes
+				NOT = { has_variable = bismarck_hs_adr_tenant }
+			}
+		}
+		ai_chance = { base = 75
+			modifier = {
+				factor = 0.2
+				gold < { value = scope:bismarck_hs_adr_price multiply = 1.5 }
+		} }
+		bismarck_hs_adr_pay = { to = scope:bismarck_hs_adr_landlord amount = scope:bismarck_hs_adr_price }
+		custom_tooltip = bismarck_hs_adr_tenant_tt
+		add_country_modifier = { modifier = bismarck_hs_adr_straits_station years = 10 mode = add_and_extend }
+		hidden_effect = {
+			save_scope_as = bismarck_hs_adr_tenant_country
+			situation:bismarck_key_to_the_adriatic = { set_variable = { name = bismarck_hs_adr_tenant value = scope:bismarck_hs_adr_tenant_country years = 10 } }
+			scope:bismarck_hs_adr_landlord = { trigger_event_non_silently = { id = bismarck_hs_adr.47 } }
+			if = {
+				limit = { tag = VEN }
+				c:GEN ?= { trigger_event_non_silently = { id = bismarck_hs_adr.46 } }
+			}
+			else = {
+				c:VEN ?= { trigger_event_non_silently = { id = bismarck_hs_adr.46 } }
+			}
+		}
+	}
+	option = {
+		name = bismarck_hs_adr.45.b
+		ai_chance = { base = 25 }
+		scope:bismarck_hs_adr_landlord ?= { trigger_event_non_silently = { id = bismarck_hs_adr.48 } }
+	}
+}
+
+bismarck_hs_adr.46 = { # Rival: Tenedos is leased to the other
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.46.title
+	desc = bismarck_hs_adr.46.desc
+	outcome = negative
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.46.a
+		ai_chance = { base = 35 }
+		if = {
+			limit = { exists = c:BYZ }
+			add_opinion = { target = c:BYZ modifier = bismarck_hs_adr_leased_to_rival }
+		}
+		bismarck_hs_adr_give_notice_at_sea = { against = scope:bismarck_hs_adr_tenant_country }
+	}
+	option = {
+		name = bismarck_hs_adr.46.b
+		ai_chance = { base = 65 }
+		if = {
+			limit = { exists = c:BYZ }
+			add_opinion = { target = c:BYZ modifier = bismarck_hs_adr_leased_to_rival }
+		}
+		add_country_modifier = { modifier = bismarck_hs_adr_war_galleys years = 2 mode = add_and_extend }
+	}
+}
+
+bismarck_hs_adr.47 = { # Byzantium: the lease is signed
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.47.title
+	desc = bismarck_hs_adr.47.desc
+	outcome = positive
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.47.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_landlord_tt
+	}
+}
+
+bismarck_hs_adr.48 = { # Byzantium: no tenant
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.48.title
+	desc = bismarck_hs_adr.48.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.48.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_no_change_tt
+	}
+}
+
+bismarck_hs_adr.50 = { # Side: galleys for hire
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.50.title
+	desc = bismarck_hs_adr.50.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.50.a
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_adr_can_pay_tt
+				gold >= scope:bismarck_hs_adr_price
+			}
+		}
+		ai_chance = { base = 60
+			modifier = {
+				factor = 0.2
+				gold < { value = scope:bismarck_hs_adr_price multiply = 1.5 }
+		} }
+		bismarck_hs_adr_pay = { to = scope:bismarck_hs_adr_seller amount = scope:bismarck_hs_adr_price }
+		add_country_modifier = { modifier = bismarck_hs_adr_war_galleys years = 2 mode = add_and_extend }
+		scope:bismarck_hs_adr_seller ?= { add_opinion = { target = root modifier = bismarck_hs_adr_good_business } }
+	}
+	option = {
+		name = bismarck_hs_adr.50.b
+		ai_chance = { base = 40 }
+		custom_tooltip = bismarck_hs_adr_no_change_tt
+	}
+}
+
+bismarck_hs_adr.55 = { # Owner: payment offered for the coast
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.55.title
+	desc = bismarck_hs_adr.55.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.55.a
+		trigger = {
+			exists = scope:bismarck_hs_adr_buyer
+			is_situation_active = situation:bismarck_key_to_the_adriatic
+		}
+		ai_chance = { base = 25
+			modifier = {
+				factor = 2
+				num_loans > 3
+			}
+			modifier = {
+				factor = 2
+				military_strength < scope:bismarck_hs_adr_buyer.military_strength
+		} }
+		scope:bismarck_hs_adr_buyer = { bismarck_hs_adr_start_payments = { to = root years = 20 } }
+		hidden_effect = {
+			every_in_global_list = {
+				variable = bismarck_hs_adr_towns
+				limit = {
+					is_capital = no
+					bismarck_hs_adr_held_by = { who = root }
+				}
+				bismarck_hs_adr_change_hands = { to = scope:bismarck_hs_adr_buyer }
+			}
+			scope:bismarck_hs_adr_buyer = { trigger_event_non_silently = { id = bismarck_hs_adr.56 } }
+		}
+		custom_tooltip = bismarck_hs_adr_coast_goes_tt
+		add_truce_with = { target = scope:bismarck_hs_adr_buyer years = 10 mutual = yes }
+		bismarck_hs_adr_finish = { result = coast }
+	}
+	option = {
+		name = bismarck_hs_adr.55.b
+		ai_chance = { base = 60 }
+		scope:bismarck_hs_adr_buyer ?= { trigger_event_non_silently = { id = bismarck_hs_adr.57 } }
+	}
+}
+
+bismarck_hs_adr.56 = { # Buyer: the coast is ours
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.56.title
+	desc = bismarck_hs_adr.56.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.56.a
+		ai_chance = { base = 50 }
+		bismarck_hs_adr_grant_toll = { years = 10 }
+	}
+}
+
+bismarck_hs_adr.57 = { # Buyer: no sale
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.57.title
+	desc = bismarck_hs_adr.57.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.57.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_no_change_tt
+	}
+}
+
+bismarck_hs_adr.60 = { # Stronger side: a neutral offers a table
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.60.title
+	desc = bismarck_hs_adr.60.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.60.a
+		trigger = {
+			exists = scope:bismarck_hs_adr_weaker
+			is_situation_active = situation:bismarck_key_to_the_adriatic
+		}
+		ai_chance = { base = 45
+			modifier = {
+				factor = 2
+				at_war = yes
+		} }
+		custom_tooltip = bismarck_hs_adr_peace_strong_tt
+		hidden_effect = {
+			scope:bismarck_hs_adr_weaker = { trigger_event_non_silently = { id = bismarck_hs_adr.61 } }
+		}
+	}
+	option = {
+		name = bismarck_hs_adr.60.b
+		ai_chance = { base = 55 }
+		add_prestige = prestige_mild_penalty
+		hidden_effect = {
+			scope:bismarck_hs_adr_host ?= { trigger_event_non_silently = { id = bismarck_hs_adr.63 } }
+		}
+	}
+}
+
+bismarck_hs_adr.61 = { # Weaker side: a neutral offers a table
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.61.title
+	desc = bismarck_hs_adr.61.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.61.a
+		historical_option = yes
+		trigger = {
+			exists = scope:bismarck_hs_adr_stronger
+			is_situation_active = situation:bismarck_key_to_the_adriatic
+		}
+		ai_chance = { base = 60
+			modifier = {
+				factor = 2
+				at_war = yes
+		} }
+		scope:bismarck_hs_adr_stronger = {
+			bismarck_hs_adr_start_payments = { to = root years = 10 }
+			bismarck_hs_adr_grant_toll = { years = 10 }
+		}
+		add_truce_with = { target = scope:bismarck_hs_adr_stronger years = 10 mutual = yes }
+		custom_tooltip = bismarck_hs_adr_tenedos_emptied_tt
+		hidden_effect = {
+			situation:bismarck_key_to_the_adriatic.var:bismarck_hs_adr_tenant ?= { remove_country_modifier = bismarck_hs_adr_straits_station }
+			situation:bismarck_key_to_the_adriatic = { remove_variable = bismarck_hs_adr_tenant }
+			if = {
+				limit = { is_at_war_with = scope:bismarck_hs_adr_stronger }
+				random_current_war = {
+					limit = {
+						OR = {
+							AND = {
+								attacker_leader ?= root
+								defender_leader ?= scope:bismarck_hs_adr_stronger
+							}
+							AND = {
+								attacker_leader ?= scope:bismarck_hs_adr_stronger
+								defender_leader ?= root
+							}
+						}
+					}
+					white_peace = this
+				}
+			}
+			scope:bismarck_hs_adr_host = { trigger_event_non_silently = { id = bismarck_hs_adr.62 } }
+		}
+		bismarck_hs_adr_finish = { result = peace }
+	}
+	option = {
+		name = bismarck_hs_adr.61.b
+		ai_chance = { base = 40 }
+		add_prestige = prestige_mild_penalty
+		hidden_effect = {
+			scope:bismarck_hs_adr_host ?= { trigger_event_non_silently = { id = bismarck_hs_adr.63 } }
+		}
+	}
+}
+
+bismarck_hs_adr.62 = { # Host: peace is made
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.62.title
+	desc = bismarck_hs_adr.62.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.62.a
+		ai_chance = { base = 50 }
+		add_country_modifier = { modifier = bismarck_hs_adr_peacemaker years = 20 mode = add_and_extend }
+		set_variable = { name = bismarck_hs_adr_free_passage value = yes years = 20 }
+		custom_tooltip = bismarck_hs_adr_host_free_tt
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_adr.63 = { # Host: the talks fail
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.63.title
+	desc = bismarck_hs_adr.63.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.63.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_no_change_tt
+	}
+}
+
+bismarck_hs_adr.70 = { # Venice: the salt of Pag
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.70.title
+	desc = bismarck_hs_adr.70.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.70.a
+		ai_chance = { base = 50 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = 3 min = 25 max = 250 }
+		location:zadar = { bismarck_hs_adr_lean_to_land = { amount = 10 } }
+	}
+	option = {
+		name = bismarck_hs_adr.70.b
+		ai_chance = { base = 50 }
+		add_stability = stability_weak_bonus
+		location:zadar = { bismarck_hs_adr_lean_to_sea = { amount = 10 } }
+	}
+}
+
+bismarck_hs_adr.71 = { # Hungary: the silver shrine
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.71.title
+	desc = bismarck_hs_adr.71.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = religious
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.71.a
+		ai_chance = { base = 60 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = -3 max = -30 }
+		add_prestige = prestige_mild_bonus
+		location:zadar = { bismarck_hs_adr_lean_to_land = { amount = 20 } }
+	}
+	option = {
+		name = bismarck_hs_adr.71.b
+		ai_chance = { base = 40 }
+		custom_tooltip = bismarck_hs_adr_no_change_tt
+	}
+}
+
+bismarck_hs_adr.72 = { # Lord of Ragusa: thirty days
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.72.title
+	desc = bismarck_hs_adr.72.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.72.a
+		ai_chance = { base = 50 }
+		location:dubrovnik = { add_location_modifier = { modifier = bismarck_hs_adr_quarantine years = 10 mode = add_and_extend } }
+		add_gold = { value = monthly_income_trade_and_tax multiply = -1 max = -10 }
+	}
+	option = {
+		name = bismarck_hs_adr.72.b
+		ai_chance = { base = 50 }
+		location:dubrovnik = {
+			if = {
+				limit = { bismarck_hs_adr_held_by = { who = c:HUN } }
+				bismarck_hs_adr_lean_to_sea = { amount = 10 }
+			}
+			else = { bismarck_hs_adr_lean_to_land = { amount = 10 } }
+		}
+	}
+}
+
+bismarck_hs_adr.73 = { # Venice: the free oarsmen
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.73.title
+	desc = bismarck_hs_adr.73.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.73.a
+		ai_chance = { base = 50 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = -3 max = -30 }
+		add_country_modifier = { modifier = bismarck_hs_adr_war_galleys years = 2 mode = add_and_extend }
+	}
+	option = {
+		name = bismarck_hs_adr.73.b
+		ai_chance = { base = 50 }
+		add_stability = stability_weak_penalty
+	}
+}
+
+bismarck_hs_adr.74 = { # Hungary: exiles from the coast
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.74.title
+	desc = bismarck_hs_adr.74.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.74.a
+		ai_chance = { base = 50 }
+		location:split = { bismarck_hs_adr_lean_to_land = { amount = 10 } }
+		add_gold = { value = monthly_income_trade_and_tax multiply = -1 max = -15 }
+	}
+	option = {
+		name = bismarck_hs_adr.74.b
+		ai_chance = { base = 50 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_hs_adr.80 = { # Everyone: coast
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.80.title
+	desc = bismarck_hs_adr.80.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.80.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_contest_over_tt
+	}
+}
+
+bismarck_hs_adr.81 = { # Everyone: peace
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.81.title
+	desc = bismarck_hs_adr.81.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.81.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_contest_over_tt
+	}
+}
+
+bismarck_hs_adr.82 = { # Everyone: gulf
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.82.title
+	desc = bismarck_hs_adr.82.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.82.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_contest_over_tt
+	}
+}
+
+bismarck_hs_adr.83 = { # Everyone: lapse
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.83.title
+	desc = bismarck_hs_adr.83.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.83.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_adr_contest_over_tt
+	}
+}
+
+bismarck_hs_adr.90 = { # Receiver: the payments stop
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_adr.90.title
+	desc = bismarck_hs_adr.90.desc
+	outcome = negative
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_adr.90.a
+		trigger = {
+			exists = scope:bismarck_hs_adr_payer
+		}
+		ai_chance = { base = 55 }
+		bismarck_hs_adr_give_notice_at_sea = { against = scope:bismarck_hs_adr_payer }
+	}
+	option = {
+		name = bismarck_hs_adr.90.b
+		ai_chance = { base = 45 }
+		add_prestige = prestige_mild_penalty
+	}
+}

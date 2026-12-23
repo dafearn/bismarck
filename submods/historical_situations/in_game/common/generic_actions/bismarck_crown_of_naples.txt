@@ -1,0 +1,645 @@
+﻿# The Crown of Naples: what each side can do from the panel.
+
+bismarck_hs_nap_court = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_crown_of_naples
+		scope:actor = {
+			OR = {
+				tag = NAP
+				bismarck_hs_nap_is_claimant = yes
+			}
+			has_variable = bismarck_hs_nap_barons
+		}
+	}
+
+	allow = {
+		scope:actor = { gold >= bismarck_hs_nap_court_price }
+	}
+
+	cooldown = {
+		type = bismarck_hs_nap_court
+		years = 1
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_crown_of_naples = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_gold = {
+				value = bismarck_hs_nap_court_price
+				multiply = -1
+			}
+			bismarck_hs_nap_win_barons = { amount = 4 }
+		}
+	}
+
+	ai_will_do = {
+		add = 20
+		if = {
+			limit = { scope:actor = { gold < { value = bismarck_hs_nap_court_price multiply = 2 } } }
+			add = -40
+		}
+		if = {
+			limit = { scope:actor = { tag = NAP } }
+			add = 20
+		}
+	}
+}
+
+bismarck_hs_nap_petition = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_crown_of_naples
+		scope:actor = {
+			OR = {
+				tag = NAP
+				bismarck_hs_nap_is_claimant = yes
+			}
+			has_variable = bismarck_hs_nap_barons
+		}
+		c:PAP ?= { is_subject = no }
+	}
+
+	allow = {
+		c:PAP = { NOT = { is_at_war_with = scope:actor } }
+		scope:actor = {
+			gold >= bismarck_hs_nap_papal_price
+			NOT = { situation:bismarck_crown_of_naples.var:bismarck_hs_nap_candidate ?= this }
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_nap_petition
+		years = 3
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_crown_of_naples = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			save_scope_as = bismarck_hs_nap_claimant
+			save_scope_value_as = { name = bismarck_hs_nap_price value = bismarck_hs_nap_papal_price }
+			custom_tooltip = bismarck_hs_nap_petition_tt
+		}
+		hidden_effect = {
+			c:PAP = { trigger_event_non_silently = { id = bismarck_hs_nap.10 } }
+		}
+	}
+
+	ai_will_do = {
+		add = 25
+		if = {
+			limit = { c:PAP = { opinion = { target = scope:actor value < 0 } } }
+			add = -30
+		}
+	}
+}
+
+bismarck_hs_nap_claim_in_arms = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_crown_of_naples
+		scope:actor = { bismarck_hs_nap_is_claimant = yes }
+	}
+
+	allow = {
+		scope:actor = {
+			NOT = { has_variable = bismarck_hs_nap_notice }
+			NOT = { is_at_war_with = c:NAP }
+			NOT = { has_truce_with = c:NAP }
+			custom_tooltip = {
+				text = bismarck_hs_nap_needs_15_tt
+				var:bismarck_hs_nap_barons >= 15
+			}
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_nap_claim_in_arms
+		years = 6
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_crown_of_naples = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			bismarck_hs_nap_give_notice = { against = c:NAP }
+			add_prestige = prestige_mild_bonus
+		}
+	}
+
+	ai_will_do = {
+		add = -10
+		if = {
+			limit = { scope:actor = { military_strength > c:NAP.military_strength } }
+			add = 35
+		}
+		if = {
+			limit = { situation:bismarck_crown_of_naples.var:bismarck_hs_nap_candidate ?= scope:actor }
+			add = 15
+		}
+	}
+}
+
+bismarck_hs_nap_sell_claim = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_crown_of_naples
+		scope:actor = { bismarck_hs_nap_is_claimant = yes }
+	}
+
+	allow = {
+		scope:actor = {
+			NOT = { is_at_war_with = c:NAP }
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_nap_sell_claim
+		years = 2
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_crown_of_naples = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		interaction_source_list = {
+			c:NAP ?= { add_to_list = source }
+			every_in_global_list = {
+				variable = bismarck_hs_nap_claimants
+				add_to_list = source
+			}
+		}
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = { data = name }
+		visible = {
+			NOT = { this = scope:actor }
+			OR = {
+				tag = NAP
+				bismarck_hs_nap_is_claimant = yes
+			}
+		}
+		enabled = {
+			gold >= bismarck_hs_nap_claim_price
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:actor = { save_scope_as = bismarck_hs_nap_seller }
+			scope:target = {
+				save_scope_value_as = { name = bismarck_hs_nap_price value = bismarck_hs_nap_claim_price }
+			}
+			custom_tooltip = bismarck_hs_nap_sell_claim_tt
+			hidden_effect = {
+				scope:target = { trigger_event_non_silently = { id = bismarck_hs_nap.25 } }
+			}
+		}
+		else = { custom_tooltip = bismarck_hs_nap_sell_claim_tt }
+	}
+
+	ai_will_do = {
+		add = -20
+		if = {
+			limit = {
+				scope:actor = {
+					var:bismarck_hs_nap_barons < 10
+					num_loans > 2
+				}
+			}
+			add = 40
+		}
+	}
+}
+
+bismarck_hs_nap_adopt_heir = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_crown_of_naples
+		scope:actor = { tag = NAP }
+	}
+
+	allow = {
+		scope:actor = {
+			NOT = { exists = var:bismarck_hs_nap_second_heir }
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_nap_adopt_heir
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_crown_of_naples = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		source_global_list = bismarck_hs_nap_claimants
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = { data = name }
+		visible = {
+			bismarck_hs_nap_is_claimant = yes
+			NOT = { is_at_war_with = scope:actor }
+			NOT = { scope:actor.var:bismarck_hs_nap_heir ?= this }
+		}
+		enabled = {
+			gold >= bismarck_hs_nap_heir_price
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:target = {
+				save_scope_value_as = { name = bismarck_hs_nap_price value = bismarck_hs_nap_heir_price }
+			}
+			custom_tooltip = bismarck_hs_nap_adopt_heir_tt
+			if = {
+				limit = { scope:actor = { exists = var:bismarck_hs_nap_heir } }
+				custom_tooltip = bismarck_hs_nap_adopt_heir_twice_tt
+			}
+			hidden_effect = {
+				scope:actor = { save_scope_as = bismarck_hs_nap_naples }
+				scope:target = { trigger_event_non_silently = { id = bismarck_hs_nap.30 } }
+			}
+		}
+		else = { custom_tooltip = bismarck_hs_nap_adopt_heir_tt }
+	}
+
+	ai_will_do = {
+		add = 0
+		if = {
+			limit = {
+				scope:actor = {
+					NOT = { exists = var:bismarck_hs_nap_heir }
+					var:bismarck_hs_nap_barons < 45
+				}
+			}
+			add = 30
+		}
+		if = {
+			limit = { scope:actor = { exists = var:bismarck_hs_nap_heir } }
+			add = -50
+		}
+		if = {
+			limit = { exists = scope:target }
+			add = {
+				value = "scope:actor.opinion(scope:target)"
+				divide = 5
+			}
+		}
+	}
+}
+
+bismarck_hs_nap_grant_fiefs = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_crown_of_naples
+		scope:actor = { tag = NAP }
+	}
+
+	allow = {
+		scope:actor = { gold >= bismarck_hs_nap_fief_price }
+	}
+
+	cooldown = {
+		type = bismarck_hs_nap_grant_fiefs
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_crown_of_naples = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_gold = {
+				value = bismarck_hs_nap_fief_price
+				multiply = -1
+			}
+			bismarck_hs_nap_win_barons = { amount = 8 }
+			add_country_modifier = { modifier = bismarck_hs_nap_granted_fiefs years = 5 mode = add_and_extend }
+		}
+	}
+
+	ai_will_do = {
+		add = 0
+		if = {
+			limit = { scope:actor = { var:bismarck_hs_nap_barons < 45 } }
+			add = 30
+		}
+	}
+}
+
+bismarck_hs_nap_sell_avignon = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_crown_of_naples
+
+		scope:actor = { tag = NAP }
+		c:PRO ?= {
+			in_union_with = c:NAP
+			has_core = location:avignon
+		}
+		location:avignon.owner ?= c:PAP
+	}
+
+	allow = {
+		c:PAP = {
+			NOT = { is_at_war_with = scope:actor }
+			gold >= bismarck_hs_nap_avignon_price
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_nap_sell_avignon
+		years = 3
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_crown_of_naples = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = bismarck_hs_nap_sell_avignon_tt
+		hidden_effect = {
+			c:PAP = {
+				save_scope_value_as = { name = bismarck_hs_nap_price value = bismarck_hs_nap_avignon_price }
+				trigger_event_non_silently = { id = bismarck_hs_nap.40 }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = -10
+		if = {
+			limit = { scope:actor = { gold < 100 } }
+			add = 40
+		}
+	}
+}
+
+bismarck_hs_nap_hire_out_captains = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_crown_of_naples
+		scope:actor = { bismarck_hs_nap_is_backer = yes }
+	}
+
+	allow = {
+		always = yes
+	}
+
+	cooldown = {
+		type = bismarck_hs_nap_hire_out_captains
+		years = 2
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_crown_of_naples = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		interaction_source_list = {
+			c:NAP ?= { add_to_list = source }
+			every_in_global_list = {
+				variable = bismarck_hs_nap_claimants
+				add_to_list = source
+			}
+		}
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = { data = name }
+		visible = {
+			has_variable = bismarck_hs_nap_barons
+			NOT = { is_at_war_with = scope:actor }
+		}
+		enabled = {
+			gold >= bismarck_hs_nap_captain_price
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:actor = { save_scope_as = bismarck_hs_nap_seller }
+			scope:target = {
+				save_scope_value_as = { name = bismarck_hs_nap_price value = bismarck_hs_nap_captain_price }
+			}
+			custom_tooltip = bismarck_hs_nap_hire_out_captains_tt
+			hidden_effect = {
+				scope:target = { trigger_event_non_silently = { id = bismarck_hs_nap.45 } }
+			}
+		}
+		else = { custom_tooltip = bismarck_hs_nap_hire_out_captains_tt }
+	}
+
+	ai_will_do = {
+		add = 10
+		if = {
+			limit = { exists = scope:target }
+			add = {
+				value = "scope:actor.opinion(scope:target)"
+				divide = 5
+			}
+		}
+	}
+}
+
+bismarck_hs_nap_sell_passage = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_crown_of_naples
+		scope:actor = { bismarck_hs_nap_is_backer = yes }
+	}
+
+	allow = {
+		always = yes
+	}
+
+	cooldown = {
+		type = bismarck_hs_nap_sell_passage
+		years = 2
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_crown_of_naples = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		source_global_list = bismarck_hs_nap_claimants
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = { data = name }
+		visible = {
+			bismarck_hs_nap_is_claimant = yes
+			NOT = { is_at_war_with = scope:actor }
+		}
+		enabled = {
+			gold >= bismarck_hs_nap_passage_price
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:actor = { save_scope_as = bismarck_hs_nap_seller }
+			scope:target = {
+				save_scope_value_as = { name = bismarck_hs_nap_price value = bismarck_hs_nap_passage_price }
+			}
+			custom_tooltip = bismarck_hs_nap_sell_passage_tt
+			hidden_effect = {
+				scope:target = { trigger_event_non_silently = { id = bismarck_hs_nap.46 } }
+			}
+		}
+		else = { custom_tooltip = bismarck_hs_nap_sell_passage_tt }
+	}
+
+	ai_will_do = {
+		add = 5
+		if = {
+			limit = { exists = scope:target }
+			add = {
+				value = "scope:actor.opinion(scope:target)"
+				divide = 5
+			}
+		}
+	}
+}

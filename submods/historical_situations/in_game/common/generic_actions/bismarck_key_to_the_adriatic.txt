@@ -1,0 +1,691 @@
+﻿# The Key to the Adriatic: what each side can do from the panel.
+
+bismarck_hs_adr_offer_charter = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_key_to_the_adriatic
+		scope:actor = { bismarck_hs_adr_is_side = yes }
+	}
+
+	allow = {
+		scope:actor = { gold >= bismarck_hs_adr_charter_price }
+	}
+
+	cooldown = {
+		type = bismarck_hs_adr_offer_charter
+		years = 1
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_key_to_the_adriatic = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = location
+		source_global_list = bismarck_hs_adr_towns
+		target_flag = target
+		name = "choose_location"
+		none_available_msg_key = "no_locations_available"
+		column = { data = name }
+		visible = {
+			has_variable = bismarck_hs_adr_mood
+		}
+		enabled = {
+			trigger_if = {
+				limit = { scope:actor = { tag = HUN } }
+				var:bismarck_hs_adr_mood < 100
+			}
+			trigger_else = { var:bismarck_hs_adr_mood > 0 }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:actor = {
+				add_gold = {
+					value = bismarck_hs_adr_charter_price
+					multiply = -1
+				}
+			}
+			scope:target = {
+				if = {
+					limit = { scope:actor = { tag = HUN } }
+					bismarck_hs_adr_lean_to_land = { amount = 20 }
+				}
+				else = { bismarck_hs_adr_lean_to_sea = { amount = 20 } }
+				if = {
+					limit = { bismarck_hs_adr_held_by = { who = scope:actor } }
+					add_location_modifier = { modifier = bismarck_hs_adr_town_charter years = 10 mode = add_and_extend }
+				}
+			}
+		}
+		else = { custom_tooltip = bismarck_hs_adr_offer_charter_tt }
+	}
+
+	ai_will_do = {
+		add = 20
+		if = {
+			limit = { scope:actor = { gold < { value = bismarck_hs_adr_charter_price multiply = 2 } } }
+			add = -40
+		}
+	}
+}
+
+bismarck_hs_adr_ultimatum = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_key_to_the_adriatic
+		scope:actor = {
+			bismarck_hs_adr_participant = yes
+			is_subject = no
+			has_variable = bismarck_hs_adr_ports
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			NOT = { has_variable = bismarck_hs_adr_notice }
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_adr_ultimatum
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_key_to_the_adriatic = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = location
+		source_global_list = bismarck_hs_adr_key_ports
+		target_flag = target
+		name = "choose_location"
+		none_available_msg_key = "no_locations_available"
+		column = { data = name }
+		visible = {
+			NOT = { bismarck_hs_adr_held_by = { who = scope:actor } }
+			owner.top_overlord_or_this = {
+				NOT = { this = scope:actor }
+				NOT = { has_truce_with = scope:actor }
+				NOT = { is_at_war_with = scope:actor }
+				NOT = { in_union_with = scope:actor }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:actor = {
+				bismarck_hs_adr_give_notice = {
+					against = scope:target.owner.top_overlord_or_this
+					port = scope:target
+				}
+			}
+		}
+		else = { custom_tooltip = bismarck_hs_adr_give_notice_tt }
+	}
+
+	ai_will_do = {
+		add = -15
+		if = {
+			limit = {
+				exists = scope:target
+				scope:actor = { military_strength > scope:target.owner.top_overlord_or_this.military_strength }
+			}
+			add = 30
+		}
+		if = {
+			limit = { scope:actor = { bismarck_hs_adr_is_side = no } }
+			add = -30
+		}
+	}
+}
+
+bismarck_hs_adr_buy_passage = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_key_to_the_adriatic
+		has_global_variable = bismarck_hs_adr_keeper
+		exists = global_var:bismarck_hs_adr_keeper
+		scope:actor = {
+			bismarck_hs_adr_adriatic_owner = yes
+			is_subject = no
+			NOT = { global_var:bismarck_hs_adr_keeper ?= this }
+			NOT = { in_union_with = global_var:bismarck_hs_adr_keeper }
+			NOT = { has_variable = bismarck_hs_adr_free_passage }
+			NOT = { has_variable = bismarck_hs_adr_refuses_toll }
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			gold >= bismarck_hs_adr_passage_price
+			NOT = { is_at_war_with = global_var:bismarck_hs_adr_keeper }
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_adr_buy_passage
+		years = 3
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_key_to_the_adriatic = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			save_scope_as = bismarck_hs_adr_payer
+			save_scope_value_as = { name = bismarck_hs_adr_price value = bismarck_hs_adr_passage_price }
+		}
+		custom_tooltip = bismarck_hs_adr_buy_passage_tt
+		hidden_effect = {
+			global_var:bismarck_hs_adr_keeper = { trigger_event_non_silently = { id = bismarck_hs_adr.13 } }
+		}
+	}
+
+	ai_will_do = {
+		add = 15
+	}
+}
+
+bismarck_hs_adr_refuse_toll = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_key_to_the_adriatic
+		has_global_variable = bismarck_hs_adr_keeper
+		exists = global_var:bismarck_hs_adr_keeper
+		scope:actor = {
+			bismarck_hs_adr_adriatic_owner = yes
+			is_subject = no
+			NOT = { global_var:bismarck_hs_adr_keeper ?= this }
+			NOT = { in_union_with = global_var:bismarck_hs_adr_keeper }
+			NOT = { has_variable = bismarck_hs_adr_free_passage }
+			NOT = { has_variable = bismarck_hs_adr_refuses_toll }
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	cooldown = {
+		type = bismarck_hs_adr_refuse_toll
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_key_to_the_adriatic = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			save_scope_as = bismarck_hs_adr_payer
+			set_variable = { name = bismarck_hs_adr_refuses_toll value = yes years = 5 }
+		}
+		custom_tooltip = bismarck_hs_adr_refuse_toll_tt
+		hidden_effect = {
+			global_var:bismarck_hs_adr_keeper = { trigger_event_non_silently = { id = bismarck_hs_adr.12 } }
+		}
+	}
+
+	ai_will_do = {
+		add = -15
+		if = {
+			limit = { scope:actor = { military_strength > global_var:bismarck_hs_adr_keeper.military_strength } }
+			add = 35
+		}
+	}
+}
+
+bismarck_hs_adr_protect_trieste = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_key_to_the_adriatic
+		scope:actor = {
+			bismarck_hs_adr_participant = yes
+			is_subject = no
+			NOT = { tag = TTE }
+		}
+		c:TTE ?= { exists = capital }
+		NOT = { c:TTE ?= { in_union_with = scope:actor } }
+	}
+
+	allow = {
+		scope:actor = {
+			gold >= bismarck_hs_adr_protection_price
+			NOT = { situation:bismarck_key_to_the_adriatic.var:bismarck_hs_adr_bidder ?= this }
+			NOT = { is_at_war_with = c:TTE }
+		}
+		situation:bismarck_key_to_the_adriatic = {
+			NOT = { has_variable = bismarck_hs_adr_trieste_settled }
+			NOT = { has_variable = bismarck_hs_adr_second_bidder }
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_adr_protect_trieste
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_key_to_the_adriatic = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			save_scope_as = bismarck_hs_adr_new_bidder
+			add_gold = {
+				value = bismarck_hs_adr_protection_price
+				multiply = -1
+			}
+			set_variable = { name = bismarck_hs_adr_bid value = bismarck_hs_adr_protection_price }
+		}
+		custom_tooltip = bismarck_hs_adr_protect_trieste_tt
+		hidden_effect = {
+			if = {
+				limit = { situation:bismarck_key_to_the_adriatic = { NOT = { has_variable = bismarck_hs_adr_bidder } } }
+				situation:bismarck_key_to_the_adriatic = { set_variable = { name = bismarck_hs_adr_bidder value = scope:bismarck_hs_adr_new_bidder } }
+				c:TTE = { trigger_event_non_silently = { id = bismarck_hs_adr.40 months = 6 } }
+			}
+			else = {
+				situation:bismarck_key_to_the_adriatic = { set_variable = { name = bismarck_hs_adr_second_bidder value = scope:bismarck_hs_adr_new_bidder } }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 5
+		if = {
+			limit = {
+				scope:actor = {
+					OR = {
+						tag = HAB
+						tag = VEN
+					}
+				}
+			}
+			add = 20
+		}
+	}
+}
+
+bismarck_hs_adr_lease_tenedos = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_key_to_the_adriatic
+		scope:actor = {
+			tag = BYZ
+			OR = {
+				owns = location:lemnos
+				owns = location:imbros
+			}
+		}
+		situation:bismarck_key_to_the_adriatic = { NOT = { has_variable = bismarck_hs_adr_tenant } }
+	}
+
+	allow = {
+		always = yes
+	}
+
+	cooldown = {
+		type = bismarck_hs_adr_lease_tenedos
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_key_to_the_adriatic = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		interaction_source_list = {
+			c:VEN ?= { add_to_list = source }
+			c:GEN ?= { add_to_list = source }
+		}
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = { data = name }
+		visible = {
+			OR = {
+				tag = VEN
+				tag = GEN
+			}
+			NOT = { is_at_war_with = scope:actor }
+		}
+		enabled = {
+			gold >= bismarck_hs_adr_lease_price
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:actor = { save_scope_as = bismarck_hs_adr_landlord }
+			scope:target = { save_scope_value_as = { name = bismarck_hs_adr_price value = bismarck_hs_adr_lease_price } }
+			custom_tooltip = bismarck_hs_adr_lease_tenedos_tt
+			hidden_effect = {
+				scope:target = { trigger_event_non_silently = { id = bismarck_hs_adr.45 } }
+			}
+		}
+		else = { custom_tooltip = bismarck_hs_adr_lease_tenedos_tt }
+	}
+
+	ai_will_do = {
+		add = 10
+		if = {
+			limit = { scope:actor = { gold < 100 } }
+			add = 25
+		}
+	}
+}
+
+bismarck_hs_adr_hire_out_galleys = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_key_to_the_adriatic
+		scope:actor = {
+			bismarck_hs_adr_participant = yes
+			bismarck_hs_adr_is_side = no
+			is_subject = no
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	cooldown = {
+		type = bismarck_hs_adr_hire_out_galleys
+		years = 2
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_key_to_the_adriatic = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		interaction_source_list = {
+			c:VEN ?= { add_to_list = source }
+			c:HUN ?= { add_to_list = source }
+		}
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = { data = name }
+		visible = {
+			NOT = { is_at_war_with = scope:actor }
+		}
+		enabled = {
+			gold >= bismarck_hs_adr_galley_price
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:actor = { save_scope_as = bismarck_hs_adr_seller }
+			scope:target = { save_scope_value_as = { name = bismarck_hs_adr_price value = bismarck_hs_adr_galley_price } }
+			custom_tooltip = bismarck_hs_adr_hire_out_galleys_tt
+			hidden_effect = {
+				scope:target = { trigger_event_non_silently = { id = bismarck_hs_adr.50 } }
+			}
+		}
+		else = { custom_tooltip = bismarck_hs_adr_hire_out_galleys_tt }
+	}
+
+	ai_will_do = {
+		add = 5
+		if = {
+			limit = { exists = scope:target }
+			add = {
+				value = "scope:actor.opinion(scope:target)"
+				divide = 5
+			}
+		}
+	}
+}
+
+bismarck_hs_adr_pay_for_the_coast = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_key_to_the_adriatic
+		scope:actor = { bismarck_hs_adr_is_side = yes }
+	}
+
+	allow = {
+		c:VEN = { NOT = { is_at_war_with = c:HUN } }
+		custom_tooltip = {
+			text = bismarck_hs_adr_other_side_has_town_tt
+			any_in_global_list = {
+				variable = bismarck_hs_adr_towns
+				is_capital = no
+				OR = {
+					AND = {
+						scope:actor = { tag = VEN }
+						bismarck_hs_adr_held_by = { who = c:HUN }
+					}
+					AND = {
+						scope:actor = { tag = HUN }
+						bismarck_hs_adr_held_by = { who = c:VEN }
+					}
+				}
+			}
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_adr_pay_for_the_coast
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_key_to_the_adriatic = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { scope:actor = { tag = VEN } }
+			c:HUN = { save_scope_as = bismarck_hs_adr_owner_side }
+		}
+		else = {
+			c:VEN = { save_scope_as = bismarck_hs_adr_owner_side }
+		}
+		scope:actor = { save_scope_as = bismarck_hs_adr_buyer }
+		custom_tooltip = bismarck_hs_adr_pay_for_the_coast_tt
+		hidden_effect = {
+			scope:bismarck_hs_adr_owner_side = { trigger_event_non_silently = { id = bismarck_hs_adr.55 } }
+		}
+	}
+
+	ai_will_do = {
+		add = -10
+		if = {
+			limit = { situation:bismarck_key_to_the_adriatic = { years_since_situation_start >= 8 } }
+			add = 25
+		}
+	}
+}
+
+bismarck_hs_adr_host_peace = {
+	type = situation
+	show_message = no
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		is_situation_active = situation:bismarck_key_to_the_adriatic
+		scope:actor = { bismarck_hs_adr_can_host = yes }
+	}
+
+	allow = {
+		scope:actor = { gold >= bismarck_hs_adr_host_price }
+		situation:bismarck_key_to_the_adriatic = {
+			NOT = { has_variable = bismarck_hs_adr_talks }
+			custom_tooltip = {
+				text = bismarck_hs_adr_five_years_tt
+				years_since_situation_start >= 5
+			}
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_adr_host_peace
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_key_to_the_adriatic = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			save_scope_as = bismarck_hs_adr_host
+			add_gold = {
+				value = bismarck_hs_adr_host_price
+				multiply = -1
+			}
+		}
+		custom_tooltip = bismarck_hs_adr_host_peace_tt
+		hidden_effect = {
+			situation:bismarck_key_to_the_adriatic = { set_variable = { name = bismarck_hs_adr_talks value = yes years = 1 } }
+			if = {
+				limit = { c:VEN.var:bismarck_hs_adr_ports >= c:HUN.var:bismarck_hs_adr_ports }
+				c:VEN = { save_scope_as = bismarck_hs_adr_stronger }
+				c:HUN = { save_scope_as = bismarck_hs_adr_weaker }
+			}
+			else = {
+				c:HUN = { save_scope_as = bismarck_hs_adr_stronger }
+				c:VEN = { save_scope_as = bismarck_hs_adr_weaker }
+			}
+			scope:bismarck_hs_adr_stronger = { trigger_event_non_silently = { id = bismarck_hs_adr.60 } }
+		}
+	}
+
+	ai_will_do = {
+		add = 0
+		if = {
+			limit = { situation:bismarck_key_to_the_adriatic = { years_since_situation_start >= 12 } }
+			add = 15
+		}
+	}
+}

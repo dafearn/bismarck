@@ -1,0 +1,51 @@
+﻿# The Key to the Adriatic. Every one of these has an end date.
+
+bismarck_hs_adr_war_galleys = {
+	game_data = { category = country }
+	naval_morale_modifier = 0.1
+	navy_galley_maintenance_cost_modifier = -0.15
+}
+
+bismarck_hs_adr_keeper_of_the_gulf = {
+	game_data = { category = country }
+	global_maritime_presence_modifier = 0.1
+	monthly_prestige = 0.1
+}
+
+bismarck_hs_adr_straits_station = {
+	game_data = { category = country }
+	global_maritime_presence_modifier = 0.05
+	global_merchant_power = 0.05
+}
+
+bismarck_hs_adr_payments_made = {
+	game_data = { category = country }
+	monthly_prestige = -0.1
+}
+
+bismarck_hs_adr_payments_received = {
+	game_data = { category = country }
+	monthly_prestige = 0.1
+}
+
+bismarck_hs_adr_peacemaker = {
+	game_data = { category = country }
+	diplomatic_reputation = 1
+}
+
+bismarck_hs_adr_town_charter = {
+	game_data = { category = location }
+	local_max_control = -0.1
+	local_merchant_power = 2
+}
+
+bismarck_hs_adr_town_garrison = {
+	game_data = { category = location }
+	local_max_control = 0.1
+	local_merchant_power = -1
+}
+
+bismarck_hs_adr_quarantine = {
+	game_data = { category = location }
+	local_merchant_power = 1
+}

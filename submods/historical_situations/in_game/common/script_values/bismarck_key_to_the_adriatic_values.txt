@@ -1,0 +1,65 @@
+﻿# The Key to the Adriatic: prices, in the scope of the country that pays.
+
+bismarck_hs_adr_charter_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 3
+	min = 40
+	max = 800
+	round = yes
+}
+
+bismarck_hs_adr_passage_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 5
+	min = 40
+	max = 800
+	round = yes
+}
+
+bismarck_hs_adr_protection_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 6
+	min = 80
+	max = 1000
+	round = yes
+}
+
+bismarck_hs_adr_lease_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 10
+	min = 120
+	max = 1500
+	round = yes
+}
+
+bismarck_hs_adr_galley_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 5
+	min = 60
+	max = 1000
+	round = yes
+}
+
+bismarck_hs_adr_town_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 12
+	min = 150
+	max = 2500
+	round = yes
+}
+
+bismarck_hs_adr_host_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 2
+	min = 30
+	max = 300
+	round = yes
+}
+
+bismarck_hs_adr_garrison_price = {
+	value = monthly_income_trade_and_tax
+	multiply = 4
+	min = 50
+	max = 800
+	round = yes
+}
