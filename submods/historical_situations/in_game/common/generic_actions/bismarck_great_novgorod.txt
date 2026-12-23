@@ -1,0 +1,451 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+bismarck_hs_nov_ring_bell = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_republic = yes }
+	}
+	allow = { bismarck_hs_nov_republic_is_free = yes }
+	cooldown = { type = bismarck_hs_nov_ring_bell years = 1 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = { trigger_event_non_silently = bismarck_hs_nov.10 }
+	}
+	ai_will_do = {
+		add = { value = 30 desc = BASE_VALUE }
+	}
+}
+
+bismarck_hs_nov_exile = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_republic = yes }
+	}
+	allow = {
+		bismarck_hs_nov_republic_is_free = yes
+		OR = {
+			situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow >= 20
+			situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania_party >= 20
+		}
+	}
+	cooldown = { type = bismarck_hs_nov_exile years = 3 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = {
+			if = {
+				limit = {
+					situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow >= situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania_party
+				}
+				bismarck_hs_nov_shift_moscow = { value = -15 }
+			}
+			else = {
+				bismarck_hs_nov_shift_lithuania_party = { value = -15 }
+			}
+			add_estate_satisfaction = {
+				type = estate_type:nobles_estate
+				value = estate_satisfaction_severe_penalty
+			}
+			add_stability = stability_weak_penalty
+		}
+	}
+	ai_will_do = {
+		if = {
+			limit = {
+				OR = {
+					situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow >= 60
+					situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania_party >= 60
+				}
+			}
+			add = { value = 25 desc = BASE_VALUE }
+		}
+	}
+}
+
+bismarck_hs_nov_feed_assembly = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	price = price:bismarck_hs_nov_assembly_price
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_republic = yes }
+	}
+	allow = { bismarck_hs_nov_republic_is_free = yes }
+	cooldown = { type = bismarck_hs_nov_feed_assembly years = 2 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = {
+			bismarck_hs_nov_shift_free = { value = 8 }
+			add_estate_satisfaction = {
+				type = estate_type:peasants_estate
+				value = estate_satisfaction_weak_bonus
+			}
+		}
+	}
+	ai_will_do = {
+		add = { value = 10 desc = BASE_VALUE }
+	}
+}
+
+bismarck_hs_nov_appeal = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_republic = yes }
+	}
+	allow = {
+		bismarck_hs_nov_republic_is_free = yes
+		situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow >= 30
+	}
+	cooldown = { type = bismarck_hs_nov_appeal years = 4 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = {
+			bismarck_hs_nov_tell_backer = {
+				who = situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania
+				event = bismarck_hs_nov.27
+			}
+			bismarck_hs_nov_tell_backer = {
+				who = situation:bismarck_great_novgorod.var:bismarck_hs_nov_sweden
+				event = bismarck_hs_nov.27
+			}
+		}
+	}
+	ai_will_do = {
+		add = { value = 12 desc = BASE_VALUE }
+	}
+}
+
+bismarck_hs_nov_buy_streets = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	price = price:bismarck_hs_nov_streets_price
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_backer = yes }
+	}
+	allow = {
+		scope:actor = {
+			NOT = { is_at_war_with = situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic }
+		}
+		bismarck_hs_nov_republic_is_free = yes
+	}
+	cooldown = { type = bismarck_hs_nov_buy_streets years = 1 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { bismarck_hs_nov_is_muscovy = yes }
+				bismarck_hs_nov_shift_moscow = { value = 6 }
+			}
+			else_if = {
+				limit = { bismarck_hs_nov_is_lithuania = yes }
+				bismarck_hs_nov_shift_lithuania_party = { value = 6 }
+			}
+			else = {
+				bismarck_hs_nov_shift_free = { value = 6 }
+			}
+		}
+	}
+	ai_will_do = {
+		add = { value = 8 desc = BASE_VALUE }
+	}
+}
+
+bismarck_hs_nov_church_court = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	price = price:bismarck_hs_nov_court_price
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_muscovy = yes }
+	}
+	allow = {
+		scope:actor = {
+			NOT = { is_at_war_with = situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic }
+		}
+		bismarck_hs_nov_republic_is_free = yes
+		situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= {
+			religion = scope:actor.religion
+		}
+	}
+	cooldown = { type = bismarck_hs_nov_church_court years = 3 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = {
+			situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= {
+				trigger_event_non_silently = bismarck_hs_nov.15
+			}
+		}
+	}
+	ai_will_do = {
+		add = { value = 12 desc = BASE_VALUE }
+	}
+}
+
+bismarck_hs_nov_blockade = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	price = price:bismarck_hs_nov_blockade_price
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_muscovy = yes }
+	}
+	allow = {
+		scope:actor = {
+			NOT = { is_at_war_with = situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic }
+		}
+		bismarck_hs_nov_republic_is_free = yes
+		scope:actor = {
+			is_neighbor_of = situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic
+		}
+		situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= {
+			NOT = { has_country_modifier = bismarck_hs_nov_blockade }
+		}
+	}
+	cooldown = { type = bismarck_hs_nov_blockade years = 5 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = {
+			situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= {
+				add_country_modifier = {
+					modifier = bismarck_hs_nov_blockade
+					years = 2
+					mode = add_and_extend
+				}
+				add_opinion = { target = scope:actor modifier = bismarck_hs_nov_blockaded_us }
+				trigger_event_non_silently = bismarck_hs_nov.28
+			}
+			bismarck_hs_nov_shift_moscow = { value = 5 }
+			bismarck_hs_nov_shift_free = { value = 5 }
+			bismarck_hs_nov_tell_backer = {
+				who = situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania
+				event = bismarck_hs_nov.29
+			}
+		}
+	}
+	ai_will_do = {
+		add = { value = 8 desc = BASE_VALUE }
+	}
+}
+
+bismarck_hs_nov_ultimatum = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_muscovy = yes }
+	}
+	allow = {
+		scope:actor = {
+			NOT = { is_at_war_with = situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic }
+		}
+		bismarck_hs_nov_republic_is_free = yes
+		situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow >= 50
+		scope:actor = {
+			NOT = { has_truce_with = situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic }
+		}
+	}
+	cooldown = { type = bismarck_hs_nov_ultimatum years = 5 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = {
+			situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= {
+				trigger_event_non_silently = bismarck_hs_nov.22
+			}
+		}
+	}
+	ai_will_do = {
+		add = { value = 15 desc = BASE_VALUE }
+	}
+}
+
+bismarck_hs_nov_charter = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	price = price:bismarck_hs_nov_charter_price
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_lithuania = yes }
+	}
+	allow = {
+		scope:actor = {
+			NOT = { is_at_war_with = situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic }
+		}
+		bismarck_hs_nov_republic_is_free = yes
+		NOT = {
+			situation:bismarck_great_novgorod = { has_variable = bismarck_hs_nov_charter_sealed }
+		}
+	}
+	cooldown = { type = bismarck_hs_nov_charter years = 3 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = {
+			situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= {
+				trigger_event_non_silently = bismarck_hs_nov.11
+			}
+		}
+	}
+	ai_will_do = {
+		add = { value = 15 desc = BASE_VALUE }
+	}
+}
+
+bismarck_hs_nov_silver = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	price = price:bismarck_hs_nov_silver_price
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_sweden = yes }
+	}
+	allow = {
+		scope:actor = {
+			NOT = { is_at_war_with = situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic }
+		}
+		bismarck_hs_nov_republic_is_free = yes
+	}
+	cooldown = { type = bismarck_hs_nov_silver years = 2 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = {
+			situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= {
+				trigger_event_non_silently = bismarck_hs_nov.20
+			}
+		}
+	}
+	ai_will_do = {
+		add = { value = 8 desc = BASE_VALUE }
+	}
+}
+
+bismarck_hs_nov_neva = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+	potential = {
+		is_situation_active = situation:bismarck_great_novgorod
+		scope:actor = { bismarck_hs_nov_is_sweden = yes }
+	}
+	allow = {
+		scope:actor = {
+			NOT = { is_at_war_with = situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic }
+		}
+		bismarck_hs_nov_republic_is_free = yes
+		situation:bismarck_great_novgorod.var:bismarck_hs_nov_silver_taken >= 2
+	}
+	cooldown = { type = bismarck_hs_nov_neva years = 5 }
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = { situation:bismarck_great_novgorod = this situation_is_active = yes }
+	}
+	effect = {
+		scope:actor = {
+			situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= {
+				trigger_event_non_silently = bismarck_hs_nov.21
+			}
+		}
+	}
+	ai_will_do = {
+		add = { value = 20 desc = BASE_VALUE }
+	}
+}

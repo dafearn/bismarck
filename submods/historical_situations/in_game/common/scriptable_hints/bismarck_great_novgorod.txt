@@ -1,0 +1,9 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+hint_bismarck_great_novgorod = {
+	priority = { can_see_situation = situation:bismarck_great_novgorod }
+	hide = {
+		NOT = { is_situation_active = situation:bismarck_great_novgorod }
+	}
+	sort_priority = 200
+}

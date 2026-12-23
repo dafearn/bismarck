@@ -1,0 +1,97 @@
+﻿situation_panel = {
+	blockoverride "situation_panel_image" {
+		using = two_countries_header_template
+
+		blockoverride "FirstCountryContext" {
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_qoc_emperor').GetCountry]"
+		}
+		blockoverride "SecondCountryContext" {
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_qoc_sultan').GetCountry]"
+		}
+	}
+
+	blockoverride "situation_subheader_content" {}
+
+	blockoverride "situation_panel_outcome_hint" {
+		action_tooltip = {
+			title = "OPEN_HINT"
+			on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_bismarck_queen_of_cities')]"
+		}
+	}
+
+	blockoverride "situation_panel_main_content" {
+		bismarck_hs_track = {
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_qoc_sultan').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "bismarck_hs_qoc_ring_track"
+			}
+			blockoverride "track_number" {
+				text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_qoc_ring').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_qoc_ring').GetValue)]"
+			}
+			blockoverride "track_note" {
+				text = "bismarck_hs_qoc_ring_track_note"
+			}
+		}
+		bismarck_hs_track = {
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_qoc_emperor').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "bismarck_hs_qoc_union_track"
+			}
+			blockoverride "track_number" {
+				text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_qoc_union').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_qoc_union').GetValue)]"
+			}
+			blockoverride "track_note" {
+				text = "bismarck_hs_qoc_union_track_note"
+			}
+		}
+		bismarck_hs_note = {
+			blockoverride "note_title" {
+				text = "bismarck_hs_qoc_west_title"
+			}
+			blockoverride "note_text" {
+				text = "bismarck_hs_qoc_west_text"
+			}
+		}
+		bismarck_hs_note = {
+			visible = "[SituationView.GetPlayer.MakeScope.GetVariable('bismarck_hs_qoc_pledge').IsSet]"
+			blockoverride "note_title" {
+				text = "bismarck_hs_qoc_pledge_title"
+			}
+			blockoverride "note_text" {
+				text = "bismarck_hs_qoc_pledge_text"
+			}
+		}
+		bismarck_hs_note = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_qoc_fallen').IsSet]"
+			blockoverride "note_title" {
+				text = "bismarck_hs_qoc_rome_title"
+			}
+			blockoverride "note_text" {
+				text = "bismarck_hs_qoc_rome_text"
+			}
+		}
+		bismarck_hs_note = {
+			visible = "[SituationView.GetPlayer.MakeScope.GetVariable('bismarck_hs_qoc_claim').IsSet]"
+			blockoverride "note_title" {
+				text = "bismarck_hs_qoc_own_claim_title"
+			}
+			blockoverride "note_text" {
+				text = "bismarck_hs_qoc_own_claim_text"
+			}
+		}
+	}
+}

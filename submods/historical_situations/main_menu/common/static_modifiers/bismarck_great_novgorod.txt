@@ -1,0 +1,44 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+bismarck_hs_nov_blockade = {
+	game_data = { category = country }
+	global_pop_food_consumption = 0.1
+	trade_income = -0.05
+}
+
+bismarck_hs_nov_charter = {
+	game_data = { category = country }
+	diplomatic_reputation = 1
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_hs_nov_bell_in_moscow = {
+	game_data = { category = country decaying = yes }
+	monthly_prestige = 0.25
+	power_projection = 10
+}
+
+bismarck_hs_nov_protector = {
+	game_data = { category = country decaying = yes }
+	monthly_prestige = 0.2
+	global_merchant_power = 0.1
+}
+
+bismarck_hs_nov_lord_novgorod = {
+	game_data = { category = country decaying = yes }
+	monthly_prestige = 0.2
+	monthly_republican_tradition = 0.05
+	global_merchant_power = 0.1
+}
+
+bismarck_hs_nov_northern_road = {
+	game_data = { category = country decaying = yes }
+	power_projection = 10
+	global_integration_speed_modifier = 0.1
+}
+
+bismarck_hs_nov_service_prince = {
+	game_data = { category = country }
+	monthly_army_tradition = 0.1
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}

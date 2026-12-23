@@ -1,0 +1,336 @@
+﻿# The Queen of Cities See docs/AGENT_SITUATION_QUEEN_OF_CITIES.md.
+
+bismarck_queen_of_cities = {
+	monthly_spawn_chance = monthly_spawn_chance_very_high
+	hint_tag = hint_bismarck_queen_of_cities
+	can_start = {
+		current_date >= 1390.1.1
+		current_date < 1480.1.1
+		bismarck_hs_may_start = { key = bismarck_queen_of_cities }
+		bismarck_hs_qoc_map_is_ready = yes
+		bismarck_hs_enough_players = { participant = bismarck_hs_qoc_participant }
+	}
+	outcome = {
+		name = bismarck_hs_qoc_third_rome_crowned
+		desc = bismarck_hs_qoc_third_rome_crowned_desc
+		trigger = {
+			has_variable = bismarck_hs_qoc_third_rome_country
+			exists = var:bismarck_hs_qoc_third_rome_country
+		}
+		immediate = {
+			var:bismarck_hs_qoc_third_rome_country ?= {
+				trigger_event_non_silently = bismarck_hs_qoc.56
+			}
+			every_country = {
+				limit = {
+					bismarck_hs_qoc_participant = yes
+					NOT = {
+						situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_third_rome_country ?= this
+					}
+				}
+				trigger_event_non_silently = bismarck_hs_qoc.57
+			}
+		}
+	}
+	outcome = {
+		name = bismarck_hs_qoc_no_heir
+		desc = bismarck_hs_qoc_no_heir_desc
+		trigger = {
+			has_variable = bismarck_hs_qoc_fallen
+			NOT = { has_variable = bismarck_hs_qoc_race_open }
+			NOT = {
+				any_country = {
+					bismarck_hs_qoc_is_orthodox_court = yes
+					has_variable = bismarck_hs_qoc_claim
+					var:bismarck_hs_qoc_claim >= 50
+				}
+			}
+		}
+		immediate = {
+			every_country = {
+				limit = { bismarck_hs_qoc_participant = yes }
+				trigger_event_non_silently = bismarck_hs_qoc.58
+			}
+		}
+	}
+	outcome = {
+		name = bismarck_hs_qoc_pays_rent
+		desc = bismarck_hs_qoc_pays_rent_desc
+		trigger = {
+			NOT = { has_variable = bismarck_hs_qoc_fallen }
+			exists = var:bismarck_hs_qoc_emperor
+			exists = var:bismarck_hs_qoc_sultan
+			var:bismarck_hs_qoc_emperor ?= {
+				is_subject_of = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_sultan
+				owns = location:constantinople
+			}
+		}
+		immediate = {
+			var:bismarck_hs_qoc_sultan ?= { add_prestige = prestige_severe_bonus }
+			every_country = {
+				limit = { bismarck_hs_qoc_participant = yes }
+				trigger_event_non_silently = bismarck_hs_qoc.54
+			}
+		}
+	}
+	outcome = {
+		name = bismarck_hs_qoc_city_saved
+		desc = bismarck_hs_qoc_city_saved_desc
+		trigger = {
+			NOT = { has_variable = bismarck_hs_qoc_fallen }
+			bismarck_hs_qoc_city_stands = yes
+			var:bismarck_hs_qoc_emperor ?= { at_war = no is_subject = no }
+			OR = {
+				var:bismarck_hs_qoc_ring <= 0
+				NOT = { exists = var:bismarck_hs_qoc_sultan }
+				NOT = {
+					var:bismarck_hs_qoc_sultan ?= {
+						any_owned_location = { area = area:thrace_area }
+					}
+				}
+			}
+		}
+		immediate = {
+			every_country = {
+				limit = { bismarck_hs_qoc_participant = yes }
+				trigger_event_non_silently = bismarck_hs_qoc.52
+			}
+			var:bismarck_hs_qoc_emperor ?= {
+				add_prestige = prestige_extreme_bonus
+				trigger_event_non_silently = { id = bismarck_hs_qoc.53 days = 3 }
+			}
+		}
+	}
+	outcome = {
+		name = bismarck_hs_qoc_city_endures
+		desc = bismarck_hs_qoc_city_endures_desc
+		trigger = {
+			NOT = { has_variable = bismarck_hs_qoc_fallen }
+			current_date >= 1480.1.1
+			bismarck_hs_qoc_city_stands = yes
+			var:bismarck_hs_qoc_emperor ?= { at_war = no }
+		}
+		immediate = {
+			every_country = {
+				limit = { bismarck_hs_qoc_participant = yes }
+				trigger_event_non_silently = bismarck_hs_qoc.55
+			}
+			var:bismarck_hs_qoc_emperor ?= {
+				add_country_modifier = { modifier = bismarck_hs_qoc_relief years = 20 }
+				add_prestige = prestige_severe_bonus
+			}
+		}
+	}
+	visible = {
+		OR = {
+			bismarck_hs_qoc_participant = yes
+			bismarck_hs_qoc_is_orthodox_court = yes
+			AND = { country_exists = c:BYZ is_neighbor_of = c:BYZ }
+		}
+	}
+	on_start = {
+		bismarck_hs_mark_started = { key = bismarck_queen_of_cities }
+		c:BYZ = { save_scope_as = bismarck_hs_emperor }
+		set_variable = { name = bismarck_hs_qoc_emperor value = scope:bismarck_hs_emperor }
+		ordered_country = {
+			limit = { bismarck_hs_qoc_holds_both_shores = yes }
+			order_by = expected_army_size
+			max = 1
+			save_scope_as = bismarck_hs_sultan
+		}
+		set_variable = { name = bismarck_hs_qoc_sultan value = scope:bismarck_hs_sultan }
+		set_variable = { name = bismarck_hs_qoc_ring value = 25 }
+		set_variable = { name = bismarck_hs_qoc_union value = 10 }
+		set_variable = { name = bismarck_hs_qoc_pledges value = 0 }
+		every_country = {
+			limit = { bismarck_hs_qoc_participant = yes }
+			trigger_event_non_silently = bismarck_hs_qoc.1
+		}
+	}
+	on_monthly = {
+		if = {
+			limit = {
+				NOT = { has_variable = bismarck_hs_qoc_fallen }
+			}
+			if = {
+				limit = {
+					NOT = { bismarck_hs_qoc_city_stands = yes }
+				}
+				set_variable = { name = bismarck_hs_qoc_fallen value = yes }
+				set_variable = { name = bismarck_hs_qoc_race_open value = yes years = 25 }
+				if = {
+					limit = { exists = location:constantinople.owner }
+					location:constantinople.owner = {
+						save_scope_as = bismarck_hs_sultan
+						if = {
+							limit = { religion.group = religion_group:muslim }
+							trigger_event_non_silently = { id = bismarck_hs_qoc.51 days = 10 }
+						}
+					}
+					set_variable = { name = bismarck_hs_qoc_sultan value = scope:bismarck_hs_sultan }
+				}
+				every_country = {
+					limit = { bismarck_hs_qoc_participant = yes }
+					trigger_event_non_silently = bismarck_hs_qoc.50
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						exists = var:bismarck_hs_qoc_sultan
+						exists = var:bismarck_hs_qoc_emperor
+						var:bismarck_hs_qoc_sultan ?= { at_war = no }
+					}
+					change_variable = { name = bismarck_hs_qoc_ring add = 0.15 }
+				}
+				else = {
+					change_variable = { name = bismarck_hs_qoc_ring add = -0.1 }
+				}
+				clamp_variable = { name = bismarck_hs_qoc_ring min = 0 max = 100 }
+				clamp_variable = { name = bismarck_hs_qoc_union min = 0 max = 100 }
+				if = {
+					limit = {
+						var:bismarck_hs_qoc_ring >= 75
+						NOT = {
+							location:constantinople = { has_location_modifier = bismarck_hs_qoc_ringed }
+						}
+					}
+					location:constantinople = {
+						add_location_modifier = {
+							modifier = bismarck_hs_qoc_ringed
+							years = 3
+							mode = add_and_extend
+						}
+					}
+				}
+				every_country = {
+					limit = {
+						has_variable = bismarck_hs_qoc_pledge
+						NOT = { has_variable = bismarck_hs_qoc_pledge_open }
+					}
+					bismarck_hs_qoc_forget_pledge = yes
+					trigger_event_non_silently = bismarck_hs_qoc.22
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = bismarck_hs_qoc_recent }
+					}
+					random = {
+						chance = 4
+						set_variable = { name = bismarck_hs_qoc_recent value = yes years = 1 }
+						random_list = {
+							10 = {
+								var:bismarck_hs_qoc_emperor ?= { trigger_event_non_silently = bismarck_hs_qoc.60 }
+							}
+							10 = {
+								trigger = { var:bismarck_hs_qoc_union >= 20 }
+								var:bismarck_hs_qoc_emperor ?= { trigger_event_non_silently = bismarck_hs_qoc.61 }
+							}
+							10 = {
+								trigger = {
+									location:constantinople = { has_location_modifier = bismarck_hs_qoc_castle }
+								}
+								var:bismarck_hs_qoc_sultan ?= { trigger_event_non_silently = bismarck_hs_qoc.62 }
+							}
+							10 = {
+								trigger = {
+									current_date >= 1420.1.1
+									NOT = {
+										location:constantinople = { has_location_modifier = bismarck_hs_qoc_gunfounder }
+									}
+								}
+								var:bismarck_hs_qoc_emperor ?= { trigger_event_non_silently = bismarck_hs_qoc.63 }
+							}
+						}
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					NOT = { has_variable = bismarck_hs_qoc_third_rome_country }
+					any_country = {
+						bismarck_hs_qoc_is_orthodox_court = yes
+						has_variable = bismarck_hs_qoc_claim
+						var:bismarck_hs_qoc_claim >= 100
+					}
+				}
+				ordered_country = {
+					limit = {
+						bismarck_hs_qoc_is_orthodox_court = yes
+						has_variable = bismarck_hs_qoc_claim
+						var:bismarck_hs_qoc_claim >= 100
+					}
+					order_by = var:bismarck_hs_qoc_claim
+					max = 1
+					save_scope_as = bismarck_hs_heir
+				}
+				set_variable = {
+					name = bismarck_hs_qoc_third_rome_country
+					value = scope:bismarck_hs_heir
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = bismarck_hs_qoc_race_open }
+					NOT = { has_variable = bismarck_hs_qoc_third_rome_country }
+					any_country = {
+						bismarck_hs_qoc_is_orthodox_court = yes
+						has_variable = bismarck_hs_qoc_claim
+						var:bismarck_hs_qoc_claim >= 50
+					}
+				}
+				ordered_country = {
+					limit = {
+						bismarck_hs_qoc_is_orthodox_court = yes
+						has_variable = bismarck_hs_qoc_claim
+						var:bismarck_hs_qoc_claim >= 50
+					}
+					order_by = var:bismarck_hs_qoc_claim
+					max = 1
+					save_scope_as = bismarck_hs_heir
+				}
+				set_variable = {
+					name = bismarck_hs_qoc_third_rome_country
+					value = scope:bismarck_hs_heir
+				}
+			}
+		}
+	}
+	on_ended = {
+		every_country = {
+			limit = {
+				OR = { has_variable = bismarck_hs_qoc_pledge has_variable = bismarck_hs_qoc_claim }
+			}
+			bismarck_hs_qoc_forget_pledge = yes
+			remove_variable = bismarck_hs_qoc_claim
+		}
+	}
+	map_color = {
+		if = {
+			limit = { owner ?= situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor }
+			value = map_BYZ
+		}
+		else_if = {
+			limit = { owner ?= situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_sultan }
+			value = map_ottomans
+		}
+		else_if = {
+			limit = {
+				owner ?= { has_variable = bismarck_hs_qoc_pledge }
+			}
+			value = map_venetian
+		}
+		else_if = {
+			limit = {
+				owner ?= { has_variable = bismarck_hs_qoc_claim }
+			}
+			value = map_MOS
+		}
+	}
+	legend_key = { desc = bismarck_hs_qoc_legend_emperor color = map_BYZ }
+	legend_key = { desc = bismarck_hs_qoc_legend_sultan color = map_ottomans }
+	legend_key = { desc = bismarck_hs_qoc_legend_pledge color = map_venetian }
+	legend_key = { desc = bismarck_hs_qoc_legend_claim color = map_MOS }
+}

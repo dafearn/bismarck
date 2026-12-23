@@ -1,0 +1,280 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+bismarck_great_novgorod = {
+	monthly_spawn_chance = monthly_spawn_chance_very_high
+	hint_tag = hint_bismarck_great_novgorod
+	can_start = {
+		current_date >= 1430.1.1
+		current_date < 1465.1.1
+		bismarck_hs_may_start = { key = bismarck_great_novgorod }
+		bismarck_hs_nov_map_is_ready = yes
+		bismarck_hs_enough_players = { participant = bismarck_hs_nov_participant }
+	}
+	outcome = {
+		name = bismarck_hs_nov_moscow_wins
+		desc = bismarck_hs_nov_moscow_wins_desc
+		trigger = {
+			exists = var:bismarck_hs_nov_muscovy
+			OR = {
+				AND = { has_variable = bismarck_hs_nov_result var:bismarck_hs_nov_result = flag:moscow }
+				AND = {
+					exists = var:bismarck_hs_nov_republic
+					var:bismarck_hs_nov_republic ?= {
+						is_subject_of = situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy
+					}
+				}
+				location:novgorod.owner ?= var:bismarck_hs_nov_muscovy
+			}
+		}
+		immediate = {
+			var:bismarck_hs_nov_republic ?= {
+				if = {
+					limit = {
+						is_subject = no
+						NOT = { this = situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy }
+						at_war = no
+					}
+					bismarck_hs_nov_settle = {
+						overlord = situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy
+					}
+				}
+			}
+			var:bismarck_hs_nov_muscovy ?= {
+				add_country_modifier = { modifier = bismarck_hs_nov_bell_in_moscow years = 25 }
+				add_prestige = prestige_extreme_bonus
+			}
+			every_country = {
+				limit = { bismarck_hs_nov_participant = yes }
+				trigger_event_non_silently = bismarck_hs_nov.50
+			}
+		}
+	}
+	outcome = {
+		name = bismarck_hs_nov_lithuania_wins
+		desc = bismarck_hs_nov_lithuania_wins_desc
+		trigger = {
+			exists = var:bismarck_hs_nov_lithuania
+			OR = {
+				AND = {
+					has_variable = bismarck_hs_nov_result
+					var:bismarck_hs_nov_result = flag:lithuania
+				}
+				AND = {
+					exists = var:bismarck_hs_nov_republic
+					var:bismarck_hs_nov_republic ?= {
+						is_subject_of = situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania
+					}
+				}
+			}
+		}
+		immediate = {
+			var:bismarck_hs_nov_republic ?= {
+				if = {
+					limit = { is_subject = no at_war = no }
+					bismarck_hs_nov_settle = {
+						overlord = situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania
+					}
+				}
+			}
+			var:bismarck_hs_nov_lithuania ?= {
+				add_country_modifier = { modifier = bismarck_hs_nov_protector years = 25 }
+				add_prestige = prestige_severe_bonus
+			}
+			every_country = {
+				limit = { bismarck_hs_nov_participant = yes }
+				trigger_event_non_silently = bismarck_hs_nov.51
+			}
+		}
+	}
+	outcome = {
+		name = bismarck_hs_nov_free_city
+		desc = bismarck_hs_nov_free_city_desc
+		trigger = {
+			current_date >= 1480.1.1
+			bismarck_hs_nov_republic_is_free = yes
+			var:bismarck_hs_nov_republic ?= { owns = location:novgorod at_war = no }
+		}
+		immediate = {
+			every_country = {
+				limit = { bismarck_hs_nov_participant = yes }
+				trigger_event_non_silently = bismarck_hs_nov.53
+			}
+			var:bismarck_hs_nov_republic ?= {
+				add_prestige = prestige_extreme_bonus
+				trigger_event_non_silently = { id = bismarck_hs_nov.60 days = 3 }
+			}
+		}
+	}
+	outcome = {
+		name = bismarck_hs_nov_silenced
+		desc = bismarck_hs_nov_silenced_desc
+		trigger = {
+			OR = {
+				NOT = { exists = var:bismarck_hs_nov_republic }
+				var:bismarck_hs_nov_republic ?= { is_subject = yes }
+				NOT = { location:novgorod.owner ?= var:bismarck_hs_nov_republic }
+				NOT = { exists = var:bismarck_hs_nov_muscovy }
+			}
+		}
+		immediate = {
+			every_country = {
+				limit = { bismarck_hs_nov_participant = yes }
+				trigger_event_non_silently = bismarck_hs_nov.52
+			}
+		}
+	}
+	visible = {
+		OR = {
+			bismarck_hs_nov_participant = yes
+			AND = { country_exists = c:NOV is_neighbor_of = c:NOV }
+		}
+	}
+	on_start = {
+		bismarck_hs_mark_started = { key = bismarck_great_novgorod }
+		c:NOV = { save_scope_as = bismarck_hs_republic }
+		set_variable = { name = bismarck_hs_nov_republic value = scope:bismarck_hs_republic }
+		c:MOS = { save_scope_as = bismarck_hs_muscovy }
+		set_variable = { name = bismarck_hs_nov_muscovy value = scope:bismarck_hs_muscovy }
+		if = {
+			limit = { country_exists = c:LIT }
+			c:LIT = { save_scope_as = bismarck_hs_lithuania }
+			set_variable = { name = bismarck_hs_nov_lithuania value = scope:bismarck_hs_lithuania }
+		}
+		if = {
+			limit = { country_exists = c:SWE }
+			c:SWE = { save_scope_as = bismarck_hs_sweden }
+			set_variable = { name = bismarck_hs_nov_sweden value = scope:bismarck_hs_sweden }
+		}
+		set_variable = { name = bismarck_hs_nov_moscow value = 30 }
+		set_variable = { name = bismarck_hs_nov_lithuania_party value = 20 }
+		set_variable = { name = bismarck_hs_nov_free value = 40 }
+		set_variable = { name = bismarck_hs_nov_silver_taken value = 0 }
+		every_country = {
+			limit = { bismarck_hs_nov_participant = yes }
+			trigger_event_non_silently = bismarck_hs_nov.1
+		}
+	}
+	on_monthly = {
+		if = {
+			limit = {
+				exists = var:bismarck_hs_nov_muscovy
+				exists = var:bismarck_hs_nov_republic
+				var:bismarck_hs_nov_muscovy.expected_army_size > var:bismarck_hs_nov_republic.expected_army_size
+			}
+			change_variable = { name = bismarck_hs_nov_moscow add = 0.15 }
+		}
+		if = {
+			limit = {
+				exists = var:bismarck_hs_nov_muscovy
+				exists = var:bismarck_hs_nov_republic
+				var:bismarck_hs_nov_muscovy ?= { at_war = yes }
+			}
+			change_variable = { name = bismarck_hs_nov_moscow add = -0.2 }
+		}
+		if = {
+			limit = { has_variable = bismarck_hs_nov_charter_sealed }
+			change_variable = { name = bismarck_hs_nov_lithuania_party add = 0.1 }
+		}
+		if = {
+			limit = {
+				exists = var:bismarck_hs_nov_republic
+				var:bismarck_hs_nov_republic ?= { stability >= 25 }
+			}
+			change_variable = { name = bismarck_hs_nov_free add = 0.1 }
+		}
+		if = {
+			limit = {
+				exists = var:bismarck_hs_nov_republic
+				var:bismarck_hs_nov_republic ?= { stability < 0 }
+			}
+			change_variable = { name = bismarck_hs_nov_free add = -0.15 }
+		}
+		clamp_variable = { name = bismarck_hs_nov_moscow min = 0 max = 100 }
+		clamp_variable = { name = bismarck_hs_nov_lithuania_party min = 0 max = 100 }
+		clamp_variable = { name = bismarck_hs_nov_free min = 0 max = 100 }
+		if = {
+			limit = {
+				NOT = { has_variable = bismarck_hs_nov_recent }
+				bismarck_hs_nov_republic_is_free = yes
+			}
+			if = {
+				limit = {
+					var:bismarck_hs_nov_moscow >= 95
+					exists = var:bismarck_hs_nov_muscovy
+					var:bismarck_hs_nov_republic ?= { at_war = no }
+				}
+				set_variable = { name = bismarck_hs_nov_recent value = yes years = 3 }
+				var:bismarck_hs_nov_republic ?= { trigger_event_non_silently = bismarck_hs_nov.40 }
+			}
+			else_if = {
+				limit = {
+					var:bismarck_hs_nov_lithuania_party >= 95
+					exists = var:bismarck_hs_nov_lithuania
+					var:bismarck_hs_nov_republic ?= { at_war = no }
+				}
+				set_variable = { name = bismarck_hs_nov_recent value = yes years = 3 }
+				var:bismarck_hs_nov_republic ?= { trigger_event_non_silently = bismarck_hs_nov.41 }
+			}
+			else_if = {
+				limit = { var:bismarck_hs_nov_moscow >= 75 }
+				set_variable = { name = bismarck_hs_nov_recent value = yes years = 2 }
+				var:bismarck_hs_nov_republic ?= { trigger_event_non_silently = bismarck_hs_nov.30 }
+			}
+			else_if = {
+				limit = { var:bismarck_hs_nov_lithuania_party >= 75 }
+				set_variable = { name = bismarck_hs_nov_recent value = yes years = 2 }
+				var:bismarck_hs_nov_republic ?= { trigger_event_non_silently = bismarck_hs_nov.31 }
+			}
+			else_if = {
+				limit = { var:bismarck_hs_nov_free >= 85 }
+				set_variable = { name = bismarck_hs_nov_recent value = yes years = 4 }
+				var:bismarck_hs_nov_republic ?= { trigger_event_non_silently = bismarck_hs_nov.32 }
+			}
+			else = {
+				random = {
+					chance = 4
+					set_variable = { name = bismarck_hs_nov_recent value = yes years = 1 }
+					var:bismarck_hs_nov_republic ?= {
+						random_list = {
+							10 = { trigger_event_non_silently = bismarck_hs_nov.70 }
+							10 = {
+								trigger = {
+									current_date >= 1445.1.1
+									exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy
+								}
+								trigger_event_non_silently = bismarck_hs_nov.71
+							}
+							10 = {
+								trigger = { exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania }
+								trigger_event_non_silently = bismarck_hs_nov.72
+							}
+							10 = { trigger_event_non_silently = bismarck_hs_nov.73 }
+						}
+					}
+				}
+			}
+		}
+	}
+	map_color = {
+		if = {
+			limit = { owner ?= situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic }
+			value = map_NOV
+		}
+		else_if = {
+			limit = { owner ?= situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy }
+			value = map_MOS
+		}
+		else_if = {
+			limit = { owner ?= situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania }
+			value = map_LIT
+		}
+		else_if = {
+			limit = { owner ?= situation:bismarck_great_novgorod.var:bismarck_hs_nov_sweden }
+			value = map_swedish
+		}
+	}
+	legend_key = { desc = "NOV" color = map_NOV }
+	legend_key = { desc = "MOS" color = map_MOS }
+	legend_key = { desc = "LIT" color = map_LIT }
+	legend_key = { desc = "SWE" color = map_swedish }
+}

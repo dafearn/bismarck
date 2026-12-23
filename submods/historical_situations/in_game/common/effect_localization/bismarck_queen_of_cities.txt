@@ -1,0 +1,46 @@
+﻿# The Queen of Cities See docs/AGENT_SITUATION_QUEEN_OF_CITIES.md.
+
+bismarck_hs_qoc_shift_ring_tt = {
+	global = bismarck_hs_qoc_shift_ring_tt
+	global_past = bismarck_hs_qoc_shift_ring_tt
+	global_neg = bismarck_hs_qoc_shift_ring_tt
+	first = bismarck_hs_qoc_shift_ring_tt
+	first_past = bismarck_hs_qoc_shift_ring_tt
+	first_neg = bismarck_hs_qoc_shift_ring_tt
+	third = bismarck_hs_qoc_shift_ring_tt
+	third_past = bismarck_hs_qoc_shift_ring_tt
+	third_neg = bismarck_hs_qoc_shift_ring_tt
+	global_past_neg = bismarck_hs_qoc_shift_ring_tt
+	first_past_neg = bismarck_hs_qoc_shift_ring_tt
+	third_past_neg = bismarck_hs_qoc_shift_ring_tt
+}
+
+bismarck_hs_qoc_shift_union_tt = {
+	global = bismarck_hs_qoc_shift_union_tt
+	global_past = bismarck_hs_qoc_shift_union_tt
+	global_neg = bismarck_hs_qoc_shift_union_tt
+	first = bismarck_hs_qoc_shift_union_tt
+	first_past = bismarck_hs_qoc_shift_union_tt
+	first_neg = bismarck_hs_qoc_shift_union_tt
+	third = bismarck_hs_qoc_shift_union_tt
+	third_past = bismarck_hs_qoc_shift_union_tt
+	third_neg = bismarck_hs_qoc_shift_union_tt
+	global_past_neg = bismarck_hs_qoc_shift_union_tt
+	first_past_neg = bismarck_hs_qoc_shift_union_tt
+	third_past_neg = bismarck_hs_qoc_shift_union_tt
+}
+
+bismarck_hs_qoc_add_claim_tt = {
+	global = bismarck_hs_qoc_add_claim_tt
+	global_neg = bismarck_hs_qoc_add_claim_tt
+	global_past = bismarck_hs_qoc_add_claim_tt
+	global_past_neg = bismarck_hs_qoc_add_claim_tt
+	first = bismarck_hs_qoc_add_claim_tt
+	first_neg = bismarck_hs_qoc_add_claim_tt
+	first_past = bismarck_hs_qoc_add_claim_tt
+	first_past_neg = bismarck_hs_qoc_add_claim_tt
+	third = bismarck_hs_qoc_add_claim_tt
+	third_neg = bismarck_hs_qoc_add_claim_tt
+	third_past = bismarck_hs_qoc_add_claim_tt
+	third_past_neg = bismarck_hs_qoc_add_claim_tt
+}

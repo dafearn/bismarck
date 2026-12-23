@@ -1,0 +1,81 @@
+﻿# The Queen of Cities See docs/AGENT_SITUATION_QUEEN_OF_CITIES.md.
+
+bismarck_hs_qoc_shift_ring = {
+	custom_description = {
+		text = bismarck_hs_qoc_shift_ring_tt
+		value = $value$
+		situation:bismarck_queen_of_cities ?= {
+			change_variable = { name = bismarck_hs_qoc_ring add = $value$ }
+			clamp_variable = { name = bismarck_hs_qoc_ring min = 0 max = 100 }
+		}
+	}
+}
+
+bismarck_hs_qoc_shift_union = {
+	custom_description = {
+		text = bismarck_hs_qoc_shift_union_tt
+		value = $value$
+		situation:bismarck_queen_of_cities ?= {
+			change_variable = { name = bismarck_hs_qoc_union add = $value$ }
+			clamp_variable = { name = bismarck_hs_qoc_union min = 0 max = 100 }
+		}
+	}
+}
+
+bismarck_hs_qoc_add_claim = {
+	custom_description = {
+		text = bismarck_hs_qoc_add_claim_tt
+		value = $value$
+		if = {
+			limit = {
+				NOT = { has_variable = bismarck_hs_qoc_claim }
+			}
+			set_variable = { name = bismarck_hs_qoc_claim value = 0 }
+		}
+		change_variable = { name = bismarck_hs_qoc_claim add = $value$ }
+		clamp_variable = { name = bismarck_hs_qoc_claim min = 0 max = 100 }
+	}
+}
+
+bismarck_hs_qoc_save_scopes = {
+	situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor ?= {
+		save_scope_as = bismarck_hs_emperor
+	}
+	situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_sultan ?= {
+		save_scope_as = bismarck_hs_sultan
+	}
+}
+
+bismarck_hs_qoc_pay = {
+	add_gold = { value = bismarck_hs_qoc_sum_small multiply = -1 }
+}
+
+bismarck_hs_qoc_send = {
+	save_scope_value_as = { name = bismarck_hs_qoc_sum value = $amount$ }
+	add_gold = { value = scope:bismarck_hs_qoc_sum multiply = -1 }
+	$to$ = { add_gold = scope:bismarck_hs_qoc_sum }
+}
+
+bismarck_hs_qoc_forget_pledge = {
+	remove_variable = bismarck_hs_qoc_pledge
+	remove_variable = bismarck_hs_qoc_pledge_open
+}
+
+bismarck_hs_qoc_make_pledge = {
+	set_variable = { name = bismarck_hs_qoc_pledge value = $what$ }
+	set_variable = { name = bismarck_hs_qoc_pledge_open value = yes months = 24 }
+	situation:bismarck_queen_of_cities = {
+		change_variable = { name = bismarck_hs_qoc_pledges add = 1 }
+	}
+	situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor ?= {
+		save_scope_as = bismarck_hs_emperor
+		add_opinion = { target = prev modifier = bismarck_hs_qoc_pledged }
+	}
+}
+
+bismarck_hs_qoc_tell_all = {
+	every_country = {
+		limit = { bismarck_hs_qoc_participant = yes }
+		trigger_event_non_silently = $event$
+	}
+}

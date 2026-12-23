@@ -1,0 +1,62 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+bismarck_hs_nov_participant = {
+	OR = {
+		has_or_had_tag = NOV
+		has_or_had_tag = MOS
+		has_or_had_tag = RUS
+		has_or_had_tag = LIT
+		has_or_had_tag = PLC
+		has_or_had_tag = SWE
+		has_or_had_tag = SCA
+	}
+}
+
+bismarck_hs_nov_is_republic = {
+	situation:bismarck_great_novgorod ?= { exists = var:bismarck_hs_nov_republic }
+	situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= this
+}
+
+bismarck_hs_nov_is_muscovy = {
+	situation:bismarck_great_novgorod ?= { exists = var:bismarck_hs_nov_muscovy }
+	situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy ?= this
+}
+
+bismarck_hs_nov_is_lithuania = {
+	situation:bismarck_great_novgorod ?= { exists = var:bismarck_hs_nov_lithuania }
+	situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania ?= this
+}
+
+bismarck_hs_nov_is_sweden = {
+	situation:bismarck_great_novgorod ?= { exists = var:bismarck_hs_nov_sweden }
+	situation:bismarck_great_novgorod.var:bismarck_hs_nov_sweden ?= this
+}
+
+bismarck_hs_nov_is_backer = {
+	OR = {
+		bismarck_hs_nov_is_muscovy = yes
+		bismarck_hs_nov_is_lithuania = yes
+		bismarck_hs_nov_is_sweden = yes
+	}
+}
+
+bismarck_hs_nov_republic_is_free = {
+	exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic
+	situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= { is_subject = no }
+}
+
+bismarck_hs_nov_map_is_ready = {
+	country_exists = c:NOV
+	country_exists = c:MOS
+	OR = { country_exists = c:LIT country_exists = c:SWE }
+	c:NOV ?= {
+		is_subject = no
+		owns = location:novgorod
+		num_locations >= 15
+		NOT = { is_at_war_with = c:MOS }
+	}
+	c:MOS ?= {
+		NOT = { is_subject_of = c:NOV }
+		expected_army_size > c:NOV.expected_army_size
+	}
+}

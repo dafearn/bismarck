@@ -1,0 +1,62 @@
+﻿# The Queen of Cities See docs/AGENT_SITUATION_QUEEN_OF_CITIES.md.
+
+bismarck_hs_qoc_castle = {
+	game_data = { category = location }
+	local_merchant_power = -5
+	local_market_access = -0.1
+}
+
+bismarck_hs_qoc_walls = {
+	game_data = { category = location }
+	local_garrison_size = 0.25
+	local_defensive = 0.15
+}
+
+bismarck_hs_qoc_ringed = {
+	game_data = { category = location }
+	local_garrison_size = -0.2
+	local_defensive = -0.1
+}
+
+bismarck_hs_qoc_gunfounder = {
+	game_data = { category = location }
+	local_garrison_size = -0.1
+	local_defensive = -0.1
+}
+
+bismarck_hs_qoc_union_proclaimed = {
+	game_data = { category = country }
+	clergy_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+	diplomatic_reputation = 1
+}
+
+bismarck_hs_qoc_pretender = {
+	game_data = { category = country }
+	monthly_legitimacy = -0.1
+	global_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_hs_qoc_conqueror = {
+	game_data = { category = country decaying = yes }
+	monthly_prestige = 0.3
+	power_projection = 10
+}
+
+bismarck_hs_qoc_third_rome = {
+	game_data = { category = country decaying = yes }
+	monthly_prestige = 0.25
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+	power_projection = 10
+}
+
+bismarck_hs_qoc_relief = {
+	game_data = { category = country decaying = yes }
+	monthly_prestige = 0.25
+	global_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_hs_qoc_broken_word = {
+	game_data = { category = country }
+	diplomatic_reputation = -1
+}
