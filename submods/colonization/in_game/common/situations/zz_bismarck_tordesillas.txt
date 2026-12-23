@@ -68,20 +68,6 @@ REPLACE:treaty_of_tordesillas = {
 			name = var_treaty_subtract
 			value = { value = 0.1 }
 		}
-		#Create the cost multipliers for the "Move the Line" action
-		#Keeps track of the amount of times that they have used the action + 1
-		situation:treaty_of_tordesillas.var:var_west_country = {
-			set_variable = {
-				name = var_tordesillas_moved_the_line
-				value = 1
-			}
-		}
-		situation:treaty_of_tordesillas.var:var_east_country = {
-			set_variable = {
-				name = var_tordesillas_moved_the_line
-				value = 1
-			}
-		}
 		#Fallback treaty location
 		if = {
 			limit = {
@@ -131,22 +117,31 @@ REPLACE:treaty_of_tordesillas = {
 			}
 		}
 
-		#Create the Division Line Origin
+		# Bismarck: there is no line. The vanilla panel reads this variable, so it holds
+		# the place of signature (label changed in localization/english/replace).
 		set_variable = {
 			name = var_line_location
-			value = var:var_east_colony #Choosing the easternmost point
+			value = var:treaty_location
 		}
-		#Claim all non conflicting areas where the countries have colonies
-		claim_non_conflicting_owned_areas = {
-			the_owner = var:var_west_country
-		}
-		claim_non_conflicting_owned_areas = {
-			the_owner = var:var_east_country
-		}
-
+		# Bismarck: whole colonial regions instead of the areas around each colony.
+		bismarck_tordesillas_setup = yes
 	}
 
 	on_monthly = {
+		# Bismarck: a treaty that started before this version still has the vanilla line.
+		if = {
+			limit = { NOT = { has_variable_list = bismarck_tordesillas_regions } }
+			bismarck_tordesillas_remove_claims = yes
+			set_variable = {
+				name = var_line_location
+				value = var:treaty_location
+			}
+			bismarck_tordesillas_setup = yes
+			if = {
+				limit = { var:var_treaty_phase = 2.0 }
+				bismarck_tordesillas_ratify = yes
+			}
+		}
 		#On the first Stage
 		if = {
 			limit = {
@@ -172,7 +167,7 @@ REPLACE:treaty_of_tordesillas = {
 						}
 					}
 				}
-				distribute_world = yes
+				bismarck_tordesillas_ratify = yes
 			}
 		}
 		else_if = {
@@ -194,6 +189,11 @@ REPLACE:treaty_of_tordesillas = {
 			change_variable = { name = var_treaty_progress subtract = var:var_treaty_subtract }
 			clamp_variable = { name = var_treaty_progress max = 100 min = 0.0 }
 
+			# Bismarck: once a year, lapse unused regions and award newly settled ones.
+			if = {
+				limit = { current_month = 1 }
+				bismarck_tordesillas_review = yes
+			}
 		}
 	}
 
@@ -210,16 +210,7 @@ REPLACE:treaty_of_tordesillas = {
 
 	on_ended = {
 		#Remove all claims
-		var:var_east_country ?= {
-			every_colonial_claim_province_definition = {
-				remove_colonial_claim = this
-			}
-		}
-		var:var_west_country ?= {
-			every_colonial_claim_province_definition = {
-				remove_colonial_claim = this
-			}
-		}
+		bismarck_tordesillas_remove_claims = yes
 		every_country = {
 			limit = {
 				has_country_modifier = violate_treaty_of_tordesillas
@@ -229,35 +220,48 @@ REPLACE:treaty_of_tordesillas = {
 	}
 
 	tooltip = {
-		#Location is west of the Line
+		# Bismarck: who holds this colonial region.
 		if = {
 			limit = {
-				situation:treaty_of_tordesillas.var:var_treaty_phase = 1.0
-				is_location_claimable = yes
-				NOT ={
-					is_east_of = scope:target.var:var_line_location
+				bismarck_is_in_colonial_region = yes
+				situation:treaty_of_tordesillas.var:var_east_country ?= {
+					has_colonial_claim = root.province_definition
 				}
 			}
-			custom_tooltip = "treaty_of_tordesillas.tt.location_is_west_of_line"
+			custom_tooltip = "bismarck_tordesillas.tt.region_east"
 		}
 		else_if = {
 			limit = {
-				situation:treaty_of_tordesillas.var:var_treaty_phase = 1.0
-				is_location_claimable = yes
-				is_east_of = scope:target.var:var_line_location
-			}
-			custom_tooltip = "treaty_of_tordesillas.tt.location_is_east_of_line"
-		}
-		#Location is the Origin of the Line
-		if = {
-			limit = {
-				situation:treaty_of_tordesillas.var:var_treaty_phase = 1.0
-				situation:treaty_of_tordesillas = {
-					has_variable = var_line_location
+				bismarck_is_in_colonial_region = yes
+				situation:treaty_of_tordesillas.var:var_west_country ?= {
+					has_colonial_claim = root.province_definition
 				}
-				situation:treaty_of_tordesillas.var:var_line_location ?= this
 			}
-			custom_tooltip = "treaty_of_tordesillas.tt.location_is_line_origin"
+			custom_tooltip = "bismarck_tordesillas.tt.region_west"
+		}
+		else_if = {
+			limit = {
+				bismarck_is_in_colonial_region = yes
+				bismarck_tordesillas_location_of_other_power = yes
+			}
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_powers
+					limit = { has_colonial_claim = root.province_definition }
+					custom_tooltip = "bismarck_tordesillas.tt.region_power"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				bismarck_is_in_colonial_region = yes
+				situation:treaty_of_tordesillas.var:var_treaty_phase = 1.0
+			}
+			custom_tooltip = "bismarck_tordesillas.tt.region_undecided"
+		}
+		else_if = {
+			limit = { bismarck_is_in_colonial_region = yes }
+			custom_tooltip = "bismarck_tordesillas.tt.region_open"
 		}
 		#Location is controlled by a Main country
 		if = {
@@ -279,41 +283,6 @@ REPLACE:treaty_of_tordesillas = {
 				top_owner ?= situation:treaty_of_tordesillas.var:var_west_country
 			}
 			custom_tooltip = "treaty_of_tordesillas.tt.location_is_second_country"
-		}
-		#Location is claimed by a Main country
-		else_if = {
-			limit = {
-				situation:treaty_of_tordesillas.var:var_east_country ?= {
-					has_colonial_claim = root.province_definition
-				}
-			}
-			custom_tooltip = "treaty_of_tordesillas.tt.location_is_claim_of_first_country"
-		}
-		else_if = {
-			limit = {
-				situation:treaty_of_tordesillas.var:var_west_country ?= {
-					has_colonial_claim = root.province_definition
-				}
-			}
-			custom_tooltip = "treaty_of_tordesillas.tt.location_is_claim_of_second_country"
-		}
-		#This area has a conflict, more than one colony
-		else_if = {
-			limit = {
-				situation:treaty_of_tordesillas.var:var_treaty_phase = 1.0
-				area = {
-					#This area has a conflict, more than one colony
-					any_ownable_location_in_area = {
-						has_owner = yes
-						is_owned_or_owned_by_subjects_or_below_of = scope:target.var:var_east_country
-					}
-					any_ownable_location_in_area = {
-						has_owner = yes
-						is_owned_or_owned_by_subjects_or_below_of = scope:target.var:var_west_country
-					}
-				}
-			}
-			custom_tooltip = "treaty_of_tordesillas.tt.location_is_in_conflict"
 		}
 	}
 
@@ -339,23 +308,19 @@ REPLACE:treaty_of_tordesillas = {
 			}
 			value = top_owner.country_color
 		}
+		# Bismarck: another Catholic power that holds a region.
+		else_if = {
+			limit = {
+				has_owner = yes
+				bismarck_is_in_colonial_region = yes
+				bismarck_tordesillas_owned_by_other_power = yes
+			}
+			value = top_owner.country_color
+		}
 		#Neutral
 		else = {
 			value = define:NMapColors|DEFAULT_COLOR
 		}
-
-		#Location is the Origin of the Line
-		if = {
-			limit = {
-				situation:treaty_of_tordesillas.var:var_treaty_phase = 1.0
-				scope:target = {
-					has_variable = var_line_location
-				}
-				scope:target.var:var_line_location ?= this
-			}
-			value = rgb { 0.502 0 0.612 } #dark purple
-		}
-
 	}
 
 	legend_key = {
@@ -366,7 +331,7 @@ REPLACE:treaty_of_tordesillas = {
 			has_owner = yes
 			top_owner ?= scope:target.var:var_east_country
 		}
-		desc = "EAST"
+		desc = "bismarck_tordesillas_legend_first"
 		color = top_owner.country_color
 	}
 	legend_key = {
@@ -377,43 +342,17 @@ REPLACE:treaty_of_tordesillas = {
 			has_owner = yes
 			top_owner ?= scope:target.var:var_west_country
 		}
-		desc = "WEST"
+		desc = "bismarck_tordesillas_legend_second"
 		color = top_owner.country_color
 	}
 
+	legend_key = {
+		desc = "bismarck_tordesillas_legend_other"
+		color = rgb { 0.502 0 0.612 }
+		require_color_on_map = yes
+	}
+
 	secondary_map_color = {
-		#Location is west of the Line
-		if = {
-			limit = {
-				situation:treaty_of_tordesillas.var:var_treaty_phase = 1.0
-				is_location_colonial = yes
-				NOT ={
-					is_east_of = scope:target.var:var_line_location
-				}
-			}
-			value = {
-				lerp = {
-					min_color = scope:target.var:var_west_country.country_color
-					max_color = define:NMapColors|DEFAULT_COLOR
-					factor = 0.40
-				}
-			}
-		}
-		#Location is east of the Line
-		else_if = {
-			limit = {
-				situation:treaty_of_tordesillas.var:var_treaty_phase = 1.0
-				is_location_colonial = yes
-				is_east_of = scope:target.var:var_line_location
-			}
-			value = {
-				lerp = {
-					min_color = scope:target.var:var_east_country.country_color
-					max_color = define:NMapColors|DEFAULT_COLOR
-					factor = 0.40
-				}
-			}
-		}
 		#Location has a claim or is controlled by a Main country
 		if = {
 			limit = {
@@ -431,22 +370,13 @@ REPLACE:treaty_of_tordesillas = {
 			}
 			value = scope:target.var:var_west_country.country_color
 		}
+		# Bismarck: held by another Catholic power, whose name is in the tooltip.
 		else_if = {
 			limit = {
-				situation:treaty_of_tordesillas.var:var_treaty_phase = 1.0
-				area = {
-					#This area has a conflict, more than one colony
-					any_ownable_location_in_area = {
-						has_owner = yes
-						is_owned_or_owned_by_subjects_or_below_of = scope:target.var:var_east_country
-					}
-					any_ownable_location_in_area = {
-						has_owner = yes
-						is_owned_or_owned_by_subjects_or_below_of = scope:target.var:var_west_country
-					}
-				}
+				bismarck_is_in_colonial_region = yes
+				bismarck_tordesillas_location_of_other_power = yes
 			}
-			value = define:NMapColors|MAP_COLOR_LOW
+			value = rgb { 0.502 0 0.612 } #dark purple
 		}
 	}
 }

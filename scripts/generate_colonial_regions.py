@@ -104,6 +104,13 @@ def main():
         out += "\t\t\tbismarck_win_colonial_race = yes\n"
         out += "\t\t}\n\t}\n"
     out += "}\n"
+    out += "\n# situation:treaty_of_tordesillas scope: every colonial region, so that script can loop\n"
+    out += "# over them. See docs/AGENT_TORDESILLAS.md.\n"
+    out += "bismarck_tordesillas_list_regions = {\n"
+    out += "\tclear_variable_list = bismarck_tordesillas_regions\n"
+    for k in REGIONS:
+        out += f"\tadd_to_variable_list = {{ name = bismarck_tordesillas_regions target = {geography(k)} }}\n"
+    out += "}\n"
     write("in_game/common/scripted_effects/bismarck_colonial_region_effects.txt", out)
 
     out = HEADER + "\nGetBismarckColonialRegion = {\n\ttype = location\n"

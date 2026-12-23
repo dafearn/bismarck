@@ -11,7 +11,7 @@ The core is the repository root (`in_game`, `main_menu`, `loading_screen`). It h
 | Mod | Folder | Contents |
 |---|---|---|
 | `bismarck` | root | Fort rule, campaign setup and nation removal, player alliances, vision alliances (including any distance), map sharing, alerts for offers from players, anti-raiding pacts, war chronicle, war notice, subsidies, tea, HRE antagonism, and the other Ghostowl657 changes |
-| `bismarck_colonization` | `submods/colonization` | Colonization pacing, 26 colonial regions, 60 events, race for the New World, treaty ports |
+| `bismarck_colonization` | `submods/colonization` | Colonization pacing, 26 colonial regions, 60 events, race for the New World, treaty ports, Treaty of Tordesillas by region |
 | `bismarck_conflict` | `submods/conflict` | Border incidents, war exhaustion in long player wars |
 | `bismarck_court` | `submods/court` | Found a new house, staggered Court and Country |
 | `bismarck_intrigue` | `submods/intrigue` | Art heists, return of stolen art, purge of foreign agents |

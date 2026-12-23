@@ -30,6 +30,18 @@ REPLACE:tordesillas_claim_area = { #Used by the Main countries during the "first
 	automation_tick_frequency = 12
 
 	price = price:tordesillas_claim_area_price
+	# Bismarck: times the number of regions the country already holds.
+	price_modifier = {
+		value = 0
+		situation:treaty_of_tordesillas = {
+			every_in_list = {
+				variable = bismarck_tordesillas_regions
+				limit = { bismarck_tordesillas_region_held_by = { country = scope:actor } }
+				add = 1
+			}
+		}
+		min = 1
+	}
 
 	cooldown = {
 		type = tordesillas_claim_area_cooldown
@@ -48,147 +60,34 @@ REPLACE:tordesillas_claim_area = { #Used by the Main countries during the "first
 	}
 
 	select_trigger = {
-		looking_for_a = area
+		looking_for_a = scripted_geography
+		interaction_source_list = {
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_regions
+					add_to_list = source
+				}
+			}
+		}
 		target_flag = target_area
-		name = "tordesillas_claim_area_select_title"
-		none_available_msg_key = "steal_maps_no_areas"
+		name = "bismarck_tordesillas_claim_region_select_title"
+		none_available_msg_key = "bismarck_tordesillas_no_regions"
 		column = { data = name }
 		visible = {
-			within_colonial_range_of = scope:actor
-			#Cannot claim anything in this regions
-			NOR = {
-				continent = continent:europe
-				sub_continent = sub_continent:south_asia
-				sub_continent = sub_continent:east_asia
-			}
-			#Only discovered
-			scope:actor = { has_discovered_area = prev }
-			#Only land areas
-			#It needs to have unowned locations
-			any_location_in_area = {
-				is_land = yes
-				is_ownable = yes
-				has_owner = no
-			}
-			#It cannot have any non pagan country already on it
-			NOT = {
-				any_location_in_area = {
-					has_owner = yes
-					top_owner ?= {
-						is_country_religion_pagan = no
-					}
-				}
-			}
-		}
-		enabled = {
-			#scope:actor needs to have an adjacent area with a claim or with controlled land
-			custom_tooltip = {
-				text = tordesillas_claim_area.tt.owns_location_in_neighbor_area
-				any_neighbor_area = {
-					#Is this new area a land area?
-					trigger_if = {
-						limit = {
-							any_location_in_area = {
-								is_land = yes
-							}
-						}
-						#Yes, it is a Land Area
-						#Check if there are adjacent claims
-						any_location_in_area = {
-							is_location_claimed_or_owned_by_country = {
-								owner_country = scope:actor
-							}
-						}
-					}
-					trigger_else = {
-						#No, it is a sea Area
-						#Do a second check from this sea area to try and get to land
-						any_neighbor_area = {
-							#Check if there are adjacent claims
-							any_location_in_area = {
-								is_land = yes
-								is_location_claimed_or_owned_by_country = {
-									owner_country = scope:actor
-								}
-							}
-						}
-					}
-				}
-			}
-			#Nobody can have a claim already on it
-			custom_tooltip = {
-				text = tordesillas_claim_area.tt.no_claims_in_area
-				NOT = {
-					any_province_definition_in_area = {
-						OR = {
-							situation:treaty_of_tordesillas.var:var_west_country ?= {
-								has_colonial_claim = prev
-							}
-							situation:treaty_of_tordesillas.var:var_east_country ?= {
-								has_colonial_claim = prev
-							}
-						}
-					}
-				}
-			}
-		}
-		#(root = location, scope:actor/recipient etc)
-		map_color = {
-			if = {
-				limit = {
-					situation:treaty_of_tordesillas ?= {
-						has_variable = var_east_country
-					}
-					has_owner = yes
-					top_owner ?= situation:treaty_of_tordesillas.var:var_east_country
-				}
-				value = top_owner.country_color
-			}
-			else_if = {
-				limit = {
-					situation:treaty_of_tordesillas ?= {
-						has_variable = var_west_country
-					}
-					has_owner = yes
-					top_owner ?= situation:treaty_of_tordesillas.var:var_west_country
-				}
-				value = top_owner.country_color
-			}
-			#This area has a conflict, more than one colony
-			else_if = {
-				limit = {
-					area = {
-						any_ownable_location_in_area = {
-							has_owner = yes
-							is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_east_country
-						}
-						any_ownable_location_in_area = {
-							has_owner = yes
-							is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_west_country
-						}
-					}
-				}
-				value = define:NMapColors|MAP_COLOR_LOW
-			}
-			#Neutral
-			else = {
-				value = define:NMapColors|MAP_COLOR_HIGH
-			}
+			bismarck_tordesillas_region_held = no
+			bismarck_tordesillas_region_in_reach_of = { country = scope:actor }
+			# A region that another Catholic power has settled is settled by arbitration or
+			# at ratification.
+			NOT = { bismarck_tordesillas_settled_by_rival_of = { country = scope:actor } }
 		}
 	}
 
-
 	effect = {
-        #Claims the selected area for the scope actor
-		scope:target_area ?= {
-			every_province_definition_in_area = {
-				scope:actor ?= {
-					add_colonial_claim = {
-						province_definition = prev
-						reason = claim_reason_treaty_of_tordesillas
-						category = same_religion
-					}
-				}
+		custom_tooltip = {
+			text = bismarck_tordesillas_claim_region.tt
+			bismarck_tordesillas_grant_region = {
+				region = scope:target_area
+				country = scope:actor
 			}
 		}
 	}
@@ -217,10 +116,21 @@ REPLACE:tordesillas_claim_area = { #Used by the Main countries during the "first
 				}
 			}
 			scope:target_area = {
-				every_province_in_area = {
-					add = population
-					add = province_capital.proximity
+				every_ownable_location_in_scripted_geography = { add = population }
+			}
+			# Bismarck: secure what we have settled first, then Portugal looks to Brazil.
+			if = {
+				limit = {
+					scope:target_area = { bismarck_tordesillas_settled_by = { country = scope:actor } }
 				}
+				add = 10000
+			}
+			if = {
+				limit = {
+					scope:actor = { tag = POR }
+					scope:target_area = { this = scripted_geography:bismarck_cr_brazil }
+				}
+				add = 5000
 			}
 		}
 		else = {
@@ -312,102 +222,33 @@ REPLACE:tordesillas_claim_conflicting_area = {
 	}
 
 	select_trigger = {
-		looking_for_a = area
-		target_flag = target_area
-		name = "tordesillas_claim_area_select_title"
-		none_available_msg_key = "steal_maps_no_areas"
-		column = { data = name }
-		visible = {
-			within_colonial_range_of = scope:actor
-
-			#Cannot claim anything in this regions
-			NOR = {
-				continent = continent:europe
-				sub_continent = sub_continent:south_asia
-				sub_continent = sub_continent:east_asia
-			}
-
-			#Only discovered
-			scope:actor = { has_discovered_area = prev }
-
-			#Only land areas
-			any_location_in_area = {
-				is_land = yes
-			}
-
-			#It needs to have unowned locations
-			any_location_in_area = {
-				has_owner = no
-			}
-
-			#Both countries have land or colonies already on it
-			any_ownable_location_in_area = {
-				has_owner = yes
-				is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_east_country
-			}
-			any_ownable_location_in_area = {
-				has_owner = yes
-				is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_west_country
-			}
-			any_province_definition_in_area = {
-				scope:actor = {
-					NOT = { has_colonial_claim = prev }
+		looking_for_a = scripted_geography
+		interaction_source_list = {
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_regions
+					add_to_list = source
 				}
 			}
 		}
-		#(root = location, scope:actor/recipient etc)
-		map_color = {
-			if = {
-				limit = {
-					situation:treaty_of_tordesillas ?= {
-						has_variable = var_east_country
-					}
-					has_owner = yes
-					top_owner ?= situation:treaty_of_tordesillas.var:var_east_country
-				}
-				value = top_owner.country_color
-			}
-			else_if = {
-				limit = {
-					situation:treaty_of_tordesillas ?= {
-						has_variable = var_west_country
-					}
-					has_owner = yes
-					top_owner ?= situation:treaty_of_tordesillas.var:var_west_country
-				}
-				value = top_owner.country_color
-			}
-			#This area has a conflict, more than one colony
-			else_if = {
-				limit = {
-					area = {
-						any_ownable_location_in_area = {
-							has_owner = yes
-							is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_east_country
-						}
-						any_ownable_location_in_area = {
-							has_owner = yes
-							is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_west_country
-						}
-					}
-				}
-				value = define:NMapColors|MAP_COLOR_HIGH
-			}
+		target_flag = target_area
+		name = "bismarck_tordesillas_claim_region_select_title"
+		none_available_msg_key = "bismarck_tordesillas_no_regions"
+		column = { data = name }
+		visible = {
+			# Both signatories have settled the region and the actor does not hold it.
+			bismarck_tordesillas_settled_by = { country = situation:treaty_of_tordesillas.var:var_east_country }
+			bismarck_tordesillas_settled_by = { country = situation:treaty_of_tordesillas.var:var_west_country }
+			NOT = { bismarck_tordesillas_region_held_by = { country = scope:actor } }
 		}
 	}
 
-
 	effect = {
-        #Claims the selected area for the scope actor
-		scope:target_area ?= {
-			every_province_definition_in_area = {
-				scope:actor ?= {
-					add_colonial_claim = {
-						province_definition = prev
-						reason = claim_reason_treaty_of_tordesillas
-						category = same_religion
-					}
-				}
+		custom_tooltip = {
+			text = bismarck_tordesillas_claim_region.tt
+			bismarck_tordesillas_grant_region = {
+				region = scope:target_area
+				country = scope:actor
 			}
 		}
 		c:PAP = {
@@ -514,124 +355,38 @@ REPLACE:tordesillas_revoke_claim = {
 	}
 
 	select_trigger = {
-		looking_for_a = area
-		target_flag = target_area
-		ai_interaction_source_list = {
-			#Get only the neighboring areas to areas already claimed by Actor, to avoid the AI choosing useless areas
-			every_area = {
-				limit = {
-					#Only discovered
-					scope:actor = { has_discovered_area = prev }
-					#Claimed Areas
-					any_province_definition_in_area = {
-						scope:actor ?= {
-							has_colonial_claim = prev
-						}
-					}
-				}
-				every_neighbor_area = {
-					limit = {
-						scope:actor = { has_discovered_area = prev }
-						#Areas claimed by the other signatory
-						any_province_definition_in_area = {
-							#If actor is var_west_country
-							trigger_if = {
-								limit = {
-									scope:actor ?= situation:treaty_of_tordesillas.var:var_west_country
-								}
-								situation:treaty_of_tordesillas.var:var_east_country ?= {
-									has_colonial_claim = prev
-								}
-							}
-							#If actor is var_east_country
-							trigger_else = {
-								situation:treaty_of_tordesillas.var:var_west_country ?= {
-									has_colonial_claim = prev
-								}
-							}
-						}
-					}
+		looking_for_a = scripted_geography
+		interaction_source_list = {
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_regions
 					add_to_list = source
 				}
 			}
 		}
-		name = "tordesillas_demand_colony_select_title"
-		none_available_msg_key = "steal_maps_no_areas"
+		target_flag = target_area
+		name = "bismarck_tordesillas_revoke_select_title"
+		none_available_msg_key = "bismarck_tordesillas_no_regions"
 		column = { data = name }
 		visible = {
-			#Only discovered
-			scope:actor = { has_discovered_area = prev }
-			#Areas claimed by the other signatory
-			any_province_definition_in_area = {
-				#If actor is var_west_country
-				trigger_if = {
-					limit = {
-						scope:actor ?= situation:treaty_of_tordesillas.var:var_west_country
-					}
-					situation:treaty_of_tordesillas.var:var_east_country ?= {
-						has_colonial_claim = prev
-					}
-				}
-				#If actor is var_east_country
-				trigger_else = {
-					situation:treaty_of_tordesillas.var:var_west_country ?= {
-						has_colonial_claim = prev
-					}
-				}
+			bismarck_tordesillas_region_in_reach_of = { country = scope:actor }
+			# Held by the other signatory, who has not settled it.
+			trigger_if = {
+				limit = { scope:actor = situation:treaty_of_tordesillas.var:var_west_country }
+				bismarck_tordesillas_region_held_by = { country = situation:treaty_of_tordesillas.var:var_east_country }
+				NOT = { bismarck_tordesillas_settled_by = { country = situation:treaty_of_tordesillas.var:var_east_country } }
 			}
-		}
-		#(root = location, scope:actor/recipient etc)
-		map_color = {
-			if = {
-				limit = {
-					situation:treaty_of_tordesillas ?= {
-						has_variable = var_east_country
-					}
-					has_owner = yes
-					top_owner ?= situation:treaty_of_tordesillas.var:var_east_country
-				}
-				value = top_owner.country_color
-			}
-			else_if = {
-				limit = {
-					situation:treaty_of_tordesillas ?= {
-						has_variable = var_west_country
-					}
-					has_owner = yes
-					top_owner ?= situation:treaty_of_tordesillas.var:var_west_country
-				}
-				value = top_owner.country_color
-			}
-			#This area has a conflict, more than one colony
-			else_if = {
-				limit = {
-					area = {
-						any_ownable_location_in_area = {
-							has_owner = yes
-							is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_east_country
-						}
-						any_ownable_location_in_area = {
-							has_owner = yes
-							is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_west_country
-						}
-					}
-				}
-				value = define:NMapColors|MAP_COLOR_LOW
-			}
-			#Neutral
-			else = {
-				value = define:NMapColors|MAP_COLOR_HIGH
+			trigger_else = {
+				bismarck_tordesillas_region_held_by = { country = situation:treaty_of_tordesillas.var:var_west_country }
+				NOT = { bismarck_tordesillas_settled_by = { country = situation:treaty_of_tordesillas.var:var_west_country } }
 			}
 		}
 	}
 
-
 	effect = {
-        #Remove the claims in the Area
-		scope:target_area ?= {
-			every_province_definition_in_area = {
-				remove_colonial_claim = this
-			}
+		custom_tooltip = {
+			text = bismarck_tordesillas_open_region.tt
+			bismarck_tordesillas_open_region = { region = scope:target_area }
 		}
 
 		c:PAP = {
@@ -692,17 +447,11 @@ REPLACE:violate_treaty_of_tordesillas = {
 			has_variable = var_east_country
 		}
 		scope:actor ?= {
-			trigger_if = {
-				limit = {
-					situation:treaty_of_tordesillas = {
-						has_variable = var_east_country
-					}
-				}
-				OR = {
-					religion = situation:treaty_of_tordesillas.var:var_east_country.religion
-					top_overlord ?= {
-						religion = situation:treaty_of_tordesillas.var:var_east_country.religion
-					}
+			# Bismarck: the treaty binds Catholics even after a signatory leaves the Church.
+			OR = {
+				religion = religion:catholic
+				top_overlord ?= {
+					religion = religion:catholic
 				}
 			}
 			NOT = {
@@ -833,44 +582,16 @@ REPLACE:stop_violate_treaty_of_tordesillas = {
 		scope:actor ?= {
 			remove_country_modifier = violate_treaty_of_tordesillas
 
-			#Abandon all colonial charters in provinces with a claim not owned by the actor
+			# Bismarck: abandon charters in every region held by another country, not only
+			# in those of the two signatories.
 			every_colonial_charter = {
-				save_scope_as = colonial_charter_scope
-				#If the actor is not the New country of the situation
-				if = {
-					limit = {
-						NOT = {scope:actor = situation:treaty_of_tordesillas.var:var_east_country }
-					}
-					#Scope to the New country
-					situation:treaty_of_tordesillas.var:var_east_country = {
-						#For each colonial claim of New Country
-						every_colonial_claim_province_definition = {
-							#Check if the province of the charter and the claim are the same
-							limit = {
-								this = scope:colonial_charter_scope.province_definition
-							}
-							#If so abandon the claim
-							abandon_colonial_charter = scope:colonial_charter_scope
-						}
+				limit = {
+					province_definition = {
+						bismarck_tordesillas_province_claimed = yes
+						scope:actor = { NOT = { has_colonial_claim = prev } }
 					}
 				}
-				if = {
-					limit = {
-						NOT = {scope:actor = situation:treaty_of_tordesillas.var:var_west_country }
-					}
-					#Scope to the New country
-					situation:treaty_of_tordesillas.var:var_west_country = {
-						#For each colonial claim of New Country
-						every_colonial_claim_province_definition = {
-							#Check if the province of the charter and the claim are the same
-							limit = {
-								this = scope:colonial_charter_scope.province_definition
-							}
-							#If so abandon the claim
-							abandon_colonial_charter = scope:colonial_charter_scope
-						}
-					}
-				}
+				abandon_colonial_charter = this
 			}
 		}
 	}
@@ -892,19 +613,21 @@ REPLACE:tordesillas_swap_claim = {
 	icon = tordesillas_demand_transfer_colony
 	type = situation
 
+	# Bismarck: from the start of the talks, not only after ratification.
 	potential = {
-		#The country has claims
 		scope:actor = {
+			religion = religion:catholic
 			any_colonial_claim_province_definition = {
 				count > 0
 			}
 		}
 	}
 
-	price = price:tordesillas_revoke_claim
+	# Bismarck: vanilla charged the price of revoking a claim.
+	price = price:tordesillas_swap_claim
 
 	cooldown = {
-		type = tordesillas_revoke_claim
+		type = tordesillas_swap_claim
 		years = 1
 	}
 
@@ -916,206 +639,97 @@ REPLACE:tordesillas_swap_claim = {
 		visible = {
 			situation:treaty_of_tordesillas = this
 			situation_is_active = yes
-			#Only Phase 2
-			situation:treaty_of_tordesillas.var:var_treaty_phase = 2.0
 		}
 	}
 
 	select_trigger = {
-		looking_for_a = area
-		target_flag = target_actor_area
+		looking_for_a = scripted_geography
 		interaction_source_list = {
-			#Save all the areas neighboring areas claimed by other countries
-			religion:catholic = {
-				every_country_in_religion = {
-					limit = {
-						NOT = {this = scope:actor}
-					}
-					every_colonial_claim_province_definition = {
-						area = {
-							#Add it to the list if it is not repeated
-							every_neighbor_area = {
-								limit = {
-									NOT = { is_in_list = source }
-								}
-								add_to_list = source
-							}
-						}
-					}
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_regions
+					add_to_list = source
 				}
 			}
 		}
-		name = "tordesillas_swap_claim_select_title"
-		none_available_msg_key = "steal_maps_no_areas"
+		target_flag = target_actor_region
+		name = "bismarck_tordesillas_swap_give_select_title"
+		none_available_msg_key = "bismarck_tordesillas_no_regions"
 		column = { data = name }
 		visible = {
-			#Only discovered
-			scope:actor = { has_discovered_area = prev }
-			#Only land areas
-			any_location_in_area = {
-				is_land = yes
-			}
-			#If this area is claimed by actor
-			scope:actor = {
-				any_colonial_claim_province_definition = {
-					area = {
-						this = root
-					}
-				}
-			}
+			bismarck_tordesillas_region_held_by = { country = scope:actor }
 		}
 	}
 
 	select_trigger = {
-		looking_for_a = area
-		target_flag = target_recipient_area
+		looking_for_a = scripted_geography
 		interaction_source_list = {
-			#Save all the areas neighboring our target area and claimed by other countries
-			religion:catholic = {
-				every_country_in_religion = {
-					limit = {
-						NOT = {this = scope:actor}
-					}
-					every_colonial_claim_province_definition = {
-						limit = {
-							area = {
-								any_neighbor_area = {
-									this = scope:target_actor_area
-								}
-								NOT = { is_in_list = source }
-							}
-						}
-						area = {
-							add_to_list = source
-						}
-					}
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_regions
+					add_to_list = source
 				}
 			}
 		}
-		name = "tordesillas_swap_claim_select_title"
-		none_available_msg_key = "steal_maps_no_areas"
+		target_flag = target_recipient_region
+		name = "bismarck_tordesillas_swap_get_select_title"
+		none_available_msg_key = "bismarck_tordesillas_no_regions"
 		column = { data = name }
 		visible = {
-			#Only discovered
-			scope:actor = { has_discovered_area = prev }
-			#Only land areas
-			any_location_in_area = {
-				is_land = yes
-			}
+			bismarck_tordesillas_region_held = yes
+			NOT = { bismarck_tordesillas_region_held_by = { country = scope:actor } }
 		}
 	}
-
 
 	effect = {
-		#Get the country that has the claim on the target_recipient_area
-		religion:catholic = {
-			every_country_in_religion = {
-				limit = {
-					NOT = {this = scope:actor}
-					any_colonial_claim_province_definition = {
-						area = {
-							scope:target_recipient_area ?= this
+		custom_tooltip = {
+			text = bismarck_tordesillas_swap.tt
+			religion:catholic = {
+				every_country_in_religion = {
+					limit = {
+						NOT = { this = scope:actor }
+						any_colonial_claim_province_definition = {
+							is_in_scripted_geography = scope:target_recipient_region
 						}
 					}
+					save_scope_as = target_country_scope
 				}
-				save_scope_as = target_country_scope
 			}
-		}
-		#Launch the event that asks for the swap of the area claims
-		scope:target_country_scope ?= {
-			trigger_event_non_silently = { id = treaty_of_tordesillas.6 days = 7 }
+			bismarck_tordesillas_save_site = {
+				region = scope:target_actor_region
+				site = bismarck_tordesillas_offered_site
+			}
+			bismarck_tordesillas_save_site = {
+				region = scope:target_recipient_region
+				site = bismarck_tordesillas_asked_site
+			}
+			scope:target_country_scope ?= {
+				trigger_event_non_silently = { id = bismarck_tordesillas.3 days = 7 }
+			}
 		}
 	}
 
 	ai_will_do = {
-		#This action should be used if the country prioritizes colonialism
-		add =  scope:actor.societal_value:land_vs_naval
-		add = {
-			value = {
-				add =  scope:actor.societal_value:outward_vs_inward
-				multiply = -1
-			}
-		}
+		# The AI only asks for a region it has settled, and only offers one it has not.
+		add = -100
 		if = {
-			limit = { scope:actor.modifier:bias_for_colonialist_policies > 0 }
-			add = {
-				value = {
-					value = scope:actor.modifier:bias_for_colonialist_policies
-				}
+			limit = {
+				scope:target_recipient_region = { bismarck_tordesillas_settled_by = { country = scope:actor } }
+				scope:target_actor_region = { NOT = { bismarck_tordesillas_settled_by = { country = scope:actor } } }
 			}
-		}
-		#We lose the utility of a charter in this area
-		scope:target_actor_area = {
-			every_province_in_area = {
-				subtract = population
-				subtract = province_capital.proximity
-			}
-		}
-		#We gain the utility of a charter in this area
-		scope:target_recipient_area = {
-			every_province_in_area = {
-				add = population
-				add = province_capital.proximity
-			}
-		}
-		#bias against doing anything
-		subtract = {
-			desc = "bias against doing stuff"
-			value = 1
+			add = 200
 		}
 	}
 }
 
+# Retired: the first region already costs little.
 REPLACE:tordesillas_free_claim_area = {
 	icon = tordesillas_demand_transfer_colony
 	type = situation
 
 	potential = {
-		situation:treaty_of_tordesillas = {
-			has_variable = var_west_country
-			has_variable = var_east_country
-		}
-		trigger_if = {
-			limit = {
-				situation:treaty_of_tordesillas = {
-					has_variable = var_west_country
-					has_variable = var_east_country
-				}
-			}
-			OR = {
-				scope:actor = situation:treaty_of_tordesillas.var:var_west_country
-				scope:actor = situation:treaty_of_tordesillas.var:var_east_country
-			}
-		}
-		#The country has no claims at all
-		scope:actor = {
-			any_colonial_claim_province_definition = {
-				count = 0
-			}
-		}
-		#The are no conflicting areas
-		situation:treaty_of_tordesillas.var:var_east_country ?= {
-			any_owned_location = {
-				count = 0
-				NOR = {
-					continent = continent:europe
-					sub_continent = sub_continent:south_asia
-					sub_continent = sub_continent:east_asia
-				}
-				area = {
-					any_ownable_location_in_area = {
-						has_owner = yes
-						is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_west_country
-					}
-				}
-			}
-		}
-		#Only Phase 1
-		situation:treaty_of_tordesillas.var:var_treaty_phase ?= 1.0
+		always = no
 	}
-
-	automation_tick = never
-	automation_tick_frequency = 12
 
 	select_trigger = {
 		looking_for_a = situation
@@ -1124,176 +738,23 @@ REPLACE:tordesillas_free_claim_area = {
 		column = { data = name }
 		visible = {
 			situation:treaty_of_tordesillas = this
-			situation_is_active = yes
 		}
 	}
 
-	select_trigger = {
-		looking_for_a = area
-		target_flag = target_area
-		name = "tordesillas_claim_area_select_title"
-		none_available_msg_key = "steal_maps_no_areas"
-		column = { data = name }
-		visible = {
-			within_colonial_range_of = scope:actor
-			#Cannot claim anything in this regions
-			NOR = {
-				continent = continent:europe
-				sub_continent = sub_continent:south_asia
-				sub_continent = sub_continent:east_asia
-			}
-			#Only discovered
-			scope:actor = { has_discovered_area = prev }
-			#Only land areas
-			any_location_in_area = {
-				is_land = yes
-			}
-			#It cannot have any non pagan country already on it
-			NOT = {
-				any_present_country = {
-					is_country_religion_pagan = no
-				}
-			}
-			#It needs to have unowned locations
-			any_location_in_area = {
-				is_ownable = yes
-				has_owner = no
-			}
-		}
-		enabled = {
-			#Nobody can have a claim already on it
-			custom_tooltip = {
-				text = tordesillas_claim_area.tt.no_claims_in_area
-				NOT = {
-					any_province_definition_in_area = {
-						OR = {
-							situation:treaty_of_tordesillas.var:var_west_country ?= {
-								has_colonial_claim = prev
-							}
-							situation:treaty_of_tordesillas.var:var_east_country ?= {
-								has_colonial_claim = prev
-							}
-						}
-					}
-				}
-			}
-		}
-		#(root = location, scope:actor/recipient etc)
-		map_color = {
-			if = {
-				limit = {
-					situation:treaty_of_tordesillas ?= {
-						has_variable = var_east_country
-					}
-					has_owner = yes
-					top_owner ?= situation:treaty_of_tordesillas.var:var_east_country
-				}
-				value = top_owner.country_color
-			}
-			else_if = {
-				limit = {
-					situation:treaty_of_tordesillas ?= {
-						has_variable = var_west_country
-					}
-					has_owner = yes
-					top_owner ?= situation:treaty_of_tordesillas.var:var_west_country
-				}
-				value = top_owner.country_color
-			}
-			#This area has a conflict, more than one colony
-			else_if = {
-				limit = {
-					area = {
-						any_ownable_location_in_area = {
-							has_owner = yes
-							is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_east_country
-						}
-						any_ownable_location_in_area = {
-							has_owner = yes
-							is_owned_or_owned_by_subjects_or_below_of = situation:treaty_of_tordesillas.var:var_west_country
-						}
-					}
-				}
-				value = define:NMapColors|MAP_COLOR_LOW
-			}
-			#Neutral
-			else = {
-				value = define:NMapColors|MAP_COLOR_HIGH
-			}
-		}
-	}
-
-
-	effect = {
-        #Claims the selected area for the scope actor
-		scope:target_area ?= {
-			every_province_definition_in_area = {
-				scope:actor ?= {
-					add_colonial_claim = {
-						province_definition = prev
-						reason = claim_reason_treaty_of_tordesillas
-						category = same_religion
-					}
-				}
-			}
-		}
-	}
+	effect = { }
 
 	ai_will_do = {
-		#Do it immediately
-		add = 100
+		add = -1000
 	}
 }
 
+# Retired: there is no line.
 REPLACE:tordesillas_move_the_line = {
 	icon = tordesillas_demand_transfer_colony
 	type = situation
 
 	potential = {
-		situation:treaty_of_tordesillas = {
-			has_variable = var_west_country
-			has_variable = var_east_country
-		}
-		trigger_if = {
-			limit = {
-				situation:treaty_of_tordesillas = {
-					has_variable = var_west_country
-					has_variable = var_east_country
-				}
-			}
-			OR = {
-				scope:actor = situation:treaty_of_tordesillas.var:var_west_country
-				scope:actor = situation:treaty_of_tordesillas.var:var_east_country
-			}
-		}
-		#Only Phase 1
-		situation:treaty_of_tordesillas.var:var_treaty_phase ?= 1.0
-	}
-
-	automation_tick = never
-	automation_tick_frequency = 12
-
-	price = price:tordesillas_move_the_line
-	price_modifier = {
-		value = 1
-		multiply = {
-			if = {
-				limit = {
-					exists = scope:target
-				}
-				if = {
-					limit = {
-						exists = scope:actor.var:var_tordesillas_moved_the_line
-					}
-					value = scope:actor.var:var_tordesillas_moved_the_line
-				}
-			}
-		}
-	}
-
-	cooldown = {
-		type = tordesillas_move_the_line
-		years = 1
+		always = no
 	}
 
 	select_trigger = {
@@ -1303,143 +764,23 @@ REPLACE:tordesillas_move_the_line = {
 		column = { data = name }
 		visible = {
 			situation:treaty_of_tordesillas = this
-			situation_is_active = yes
 		}
 	}
 
-	select_trigger = {
-		looking_for_a = province_definition
-		target_flag = target_province_definition
-		interaction_source_list = {
-			#Save all the province neighboring twice the province that contains the origin of the line and the origin province itself
-			situation:treaty_of_tordesillas.var:var_line_location = {
-				province_definition = {
-					add_to_list = source
-					every_neighbor_province_definition = {
-						every_neighbor_province_definition = {
-							limit = {
-								any_location_in_province_definition = {
-									is_land = yes
-								}
-							}
-							add_to_list = source
-						}
-					}
-				}
-			}
-		}
-		name = "choose_province"
-		none_available_msg_key = "migrate_pop_based_country_no_provinces"
-		column = { data = name }
-		visible = {
-			#Only discovered
-			area = {
-				scope:actor = { has_discovered_area = prev }
-			}
-		}
-	}
-
-	select_trigger = {
-		looking_for_a = location
-		source = target_province_definition
-		target_flag = target_location
-		name = "choose_location"
-		none_available_msg_key = "no_locations_available"
-		column = { data = name }
-		visible = {
-			is_land = yes
-			trigger_if = {
-				limit = {
-					scope:actor ?= situation:treaty_of_tordesillas.var:var_east_country
-				}
-				NOT = { is_east_of = situation:treaty_of_tordesillas.var:var_line_location }
-			}
-			trigger_else = {
-				is_east_of = situation:treaty_of_tordesillas.var:var_line_location
-			}
-		}
-	}
-
-	effect = {
-		custom_tooltip = {
-			text = tordesillas_move_the_line.tt
-			situation:treaty_of_tordesillas = {
-				set_variable = {
-					name = var_line_location
-					value = scope:target_location
-				}
-			}
-		}
-		custom_tooltip = {
-			text = tordesillas_move_the_line.tt2
-			situation:treaty_of_tordesillas = {
-				change_variable = { name = var_treaty_progress add = -5 }
-				clamp_variable = { name = var_treaty_progress max = 100 min = 0.0 }
-			}
-		}
-	}
+	effect = { }
 
 	ai_will_do = {
-		#This action is always positive so it should be done as much as possible if the country is interested in colonialism
-		add =  scope:actor.societal_value:land_vs_naval
-		add = {
-			value = {
-				add =  scope:actor.societal_value:outward_vs_inward
-				multiply = -1
-			}
-		}
-		if = {
-			limit = { scope:actor.modifier:bias_for_colonialist_policies > 0 }
-			add = {
-				value = {
-					value = scope:actor.modifier:bias_for_colonialist_policies
-				}
-			}
-		}
-		#bias against doing anything
-		subtract = {
-			desc = "bias against doing stuff"
-			value = 1
-		}
+		add = -1000
 	}
 }
 
+# Retired: there are no sides.
 REPLACE:tordesillas_swap_sides = {
 	icon = tordesillas_demand_transfer_colony
 	type = situation
 
 	potential = {
-		situation:treaty_of_tordesillas = {
-			has_variable = var_west_country
-			has_variable = var_east_country
-		}
-		trigger_if = {
-			limit = {
-				exists = situation:treaty_of_tordesillas.var:var_west_country
-				exists = situation:treaty_of_tordesillas.var:var_east_country
-			}
-			OR = {
-				scope:actor = situation:treaty_of_tordesillas.var:var_west_country
-				scope:actor = situation:treaty_of_tordesillas.var:var_east_country
-			}
-		}
-		trigger_else = {
-			always = no
-		}
-		#Only Phase 1
-		situation:treaty_of_tordesillas.var:var_treaty_phase ?= 1.0
-	}
-
-	ai_tick = monthly
-	ai_tick_frequency = 12
-	automation_tick = never
-	automation_tick_frequency = 12
-
-	price = price:tordesillas_swap_sides
-
-	cooldown = {
-		type = tordesillas_swap_sides
-		years = 1
+		always = no
 	}
 
 	select_trigger = {
@@ -1449,124 +790,12 @@ REPLACE:tordesillas_swap_sides = {
 		column = { data = name }
 		visible = {
 			situation:treaty_of_tordesillas = this
-			situation_is_active = yes
 		}
 	}
 
-	effect = {
-		if = {
-			limit ={
-				scope:actor = situation:treaty_of_tordesillas.var:var_west_country
-			}
-			situation:treaty_of_tordesillas.var:var_east_country = {
-				trigger_event_non_silently = { id = treaty_of_tordesillas.7 days = 7 }
-			}
-		}
-		else = {
-			situation:treaty_of_tordesillas.var:var_west_country = {
-				trigger_event_non_silently = { id = treaty_of_tordesillas.7 days = 7 }
-			}
-		}
-		custom_tooltip = {
-			text = tordesillas_move_the_line.tt2
-			situation:treaty_of_tordesillas = {
-				change_variable = { name = var_treaty_progress add = -5 }
-				clamp_variable = { name = var_treaty_progress max = 100 min = 0.0 }
-			}
-		}
-	}
+	effect = { }
 
 	ai_will_do = {
-		#This action is mostly useful for Humans, for AI will will consider the value of the claims we gain against the ones we use
-		add =  scope:actor.societal_value:land_vs_naval
-		add = {
-			value = {
-				add =  scope:actor.societal_value:outward_vs_inward
-				multiply = -1
-			}
-		}
-		if = {
-			limit = { scope:actor.modifier:bias_for_colonialist_policies > 0 }
-			add = {
-				value = {
-					value = scope:actor.modifier:bias_for_colonialist_policies
-				}
-			}
-		}
-		#Add the value of the East side
-		add = {
-			value = {
-				every_region = {
-					limit = {
-						continent != continent:europe
-						sub_continent != sub_continent:south_asia
-						sub_continent != sub_continent:east_asia
-					}
-					every_area_in_region = {
-						every_province_in_area = {
-							limit = {
-								any_location_in_province = {
-									is_ownable = yes
-									NAND = {
-										has_owner = yes
-										owner ?= { is_country_religion_pagan = no }
-									}
-									is_east_of = scope:target.var:var_line_location
-								}
-							}
-							add = population
-							add = province_capital.proximity
-						}
-					}
-				}
-			}
-			if = {
-				limit = {
-					#If we are the east country, this is the value that we are going to lose, so make it negative
-					scope:actor = situation:treaty_of_tordesillas.var:var_east_country
-				}
-				multiply = -1
-			}
-		}
-		#Add the value of the West side
-		add = {
-			value = {
-				every_region = {
-					limit = {
-						continent != continent:europe
-						sub_continent != sub_continent:south_asia
-						sub_continent != sub_continent:east_asia
-					}
-					every_area_in_region = {
-						every_province_in_area = {
-							limit = {
-								any_location_in_province = {
-									is_ownable = yes
-									NAND = {
-										has_owner = yes
-										owner ?= { is_country_religion_pagan = no }
-									}
-									NOT = { is_east_of = scope:target.var:var_line_location }
-								}
-							}
-							add = population
-							add = province_capital.proximity
-						}
-					}
-				}
-			}
-			if = {
-				limit = {
-					#If we are the west country, this is the value that we are going to lose, so make it negative
-					scope:actor = situation:treaty_of_tordesillas.var:var_west_country
-				}
-				multiply = -1
-			}
-		}
-		#bias against doing anything
-		subtract = {
-			desc = "bias against doing stuff"
-			value = 1
-		}
+		add = -1000
 	}
 }

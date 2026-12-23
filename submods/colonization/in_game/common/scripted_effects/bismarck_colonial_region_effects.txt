@@ -212,3 +212,35 @@ bismarck_record_colonial_founding = {
 		}
 	}
 }
+
+# situation:treaty_of_tordesillas scope: every colonial region, so that script can loop
+# over them. See docs/AGENT_TORDESILLAS.md.
+bismarck_tordesillas_list_regions = {
+	clear_variable_list = bismarck_tordesillas_regions
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_canada }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_acadia }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_ruperts_land }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_new_england }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_middle_colonies }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_chesapeake }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_carolinas }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_florida }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_louisiana }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_great_lakes }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_northern_mexico }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_mexico }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_central_america }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_greater_antilles }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_lesser_antilles }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_new_granada }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_venezuela }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_guiana }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_peru }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_chile }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_brazil }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_maranhao }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_la_plata }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_california }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_oregon }
+	add_to_variable_list = { name = bismarck_tordesillas_regions target = scripted_geography:bismarck_cr_alaska }
+}

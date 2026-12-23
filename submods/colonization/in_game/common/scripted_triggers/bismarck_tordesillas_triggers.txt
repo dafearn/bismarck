@@ -1,0 +1,135 @@
+﻿# Treaty of Tordesillas by colonial region. See docs/AGENT_TORDESILLAS.md.
+
+# Province definition scope: claimed under the treaty by anyone.
+bismarck_tordesillas_province_claimed = {
+	save_temporary_scope_as = bismarck_tordesillas_province
+	OR = {
+		situation:treaty_of_tordesillas.var:var_east_country ?= {
+			has_colonial_claim = scope:bismarck_tordesillas_province
+		}
+		situation:treaty_of_tordesillas.var:var_west_country ?= {
+			has_colonial_claim = scope:bismarck_tordesillas_province
+		}
+		situation:treaty_of_tordesillas = {
+			has_variable_list = bismarck_tordesillas_powers
+			any_in_list = {
+				variable = bismarck_tordesillas_powers
+				has_colonial_claim = scope:bismarck_tordesillas_province
+			}
+		}
+	}
+}
+
+# Scripted geography scope, as are the triggers below that do not say otherwise.
+bismarck_tordesillas_region_held = {
+	any_province_definition_in_scripted_geography = {
+		bismarck_tordesillas_province_claimed = yes
+	}
+}
+
+bismarck_tordesillas_region_held_by = {
+	any_province_definition_in_scripted_geography = {
+		save_temporary_scope_as = bismarck_tordesillas_province
+		$country$ ?= { has_colonial_claim = scope:bismarck_tordesillas_province }
+	}
+}
+
+# The country or one of its subjects owns settled land here.
+bismarck_tordesillas_settled_by = {
+	any_ownable_location_in_scripted_geography = {
+		has_owner = yes
+		top_owner ?= $country$
+		population > 0
+	}
+}
+
+# A Catholic power from outside the Americas, other than the country, has settled here.
+bismarck_tordesillas_settled_by_rival_of = {
+	any_ownable_location_in_scripted_geography = {
+		has_owner = yes
+		population > 0
+		NOT = { top_owner ?= $country$ }
+		top_owner ?= { bismarck_tordesillas_can_hold_regions = yes }
+	}
+}
+
+bismarck_tordesillas_settled_by_catholics = {
+	any_ownable_location_in_scripted_geography = {
+		has_owner = yes
+		population > 0
+		top_owner ?= { bismarck_tordesillas_can_hold_regions = yes }
+	}
+}
+
+# Country scope.
+bismarck_tordesillas_can_hold_regions = {
+	religion = religion:catholic
+	is_subject = no
+	is_rebel_country = no
+	capital ?= { NOT = { continent = continent:america } }
+}
+
+# Country scope, scope:bismarck_tordesillas_region = the region.
+bismarck_tordesillas_has_settled_saved_region = {
+	save_temporary_scope_as = bismarck_tordesillas_settler
+	scope:bismarck_tordesillas_region = {
+		bismarck_tordesillas_settled_by = { country = scope:bismarck_tordesillas_settler }
+	}
+}
+
+# Protected from lapsing (30 years from ratification or from an exchange).
+bismarck_tordesillas_is_protected = {
+	save_temporary_scope_as = bismarck_tordesillas_checked_region
+	situation:treaty_of_tordesillas = {
+		has_variable_list = bismarck_tordesillas_protected
+		is_target_in_variable_list = {
+			name = bismarck_tordesillas_protected
+			target = scope:bismarck_tordesillas_checked_region
+		}
+	}
+}
+
+# scope:bismarck_tordesillas_reviewed has a colonial charter running here.
+bismarck_tordesillas_chartered_by_reviewed = {
+	save_temporary_scope_as = bismarck_tordesillas_checked_region
+	scope:bismarck_tordesillas_reviewed = {
+		any_colonial_charter = {
+			province_definition = {
+				is_in_scripted_geography = scope:bismarck_tordesillas_checked_region
+			}
+		}
+	}
+}
+
+# At least one area is discovered and in colonial range of the country.
+bismarck_tordesillas_region_in_reach_of = {
+	any_area_in_scripted_geography = {
+		save_temporary_scope_as = bismarck_tordesillas_area
+		within_colonial_range_of = $country$
+		$country$ = { has_discovered_area = scope:bismarck_tordesillas_area }
+	}
+}
+
+# Location scope: in a region held by a Catholic power that is not a signatory.
+bismarck_tordesillas_location_of_other_power = {
+	save_temporary_scope_as = bismarck_tordesillas_location
+	situation:treaty_of_tordesillas = {
+		has_variable_list = bismarck_tordesillas_powers
+		any_in_list = {
+			variable = bismarck_tordesillas_powers
+			has_colonial_claim = scope:bismarck_tordesillas_location.province_definition
+		}
+	}
+}
+
+# Location scope: owned by such a power or its subjects.
+bismarck_tordesillas_owned_by_other_power = {
+	save_temporary_scope_as = bismarck_tordesillas_location
+	situation:treaty_of_tordesillas = {
+		has_variable_list = bismarck_tordesillas_powers
+		any_in_list = {
+			variable = bismarck_tordesillas_powers
+			this = scope:bismarck_tordesillas_location.top_owner
+		}
+	}
+}

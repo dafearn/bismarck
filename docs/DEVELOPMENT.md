@@ -34,6 +34,7 @@ The root [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) contain identic
 - [War history](AGENT_WAR_HISTORY.md): save-stored chronicle of human wars, hooks, viewer decision, limits, and unverified test plan.
 - [Colonization pacing](AGENT_COLONIZATION_PACING.md): stepped colonial range, Iberian boosts, tropical friction, riskier exploration, coast-first Africa, 26 colonial regions with one colonial nation each, AI historical colonizers; partly tested.
 - [Colonial flavor](AGENT_COLONIAL_FLAVOR.md): 60 colonial events, race for the New World, treaty ports, colonial nation names; untested.
+- [Treaty of Tordesillas by region](AGENT_TORDESILLAS.md): the treaty reserves whole colonial regions for one Catholic country each instead of drawing a line; untested.
 - [Colonization research](AGENT_COLONIZATION_RESEARCH.md): research report and phased design for colonization.
 - [Debug console](AGENT_DEBUG_CONSOLE.md): integrated debug shortcut, source attribution, scan-code input workflow, production checksums, and runtime evidence.
 - [Player diplomatic alerts](AGENT_PLAYER_DIPLO_ALERTS.md): blinking banner and sound for offers from human players, two-template GUI override, alternatives ruled out; unverified in game.

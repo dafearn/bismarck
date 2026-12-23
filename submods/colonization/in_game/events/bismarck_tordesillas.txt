@@ -1,0 +1,118 @@
+﻿# Treaty of Tordesillas by colonial region. .1 and .2 fire from
+# bismarck_tordesillas_effects.txt, .3 from the Exchange Regions action.
+# See docs/AGENT_TORDESILLAS.md.
+namespace = bismarck_tordesillas
+
+bismarck_tordesillas.1 = { # A region is awarded after ratification
+	type = country_event
+	category = situation_event
+	title = bismarck_tordesillas.1.title
+	desc = bismarck_tordesillas.1.desc
+	outcome = positive
+	image = "gfx/interface/illustrations/situation/treaty_of_tordesillas.dds"
+
+	option = {
+		name = bismarck_tordesillas.1.a
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_tordesillas.2 = { # A region lapses
+	type = country_event
+	category = situation_event
+	title = bismarck_tordesillas.2.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { religion = religion:catholic } }
+				desc = bismarck_tordesillas.2.desc_left_church
+			}
+			triggered_desc = {
+				desc = bismarck_tordesillas.2.desc
+			}
+		}
+	}
+	outcome = negative
+	image = "gfx/interface/illustrations/situation/treaty_of_tordesillas.dds"
+
+	option = {
+		name = bismarck_tordesillas.2.a
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_tordesillas.3 = { # scope:actor offers to exchange regions
+	type = country_event
+	category = situation_event
+	title = bismarck_tordesillas.3.title
+	desc = bismarck_tordesillas.3.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/treaty_of_tordesillas.dds"
+
+	major = yes
+	major_trigger = {
+		this = scope:actor
+	}
+
+	option = {
+		name = bismarck_tordesillas.3.a
+		scope:actor ?= {
+			add_opinion = { target = root modifier = accepted_demands_modifier }
+		}
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_right }
+		custom_tooltip = {
+			text = bismarck_tordesillas.3.a.tt
+			# Either region may have changed hands while the offer was open.
+			if = {
+				limit = {
+					is_situation_active = situation:treaty_of_tordesillas
+					exists = scope:actor
+					scope:target_actor_region = { bismarck_tordesillas_region_held_by = { country = scope:actor } }
+					scope:target_recipient_region = { bismarck_tordesillas_region_held_by = { country = root } }
+				}
+				bismarck_tordesillas_grant_region = {
+					region = scope:target_actor_region
+					country = root
+				}
+				bismarck_tordesillas_grant_region = {
+					region = scope:target_recipient_region
+					country = scope:actor
+				}
+				situation:treaty_of_tordesillas = {
+					bismarck_tordesillas_protect_region = { region = scope:target_actor_region }
+					bismarck_tordesillas_protect_region = { region = scope:target_recipient_region }
+				}
+			}
+		}
+		ai_will_select = {
+			value = 5
+			# Never give up a region we have settled.
+			if = {
+				limit = {
+					scope:target_recipient_region = { bismarck_tordesillas_settled_by = { country = root } }
+				}
+				add = -100
+			}
+			if = {
+				limit = {
+					OR = {
+						is_rival_of = scope:actor
+						is_enemy_of = scope:actor
+					}
+				}
+				add = -100
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_tordesillas.3.b
+		scope:actor ?= {
+			add_opinion = { target = root modifier = declined_demands_modifier }
+		}
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
+		ai_will_select = {
+			value = 0
+		}
+	}
+}
