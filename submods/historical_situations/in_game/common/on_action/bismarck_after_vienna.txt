@@ -1,0 +1,163 @@
+﻿# After Vienna. See docs/AGENT_SITUATION_AFTER_VIENNA.md.
+# Defeats that can start the situation, and the fights that fill the ledger once it runs.
+
+# root = the besieger who took it, scope:target = the location.
+on_siege_won = { on_actions = { bismarck_hs_vie_siege_shock bismarck_hs_vie_siege_ledger } }
+# scope:actor = winning unit, scope:target = losing unit.
+on_great_battle_won = { on_actions = { bismarck_hs_vie_battle_shock } }
+# scope:actor = winning unit, scope:target = losing unit, scope:war_score = score won by the battle.
+on_battle_won = { on_actions = { bismarck_hs_vie_battle_ledger } }
+# root = each country in the war in turn, scope:winner, scope:loser, scope:war.
+on_ending_war = { on_actions = { bismarck_hs_vie_war_shock } }
+
+bismarck_hs_vie_siege_shock = {
+	trigger = {
+		current_date >= 1650.1.1
+		current_date < 1750.1.1
+		NOT = { is_situation_active = situation:bismarck_after_vienna }
+		religion.group = religion_group:christian
+		scope:target ?= {
+			OR = {
+				is_capital = yes
+				location_rank = location_rank:city
+				location_rank = location_rank:megalopolis
+			}
+			owner ?= { bismarck_hs_vie_sultan_power = yes }
+		}
+	}
+	effect = {
+		scope:target.owner ?= {
+			set_variable = { name = bismarck_hs_vie_shaken value = 1 years = 2 }
+		}
+	}
+}
+
+bismarck_hs_vie_battle_shock = {
+	trigger = {
+		current_date >= 1650.1.1
+		current_date < 1750.1.1
+		NOT = { is_situation_active = situation:bismarck_after_vienna }
+		scope:actor ?= {
+			is_navy = no
+			owner ?= { religion.group = religion_group:christian }
+		}
+		scope:target ?= {
+			owner ?= { bismarck_hs_vie_sultan_power = yes }
+		}
+	}
+	effect = {
+		scope:target.owner ?= {
+			set_variable = { name = bismarck_hs_vie_shaken value = 1 years = 2 }
+		}
+	}
+}
+
+bismarck_hs_vie_war_shock = {
+	trigger = {
+		current_date >= 1650.1.1
+		current_date < 1750.1.1
+		NOT = { is_situation_active = situation:bismarck_after_vienna }
+		scope:loser ?= root
+		scope:winner ?= { religion.group = religion_group:christian }
+		bismarck_hs_vie_sultan_power = yes
+	}
+	effect = {
+		set_variable = { name = bismarck_hs_vie_shaken value = 1 years = 2 }
+	}
+}
+
+bismarck_hs_vie_siege_ledger = {
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		OR = {
+			AND = {
+				bismarck_hs_vie_is_member = yes
+				scope:target ?= {
+					owner ?= {
+						OR = {
+							bismarck_hs_vie_is_sultan = yes
+							is_subject_of = situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan
+						}
+					}
+				}
+			}
+			AND = {
+				bismarck_hs_vie_is_sultan = yes
+				scope:target ?= {
+					owner ?= {
+						OR = {
+							this = root
+							bismarck_hs_vie_is_member = yes
+						}
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { bismarck_hs_vie_is_sultan = yes }
+			situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = -2 } }
+		}
+		else_if = {
+			limit = {
+				scope:target = {
+					OR = {
+						is_capital = yes
+						location_rank = location_rank:city
+						location_rank = location_rank:megalopolis
+					}
+				}
+			}
+			bismarck_hs_vie_write_down = { AMOUNT = 8 }
+			situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = 5 } }
+		}
+		else = {
+			bismarck_hs_vie_write_down = { AMOUNT = 4 }
+			situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = 2 } }
+		}
+	}
+}
+
+bismarck_hs_vie_battle_ledger = {
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		exists = scope:actor.owner
+		exists = scope:target.owner
+		OR = {
+			AND = {
+				scope:actor.owner = { bismarck_hs_vie_is_member = yes }
+				scope:target.owner = { bismarck_hs_vie_is_sultan = yes }
+			}
+			AND = {
+				scope:actor.owner = { bismarck_hs_vie_is_sultan = yes }
+				scope:target.owner = { bismarck_hs_vie_is_member = yes }
+			}
+		}
+	}
+	effect = {
+		save_scope_value_as = {
+			name = bismarck_hs_vie_battle_weight
+			value = {
+				value = scope:war_score
+				min = 1
+				max = 6
+			}
+		}
+		if = {
+			limit = { scope:actor.owner = { bismarck_hs_vie_is_member = yes } }
+			scope:actor.owner = {
+				bismarck_hs_vie_write_down = { AMOUNT = scope:bismarck_hs_vie_battle_weight }
+			}
+			situation:bismarck_after_vienna = {
+				bismarck_hs_vie_press = { AMOUNT = scope:bismarck_hs_vie_battle_weight }
+			}
+		}
+		else = {
+			situation:bismarck_after_vienna = {
+				change_variable = { name = bismarck_hs_vie_pressure subtract = scope:bismarck_hs_vie_battle_weight }
+				clamp_variable = { name = bismarck_hs_vie_pressure min = 0 max = 100 }
+			}
+		}
+	}
+}

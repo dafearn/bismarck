@@ -1,0 +1,12 @@
+﻿# Whose Sea Is It? See docs/AGENT_SITUATION_WHOSE_SEA.md.
+
+# Given by bismarck_hs_mar.41 after six months of notice.
+cb_bismarck_hs_mar_quarrel = {
+	create_visible = {
+		always = no
+	}
+	create_enabled = {
+		always = no
+	}
+	war_goal_type = naval
+}

@@ -1,0 +1,84 @@
+﻿# After Vienna. See docs/AGENT_SITUATION_AFTER_VIENNA.md.
+
+
+# Any scope: what all members together have done in the war.
+bismarck_hs_vie_ledger_total = {
+	value = 0
+	every_country = {
+		limit = { bismarck_hs_vie_is_member = yes }
+		add = var:bismarck_hs_vie_ledger
+	}
+	min = 1
+}
+
+# Country scope: our part of the ledger, in percent.
+bismarck_hs_vie_share_now = {
+	value = var:bismarck_hs_vie_ledger
+	multiply = 100
+	divide = bismarck_hs_vie_ledger_total
+}
+
+# Any scope: how many locations a congress would give away today. A quarter of the marked land that
+# the sultan holds, times the pressure.
+bismarck_hs_vie_table_now = {
+	value = 0
+	situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= {
+		every_owned_location = {
+			limit = {
+				is_capital = no
+				bismarck_hs_vie_marked = yes
+			}
+			add = 1
+		}
+	}
+	multiply = situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure
+	multiply = 0.0025
+	floor = yes
+}
+
+# Country scope: how many of them would be ours.
+bismarck_hs_vie_award_now = {
+	value = bismarck_hs_vie_table_now
+	multiply = bismarck_hs_vie_share_now
+	multiply = 0.01
+	round = yes
+	min = 0
+}
+
+# Location scope: which land a member is given first. scope:bismarck_hs_vie_heir is the member.
+bismarck_hs_vie_award_order = {
+	value = 0
+	if = {
+		limit = { controller ?= scope:bismarck_hs_vie_heir }
+		add = 1000
+	}
+	else_if = {
+		limit = { controller ?= { bismarck_hs_vie_is_member = yes } }
+		add = 400
+	}
+	if = {
+		limit = {
+			any_neighbor_location = { owner ?= scope:bismarck_hs_vie_heir }
+		}
+		add = 500
+	}
+	subtract = {
+		value = "distance_to_squared(scope:bismarck_hs_vie_heir.capital)"
+		multiply = 0.0001
+		max = 300
+	}
+}
+
+# Country scope.
+bismarck_hs_vie_half_year = {
+	value = monthly_income_total
+	multiply = 6
+	min = 10
+	max = 3000
+}
+bismarck_hs_vie_year = {
+	value = monthly_income_total
+	multiply = 12
+	min = 25
+	max = 5000
+}

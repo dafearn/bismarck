@@ -1,0 +1,30 @@
+﻿# After Vienna. See docs/AGENT_SITUATION_AFTER_VIENNA.md.
+
+# All of these have end dates.
+bismarck_hs_vie_oath_breaker = {
+	game_data = { category = country }
+	diplomatic_reputation = -1
+	monthly_prestige = -0.1
+}
+
+bismarck_hs_vie_new_army = {
+	game_data = { category = country }
+	land_morale_modifier = 0.05
+	monthly_army_tradition = 0.05
+}
+
+bismarck_hs_vie_counted_villages = {
+	game_data = { category = country }
+	tax_income_efficiency = 0.05
+}
+
+bismarck_hs_vie_years_of_peace = {
+	game_data = { category = country }
+	global_estate_target_satisfaction = 0.05
+}
+
+bismarck_hs_vie_restored_name = {
+	game_data = { category = country }
+	monthly_prestige = 0.2
+	diplomatic_reputation = 1
+}

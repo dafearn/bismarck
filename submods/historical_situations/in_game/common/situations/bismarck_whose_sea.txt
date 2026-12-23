@@ -1,0 +1,248 @@
+﻿# Whose Sea Is It? See docs/AGENT_SITUATION_WHOSE_SEA.md.
+# Two sea powers compete for the carrying trade of northern Europe. Variables on the situation:
+#   bismarck_hs_mar_first, _second   the two rivals
+#   bismarck_hs_mar_balance          command of the sea: 100 is all the first rival's, 0 all the second's
+#   bismarck_hs_mar_openness         percent of the trade that sails under open flags
+# On countries: _policy (1 open, 2 closed), _share (percent), _side and _secret (a rival).
+bismarck_whose_sea = {
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	hint_tag = hint_bismarck_whose_sea
+
+	can_start = {
+		current_date >= 1600.1.1
+		current_date < 1720.1.1
+		bismarck_hs_may_start = { key = bismarck_whose_sea }
+		bismarck_hs_enough_players = { participant = bismarck_hs_mar_participant }
+		custom_tooltip = {
+			text = bismarck_hs_mar_two_contenders_tt
+			any_country = {
+				count >= 2
+				bismarck_hs_mar_contender = yes
+			}
+		}
+	}
+
+	outcome = {
+		name = "bismarck_hs_mar_outcome_treaty"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_mar_outcome_treaty_tt
+				situation:bismarck_whose_sea = { has_variable = bismarck_hs_mar_treaty_signed }
+			}
+		}
+		effect = {
+			situation:bismarck_whose_sea = { bismarck_hs_mar_sign_treaty_terms = yes }
+			every_country = {
+				limit = { can_see_situation = situation:bismarck_whose_sea }
+				trigger_event_non_silently = bismarck_hs_mar.50
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_hs_mar_outcome_union"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_mar_outcome_union_tt
+				bismarck_hs_mar_rivals_joined = yes
+			}
+		}
+		effect = {
+			every_country = {
+				limit = { can_see_situation = situation:bismarck_whose_sea }
+				trigger_event_non_silently = bismarck_hs_mar.52
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_hs_mar_outcome_command"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_mar_outcome_command_tt
+				bismarck_hs_mar_rivals_stand = yes
+				OR = {
+					situation:bismarck_whose_sea.var:bismarck_hs_mar_balance >= 100
+					situation:bismarck_whose_sea.var:bismarck_hs_mar_balance <= 0
+				}
+			}
+		}
+		effect = {
+			situation:bismarck_whose_sea = { bismarck_hs_mar_command_terms = yes }
+			every_country = {
+				limit = { can_see_situation = situation:bismarck_whose_sea }
+				trigger_event_non_silently = bismarck_hs_mar.51
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_hs_mar_outcome_quiet"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_mar_outcome_quiet_tt
+				bismarck_hs_mar_rivals_joined = no
+				OR = {
+					bismarck_hs_mar_rivals_stand = no
+					situation:bismarck_whose_sea = { years_since_situation_start >= 80 }
+				}
+			}
+		}
+		effect = {
+			every_country = {
+				limit = { can_see_situation = situation:bismarck_whose_sea }
+				trigger_event_non_silently = bismarck_hs_mar.53
+			}
+		}
+	}
+
+	visible = {
+		OR = {
+			has_variable = bismarck_hs_mar_policy
+			bismarck_hs_mar_is_trader = yes
+		}
+	}
+
+	on_start = {
+		bismarck_hs_mark_started = { key = bismarck_whose_sea }
+		ordered_country = {
+			limit = { bismarck_hs_mar_contender = yes }
+			order_by = bismarck_hs_mar_rival_order
+			max = 1
+			check_range_bounds = no
+			save_scope_as = bismarck_hs_mar_one
+		}
+		ordered_country = {
+			limit = {
+				bismarck_hs_mar_contender = yes
+				NOT = { this = scope:bismarck_hs_mar_one }
+			}
+			order_by = bismarck_hs_mar_rival_order
+			max = 1
+			check_range_bounds = no
+			save_scope_as = bismarck_hs_mar_two
+		}
+		set_variable = { name = bismarck_hs_mar_first value = scope:bismarck_hs_mar_one }
+		set_variable = { name = bismarck_hs_mar_second value = scope:bismarck_hs_mar_two }
+		set_variable = { name = bismarck_hs_mar_balance value = 50 }
+		bismarck_hs_mar_measure = yes
+		every_country = {
+			limit = {
+				bismarck_hs_mar_is_trader = yes
+				OR = {
+					bismarck_hs_mar_is_rival = yes
+					is_ai = no
+					var:bismarck_hs_mar_share >= 4
+				}
+			}
+			set_variable = { name = bismarck_hs_mar_asked years = 5 }
+			trigger_event_non_silently = bismarck_hs_mar.1
+		}
+	}
+
+	on_monthly = {
+		if = {
+			limit = { bismarck_hs_mar_rivals_stand = yes }
+			bismarck_hs_mar_monthly = yes
+		}
+	}
+
+	on_ended = {
+		every_country = {
+			limit = {
+				OR = {
+					has_variable = bismarck_hs_mar_policy
+					has_variable = bismarck_hs_mar_side
+					has_variable = bismarck_hs_mar_share
+				}
+			}
+			bismarck_hs_mar_retire = yes
+			clear_variable_list = bismarck_hs_mar_grievances
+		}
+		remove_variable = bismarck_hs_mar_treaty_signed
+	}
+
+	tooltip = {
+		if = {
+			limit = {
+				owner ?= { bismarck_hs_mar_is_rival = yes }
+			}
+			custom_tooltip = bismarck_hs_mar_map_rival_tt
+		}
+		else_if = {
+			limit = {
+				owner ?= { bismarck_hs_mar_backs = { PATRON = scope:target.var:bismarck_hs_mar_first } }
+			}
+			custom_tooltip = bismarck_hs_mar_map_backs_first_tt
+		}
+		else_if = {
+			limit = {
+				owner ?= { bismarck_hs_mar_backs = { PATRON = scope:target.var:bismarck_hs_mar_second } }
+			}
+			custom_tooltip = bismarck_hs_mar_map_backs_second_tt
+		}
+		if = {
+			limit = {
+				owner ?= { bismarck_hs_mar_is_open = yes }
+			}
+			custom_tooltip = bismarck_hs_mar_map_open_tt
+		}
+		else_if = {
+			limit = {
+				owner ?= { bismarck_hs_mar_is_closed = yes }
+			}
+			custom_tooltip = bismarck_hs_mar_map_closed_tt
+		}
+	}
+
+	# Whose side: the rivals and their backers in the rivals' colors.
+	map_color = {
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						this = scope:target.var:bismarck_hs_mar_first
+						bismarck_hs_mar_backs = { PATRON = scope:target.var:bismarck_hs_mar_first }
+					}
+				}
+			}
+			value = scope:target.var:bismarck_hs_mar_first.country_color
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					OR = {
+						this = scope:target.var:bismarck_hs_mar_second
+						bismarck_hs_mar_backs = { PATRON = scope:target.var:bismarck_hs_mar_second }
+					}
+				}
+			}
+			value = scope:target.var:bismarck_hs_mar_second.country_color
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+
+	# Stripes: open or closed sea.
+	secondary_map_color = {
+		if = {
+			limit = {
+				owner ?= { bismarck_hs_mar_is_open = yes }
+			}
+			value = green
+		}
+		else_if = {
+			limit = {
+				owner ?= { bismarck_hs_mar_is_closed = yes }
+			}
+			value = red
+		}
+	}
+
+	legend_key = {
+		desc = "bismarck_hs_mar_legend_open"
+		color = green
+	}
+	legend_key = {
+		desc = "bismarck_hs_mar_legend_closed"
+		color = red
+	}
+}

@@ -1,0 +1,257 @@
+﻿# After Vienna. See docs/AGENT_SITUATION_AFTER_VIENNA.md.
+
+
+# Location scope: land in Europe or on the Black Sea that the League fights for.
+bismarck_hs_vie_in_danube = {
+	OR = {
+		region = region:carpathia_region
+		area = area:slovenia_area
+		area = area:slavonia_area
+		area = area:bosnia_area
+		area = area:serbia_area
+		area = area:bulgaria_area
+	}
+}
+bismarck_hs_vie_in_sea = {
+	OR = {
+		area = area:croatia_area
+		area = area:albania_area
+		area = area:morea_area
+		area = area:northern_greece_area
+		area = area:aegean_archipelago_area
+	}
+}
+bismarck_hs_vie_in_black_sea = {
+	OR = {
+		region = region:steppes_region
+		region = region:ruthenia_region
+		area = area:moldavia_area
+	}
+}
+bismarck_hs_vie_in_caucasus = {
+	region = region:caucasus_region
+}
+
+# Location scope: in the land that MEMBER marked for itself.
+bismarck_hs_vie_marked_by = {
+	OR = {
+		AND = {
+			$MEMBER$ = { var:bismarck_hs_vie_front = 1 }
+			bismarck_hs_vie_in_danube = yes
+		}
+		AND = {
+			$MEMBER$ = { var:bismarck_hs_vie_front = 2 }
+			bismarck_hs_vie_in_sea = yes
+		}
+		AND = {
+			$MEMBER$ = { var:bismarck_hs_vie_front = 3 }
+			bismarck_hs_vie_in_black_sea = yes
+		}
+		AND = {
+			$MEMBER$ = { var:bismarck_hs_vie_front = 4 }
+			bismarck_hs_vie_in_caucasus = yes
+		}
+	}
+}
+
+# Location scope: in the land that any member marked. bismarck_hs_vie_count keeps the four variables.
+bismarck_hs_vie_marked = {
+	OR = {
+		AND = {
+			situation:bismarck_after_vienna = { has_variable = bismarck_hs_vie_front_1 }
+			bismarck_hs_vie_in_danube = yes
+		}
+		AND = {
+			situation:bismarck_after_vienna = { has_variable = bismarck_hs_vie_front_2 }
+			bismarck_hs_vie_in_sea = yes
+		}
+		AND = {
+			situation:bismarck_after_vienna = { has_variable = bismarck_hs_vie_front_3 }
+			bismarck_hs_vie_in_black_sea = yes
+		}
+		AND = {
+			situation:bismarck_after_vienna = { has_variable = bismarck_hs_vie_front_4 }
+			bismarck_hs_vie_in_caucasus = yes
+		}
+	}
+}
+
+# Country scope: a Muslim empire with a great deal of land in the Balkans and Hungary.
+bismarck_hs_vie_sultan_power = {
+	country_type = location
+	is_rebel_country = no
+	is_subject = no
+	religion.group = religion_group:muslim
+	any_owned_location = {
+		count >= 40
+		OR = {
+			region = region:balkan_region
+			region = region:carpathia_region
+		}
+	}
+}
+
+# Country scope: the empire that this is about, before and after the situation starts.
+bismarck_hs_vie_is_sultan = {
+	OR = {
+		AND = {
+			has_variable = bismarck_hs_vie_shaken
+			NOT = { is_situation_active = situation:bismarck_after_vienna }
+			bismarck_hs_vie_sultan_power = yes
+		}
+		AND = {
+			is_situation_active = situation:bismarck_after_vienna
+			situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= this
+		}
+	}
+}
+
+# Country scope: a Christian state with a reason to join the League.
+bismarck_hs_vie_eligible = {
+	country_type = location
+	is_rebel_country = no
+	is_subject = no
+	religion.group = religion_group:christian
+	NOT = { bismarck_hs_vie_is_sultan = yes }
+	# Once the situation runs the empire is known, so the whole world need not be searched for it.
+	trigger_if = {
+		limit = { is_situation_active = situation:bismarck_after_vienna }
+		save_temporary_scope_as = bismarck_hs_vie_candidate
+		situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= { bismarck_hs_vie_concerns_candidate = yes }
+	}
+	trigger_else = {
+		save_temporary_scope_as = bismarck_hs_vie_candidate
+		any_country = {
+			has_variable = bismarck_hs_vie_shaken
+			bismarck_hs_vie_sultan_power = yes
+			bismarck_hs_vie_concerns_candidate = yes
+		}
+	}
+}
+
+# The empire's scope: near enough to scope:bismarck_hs_vie_candidate, and no friend of it.
+bismarck_hs_vie_concerns_candidate = {
+	NOT = { is_allied_with = { target = scope:bismarck_hs_vie_candidate } }
+	OR = {
+		is_neighbor_of_country_or_across_one_seazone = scope:bismarck_hs_vie_candidate
+		is_at_war_with = scope:bismarck_hs_vie_candidate
+		scope:bismarck_hs_vie_candidate = {
+			OR = {
+				this ?= c:PAP
+				AND = {
+					OR = {
+						is_great_power = yes
+						is_ai = no
+					}
+					capital ?= {
+						OR = {
+							region = region:south_german_region
+							region = region:italy_region
+							region = region:carpathia_region
+							region = region:balkan_region
+							region = region:ruthenia_region
+							region = region:russian_region
+							region = region:caucasus_region
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Country scope: used to count players.
+bismarck_hs_vie_participant = {
+	OR = {
+		bismarck_hs_vie_is_sultan = yes
+		bismarck_hs_vie_eligible = yes
+	}
+}
+
+# Country scope: sworn to the League. Its value is the land it marked: 1 the Danube, 2 the sea,
+# 3 the Black Sea, 4 the Caucasus.
+bismarck_hs_vie_is_member = {
+	has_variable = bismarck_hs_vie_front
+	is_subject = no
+}
+
+# Country scope: at war with the sultan.
+bismarck_hs_vie_is_fighting = {
+	is_at_war_with = situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan
+}
+
+# Country scope: a member other than this one is at war with the sultan.
+bismarck_hs_vie_others_fighting = {
+	any_country = {
+		bismarck_hs_vie_is_member = yes
+		bismarck_hs_vie_is_fighting = yes
+		NOT = { this = prev }
+	}
+}
+
+# Country scope: a small state in the middle that both sides would like to have.
+bismarck_hs_vie_is_borderland = {
+	country_type = location
+	is_rebel_country = no
+	religion.group = religion_group:christian
+	NOT = { bismarck_hs_vie_is_sultan = yes }
+	NOT = { has_variable = bismarck_hs_vie_front }
+	is_great_power = no
+	OR = {
+		is_subject = no
+		is_subject_of = situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan
+	}
+	capital ?= {
+		OR = {
+			region = region:carpathia_region
+			region = region:caucasus_region
+		}
+	}
+}
+
+# Country scope: could be brought in on the Rhine, against MEMBER.
+bismarck_hs_vie_friend_on_the_rhine = {
+	country_type = location
+	is_rebel_country = no
+	is_subject = no
+	is_great_power = yes
+	religion.group = religion_group:christian
+	NOT = { has_variable = bismarck_hs_vie_front }
+	NOT = { has_variable = bismarck_hs_vie_rhine }
+	any_country = {
+		bismarck_hs_vie_is_member = yes
+		NOT = { is_allied_with = { target = prev } }
+		OR = {
+			is_neighbor_of = prev
+			is_rival_of = prev
+			prev = { is_rival_of = prev }
+		}
+	}
+}
+
+# Any scope: the empire still stands.
+bismarck_hs_vie_sultan_stands = {
+	situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= {
+		is_subject = no
+		num_locations >= 1
+	}
+}
+
+# Any scope: the League has too few members left, or they are at war with each other.
+bismarck_hs_vie_league_broken = {
+	OR = {
+		NOT = {
+			any_country = {
+				count >= 2
+				bismarck_hs_vie_is_member = yes
+			}
+		}
+		any_country = {
+			bismarck_hs_vie_is_member = yes
+			any_country = {
+				bismarck_hs_vie_is_member = yes
+				is_at_war_with = prev
+			}
+		}
+	}
+}
