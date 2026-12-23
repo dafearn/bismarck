@@ -1,0 +1,58 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+# Country scope: one of the three crowns, free to choose its own king.
+bismarck_hs_dan_participant = {
+	OR = {
+		tag = BOH
+		tag = HUN
+		tag = HAB
+	}
+	is_subject = no
+	government_type = government_type:monarchy
+}
+
+# Country scope: has a ruler, but no grown heir to follow.
+bismarck_hs_dan_no_adult_heir = {
+	has_ruler = yes
+	NOT = { heir ?= { is_adult = yes } }
+}
+
+# Any scope: at least two of the three crowns still stand on their own.
+bismarck_hs_dan_two_crowns_stand = {
+	calc_true_if = {
+		amount >= 2
+		c:BOH ?= { bismarck_hs_dan_participant = yes }
+		c:HUN ?= { bismarck_hs_dan_participant = yes }
+		c:HAB ?= { bismarck_hs_dan_participant = yes }
+	}
+}
+
+# Any scope: the capital of Hungary is held by a Muslim power, not by one of the crowns.
+bismarck_hs_dan_buda_has_fallen = {
+	location:buda.owner ?= {
+		religion.group = religion_group:muslim
+		NOT = { top_overlord_or_this ?= { bismarck_hs_dan_participant = yes } }
+	}
+}
+
+# Country scope: one ruling family, or one union, with $other$.
+bismarck_hs_dan_one_house_with = {
+	OR = {
+		in_union_with = $other$
+		AND = {
+			has_ruler = yes
+			$other$ = { has_ruler = yes }
+			ruler ?= {
+				has_dynasty = yes
+				dynasty = $other$.ruler.dynasty
+			}
+		}
+	}
+}
+
+# Location scope, root is the country giving a pledge: border land that $holder$ could hold.
+bismarck_hs_dan_can_be_pledged_to = {
+	is_capital = no
+	is_neighbor_of = $holder$
+	NOT = { has_variable = bismarck_hs_dan_pledged_by }
+}

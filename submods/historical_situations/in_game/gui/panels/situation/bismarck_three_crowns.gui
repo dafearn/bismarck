@@ -1,0 +1,158 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+situation_panel = {
+	blockoverride "situation_panel_image" {
+		using = one_country_header_template
+		blockoverride "CountryContext" {
+			datacontext = "[SituationView.GetPlayer]"
+		}
+		blockoverride "character_portrait_anchor" {
+			parentanchor = bottom|left
+		}
+		blockoverride "character_religion_visibility" {
+			visible = no
+		}
+		blockoverride "character_name_maximumsize" {
+			maximumsize = { 270 -1 }
+		}
+		blockoverride "country_header_extra" {}
+	}
+	blockoverride "situation_subheader_content" {}
+	blockoverride "situation_panel_outcome_hint" {
+		action_tooltip = {
+			title = "OPEN_HINT"
+			on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_bismarck_three_crowns')]"
+		}
+	}
+	blockoverride "situation_panel_main_content" {
+		bismarck_hs_note = {
+			visible = "[GetCountry('BOH').IsValid]"
+			blockoverride "note_title" {
+				text = "bismarck_hs_dan_nobles_boh"
+			}
+			blockoverride "note_text" {
+				text = "bismarck_hs_dan_nobles_note"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetCountry('BOH').MakeScope.GetVariable('bismarck_hs_dan_rating_hun').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetCountry('HUN')]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetCountry('HUN').GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetCountry('BOH').MakeScope.GetVariable('bismarck_hs_dan_rating_hun').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetCountry('BOH').MakeScope.GetVariable('bismarck_hs_dan_rating_hun').GetValue)]"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetCountry('BOH').MakeScope.GetVariable('bismarck_hs_dan_rating_hab').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetCountry('HAB')]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetCountry('HAB').GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetCountry('BOH').MakeScope.GetVariable('bismarck_hs_dan_rating_hab').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetCountry('BOH').MakeScope.GetVariable('bismarck_hs_dan_rating_hab').GetValue)]"
+			}
+		}
+		bismarck_hs_note = {
+			visible = "[GetCountry('HUN').IsValid]"
+			blockoverride "note_title" {
+				text = "bismarck_hs_dan_nobles_hun"
+			}
+			blockoverride "note_text" {
+				text = "bismarck_hs_dan_nobles_note"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetCountry('HUN').MakeScope.GetVariable('bismarck_hs_dan_rating_boh').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetCountry('BOH')]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetCountry('BOH').GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetCountry('HUN').MakeScope.GetVariable('bismarck_hs_dan_rating_boh').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetCountry('HUN').MakeScope.GetVariable('bismarck_hs_dan_rating_boh').GetValue)]"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetCountry('HUN').MakeScope.GetVariable('bismarck_hs_dan_rating_hab').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetCountry('HAB')]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetCountry('HAB').GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetCountry('HUN').MakeScope.GetVariable('bismarck_hs_dan_rating_hab').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetCountry('HUN').MakeScope.GetVariable('bismarck_hs_dan_rating_hab').GetValue)]"
+			}
+		}
+		bismarck_hs_note = {
+			visible = "[GetCountry('HAB').IsValid]"
+			blockoverride "note_title" {
+				text = "bismarck_hs_dan_nobles_hab"
+			}
+			blockoverride "note_text" {
+				text = "bismarck_hs_dan_nobles_note"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetCountry('HAB').MakeScope.GetVariable('bismarck_hs_dan_rating_boh').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetCountry('BOH')]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetCountry('BOH').GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetCountry('HAB').MakeScope.GetVariable('bismarck_hs_dan_rating_boh').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetCountry('HAB').MakeScope.GetVariable('bismarck_hs_dan_rating_boh').GetValue)]"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetCountry('HAB').MakeScope.GetVariable('bismarck_hs_dan_rating_hun').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetCountry('HUN')]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetCountry('HUN').GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetCountry('HAB').MakeScope.GetVariable('bismarck_hs_dan_rating_hun').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetCountry('HAB').MakeScope.GetVariable('bismarck_hs_dan_rating_hun').GetValue)]"
+			}
+		}
+	}
+}

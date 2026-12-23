@@ -1,0 +1,139 @@
+﻿# The Emperor's Vote. See docs/AGENT_SITUATION_EMPERORS_VOTE.md.
+
+situation_panel = {
+	blockoverride "situation_panel_image" {
+		using = one_country_header_template
+		blockoverride "CountryContext" {
+			datacontext = "[SituationView.GetPlayer]"
+		}
+		blockoverride "character_portrait_anchor" {
+			parentanchor = bottom|left
+		}
+		blockoverride "character_religion_visibility" {
+			visible = no
+		}
+		blockoverride "character_name_maximumsize" {
+			maximumsize = { 270 -1 }
+		}
+		blockoverride "country_header_extra" {}
+	}
+	blockoverride "situation_subheader_content" {}
+	blockoverride "situation_panel_outcome_hint" {
+		action_tooltip = {
+			title = "OPEN_HINT"
+			on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_bismarck_emperors_vote')]"
+		}
+	}
+	blockoverride "situation_panel_main_content" {
+		bismarck_hs_note = {
+			blockoverride "note_title" {
+				text = "bismarck_hs_vot_panel_title"
+			}
+			blockoverride "note_text" {
+				text = "bismarck_hs_vot_panel_text"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_1').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_1').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_1').GetCountry.GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_1').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_votes').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_1').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_share').GetValue)]"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_2').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_2').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_2').GetCountry.GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_2').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_votes').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_2').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_share').GetValue)]"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_3').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_3').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_3').GetCountry.GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_3').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_votes').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_3').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_share').GetValue)]"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_4').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_4').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_4').GetCountry.GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_4').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_votes').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_4').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_share').GetValue)]"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_5').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_5').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_5').GetCountry.GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_5').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_votes').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_5').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_share').GetValue)]"
+			}
+		}
+		bismarck_hs_track = {
+			visible = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_6').IsSet]"
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_6').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_6').GetCountry.GetName]"
+			}
+			blockoverride "track_number" {
+				text = "[GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_6').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_votes').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(GetSituationByKey('bismarck_emperors_vote').MakeScope.GetVariable('bismarck_hs_vot_seat_6').GetCountry.MakeScope.GetVariable('bismarck_hs_vot_share').GetValue)]"
+			}
+		}
+	}
+}

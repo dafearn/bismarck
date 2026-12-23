@@ -1,0 +1,26 @@
+﻿# The Emperor's Vote. See docs/AGENT_SITUATION_EMPERORS_VOTE.md.
+
+bismarck_emperors_vote_list = {
+	potential = {
+		is_situation_active = situation:bismarck_emperors_vote
+		bismarck_hs_vot_is_candidate = yes
+	}
+	actions = {
+		bismarck_hs_vot_purse
+		bismarck_hs_vot_chest
+		bismarck_hs_vot_charter
+		bismarck_hs_vot_dowry
+		bismarck_hs_vot_borrow
+		bismarck_hs_vot_sell_withdrawal
+	}
+}
+
+bismarck_emperors_vote_stand_list = {
+	potential = {
+		is_situation_active = situation:bismarck_emperors_vote
+		is_ai = no
+	}
+	actions = {
+		bismarck_hs_vot_stand
+	}
+}

@@ -1,0 +1,59 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+on_ruler_death_delayed = { on_actions = { bismarck_hs_dan_ruler_died } }
+yearly_country_pulse = { on_actions = { bismarck_hs_dan_yearly_payment_due } }
+
+# root = country, scope:old_ruler = the dead ruler. A signed pact outlives the situation.
+bismarck_hs_dan_ruler_died = {
+	trigger = { bismarck_hs_dan_participant = yes }
+	effect = {
+		if = {
+			limit = {
+				has_variable = bismarck_hs_dan_pact_partner
+				var:bismarck_hs_dan_pact_partner ?= {
+					bismarck_hs_dan_participant = yes
+					NOT = { is_at_war_with = root }
+					NOT = { in_union_with = root }
+				}
+				has_ruler = yes
+				scope:old_ruler = { has_dynasty = yes }
+				NOT = { ruler = { dynasty = scope:old_ruler.dynasty } }
+			}
+			save_scope_as = bismarck_hs_dan_crown
+			var:bismarck_hs_dan_pact_partner = { save_scope_as = bismarck_hs_dan_claimant }
+			scope:bismarck_hs_dan_claimant = { trigger_event_non_silently = { id = bismarck_hs_dan.33 days = 10 } }
+		}
+		else_if = {
+			limit = {
+				is_situation_active = situation:bismarck_three_crowns
+				NOT = { has_variable = bismarck_hs_dan_succession_settled }
+			}
+			bismarck_hs_dan_open_succession = yes
+		}
+	}
+}
+
+# The yearly payment agreed in bismarck_hs_dan.11, ten times.
+bismarck_hs_dan_yearly_payment_due = {
+	trigger = {
+		has_variable = bismarck_hs_dan_payments_left
+		has_variable = bismarck_hs_dan_paid_court
+	}
+	effect = {
+		if = {
+			limit = {
+				exists = var:bismarck_hs_dan_paid_court
+				NOT = { is_at_war_with = var:bismarck_hs_dan_paid_court }
+				var:bismarck_hs_dan_payments_left >= 1
+			}
+			save_scope_value_as = { name = bismarck_hs_dan_sum value = bismarck_hs_dan_yearly_payment }
+			add_gold = { value = scope:bismarck_hs_dan_sum multiply = -1 }
+			var:bismarck_hs_dan_paid_court = { add_gold = scope:bismarck_hs_dan_sum }
+			change_variable = { name = bismarck_hs_dan_payments_left add = -1 }
+		}
+		else = {
+			remove_variable = bismarck_hs_dan_payments_left
+			remove_variable = bismarck_hs_dan_paid_court
+		}
+	}
+}

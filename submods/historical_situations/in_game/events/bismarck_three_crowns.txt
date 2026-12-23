@@ -1,0 +1,994 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+namespace = bismarck_hs_dan
+
+# Three Crowns on the Danube
+bismarck_hs_dan.1 = {
+	type = country_event
+	title = bismarck_hs_dan.1.title
+	desc = bismarck_hs_dan.1.desc
+	historical_info = bismarck_hs_dan.1.historical_info
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		bismarck_hs_dan_participant = yes
+		exists = ruler_or_regent
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		bismarck_hs_dan_pick_other = yes
+		ruler_or_regent = { save_scope_as = bismarck_hs_dan_ruler }
+	}
+	option = {
+		name = bismarck_hs_dan.1.a
+		historical_option = yes
+		ai_will_select = {
+			value = 30
+		}
+		add_prestige = prestige_weak_bonus
+	}
+	option = {
+		name = bismarck_hs_dan.1.b
+		ai_will_select = {
+			value = 20
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+# Somebody Is Paying Our Barons
+bismarck_hs_dan.2 = {
+	type = country_event
+	title = bismarck_hs_dan.2.title
+	desc = bismarck_hs_dan.2.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_payer
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.2.a
+		ai_will_select = {
+			value = 30
+		}
+		add_country_modifier = {
+			modifier = bismarck_hs_dan_pensioned_nobles
+			years = 3
+			mode = add_and_extend
+		}
+	}
+	option = {
+		name = bismarck_hs_dan.2.b
+		ai_will_select = {
+			value = 25
+		}
+		bismarck_hs_dan_change_rating = { rated = scope:bismarck_hs_dan_payer by = -8 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		add_opinion = { target = scope:bismarck_hs_dan_payer modifier = bismarck_hs_dan_bought_nobles }
+	}
+}
+
+# They Came
+bismarck_hs_dan.3 = {
+	type = country_event
+	title = bismarck_hs_dan.3.title
+	desc = bismarck_hs_dan.3.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_payer
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.3.a
+		ai_will_select = {
+			value = 30
+		}
+		add_army_tradition = army_tradition_weak_bonus
+	}
+}
+
+# If Our House Dies Out
+bismarck_hs_dan.5 = {
+	type = country_event
+	title = bismarck_hs_dan.5.title
+	desc = bismarck_hs_dan.5.desc
+	historical_info = bismarck_hs_dan.5.historical_info
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_proposer
+		is_situation_active = situation:bismarck_three_crowns
+		situation:bismarck_three_crowns = { NOT = { has_variable = bismarck_hs_dan_pact_first } }
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hs_dan_answering
+	}
+	option = {
+		name = bismarck_hs_dan.5.a
+		ai_will_select = {
+			value = 10
+			if = {
+				limit = { opinion = { target = scope:bismarck_hs_dan_proposer value >= 50 } }
+				add = 40
+			}
+		}
+		custom_tooltip = bismarck_hs_dan.5.a.tt
+		hidden_effect = {
+			situation:bismarck_three_crowns = {
+				set_variable = { name = bismarck_hs_dan_pact_first value = scope:bismarck_hs_dan_proposer }
+				set_variable = { name = bismarck_hs_dan_pact_second value = root }
+			}
+			set_variable = { name = bismarck_hs_dan_pact_partner value = scope:bismarck_hs_dan_proposer }
+			scope:bismarck_hs_dan_proposer = { set_variable = { name = bismarck_hs_dan_pact_partner value = root } }
+		}
+		add_opinion_mutual_effect = { target = scope:bismarck_hs_dan_proposer modifier = bismarck_hs_dan_signed_pact }
+	}
+	option = {
+		name = bismarck_hs_dan.5.b
+		ai_will_select = {
+			value = 30
+		}
+		hidden_effect = { set_variable = { name = bismarck_hs_dan_refused_pact years = 5 } }
+		scope:bismarck_hs_dan_proposer = { trigger_event_non_silently = { id = bismarck_hs_dan.6 days = 3 } }
+	}
+}
+
+# The Pact Comes Back Unsigned
+bismarck_hs_dan.6 = {
+	type = country_event
+	title = bismarck_hs_dan.6.title
+	desc = bismarck_hs_dan.6.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_answering
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.6.a
+		ai_will_select = {
+			value = 30
+		}
+	}
+}
+
+# The Nobles Have Written to Us
+bismarck_hs_dan.10 = {
+	type = country_event
+	title = bismarck_hs_dan.10.title
+	desc = bismarck_hs_dan.10.desc
+	historical_info = bismarck_hs_dan.10.historical_info
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_crown
+		scope:bismarck_hs_dan_crown = { is_subject = no }
+		NOT = { is_at_war_with = scope:bismarck_hs_dan_crown }
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hs_dan_claimant
+	}
+	option = {
+		name = bismarck_hs_dan.10.a
+		historical_option = yes
+		ai_will_select = {
+			value = 60
+		}
+		custom_tooltip = bismarck_hs_dan.10.a.tt
+		scope:bismarck_hs_dan_crown = { trigger_event_non_silently = { id = bismarck_hs_dan.11 days = 5 } }
+	}
+	option = {
+		name = bismarck_hs_dan.10.b
+		ai_will_select = {
+			value = 25
+		}
+		custom_tooltip = bismarck_hs_dan.10.b.tt
+		scope:bismarck_hs_dan_crown = { trigger_event_non_silently = { id = bismarck_hs_dan.12 days = 5 } }
+	}
+	option = {
+		name = bismarck_hs_dan.10.c
+		ai_will_select = {
+			value = 15
+		}
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_hs_dan_crown = { add_opinion = { target = root modifier = bismarck_hs_dan_stood_aside } }
+		scope:bismarck_hs_dan_crown = { bismarck_hs_dan_change_rating = { rated = root by = 5 } }
+	}
+}
+
+# The Nobles' Choice
+bismarck_hs_dan.11 = {
+	type = country_event
+	title = bismarck_hs_dan.11.title
+	desc = bismarck_hs_dan.11.desc
+	historical_info = bismarck_hs_dan.11.historical_info
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_claimant
+		scope:bismarck_hs_dan_claimant = { is_subject = no }
+		NOT = { is_at_war_with = scope:bismarck_hs_dan_claimant }
+		NOT = { in_union_with = scope:bismarck_hs_dan_claimant }
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hs_dan_crown
+		add_opinion = { target = scope:bismarck_hs_dan_claimant modifier = bismarck_hs_dan_pressed_claim }
+	}
+	option = {
+		name = bismarck_hs_dan.11.a
+		historical_option = yes
+		trigger = {
+			any_owned_location = { bismarck_hs_dan_can_be_pledged_to = { holder = scope:bismarck_hs_dan_claimant } }
+		}
+		ai_will_select = {
+			value = 25
+		}
+		bismarck_hs_dan_pledge_province = { holder = scope:bismarck_hs_dan_claimant }
+		bismarck_hs_dan_change_rating = { rated = scope:bismarck_hs_dan_claimant by = -15 }
+	}
+	option = {
+		name = bismarck_hs_dan.11.b
+		ai_will_select = {
+			value = 40
+		}
+		custom_tooltip = bismarck_hs_dan.11.b.tt
+		hidden_effect = {
+			set_variable = { name = bismarck_hs_dan_payments_left value = 10 }
+			set_variable = { name = bismarck_hs_dan_paid_court value = scope:bismarck_hs_dan_claimant }
+		}
+		bismarck_hs_dan_change_rating = { rated = scope:bismarck_hs_dan_claimant by = -15 }
+	}
+	option = {
+		name = bismarck_hs_dan.11.c
+		ai_will_select = {
+			value = 0
+			if = {
+				limit = { scope:bismarck_hs_dan_claimant = { bismarck_hs_dan_rating_at_crown >= 75 } }
+				add = 60
+			}
+		}
+		custom_tooltip = bismarck_hs_dan.11.c.tt
+		scope:bismarck_hs_dan_claimant = { create_union_of_level = { target = root level = 0 } }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+	}
+	option = {
+		name = bismarck_hs_dan.11.d
+		ai_will_select = {
+			value = 15
+		}
+		custom_tooltip = bismarck_hs_dan.11.d.tt
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		scope:bismarck_hs_dan_claimant = {
+			add_opinion = { target = root modifier = bismarck_hs_dan_refused_claim }
+			trigger_event_non_silently = { id = bismarck_hs_dan.13 }
+		}
+	}
+}
+
+# A Letter for Sale
+bismarck_hs_dan.12 = {
+	type = country_event
+	title = bismarck_hs_dan.12.title
+	desc = bismarck_hs_dan.12.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_claimant
+		NOT = { is_at_war_with = scope:bismarck_hs_dan_claimant }
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hs_dan_crown
+	}
+	option = {
+		name = bismarck_hs_dan.12.a
+		ai_will_select = {
+			value = 50
+		}
+		save_scope_value_as = { name = bismarck_hs_dan_sum value = bismarck_hs_dan_purse }
+		add_gold = { value = scope:bismarck_hs_dan_sum multiply = -1 }
+		scope:bismarck_hs_dan_claimant = { add_gold = scope:bismarck_hs_dan_sum }
+		bismarck_hs_dan_change_rating = { rated = scope:bismarck_hs_dan_claimant by = -10 }
+	}
+	option = {
+		name = bismarck_hs_dan.12.b
+		ai_will_select = {
+			value = 20
+		}
+		custom_tooltip = bismarck_hs_dan.12.b.tt
+		trigger_event_non_silently = { id = bismarck_hs_dan.11 days = 5 }
+	}
+}
+
+# They Have Refused Us
+bismarck_hs_dan.13 = {
+	type = country_event
+	title = bismarck_hs_dan.13.title
+	desc = bismarck_hs_dan.13.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_crown
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.13.a
+		ai_will_select = {
+			value = 40
+		}
+		custom_tooltip = bismarck_hs_dan.13.a.tt
+		trigger_event_non_silently = { id = bismarck_hs_dan.14 days = 180 }
+		scope:bismarck_hs_dan_crown = { trigger_event_non_silently = { id = bismarck_hs_dan.15 } }
+	}
+	option = {
+		name = bismarck_hs_dan.13.b
+		ai_will_select = {
+			value = 40
+		}
+		add_prestige = prestige_weak_penalty
+		add_stability = stability_weak_bonus
+	}
+}
+
+# Half a Year Has Passed
+bismarck_hs_dan.14 = {
+	type = country_event
+	title = bismarck_hs_dan.14.title
+	desc = bismarck_hs_dan.14.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_crown
+		scope:bismarck_hs_dan_crown = { is_subject = no }
+		NOT = { is_at_war_with = scope:bismarck_hs_dan_crown }
+		NOT = { in_union_with = scope:bismarck_hs_dan_crown }
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.14.a
+		ai_will_select = {
+			value = 30
+		}
+		add_casus_belli = {
+			target = scope:bismarck_hs_dan_crown
+			type = casus_belli:cb_border_war
+			years = 5
+		}
+	}
+}
+
+# A Challenge in Good Latin
+bismarck_hs_dan.15 = {
+	type = country_event
+	title = bismarck_hs_dan.15.title
+	desc = bismarck_hs_dan.15.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_claimant
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.15.a
+		ai_will_select = {
+			value = 30
+		}
+		add_war_exhaustion = -0.5
+	}
+}
+
+# The Chest Is Full Weight
+bismarck_hs_dan.16 = {
+	type = country_event
+	title = bismarck_hs_dan.16.title
+	desc = bismarck_hs_dan.16.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_pledger
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.16.a
+		ai_will_select = {
+			value = 30
+		}
+		add_opinion_mutual_effect = { target = scope:bismarck_hs_dan_pledger modifier = bismarck_hs_dan_stood_aside }
+	}
+}
+
+# Two Kings of One Kingdom
+bismarck_hs_dan.20 = {
+	type = country_event
+	title = bismarck_hs_dan.20.title
+	desc = bismarck_hs_dan.20.desc
+	historical_info = bismarck_hs_dan.20.historical_info
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		bismarck_hs_dan_participant = yes
+		any_country = {
+			bismarck_hs_dan_participant = yes
+			this != root
+		}
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		bismarck_hs_dan_pick_other = yes
+	}
+	option = {
+		name = bismarck_hs_dan.20.a
+		ai_will_select = {
+			value = 30
+		}
+		add_country_modifier = {
+			modifier = bismarck_hs_dan_kings_of_two_realms
+			years = 5
+			mode = add_and_extend
+		}
+		scope:bismarck_hs_dan_other = { add_opinion = { target = root modifier = bismarck_hs_dan_stole_title } }
+		scope:bismarck_hs_dan_other = { bismarck_hs_dan_change_rating = { rated = root by = 6 } }
+	}
+	option = {
+		name = bismarck_hs_dan.20.b
+		ai_will_select = {
+			value = 20
+		}
+		add_opinion = { target = scope:bismarck_hs_dan_other modifier = bismarck_hs_dan_stole_title }
+		bismarck_hs_dan_change_rating = { rated = scope:bismarck_hs_dan_other by = -8 }
+	}
+	option = {
+		name = bismarck_hs_dan.20.c
+		ai_will_select = {
+			value = 20
+		}
+		scope:bismarck_hs_dan_other = { add_opinion = { target = root modifier = bismarck_hs_dan_stood_aside } }
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+# The Widow's Letters
+bismarck_hs_dan.21 = {
+	type = country_event
+	title = bismarck_hs_dan.21.title
+	desc = bismarck_hs_dan.21.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		bismarck_hs_dan_participant = yes
+		any_country = {
+			bismarck_hs_dan_participant = yes
+			this != root
+		}
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		bismarck_hs_dan_pick_other = yes
+	}
+	option = {
+		name = bismarck_hs_dan.21.a
+		ai_will_select = {
+			value = 30
+		}
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_hs_dan_other = { bismarck_hs_dan_change_rating = { rated = root by = 12 } }
+	}
+	option = {
+		name = bismarck_hs_dan.21.b
+		ai_will_select = {
+			value = 15
+		}
+		scope:bismarck_hs_dan_other = { add_opinion = { target = root modifier = bismarck_hs_dan_stood_aside } }
+		scope:bismarck_hs_dan_other = { bismarck_hs_dan_change_rating = { rated = root by = -6 } }
+	}
+	option = {
+		name = bismarck_hs_dan.21.c
+		ai_will_select = {
+			value = 15
+		}
+		add_stability = stability_weak_bonus
+	}
+}
+
+# Captains without a War
+bismarck_hs_dan.22 = {
+	type = country_event
+	title = bismarck_hs_dan.22.title
+	desc = bismarck_hs_dan.22.desc
+	historical_info = bismarck_hs_dan.22.historical_info
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+	trigger = {
+		bismarck_hs_dan_participant = yes
+		any_country = {
+			bismarck_hs_dan_participant = yes
+			this != root
+		}
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		bismarck_hs_dan_pick_other = yes
+	}
+	option = {
+		name = bismarck_hs_dan.22.a
+		ai_will_select = {
+			value = 30
+		}
+		change_gold_effect = { scale = -2 }
+		add_army_tradition = army_tradition_weak_bonus
+		scope:bismarck_hs_dan_other = { bismarck_hs_dan_change_rating = { rated = root by = 10 } }
+		scope:bismarck_hs_dan_other = { add_opinion = { target = root modifier = bismarck_hs_dan_caught_robbers } }
+	}
+	option = {
+		name = bismarck_hs_dan.22.b
+		ai_will_select = {
+			value = 20
+		}
+		change_gold_effect = { scale = 2 }
+		scope:bismarck_hs_dan_other = { bismarck_hs_dan_change_rating = { rated = root by = -10 } }
+		scope:bismarck_hs_dan_other = { add_opinion = { target = root modifier = bismarck_hs_dan_stole_title } }
+	}
+}
+
+# The Diet That Would Not End
+bismarck_hs_dan.23 = {
+	type = country_event
+	title = bismarck_hs_dan.23.title
+	desc = bismarck_hs_dan.23.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		bismarck_hs_dan_participant = yes
+		any_country = {
+			bismarck_hs_dan_participant = yes
+			this != root
+		}
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		bismarck_hs_dan_pick_other = yes
+	}
+	option = {
+		name = bismarck_hs_dan.23.a
+		ai_will_select = {
+			value = 30
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_penalty }
+		bismarck_hs_dan_change_rating = { rated = scope:bismarck_hs_dan_other by = -10 }
+	}
+	option = {
+		name = bismarck_hs_dan.23.b
+		ai_will_select = {
+			value = 25
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_legitimacy = legitimacy_mild_penalty
+	}
+	option = {
+		name = bismarck_hs_dan.23.c
+		ai_will_select = {
+			value = 10
+		}
+		add_stability = stability_weak_bonus
+		bismarck_hs_dan_change_rating = { rated = scope:bismarck_hs_dan_other by = 8 }
+	}
+}
+
+# One House, Two Crowns
+bismarck_hs_dan.30 = {
+	type = country_event
+	title = bismarck_hs_dan.30.title
+	desc = bismarck_hs_dan.30.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+	trigger = {
+		situation:bismarck_three_crowns = {
+			exists = var:bismarck_hs_dan_house_first
+			exists = var:bismarck_hs_dan_house_second
+		}
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		situation:bismarck_three_crowns = {
+			var:bismarck_hs_dan_house_first ?= { save_scope_as = bismarck_hs_dan_house_first_country }
+			var:bismarck_hs_dan_house_second ?= { save_scope_as = bismarck_hs_dan_house_second_country }
+		}
+		random_country = {
+			limit = {
+				bismarck_hs_dan_participant = yes
+				this != scope:bismarck_hs_dan_house_first_country
+				this != scope:bismarck_hs_dan_house_second_country
+				NOT = { is_at_war_with = root }
+			}
+			save_scope_as = bismarck_hs_dan_third
+		}
+	}
+	option = {
+		name = bismarck_hs_dan.30.a
+		trigger = {
+			exists = scope:bismarck_hs_dan_third
+		}
+		ai_will_select = {
+			value = 20
+		}
+		custom_tooltip = bismarck_hs_dan.30.a.tt
+		save_scope_as = bismarck_hs_dan_claimant
+		scope:bismarck_hs_dan_third = { save_scope_as = bismarck_hs_dan_crown }
+		trigger_event_non_silently = { id = bismarck_hs_dan.14 days = 180 }
+		scope:bismarck_hs_dan_third = { trigger_event_non_silently = { id = bismarck_hs_dan.35 } }
+	}
+	option = {
+		name = bismarck_hs_dan.30.b
+		historical_option = yes
+		ai_will_select = {
+			value = 50
+		}
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		if = {
+			limit = { exists = scope:bismarck_hs_dan_third }
+			scope:bismarck_hs_dan_third = { add_opinion = { target = root modifier = bismarck_hs_dan_stood_aside } }
+		}
+	}
+}
+
+# Two Signatures
+bismarck_hs_dan.31 = {
+	type = country_event
+	title = bismarck_hs_dan.31.title
+	desc = bismarck_hs_dan.31.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.31.a
+		ai_will_select = {
+			value = 30
+		}
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+# Three Crowns, Three Kings
+bismarck_hs_dan.32 = {
+	type = country_event
+	title = bismarck_hs_dan.32.title
+	desc = bismarck_hs_dan.32.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.32.a
+		ai_will_select = {
+			value = 30
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+	}
+}
+
+# The Parchment Comes Out
+bismarck_hs_dan.33 = {
+	type = country_event
+	title = bismarck_hs_dan.33.title
+	desc = bismarck_hs_dan.33.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_crown
+		NOT = { is_at_war_with = scope:bismarck_hs_dan_crown }
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hs_dan_claimant
+		hidden_effect = {
+			remove_variable = bismarck_hs_dan_pact_partner
+			scope:bismarck_hs_dan_crown = { remove_variable = bismarck_hs_dan_pact_partner }
+		}
+	}
+	option = {
+		name = bismarck_hs_dan.33.a
+		historical_option = yes
+		ai_will_select = {
+			value = 70
+		}
+		custom_tooltip = bismarck_hs_dan.33.a.tt
+		scope:bismarck_hs_dan_crown = { trigger_event_non_silently = { id = bismarck_hs_dan.11 days = 5 } }
+	}
+	option = {
+		name = bismarck_hs_dan.33.b
+		ai_will_select = {
+			value = 20
+		}
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_hs_dan_crown = { add_opinion = { target = root modifier = bismarck_hs_dan_stood_aside } }
+	}
+}
+
+# A Space in the Window
+bismarck_hs_dan.35 = {
+	type = country_event
+	title = bismarck_hs_dan.35.title
+	desc = bismarck_hs_dan.35.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_claimant
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.35.a
+		ai_will_select = {
+			value = 30
+		}
+		add_army_tradition = army_tradition_weak_bonus
+	}
+}
+
+# Buda Is Lost
+bismarck_hs_dan.40 = {
+	type = country_event
+	title = bismarck_hs_dan.40.title
+	desc = bismarck_hs_dan.40.desc
+	historical_info = bismarck_hs_dan.40.historical_info
+	outcome = negative
+	illustration_tags = {
+		10 = sad
+		10 = exterior
+	}
+	trigger = {
+		exists = location:buda.owner
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		save_scope_as = bismarck_hs_dan_hungary
+		location:buda.owner = { save_scope_as = bismarck_hs_dan_occupier }
+	}
+	option = {
+		name = bismarck_hs_dan.40.a
+		historical_option = yes
+		trigger = {
+			any_country = {
+				bismarck_hs_dan_participant = yes
+				this != root
+				NOT = { is_at_war_with = root }
+			}
+		}
+		ai_will_select = {
+			value = 60
+		}
+		custom_tooltip = bismarck_hs_dan.40.a.tt
+		every_country = {
+			limit = {
+				bismarck_hs_dan_participant = yes
+				this != root
+				NOT = { is_at_war_with = root }
+			}
+			trigger_event_non_silently = { id = bismarck_hs_dan.41 }
+		}
+		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 180 }
+	}
+	option = {
+		name = bismarck_hs_dan.40.b
+		ai_will_select = {
+			value = 20
+		}
+		add_army_tradition = army_tradition_mild_bonus
+		add_prestige = prestige_mild_bonus
+		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 180 }
+	}
+}
+
+# The Keys of the Border Counties
+bismarck_hs_dan.41 = {
+	type = country_event
+	title = bismarck_hs_dan.41.title
+	desc = bismarck_hs_dan.41.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = sad
+		10 = interior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_hungary
+		exists = scope:bismarck_hs_dan_occupier
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.41.a
+		historical_option = yes
+		trigger = {
+			scope:bismarck_hs_dan_hungary = {
+				any_owned_location = { bismarck_hs_dan_can_be_pledged_to = { holder = root } }
+			}
+		}
+		ai_will_select = {
+			value = 50
+		}
+		save_scope_value_as = { name = bismarck_hs_dan_sum value = bismarck_hs_dan_purse }
+		add_gold = { value = scope:bismarck_hs_dan_sum multiply = -1 }
+		scope:bismarck_hs_dan_hungary = {
+			add_gold = scope:bismarck_hs_dan_sum
+			bismarck_hs_dan_pledge_province = { holder = root }
+		}
+		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 180 }
+	}
+	option = {
+		name = bismarck_hs_dan.41.b
+		ai_will_select = {
+			value = 25
+		}
+		save_scope_value_as = { name = bismarck_hs_dan_sum value = bismarck_hs_dan_purse }
+		add_gold = { value = scope:bismarck_hs_dan_sum multiply = -1 }
+		scope:bismarck_hs_dan_hungary = {
+			add_gold = scope:bismarck_hs_dan_sum
+			add_opinion = { target = root modifier = bismarck_hs_dan_sent_help }
+		}
+	}
+	option = {
+		name = bismarck_hs_dan.41.c
+		ai_will_select = {
+			value = 15
+		}
+		add_prestige = prestige_mild_penalty
+		add_stability = stability_weak_bonus
+	}
+}
+
+# A Kingdom without a King
+bismarck_hs_dan.42 = {
+	type = country_event
+	title = bismarck_hs_dan.42.title
+	desc = bismarck_hs_dan.42.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = sad
+		10 = interior
+	}
+	trigger = {
+		bismarck_hs_dan_participant = yes
+		exists = location:buda.owner
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:buda.owner = { save_scope_as = bismarck_hs_dan_occupier }
+	}
+	option = {
+		name = bismarck_hs_dan.42.a
+		ai_will_select = {
+			value = 40
+		}
+		custom_tooltip = bismarck_hs_dan.42.a.tt
+		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 180 }
+	}
+	option = {
+		name = bismarck_hs_dan.42.b
+		ai_will_select = {
+			value = 30
+		}
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_stability = stability_weak_bonus
+	}
+}
+
+# The Season Opens
+bismarck_hs_dan.43 = {
+	type = country_event
+	title = bismarck_hs_dan.43.title
+	desc = bismarck_hs_dan.43.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+	trigger = {
+		exists = scope:bismarck_hs_dan_occupier
+		exists = location:buda.owner
+		location:buda.owner = scope:bismarck_hs_dan_occupier
+		is_subject = no
+		NOT = { is_at_war_with = scope:bismarck_hs_dan_occupier }
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan.43.a
+		ai_will_select = {
+			value = 30
+		}
+		add_casus_belli = {
+			target = scope:bismarck_hs_dan_occupier
+			type = casus_belli:cb_border_war
+			years = 15
+		}
+	}
+}

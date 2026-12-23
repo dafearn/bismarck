@@ -1,0 +1,207 @@
+﻿# The Emperor's Vote. See docs/AGENT_SITUATION_EMPERORS_VOTE.md.
+
+bismarck_emperors_vote = {
+	monthly_spawn_chance = monthly_spawn_chance_ultimate_high
+	hint_tag = hint_bismarck_emperors_vote
+	can_start = {
+		bismarck_hs_vot_time_is_ripe = yes
+		international_organization:hre ?= { international_organization_has_leader = no }
+	}
+	outcome = {
+		name = "bismarck_emperors_vote_outsider"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_vot_result_1_tt
+				has_variable = bismarck_hs_vot_result
+				var:bismarck_hs_vot_result = 1
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_emperors_vote_house"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_vot_result_2_tt
+				has_variable = bismarck_hs_vot_result
+				var:bismarck_hs_vot_result = 2
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_emperors_vote_prince"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_vot_result_4_tt
+				has_variable = bismarck_hs_vot_result
+				var:bismarck_hs_vot_result = 4
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_emperors_vote_harmless"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_vot_result_3_tt
+				has_variable = bismarck_hs_vot_result
+				var:bismarck_hs_vot_result = 3
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_emperors_vote_abandoned"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_vot_result_5_tt
+				has_variable = bismarck_hs_vot_result
+				var:bismarck_hs_vot_result = 5
+			}
+		}
+	}
+	visible = {
+		OR = {
+			is_member_of_international_organization = international_organization:hre
+			capital ?= { continent = continent:europe }
+		}
+	}
+	on_start = {
+		bismarck_hs_mark_started = { key = bismarck_emperors_vote }
+		hidden_effect = {
+			set_global_variable = bismarck_hs_vot_bidding
+			set_variable = { name = bismarck_hs_vot_month value = 0 }
+			clear_global_variable_list = bismarck_hs_vot_candidates
+			# The AI side: the old house, one king from outside, and one prince if the old house cannot stand.
+			if = {
+				limit = {
+					has_global_variable = bismarck_hs_vot_last_emperor
+					global_var:bismarck_hs_vot_last_emperor ?= { bismarck_hs_vot_may_stand = yes }
+				}
+				global_var:bismarck_hs_vot_last_emperor = {
+					if = {
+						limit = { is_ai = yes }
+						bismarck_hs_vot_enter_race = yes
+					}
+				}
+			}
+			else = {
+				international_organization:hre = {
+					ordered_international_organization_member = {
+						limit = {
+							is_ai = yes
+							bismarck_hs_vot_may_stand = yes
+						}
+						order_by = country_tax_base
+						max = 1
+						check_range_bounds = no
+						bismarck_hs_vot_enter_race = yes
+					}
+				}
+			}
+			ordered_country = {
+				limit = {
+					is_ai = yes
+					bismarck_hs_vot_outside_king = yes
+				}
+				order_by = country_tax_base
+				max = 1
+				check_range_bounds = no
+				bismarck_hs_vot_enter_race = yes
+			}
+		}
+		every_country = {
+			limit = {
+				is_ai = no
+				bismarck_hs_vot_may_stand = yes
+			}
+			trigger_event_non_silently = { id = bismarck_hs_vot.1 }
+		}
+		international_organization:hre = {
+			every_international_organization_elector = {
+				limit = {
+					is_ai = no
+					bismarck_hs_vot_may_stand = no
+				}
+				trigger_event_non_silently = { id = bismarck_hs_vot.2 }
+			}
+		}
+	}
+	on_monthly = {
+		custom_tooltip = {
+			text = bismarck_emperors_vote_monthly
+			hidden_effect = {
+				change_variable = { name = bismarck_hs_vot_month add = 1 }
+				if = {
+					limit = { has_variable = bismarck_hs_vot_result }
+				}
+				else_if = {
+					limit = {
+						NOT = { international_organization:hre ?= { international_organization_has_leader = no } }
+					}
+					set_variable = { name = bismarck_hs_vot_result value = 5 }
+				}
+				else = {
+					# Candidates who can no longer be elected drop out.
+					every_country = {
+						limit = {
+							bismarck_hs_vot_is_candidate = yes
+							bismarck_hs_vot_may_stand = no
+						}
+						bismarck_hs_vot_leave_race = yes
+					}
+					if = {
+						limit = { var:bismarck_hs_vot_month >= 7 }
+						bismarck_hs_vot_open_votes = yes
+					}
+					else = {
+						save_scope_value_as = { name = bismarck_hs_vot_final value = 0 }
+						bismarck_hs_vot_count_votes = yes
+						if = {
+							limit = { var:bismarck_hs_vot_month = 6 }
+							international_organization:hre = {
+								every_international_organization_elector = {
+									limit = { is_ai = no }
+									trigger_event_non_silently = { id = bismarck_hs_vot.8 }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	on_ended = {
+		remove_global_variable = bismarck_hs_vot_bidding
+		every_country = {
+			limit = { bismarck_hs_vot_is_candidate = yes }
+			bismarck_hs_vot_leave_race = yes
+		}
+		clear_global_variable_list = bismarck_hs_vot_candidates
+	}
+	tooltip = {
+		if = {
+			limit = { owner ?= { bismarck_hs_vot_is_candidate = yes } }
+			custom_tooltip = bismarck_hs_vot_map_candidate_tt
+		}
+		else_if = {
+			limit = { owner ?= { bismarck_hs_vot_is_voter = yes } }
+			custom_tooltip = bismarck_hs_vot_map_elector_tt
+		}
+	}
+	map_color = {
+		if = {
+			limit = { owner ?= { bismarck_hs_vot_is_candidate = yes } }
+			value = root.owner.country_color
+		}
+		else_if = {
+			limit = { owner ?= { bismarck_hs_vot_is_voter = yes } }
+			value = yellow_dark
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+	legend_key = {
+		desc = "bismarck_hs_vot_legend_electors"
+		color = yellow_dark
+		require_color_on_map = yes
+	}
+}
