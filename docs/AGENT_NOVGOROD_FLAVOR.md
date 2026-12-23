@@ -68,7 +68,7 @@ All keys begin with `bismarck_nov_`.
 | Forms Russia, republic | 94 | 102 |
 | Forms Russia, monarchy | 88 | 95 |
 
-**A republican Novgorod is above the band, and was above it before the pack.** The pack adds 7 to 8 points, among the smallest increases of any flavor pack. More than half of that is one-time event rewards spread over five centuries. Most rewards were cut by a step for this reason, and almost all lasting effects have a cost. Bringing the republic into the band would mean weakening vanilla content, such as Ivan's Hundred or the expanded posadnik reform. That has not been done.
+**A republican Novgorod is above the band, and was above it before the pack.** The pack adds 7 to 8 points. More than half of that is one-time event rewards spread over five centuries. Most rewards were cut by a step for this reason, and almost all lasting effects have a cost. Bringing the republic into the band would mean weakening vanilla content, such as Ivan's Hundred or the expanded posadnik reform. That has not been done.
 
 ## Events
 
