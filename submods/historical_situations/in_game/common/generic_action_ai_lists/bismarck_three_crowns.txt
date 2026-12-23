@@ -1,0 +1,14 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+bismarck_three_crowns_list = {
+	potential = {
+		bismarck_hs_dan_participant = yes
+		is_situation_active = situation:bismarck_three_crowns
+	}
+	actions = {
+		bismarck_hs_dan_pensions
+		bismarck_hs_dan_turkish_aid
+		bismarck_hs_dan_own_nobles
+		bismarck_hs_dan_propose_pact
+	}
+}

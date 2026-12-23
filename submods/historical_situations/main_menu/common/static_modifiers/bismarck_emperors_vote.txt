@@ -1,0 +1,33 @@
+﻿# The Emperor's Vote. See docs/AGENT_SITUATION_EMPERORS_VOTE.md.
+
+bismarck_hs_vot_capitulation = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 1
+	monthly_prestige = -0.1
+	global_crown_estate_power = -0.05
+}
+
+bismarck_hs_vot_charter = {
+	game_data = {
+		category = country
+	}
+	tax_income_efficiency = 0.03
+	monthly_prestige = 0.05
+}
+
+bismarck_hs_vot_pledged_mines = {
+	game_data = {
+		category = country
+	}
+	global_raw_material_output = -0.05
+}
+
+bismarck_hs_vot_ruined_credit = {
+	game_data = {
+		category = country
+	}
+	bank_interest = 0.02
+	monthly_prestige = -0.1
+}

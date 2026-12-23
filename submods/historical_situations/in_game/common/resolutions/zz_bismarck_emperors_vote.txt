@@ -33,6 +33,11 @@
 	requires_explicit_votes = no
 
 	should_finalize_vote = {
+		# Bismarck: nobody is elected while the bidding of The Emperor's Vote is open.
+		custom_tooltip = {
+			text = bismarck_hs_vot_holds_election_tt
+			NOT = { bismarck_hs_vot_holds_election = yes }
+		}
 		OR = {
 			custom_tooltip = {
 				text = OVER_HALF_OF_VOTES

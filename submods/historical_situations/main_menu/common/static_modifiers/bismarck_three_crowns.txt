@@ -1,0 +1,17 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+bismarck_hs_dan_pensioned_nobles = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = 0.03
+	global_crown_estate_power = -0.03
+}
+
+bismarck_hs_dan_kings_of_two_realms = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.1
+	diplomatic_reputation = -1
+}

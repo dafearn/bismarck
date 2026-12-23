@@ -1,0 +1,66 @@
+﻿# The Emperor's Vote. See docs/AGENT_SITUATION_EMPERORS_VOTE.md.
+
+bismarck_hs_vot_betrothed = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hs_vot_sold_twice = {
+	value = -60
+	yearly_decay = 3
+}
+
+bismarck_hs_vot_kept_word = {
+	value = 30
+	yearly_decay = 2
+}
+
+bismarck_hs_vot_repaid = {
+	value = 25
+	yearly_decay = 2
+}
+
+bismarck_hs_vot_signed_limits = {
+	value = 40
+	yearly_decay = 2
+}
+
+bismarck_hs_vot_refused_limits = {
+	value = -50
+	yearly_decay = 2
+}
+
+bismarck_hs_vot_charter_honoured = {
+	value = 50
+	yearly_decay = 2
+}
+
+bismarck_hs_vot_charter_broken = {
+	value = -70
+	yearly_decay = 2
+}
+
+bismarck_hs_vot_confirmed_duke = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_hs_vot_named_another = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_hs_vot_good_loser = {
+	value = 25
+	yearly_decay = 2
+}
+
+bismarck_hs_vot_stepped_aside = {
+	value = 40
+	yearly_decay = 2
+}
+
+bismarck_hs_vot_laughed_at_us = {
+	value = -15
+	yearly_decay = 3
+}
