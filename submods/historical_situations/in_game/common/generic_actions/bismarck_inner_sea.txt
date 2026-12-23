@@ -307,7 +307,8 @@ bismarck_hs_sea_challenge = {
 			text = bismarck_hs_sea_challenge_tt
 			scope:actor = {
 				save_scope_as = bismarck_hs_sea_challenger
-				trigger_event_non_silently = { id = bismarck_hs_sea.51 days = 182 }
+				trigger_event_non_silently = { id = bismarck_hs_sea.51 days = 185 }
+				bismarck_hs_announce_war = { from = scope:actor to = scope:target_country }
 			}
 			scope:target_country = {
 				save_scope_as = bismarck_hs_sea_challenged_admiral

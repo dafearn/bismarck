@@ -119,7 +119,8 @@ bismarck_hs_kng_promise_army = {
 				bismarck_hs_kng_change_backing = { amount = 20 }
 				set_variable = { name = bismarck_hs_kng_army_promised value = yes years = 4 }
 				save_scope_as = bismarck_hs_kng_backer
-				trigger_event_non_silently = { id = bismarck_hs_kng.8 days = 182 }
+				trigger_event_non_silently = { id = bismarck_hs_kng.8 days = 185 }
+				bismarck_hs_announce_war = { from = scope:actor to = situation:bismarck_three_kings.var:bismarck_hs_kng_realm }
 			}
 			situation:bismarck_three_kings.var:bismarck_hs_kng_realm = {
 				save_scope_as = bismarck_hs_kng_morocco

@@ -23,7 +23,7 @@ The Emperor dies, and for six months the crown is openly for sale, as in 1519.
 - **What else an elector weighs:** opinion, religion, war, membership of the Empire (+5) and the last emperor's house (+8). An elector who is a candidate votes for itself.
 - **Month 6:** player electors vote in an event. They may break their promise or name nobody. AI electors have a 15% chance to switch to another candidate who also paid them.
 - **Month 7:** the votes are opened. More than half wins. Otherwise the electors choose the weakest elector who is not a candidate, or the weakest prince. That prince may pass the crown to the candidate with the most votes.
-- **Betrayal is public.** The result shows every elector's vote. A cheated candidate may demand the money back, and after a refusal may announce a war. The casus belli comes 180 days later.
+- **Betrayal is public.** The result shows every elector's vote. A cheated candidate may demand the money back, and after a refusal may announce a war. The casus belli comes 185 days later.
 - **The bankers' debt** comes due five years after the first loan, win or lose, at 140% of the sum. It can be put off once for another 40%, or refused for a heavy penalty.
 - **Milan:** the new emperor may confirm the duke for a fee, name another duke (casus belli after six months; the duke keeps his throne), or leave it open.
 

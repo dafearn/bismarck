@@ -14,7 +14,7 @@ Situation `bismarck_three_kings`, code `kng`, in `submods/historical_situations`
 
 A claimant is created for the Moroccan realm. Portugal, Castile or Spain, and the Ottomans each have a hold over him from 0 to 100, which cools by half a point a month.
 
-- **Backers:** Fund the Claimant (+25, yearly). Promise an Army (+20, needs 40): the realm is warned, and after 182 days the backer gains a casus belli for 3 years.
+- **Backers:** Fund the Claimant (+25, yearly). Promise an Army (+20, needs 40): the realm is warned, and after 185 days the backer gains a casus belli for 3 years.
 - **The realm:** Buy Off a Backer (20% of a year's income, 5 years of absence), Offer a Pardon (40% chance, 20% against a strong backer), Set a Trap in the Desert (doubles the ransom of a captured king for 3 years).
 - **At 100** the claimant marches. The realm shares power and pays, or fights. If it loses, it still keeps its throne and pays more. Only the AI steps down here.
 - **If the backer wins its war,** the realm chooses between a governor's post for the claimant with a large payment, and the throne for him with a small one.
@@ -27,11 +27,11 @@ A claimant is created for the Moroccan realm. Portugal, Castile or Spain, and th
 Each month, monarchies among Portugal, Castile or Spain, and the Moroccan realm are marked if they have no heir, or the heir is not a close relative or is at least 55. The country is told, at most once in ten years. If the ruler dies while marked and the country is in no union, the throne is empty. Act two can happen once, and can begin while act one is still running.
 
 - **The claimant** is an independent monarchy of the same religious group in Iberia or the Maghreb, or the Ottomans. Players come first, then size. With Morocco or Castile as the empty throne the roles swap by the same rule.
-- **Support for the foreign king** starts at 40. The claimant courts the estates (+10) or musters (+5, and a casus belli after 182 days of warning). The crown rallies the realm (-10) or asks for help abroad (-5 for each court that pays). A third court can shelter the rival king (-10).
+- **Support for the foreign king** starts at 40. The claimant courts the estates (+10) or musters (+5, and a casus belli after 185 days of warning). The crown rallies the realm (-10) or asks for help abroad (-5 for each court that pays). A third court can shelter the rival king (-10).
 - **After 24 months the estates vote.** The country chooses: the foreign king, its present ruler, the rival king, or gold and harbors for the claimant. High support makes the two home kings costly.
 - **If the claimant wins the war,** the country takes the foreign king or pays a year's income.
 
-**What protects the player.** The worst result is a level 1 union as junior partner. Laws, colonies and government stay. After 20 years, or 10 if somebody sheltered the rival king, an event lets the country ask for its crown back. If the senior partner refuses, the country gains `cb_union_independence` after another 182 days. The war goal of both of our casus belli makes land expensive and forbids making the loser a subject.
+**What protects the player.** The worst result is a level 1 union as junior partner. Laws, colonies and government stay. After 20 years, or 10 if somebody sheltered the rival king, an event lets the country ask for its crown back. If the senior partner refuses, the country gains `cb_union_independence` after another 185 days. The war goal of both of our casus belli makes land expensive and forbids making the loser a subject.
 
 ### Endings
 

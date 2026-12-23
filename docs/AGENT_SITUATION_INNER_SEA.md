@@ -31,7 +31,7 @@ Situation `bismarck_inner_sea`, code `sea`, in `submods/historical_situations`. 
 | Send Out the Fleet | anyone | 25 maritime presence at the three stations of a basin |
 | Offer Our Harbors for Lease | anyone but the two leaders | the leader of either side may pay 25% of a year's income; the ports count for that side for 10 years. A lease to the other faith costs opinion, prestige and clergy satisfaction. The rival leader may then pay the same to have the harbors closed for 5 years |
 | Call for a League | a leader, or the Pope | three pledges, the caller included, shift all basins 10 points for 5 years |
-| Challenge an Admiral | anyone | the admiral is warned, and after 182 days the challenger gains `cb_maritime_dominance` for 3 years |
+| Challenge an Admiral | anyone | the admiral is warned, and after 185 days the challenger gains `cb_maritime_dominance` for 3 years |
 | Propose a Line | a leader, after 10 years | the peaceful ending |
 
 **Stories.** The strongest Maghreb ruler chooses between the Crescent's help, the Cross's help and closed harbors. France is asked once for a winter harbor (Toulon, 1543). The owner of Alexandria sends a spice convoy every six years. A raided country can ransom its captives.

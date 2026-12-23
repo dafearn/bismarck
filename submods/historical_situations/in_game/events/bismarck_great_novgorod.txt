@@ -484,7 +484,8 @@ bismarck_hs_nov.22 = {
 		custom_tooltip = bismarck_hs_nov_war_warning_tt
 		scope:bismarck_hs_muscovy = {
 			trigger_event_non_silently = { id = bismarck_hs_nov.23 days = 3 }
-			trigger_event_silently = { id = bismarck_hs_nov.24 days = 180 }
+			trigger_event_silently = { id = bismarck_hs_nov.24 days = 185 }
+			bismarck_hs_announce_war = { from = scope:bismarck_hs_muscovy to = root }
 		}
 		scope:bismarck_hs_lithuania ?= {
 			trigger_event_non_silently = { id = bismarck_hs_nov.25 days = 10 }
@@ -981,7 +982,8 @@ bismarck_hs_nov.40 = {
 		custom_tooltip = bismarck_hs_nov_war_warning_tt
 		scope:bismarck_hs_muscovy = {
 			trigger_event_non_silently = { id = bismarck_hs_nov.23 days = 3 }
-			trigger_event_silently = { id = bismarck_hs_nov.24 days = 180 }
+			trigger_event_silently = { id = bismarck_hs_nov.24 days = 185 }
+			bismarck_hs_announce_war = { from = scope:bismarck_hs_muscovy to = root }
 		}
 		scope:bismarck_hs_lithuania ?= {
 			trigger_event_non_silently = { id = bismarck_hs_nov.25 days = 10 }
@@ -1160,14 +1162,15 @@ bismarck_hs_nov.60 = {
 				expected_army_size < root.expected_army_size
 			}
 			save_scope_as = bismarck_hs_north
+			scope:bismarck_hs_north = {
+				trigger_event_non_silently = { id = bismarck_hs_nov.61 days = 5 }
+			}
 			root = {
-				add_casus_belli = {
-					target = scope:bismarck_hs_north
-					type = casus_belli:cb_subjugation
-					years = 10
-				}
+				trigger_event_silently = { id = bismarck_hs_nov.62 days = 185 }
+				bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_north }
 			}
 		}
+		custom_tooltip = bismarck_hs_nov_north_warning_tt
 		ai_chance = {
 			factor = 1
 		}
@@ -1178,11 +1181,12 @@ bismarck_hs_nov.60 = {
 		trigger = {
 			exists = scope:bismarck_hs_muscovy
 		}
-		add_casus_belli = {
-			target = scope:bismarck_hs_muscovy
-			type = casus_belli:cb_border_war
-			years = 10
+		custom_tooltip = bismarck_hs_nov_revenge_warning_tt
+		scope:bismarck_hs_muscovy = {
+			trigger_event_non_silently = { id = bismarck_hs_nov.61 days = 5 }
 		}
+		trigger_event_silently = { id = bismarck_hs_nov.63 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_muscovy }
 		add_prestige = prestige_mild_bonus
 		ai_chance = {
 			factor = 0
@@ -1202,6 +1206,78 @@ bismarck_hs_nov.60 = {
 		}
 		ai_chance = {
 			factor = 0
+		}
+	}
+}
+
+bismarck_hs_nov.61 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.61.title
+	desc = bismarck_hs_nov.61.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.61.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.62 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.62.title
+	desc = bismarck_hs_nov.62.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		is_subject = no
+		scope:bismarck_hs_north ?= { is_subject = no }
+	}
+
+	option = {
+		name = bismarck_hs_nov.62.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_north
+			type = casus_belli:cb_subjugation
+			years = 10
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.63 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.63.title
+	desc = bismarck_hs_nov.63.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		is_subject = no
+		exists = scope:bismarck_hs_muscovy
+	}
+
+	option = {
+		name = bismarck_hs_nov.63.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_muscovy
+			type = casus_belli:cb_border_war
+			years = 10
+		}
+		ai_chance = {
+			factor = 1
 		}
 	}
 }

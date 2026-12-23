@@ -357,7 +357,8 @@ bismarck_hs_dan.13 = {
 			value = 40
 		}
 		custom_tooltip = bismarck_hs_dan.13.a.tt
-		trigger_event_non_silently = { id = bismarck_hs_dan.14 days = 180 }
+		trigger_event_non_silently = { id = bismarck_hs_dan.14 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_dan_crown }
 		scope:bismarck_hs_dan_crown = { trigger_event_non_silently = { id = bismarck_hs_dan.15 } }
 	}
 	option = {
@@ -684,7 +685,8 @@ bismarck_hs_dan.30 = {
 		custom_tooltip = bismarck_hs_dan.30.a.tt
 		save_scope_as = bismarck_hs_dan_claimant
 		scope:bismarck_hs_dan_third = { save_scope_as = bismarck_hs_dan_crown }
-		trigger_event_non_silently = { id = bismarck_hs_dan.14 days = 180 }
+		trigger_event_non_silently = { id = bismarck_hs_dan.14 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_dan_crown }
 		scope:bismarck_hs_dan_third = { trigger_event_non_silently = { id = bismarck_hs_dan.35 } }
 	}
 	option = {
@@ -853,7 +855,8 @@ bismarck_hs_dan.40 = {
 			}
 			trigger_event_non_silently = { id = bismarck_hs_dan.41 }
 		}
-		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 180 }
+		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_dan_occupier }
 	}
 	option = {
 		name = bismarck_hs_dan.40.b
@@ -862,7 +865,8 @@ bismarck_hs_dan.40 = {
 		}
 		add_army_tradition = army_tradition_mild_bonus
 		add_prestige = prestige_mild_bonus
-		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 180 }
+		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_dan_occupier }
 	}
 }
 
@@ -900,7 +904,8 @@ bismarck_hs_dan.41 = {
 			add_gold = scope:bismarck_hs_dan_sum
 			bismarck_hs_dan_pledge_province = { holder = root }
 		}
-		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 180 }
+		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_dan_occupier }
 	}
 	option = {
 		name = bismarck_hs_dan.41.b
@@ -948,7 +953,8 @@ bismarck_hs_dan.42 = {
 			value = 40
 		}
 		custom_tooltip = bismarck_hs_dan.42.a.tt
-		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 180 }
+		trigger_event_non_silently = { id = bismarck_hs_dan.43 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_dan_occupier }
 	}
 	option = {
 		name = bismarck_hs_dan.42.b

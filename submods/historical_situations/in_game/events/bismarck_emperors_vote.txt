@@ -608,7 +608,8 @@ bismarck_hs_vot.11 = {
 			value = 20
 		}
 		custom_tooltip = bismarck_hs_vot.11.a.tt
-		trigger_event_non_silently = { id = bismarck_hs_vot.18 days = 180 }
+		trigger_event_non_silently = { id = bismarck_hs_vot.18 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_vot_elector }
 		scope:bismarck_hs_vot_elector = { trigger_event_non_silently = { id = bismarck_hs_vot.19 } }
 	}
 	option = {
@@ -1013,7 +1014,8 @@ bismarck_hs_vot.17 = {
 		scope:bismarck_hs_vot_milan = {
 			add_opinion = { target = root modifier = bismarck_hs_vot_named_another }
 		}
-		trigger_event_non_silently = { id = bismarck_hs_vot.23 days = 180 }
+		trigger_event_non_silently = { id = bismarck_hs_vot.23 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_vot_milan }
 		scope:bismarck_hs_vot_milan = { trigger_event_non_silently = { id = bismarck_hs_vot.22 } }
 	}
 	option = {
@@ -1144,7 +1146,8 @@ bismarck_hs_vot.24 = {
 			value = 25
 		}
 		custom_tooltip = bismarck_hs_vot.24.a.tt
-		trigger_event_non_silently = { id = bismarck_hs_vot.23 days = 180 }
+		trigger_event_non_silently = { id = bismarck_hs_vot.23 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_vot_milan }
 		scope:bismarck_hs_vot_milan = { trigger_event_non_silently = { id = bismarck_hs_vot.22 } }
 	}
 	option = {

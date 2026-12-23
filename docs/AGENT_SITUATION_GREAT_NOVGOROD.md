@@ -27,7 +27,7 @@ At 75 a foreign party starts to act by itself. At 95 it asks the city to submit.
 |---|---|---|
 | The Bell Goes to Moscow | Novgorod submits, becomes Muscovy's subject, or Muscovy owns the city | Muscovy: 25-year modifier that fades. AI Novgorod: vassal. Player: tributary, which the player can cancel |
 | A Western Lord | The same for Lithuania | Lithuania: 25-year modifier that fades |
-| Still No Master | Independent and at peace from January 1, 1480 | Novgorod chooses: trade modifier, a northern modifier with a subjugation casus belli on a weaker Russian neighbor, a border war casus belli on Muscovy, or Swedish protection |
+| Still No Master | Independent and at peace from January 1, 1480 | Novgorod chooses: trade modifier, a northern modifier with a subjugation casus belli on a weaker Russian neighbor, a border war casus belli on Muscovy, or Swedish protection. The target is warned six months before either casus belli |
 | The Quiet Bell | Anyone else takes the city or its independence, or Muscovy is gone | None |
 
 ## Differences from the idea
@@ -48,4 +48,4 @@ Every file named `bismarck_great_novgorod*` in the pack.
 - A script check against the 1.4.10 documentation finds nothing: scopes, effect and trigger names, modifiers, missing text, events that nothing fires, variables that are never set.
 - History comes from general knowledge and was not checked against sources.
 
-To test in EU5: start with one-player rule as Novgorod in 1430; the panel shows three bars and the right rulers; the bell event changes the bars; the oath refused leads to a casus belli after 180 days; each outcome once by console; the AI uses its actions; three unpaused months.
+To test in EU5: start with one-player rule as Novgorod in 1430; the panel shows three bars and the right rulers; the bell event changes the bars; the oath refused leads to a casus belli after 185 days; each outcome once by console; the AI uses its actions; three unpaused months.

@@ -250,7 +250,8 @@ bismarck_hs_kng_give_notice = {
 		limit = { NOT = { has_variable = bismarck_hs_kng_notice_given } }
 		set_variable = { name = bismarck_hs_kng_notice_given value = yes years = 4 }
 		save_scope_as = bismarck_hs_kng_foreign_king
-		trigger_event_non_silently = { id = bismarck_hs_kng.46 days = 182 }
+		trigger_event_non_silently = { id = bismarck_hs_kng.46 days = 185 }
+		bismarck_hs_announce_war = { from = scope:bismarck_hs_kng_foreign_king to = situation:bismarck_three_kings.var:bismarck_hs_kng_crown }
 		situation:bismarck_three_kings.var:bismarck_hs_kng_crown = {
 			save_scope_as = bismarck_hs_kng_throne
 			trigger_event_non_silently = bismarck_hs_kng.45

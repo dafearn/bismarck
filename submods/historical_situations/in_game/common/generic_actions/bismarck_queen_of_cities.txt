@@ -177,7 +177,11 @@ bismarck_hs_qoc_announce_siege = {
 			situation:bismarck_queen_of_cities = {
 				set_variable = { name = bismarck_hs_qoc_announced value = yes years = 5 }
 			}
-			trigger_event_silently = { id = bismarck_hs_qoc.13 days = 180 }
+			trigger_event_silently = { id = bismarck_hs_qoc.13 days = 185 }
+			bismarck_hs_announce_war = {
+				from = scope:actor
+				to = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor
+			}
 			bismarck_hs_qoc_tell_all = { event = bismarck_hs_qoc.12 }
 		}
 	}

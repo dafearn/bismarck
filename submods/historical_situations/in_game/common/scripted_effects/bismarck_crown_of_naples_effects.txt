@@ -175,6 +175,7 @@ bismarck_hs_nap_give_notice = {
 			set_variable = { name = bismarck_hs_nap_notice value = scope:bismarck_hs_nap_defender years = 6 }
 			scope:bismarck_hs_nap_defender = { trigger_event_non_silently = { id = bismarck_hs_nap.20 } }
 			trigger_event_non_silently = { id = bismarck_hs_nap.21 months = 6 }
+			bismarck_hs_announce_war = { from = scope:bismarck_hs_nap_attacker to = scope:bismarck_hs_nap_defender }
 		}
 	}
 }

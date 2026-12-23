@@ -164,6 +164,7 @@ bismarck_hs_adr_give_notice = {
 			set_variable = { name = bismarck_hs_adr_notice value = scope:bismarck_hs_adr_defender years = 5 }
 			scope:bismarck_hs_adr_defender = { trigger_event_non_silently = { id = bismarck_hs_adr.20 } }
 			trigger_event_non_silently = { id = bismarck_hs_adr.21 months = 6 }
+			bismarck_hs_announce_war = { from = scope:bismarck_hs_adr_attacker to = scope:bismarck_hs_adr_defender }
 		}
 	}
 }
@@ -183,6 +184,7 @@ bismarck_hs_adr_give_notice_at_sea = {
 			set_variable = { name = bismarck_hs_adr_notice value = scope:bismarck_hs_adr_defender years = 5 }
 			scope:bismarck_hs_adr_defender = { trigger_event_non_silently = { id = bismarck_hs_adr.23 } }
 			trigger_event_non_silently = { id = bismarck_hs_adr.24 months = 6 }
+			bismarck_hs_announce_war = { from = scope:bismarck_hs_adr_attacker to = scope:bismarck_hs_adr_defender }
 		}
 	}
 }

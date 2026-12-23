@@ -17,7 +17,7 @@ The ring around the city runs from 0 to 100 and starts at 25. It rises while the
 | Besieger | Castle on the Bosporus, cut off the supply towns, hire a gunfounder (from 1420), demand tribute, announce the siege (ring at 60) |
 | Byzantium | Mend the walls, go west and ask, proclaim or renounce the church union, shelter a pretender, ride to Persia |
 | Catholic courts | Pledge ships, men or gold when asked, then keep the pledge within two years |
-| Georgia, Venice, Trebizond | Ride to the ruler of Persia, who can get a casus belli on the besieger |
+| Georgia, Venice, Trebizond | Ride to the ruler of Persia, who can get a casus belli on the besieger six months after a warning |
 
 - A kept pledge lowers the ring by 10. A broken one raises it by 5 and costs prestige and diplomatic reputation for five years.
 - The church union makes more AI courts listen, angers clergy and commoners for 15 years, and lets other Orthodox courts choose their own metropolitan.
@@ -34,7 +34,7 @@ It begins when Byzantium no longer owns the city. For 25 years independent Ortho
 | A Third Rome | A claim reaches 100, or the highest claim of at least 50 after 25 years | 30-year modifier that fades |
 | Rome Stays Where It Fell | No claim reached 50 after 25 years | None |
 | The Emperor Pays Rent | Byzantium is the besieger's subject and keeps the city | Prestige for the besieger. A tributary can cancel later |
-| The Ring Is Broken | The ring reaches 0, or the besieger loses Thrace, and Byzantium is independent and at peace | Byzantium: 20-year modifier and a casus belli. Those who kept a pledge can get merchant power in the city for 20 years |
+| The Ring Is Broken | The ring reaches 0, or the besieger loses Thrace, and Byzantium is independent and at peace | Byzantium: 20-year modifier and, six months after a warning, a casus belli. Those who kept a pledge can get merchant power in the city for 20 years |
 | The City Endures | Byzantium still holds the city in 1480 and is at peace | 20-year modifier |
 
 The country that takes the city chooses between a 25-year modifier and repairing the city.
@@ -53,4 +53,4 @@ Every file named `bismarck_queen_of_cities*` in the pack.
 - A script check against the 1.4.10 documentation finds nothing: scopes, effect and trigger names, modifiers, missing text, events that nothing fires, variables that are never set.
 - History comes from general knowledge and was not checked against sources.
 
-To test in EU5: start with the one-player rule as Byzantium in 1390 or later; the panel shows both bars and rulers; each action changes the ring; a pledge kept and a pledge broken; the announced siege gives a casus belli after 180 days; the city changing owner by console starts the second phase; each outcome once; the AI uses its actions; three unpaused months.
+To test in EU5: start with the one-player rule as Byzantium in 1390 or later; the panel shows both bars and rulers; each action changes the ring; a pledge kept and a pledge broken; the announced siege gives a casus belli after 185 days; the city changing owner by console starts the second phase; each outcome once; the AI uses its actions; three unpaused months.

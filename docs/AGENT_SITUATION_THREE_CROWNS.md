@@ -25,7 +25,7 @@ Bohemia (`BOH`), Hungary (`HUN`) and Austria (`HAB`) each have nobles who compar
   - a border province in pledge,
   - ten yearly payments (they stop if the two go to war),
   - a loose union (level 0) of its own free will,
-  - a refusal. The claimant may then announce a war, and gets a border casus belli 180 days later.
+  - a refusal. The claimant may then announce a war, and gets a border casus belli 185 days later.
 - **Pledged land** can be bought back at any time with a decision, at the price fixed on the day it was pledged (ten months of income). The holder cannot refuse. The decisions still work after the situation ends.
 
 ## Endings
@@ -58,7 +58,7 @@ Hooks: `on_ruler_death_delayed` (one check for each ruler death) and `yearly_cou
 5. After a pledge: the province changes hands and shows on the situation map. Buy it back. All locations return and the price is the one shown.
 6. Take the union. Check that it is the loosest kind and that the player can leave it.
 7. Sign a pact, let the ruling family change and check that the claim event comes after the situation is over.
-8. Refuse a claim. The casus belli appears after 180 days, not before.
+8. Refuse a claim. The casus belli appears after 185 days, not before.
 9. Give Buda to the Ottomans. The Hungarian events fire and the situation ends.
 10. Three or more unpaused months, crossing a January, with yearly payments active.
 

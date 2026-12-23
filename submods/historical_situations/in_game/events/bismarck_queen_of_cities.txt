@@ -408,11 +408,9 @@ bismarck_hs_qoc.40 = {
 		trigger = {
 			NOT = { has_truce_with = scope:bismarck_hs_sultan }
 		}
-		add_casus_belli = {
-			target = scope:bismarck_hs_sultan
-			type = casus_belli:cb_border_war
-			years = 5
-		}
+		custom_tooltip = bismarck_hs_qoc_east_warning_tt
+		trigger_event_silently = { id = bismarck_hs_qoc.44 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_sultan }
 		bismarck_hs_qoc_shift_ring = { value = -10 }
 		scope:bismarck_hs_envoy = {
 			add_opinion = { target = root modifier = bismarck_hs_qoc_rides_east }
@@ -420,7 +418,7 @@ bismarck_hs_qoc.40 = {
 		}
 		scope:bismarck_hs_sultan = {
 			add_opinion = { target = root modifier = bismarck_hs_qoc_helped_enemy }
-			trigger_event_non_silently = { id = bismarck_hs_qoc.43 days = 30 }
+			trigger_event_non_silently = { id = bismarck_hs_qoc.43 days = 5 }
 		}
 		ai_chance = {
 			factor = 1
@@ -495,6 +493,78 @@ bismarck_hs_qoc.43 = {
 
 	option = {
 		name = bismarck_hs_qoc.43.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.44 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.44.title
+	desc = bismarck_hs_qoc.44.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	trigger = {
+		is_subject = no
+		exists = scope:bismarck_hs_sultan
+	}
+
+	option = {
+		name = bismarck_hs_qoc.44.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_sultan
+			type = casus_belli:cb_border_war
+			years = 5
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.45 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.45.title
+	desc = bismarck_hs_qoc.45.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.45.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.46 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.46.title
+	desc = bismarck_hs_qoc.46.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	trigger = {
+		is_subject = no
+		exists = scope:bismarck_hs_sultan
+	}
+
+	option = {
+		name = bismarck_hs_qoc.46.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_sultan
+			type = casus_belli:cb_border_war
+			years = 10
+		}
 		ai_chance = {
 			factor = 1
 		}
@@ -611,11 +681,12 @@ bismarck_hs_qoc.53 = {
 			}
 		}
 		add_country_modifier = { modifier = bismarck_hs_qoc_relief years = 20 }
-		add_casus_belli = {
-			target = scope:bismarck_hs_sultan
-			type = casus_belli:cb_border_war
-			years = 10
+		custom_tooltip = bismarck_hs_qoc_thrace_warning_tt
+		scope:bismarck_hs_sultan = {
+			trigger_event_non_silently = { id = bismarck_hs_qoc.45 days = 5 }
 		}
+		trigger_event_silently = { id = bismarck_hs_qoc.46 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_sultan }
 		ai_chance = {
 			factor = 3
 		}
@@ -624,11 +695,12 @@ bismarck_hs_qoc.53 = {
 	option = {
 		name = bismarck_hs_qoc.53.b
 		add_country_modifier = { modifier = bismarck_hs_qoc_relief years = 20 }
-		add_casus_belli = {
-			target = scope:bismarck_hs_sultan
-			type = casus_belli:cb_border_war
-			years = 10
+		custom_tooltip = bismarck_hs_qoc_thrace_warning_tt
+		scope:bismarck_hs_sultan = {
+			trigger_event_non_silently = { id = bismarck_hs_qoc.45 days = 5 }
 		}
+		trigger_event_silently = { id = bismarck_hs_qoc.46 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_sultan }
 		every_country = {
 			limit = { has_variable = bismarck_hs_qoc_kept }
 			add_opinion = { target = root modifier = bismarck_hs_qoc_broke_word }

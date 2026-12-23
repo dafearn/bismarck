@@ -1129,7 +1129,8 @@ bismarck_hs_kng.71 = {
 		custom_tooltip = bismarck_hs_kng.71.b.tt
 		scope:bismarck_hs_kng_throne = {
 			add_opinion = { target = root modifier = bismarck_hs_kng_kept_crown }
-			trigger_event_non_silently = { id = bismarck_hs_kng.72 days = 182 }
+			trigger_event_non_silently = { id = bismarck_hs_kng.72 days = 185 }
+			bismarck_hs_announce_war = { from = scope:bismarck_hs_kng_throne to = root }
 		}
 		ai_chance = {
 			factor = 75
