@@ -1,0 +1,80 @@
+﻿# Mamluks flavor. See docs/AGENT_MAMLUKS_FLAVOR.md.
+
+bismarck_mam_dikes_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		has_or_had_tag = MAM
+		owns = location:cairo
+	}
+
+	bismarck_mam_dikes_sultan = {
+		country_modifier = {
+			global_monthly_food_modifier = 0.05
+			global_max_control = 0.01
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_centralization = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate }
+		years = 2
+	}
+
+	bismarck_mam_dikes_emirs = {
+		country_modifier = {
+			tax_income_efficiency = 0.03
+			global_manpower_modifier = 0.05
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+
+	bismarck_mam_dikes_village = {
+		country_modifier = {
+			global_population_growth = 0.0002
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_communalism = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate burghers_estate }
+		years = 2
+	}
+}
+
+bismarck_mam_pilgrim_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		has_or_had_tag = MAM
+		religion.group = religion_group:muslim
+	}
+
+	bismarck_mam_pilgrim_escort = {
+		country_modifier = {
+			monthly_religious_influence = 0.1
+			monthly_army_tradition = 0.02
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+		}
+		estate_preferences = { clergy_estate nobles_estate }
+		years = 2
+	}
+
+	bismarck_mam_pilgrim_fair = {
+		country_modifier = {
+			trade_income = 0.05
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			monthly_towards_free_trade = societal_value_monthly_move
+		}
+		estate_preferences = { burghers_estate }
+		years = 2
+	}
+
+	bismarck_mam_pilgrim_tribes = {
+		country_modifier = {
+			global_monthly_control = 0.001
+			army_light_cavalry_power = 0.05
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+		}
+		estate_preferences = { peasants_estate }
+		years = 2
+	}
+}

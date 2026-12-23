@@ -1,0 +1,936 @@
+﻿# Mamluks flavor modifiers. See docs/AGENT_MAMLUKS_FLAVOR.md.
+
+bismarck_mam_privy_purse = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_mam_sultans_stud = {
+	game_data = {
+		category = country
+	}
+
+	army_light_cavalry_power = 0.05
+	monthly_army_tradition = 0.02
+}
+
+bismarck_mam_pigeon_loft = {
+	game_data = {
+		category = country
+	}
+
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+	global_crown_estate_power = 0.05
+}
+
+bismarck_mam_pigeon_post = {
+	game_data = {
+		category = country
+	}
+
+	global_distance_from_capital_speed_propagation = 0.05
+	monthly_war_exhaustion = -0.005
+}
+
+bismarck_mam_closed_gates = {
+	game_data = {
+		category = country
+	}
+
+	global_population_growth = 0.0003
+	trade_income = -0.05
+}
+
+bismarck_mam_army_of_shovels = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.05
+	global_population_growth = 0.00025
+}
+
+bismarck_mam_inner_basins = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_food_modifier = 0.15
+	local_unrest = -0.1
+}
+
+bismarck_mam_upper_room_owner = {
+	game_data = {
+		category = country
+	}
+
+	monthly_religious_influence = 0.1
+	monthly_prestige = 0.05
+}
+
+bismarck_mam_pilgrims_pay = {
+	game_data = {
+		category = location
+	}
+
+	local_merchant_power = 0.1
+	local_unrest = -0.1
+}
+
+bismarck_mam_three_days = {
+	game_data = {
+		category = location
+	}
+
+	local_production_efficiency = -0.1
+	local_max_control = -0.05
+}
+
+bismarck_mam_answer_to_cyprus = {
+	game_data = {
+		category = country
+	}
+
+	ship_build_speed = 0.15
+	global_sailors_modifier = 0.1
+}
+
+bismarck_mam_mended_walls = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+	local_garrison_size = 0.25
+}
+
+bismarck_mam_customs_letter = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_mam_great_sundial = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 3
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_small_circles = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+}
+
+bismarck_mam_kings_castle = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.05
+	local_unrest = -0.3
+}
+
+bismarck_mam_armenian_lord = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = -0.05
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_new_nose = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_answer_to_wrath = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.1
+	land_morale_modifier = 0.05
+}
+
+bismarck_mam_nobody_goes_out = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+}
+
+bismarck_mam_smiths_of_damascus = {
+	game_data = {
+		category = country
+	}
+
+	global_production_efficiency = 0.025
+	monthly_prestige = 0.05
+}
+
+bismarck_mam_offices_not_for_sale = {
+	game_data = {
+		category = country
+	}
+
+	country_cabinet_efficiency = 0.05
+	global_monthly_control = 0.001
+}
+
+bismarck_mam_shadow_with_seal = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.1
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_mam_gate_minarets = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.02
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_fourteen_volumes = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 1
+	global_distance_from_capital_speed_propagation = 0.05
+}
+
+bismarck_mam_eleven_hands = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+	global_burghers_estate_power = 0.03
+}
+
+bismarck_mam_ten_year_price = {
+	game_data = {
+		category = country
+	}
+
+	trade_land_efficiency = 0.1
+}
+
+bismarck_mam_pepper_khan = {
+	game_data = {
+		category = location
+	}
+
+	local_merchant_capacity = 1
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_sultans_pepper = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_mam_two_doctors = {
+	game_data = {
+		category = location
+	}
+
+	local_population_growth = 0.0005
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_river_watch = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.15
+	local_monthly_control = 0.001
+}
+
+bismarck_mam_saints_birthday = {
+	game_data = {
+		category = country
+	}
+
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_mam_guard_fleet = {
+	game_data = {
+		category = country
+	}
+
+	global_sailors_modifier = 0.1
+	navy_galley_power = 0.05
+}
+
+bismarck_mam_walls_of_rhodes = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.1
+}
+
+bismarck_mam_masters_oath = {
+	game_data = {
+		category = country
+	}
+
+	trade_sea_efficiency = 0.1
+	monthly_prestige = 0.05
+}
+
+bismarck_mam_school_of_lances = {
+	game_data = {
+		category = country
+	}
+
+	monthly_army_tradition = 0.03
+	discipline = 0.015
+}
+
+bismarck_mam_road_to_aleppo = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.01
+	global_defensive = 0.05
+}
+
+bismarck_mam_lord_of_passes = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.3
+	local_monthly_control = 0.001
+}
+
+bismarck_mam_forty_horsemen = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_control = 0.001
+	fort_maintenance_efficiency = 0.1
+}
+
+bismarck_mam_two_hours = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.05
+	local_monthly_control = 0.001
+}
+
+bismarck_mam_brother_abroad = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = -0.05
+	diplomatic_reputation = 1
+}
+
+bismarck_mam_short_sleeves = {
+	game_data = {
+		category = country
+	}
+
+	army_light_infantry_power = 0.05
+	army_heavy_infantry_power = 0.05
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_mam_coast_gunners = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.3
+	local_garrison_size = 0.25
+}
+
+bismarck_mam_fifteen_guns = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.05
+}
+
+bismarck_mam_frankish_founder = {
+	game_data = {
+		category = country
+	}
+
+	siege_ability = 0.05
+	army_artillery_power = 0.05
+}
+
+bismarck_mam_wood_with_escort = {
+	game_data = {
+		category = country
+	}
+
+	ship_build_speed = 0.1
+	global_sailors_modifier = 0.1
+}
+
+bismarck_mam_ships_on_camels = {
+	game_data = {
+		category = location
+	}
+
+	local_ship_build_speed = 0.25
+	local_monthly_control = 0.001
+}
+
+bismarck_mam_guard_on_euphrates = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.05
+	global_garrison_size_modifier = 0.1
+}
+
+bismarck_mam_black_drink = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.03
+	research_speed_modifier = 0.03
+}
+
+bismarck_mam_coffeehouses = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+	local_max_literacy = 2
+}
+
+bismarck_mam_no_more_letters = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_control = 0.001
+	global_defensive = 0.05
+}
+
+bismarck_mam_folding_wing = {
+	game_data = {
+		category = country
+	}
+
+	siege_ability = 0.1
+	land_morale_modifier = 0.03
+}
+
+bismarck_mam_folded_wing = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = -0.1
+	local_defensive = -0.2
+}
+
+bismarck_mam_sworn_emirs = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+	monthly_legitimacy = 0.05
+}
+
+bismarck_mam_six_pistons = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_food_modifier = 0.15
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_stars_by_minute = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+}
+
+bismarck_mam_pharaohs_ditch = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.05
+	local_monthly_prosperity = 0.002
+}
+
+bismarck_mam_ditch_of_suez = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+	monthly_prestige = 0.1
+}
+
+bismarck_mam_street_of_weavers = {
+	game_data = {
+		category = country
+	}
+
+	global_production_efficiency = 0.01
+	monthly_prestige = 0.05
+}
+
+bismarck_mam_demand_abolished = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.03
+	global_max_control = 0.01
+}
+
+bismarck_mam_two_caravanserais = {
+	game_data = {
+		category = location
+	}
+
+	local_production_efficiency = 0.1
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_coffee_not_pepper = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_mam_egg_ovens = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.05
+}
+
+bismarck_mam_emirs_mulberries = {
+	game_data = {
+		category = location
+	}
+
+	local_production_efficiency = 0.15
+	local_monthly_prosperity = 0.002
+}
+
+bismarck_mam_emirs_castles = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.3
+	local_max_control = -0.03
+}
+
+bismarck_mam_guest_of_cedars = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.03
+	diplomatic_reputation = 1
+}
+
+bismarck_mam_square_with_fountain = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.002
+	local_unrest = -0.2
+}
+
+bismarck_mam_safe_road = {
+	game_data = {
+		category = country
+	}
+
+	monthly_religious_influence = 0.1
+	monthly_prestige = 0.05
+}
+
+bismarck_mam_both_colors = {
+	game_data = {
+		category = country
+	}
+
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+	country_cabinet_efficiency = -0.05
+}
+
+bismarck_mam_seventy_days = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = -0.002
+	local_unrest = 0.2
+}
+
+bismarck_mam_up_the_nile = {
+	game_data = {
+		category = country
+	}
+
+	diplomatic_reputation = 1
+	trade_income = 0.02
+}
+
+bismarck_mam_shared_out_hungry = {
+	game_data = {
+		category = country
+	}
+
+	monthly_rebel_growth = -0.001
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_mam_two_thirsts = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 5
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_water_and_letters = {
+	game_data = {
+		category = country
+	}
+
+	global_max_literacy = 3
+}
+
+bismarck_mam_sealed_mocha = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_mam_forty_clerks = {
+	game_data = {
+		category = country
+	}
+
+	global_max_literacy = 2
+	research_speed_modifier = 0.02
+}
+
+bismarck_mam_father_of_gold = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.002
+	local_max_control = -0.05
+}
+
+bismarck_mam_guns_with_eagles = {
+	game_data = {
+		category = country
+	}
+
+	army_artillery_power = 0.05
+	siege_ability = 0.05
+}
+
+bismarck_mam_after_hammam = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = -0.001
+	local_monthly_control = 0.002
+}
+
+bismarck_mam_republic_of_hammam = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_food_modifier = 0.15
+	local_monthly_prosperity = 0.002
+}
+
+bismarck_mam_twelve_thousand_oxen = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.05
+}
+
+bismarck_mam_cotton_of_acre = {
+	game_data = {
+		category = location
+	}
+
+	local_cotton_output_modifier = 0.3
+	local_monthly_prosperity = 0.002
+}
+
+bismarck_mam_sons_of_acre = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = 0.2
+	local_monthly_control = 0.002
+}
+
+bismarck_mam_walls_of_acre = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.4
+}
+
+bismarck_mam_behind_glass = {
+	game_data = {
+		category = country
+	}
+
+	monthly_rebel_growth = -0.001
+	tax_income_efficiency = -0.02
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_mam_institute_of_cairo = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+}
+
+bismarck_mam_harbors_of_egypt = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.03
+	trade_range_modifier = 0.1
+}
+
+bismarck_mam_three_scotsmen = {
+	game_data = {
+		category = country
+	}
+
+	global_production_efficiency = 0.025
+}
+
+bismarck_mam_army_for_holy_cities = {
+	game_data = {
+		category = country
+	}
+
+	monthly_religious_influence = 0.1
+	land_morale_modifier = 0.03
+}
+
+bismarck_mam_horse_at_wall = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.05
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_mam_long_staple = {
+	game_data = {
+		category = country
+	}
+
+	global_cotton_output_modifier = 0.25
+	trade_income = 0.05
+}
+
+bismarck_mam_seeds_for_all = {
+	game_data = {
+		category = country
+	}
+
+	global_cotton_output_modifier = 0.15
+	global_population_growth = 0.0002
+}
+
+bismarck_mam_canal_of_hands = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_mam_canal_water = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.002
+	local_population_growth = 0.0005
+}
+
+bismarck_mam_barrels_on_bar = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_press_at_bulaq = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+}
+
+bismarck_mam_printed_nights = {
+	game_data = {
+		category = country
+	}
+
+	global_max_literacy = 4
+}
+
+bismarck_mam_house_of_tongues = {
+	game_data = {
+		category = country
+	}
+
+	research_speed_modifier = 0.05
+	diplomatic_reputation = 1
+}
+
+bismarck_mam_clock_that_stopped = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_mam_list_of_old_things = {
+	game_data = {
+		category = country
+	}
+
+	monthly_prestige = 0.1
+}
+
+bismarck_mam_beyond_cataracts = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.03
+}
+
+bismarck_mam_sixteen_cubits = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.05
+	monthly_prestige = 0.05
+}
+
+bismarck_mam_robe_of_caliph = {
+	game_data = {
+		category = country
+	}
+
+	monthly_legitimacy = 0.05
+}
+
+bismarck_mam_caravan_of_bargains = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.03
+}
+
+bismarck_mam_wells_on_road = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_control = 0.001
+}
+
+bismarck_mam_guns_and_lances = {
+	game_data = {
+		category = country
+	}
+
+	army_light_infantry_power = 0.05
+}
+
+bismarck_mam_deep_canals = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.05
+}

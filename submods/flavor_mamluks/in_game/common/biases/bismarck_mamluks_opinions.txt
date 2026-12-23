@@ -1,0 +1,381 @@
+﻿# Mamluks flavor opinions. See docs/AGENT_MAMLUKS_FLAVOR.md.
+
+bismarck_mam_opinion_upper_room = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_sent_friars_home = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_asked_for_hill = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_sacked_alexandria = {
+	value = -80
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_customs_letter = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_armenian_king = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_falcons = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_killed_envoy = {
+	value = -100
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_long_letter = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_giraffe = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_list_of_wrath = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_judge_and_mule = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_took_smiths = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_lecture = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_fixed_price = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_left_pepper = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_feast_pepper = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_robe_and_pond = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_cloth_of_vow = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_sell_cloth = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_rebuilt_monastery = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_asked_engineers = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_saddle = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_long_guest = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_hats_at_lake = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_bricks = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_truce_of_rhodes = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_lord_dropped = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_more_flags = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_divide_mountains = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_gave_prince_army = {
+	value = -80
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_returned_brother = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_keep_him = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_quiet_prince = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_paid_for_guest = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_burned_masts = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_ships_returned = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_box_alliance = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_rhymes = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_rhymes_and_horse = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_letters_returned = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_honest_enemy = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_seven_weavers = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_large_carpet = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_no_weavers = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_eyelid = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_under_canvas = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_sheltered_emir = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_armed_emir = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_gave_up_emir = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_measured_pyramid = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_forbidden_coffee = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_two_coffees = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_false_seals = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_lemons = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_told_on_fleet = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_four_cannon = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_forty_cannon = {
+	value = 90
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_warm_thanks = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_paid_for_cloth = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_general_with_map = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_scholars_only = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_bill_for_cloth = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_secretary = {
+	value = 25
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_milk_punch = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_three_of_everything = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_banker = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_giraffe_present = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_teachers_came = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_imams_notes = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_needle_and_clock = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_mam_opinion_kept_needle = {
+	value = -15
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_behind_cataracts = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_merchants_first = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_robe_and_paper = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_mam_opinion_cloth_only = {
+	value = -20
+	yearly_decay = 1
+}
