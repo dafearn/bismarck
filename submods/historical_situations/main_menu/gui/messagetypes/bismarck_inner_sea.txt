@@ -1,0 +1,51 @@
+﻿# Message types for the actions. See docs/AGENT_SITUATION_INNER_SEA.
+
+PERFORM_bismarck_hs_sea_patrol_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_sea_sell_harbors_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_sea_call_league_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_sea_challenge_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_sea_propose_line_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}

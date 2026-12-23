@@ -1,0 +1,33 @@
+﻿# Three Kings and an Empty Throne. See docs/AGENT_SITUATION_THREE_KINGS.
+
+bismarck_hs_kng_fund_price = {
+	scaled_gold = 1.5
+}
+
+bismarck_hs_kng_army_price = {
+	scaled_gold = 1
+	prestige = 10
+}
+
+bismarck_hs_kng_pardon_price = {
+	scaled_gold = 1
+	prestige = 5
+}
+
+bismarck_hs_kng_court_price = {
+	scaled_gold = 1.5
+}
+
+bismarck_hs_kng_muster_price = {
+	prestige = 10
+}
+
+bismarck_hs_kng_rally_price = {
+	scaled_gold = 1
+	prestige = 5
+}
+
+bismarck_hs_kng_shelter_price = {
+	scaled_gold = 1
+	sailors = 0.1
+}

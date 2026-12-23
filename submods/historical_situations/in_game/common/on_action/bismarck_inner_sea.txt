@@ -1,0 +1,120 @@
+﻿# The Inner Sea. See docs/AGENT_SITUATION_INNER_SEA.
+
+on_battle_won = { on_actions = { bismarck_hs_sea_battle_won } }
+
+# scope:actor is the winning unit, scope:target the losing one, scope:killed_navy_units the
+# ships destroyed. Each sunk ship moves the basin by half a point, from 3 up to 15.
+bismarck_hs_sea_battle_won = {
+	trigger = {
+		is_situation_active = situation:bismarck_inner_sea
+		scope:actor = {
+			is_navy = yes
+			exists = unit_location
+		}
+		scope:actor.owner = { bismarck_hs_sea_is_opponent_of = { country = scope:target.owner } }
+	}
+	effect = {
+		save_scope_value_as = {
+			name = bismarck_hs_sea_swing
+			value = {
+				value = scope:killed_navy_units
+				multiply = 0.5
+				min = 3
+				max = 15
+			}
+		}
+		if = {
+			limit = { scope:actor.owner = { bismarck_hs_sea_is_crescent = yes } }
+			save_scope_value_as = {
+				name = bismarck_hs_sea_swing
+				value = {
+					value = scope:bismarck_hs_sea_swing
+					multiply = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:actor.unit_location = {
+					OR = {
+						area = area:alboran_sea_area
+						area = area:western_mediterranean_sea_area
+					}
+				}
+			}
+			bismarck_hs_sea_swing_basin = { basin = west swing = scope:bismarck_hs_sea_swing }
+			situation:bismarck_inner_sea = { set_variable = { name = bismarck_hs_sea_battle_here value = yes days = 1 } }
+		}
+		else_if = {
+			limit = {
+				scope:actor.unit_location = {
+					OR = {
+						area = area:tyrrhenian_sea
+						area = area:ionian_sea_area
+						area = area:central_mediterranean_sea_area
+					}
+				}
+			}
+			bismarck_hs_sea_swing_basin = { basin = center swing = scope:bismarck_hs_sea_swing }
+			situation:bismarck_inner_sea = { set_variable = { name = bismarck_hs_sea_battle_here value = yes days = 1 } }
+		}
+		else_if = {
+			limit = {
+				scope:actor.unit_location = {
+					OR = {
+						area = area:adriatic_sea_area
+					}
+				}
+			}
+			bismarck_hs_sea_swing_basin = { basin = adriatic swing = scope:bismarck_hs_sea_swing }
+			situation:bismarck_inner_sea = { set_variable = { name = bismarck_hs_sea_battle_here value = yes days = 1 } }
+		}
+		else_if = {
+			limit = {
+				scope:actor.unit_location = {
+					OR = {
+						area = area:aegean_sea_area
+						area = area:levantine_sea_area
+					}
+				}
+			}
+			bismarck_hs_sea_swing_basin = { basin = levant swing = scope:bismarck_hs_sea_swing }
+			situation:bismarck_inner_sea = { set_variable = { name = bismarck_hs_sea_battle_here value = yes days = 1 } }
+		}
+		# A battle that sinks 20 ships is a great one. The beaten side's leader may sue for terms.
+		if = {
+			limit = {
+				scope:killed_navy_units >= 20
+				situation:bismarck_inner_sea = {
+					has_variable = bismarck_hs_sea_battle_here
+					NOT = { has_variable = bismarck_hs_sea_great_battle }
+					has_variable = bismarck_hs_sea_cross_leader
+					has_variable = bismarck_hs_sea_crescent_leader
+				}
+			}
+			situation:bismarck_inner_sea = {
+				set_variable = { name = bismarck_hs_sea_great_battle value = yes years = 5 }
+			}
+			scope:actor.unit_location = { save_scope_as = bismarck_hs_sea_battle_place }
+			scope:actor.owner = { save_scope_as = bismarck_hs_sea_battle_winner }
+			scope:target.owner = { save_scope_as = bismarck_hs_sea_battle_loser }
+			if = {
+				limit = { scope:bismarck_hs_sea_battle_winner = { bismarck_hs_sea_is_cross = yes } }
+				situation:bismarck_inner_sea = {
+					var:bismarck_hs_sea_cross_leader = { save_scope_as = bismarck_hs_sea_winning_leader }
+					var:bismarck_hs_sea_crescent_leader = { save_scope_as = bismarck_hs_sea_losing_leader }
+				}
+			}
+			else = {
+				situation:bismarck_inner_sea = {
+					var:bismarck_hs_sea_crescent_leader = { save_scope_as = bismarck_hs_sea_winning_leader }
+					var:bismarck_hs_sea_cross_leader = { save_scope_as = bismarck_hs_sea_losing_leader }
+				}
+			}
+			scope:bismarck_hs_sea_battle_winner = { trigger_event_non_silently = bismarck_hs_sea.20 }
+			scope:bismarck_hs_sea_losing_leader = {
+				trigger_event_non_silently = { id = bismarck_hs_sea.21 days = 30 }
+			}
+		}
+	}
+}

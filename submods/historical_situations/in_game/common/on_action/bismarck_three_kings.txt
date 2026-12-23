@@ -1,0 +1,119 @@
+﻿# Three Kings and an Empty Throne. See docs/AGENT_SITUATION_THREE_KINGS.
+
+on_battle_lost = { on_actions = { bismarck_hs_kng_king_in_battle } }
+on_ruler_death_delayed = { on_actions = { bismarck_hs_kng_king_is_dead } }
+on_winning_war = { on_actions = { bismarck_hs_kng_war_is_won } }
+
+# A king who loses a land battle in the Maghreb is killed or taken. scope:actor is the losing
+# unit. Vanilla already decides half of these for Portugal (flavor_por.70), so a king of
+# Portugal is only ever captured here, and only if he is still alive three days later.
+bismarck_hs_kng_king_in_battle = {
+	trigger = {
+		is_situation_active = situation:bismarck_three_kings
+		scope:actor = {
+			is_navy = no
+			exists = leader
+			leader = { is_ruler = yes }
+			unit_location = { region = region:maghreb_region }
+		}
+		scope:actor.owner = {
+			bismarck_hs_kng_is_court = yes
+			ruler ?= scope:actor.leader
+			NOT = { has_variable = bismarck_hs_kng_king_taken }
+		}
+		scope:target.owner = { bismarck_hs_kng_is_court = yes }
+	}
+	effect = {
+		scope:actor.unit_location = { save_scope_as = bismarck_hs_kng_battlefield }
+		scope:actor.leader = { save_scope_as = bismarck_hs_kng_king }
+		scope:target.owner = { save_scope_as = bismarck_hs_kng_victor }
+		scope:actor.owner = {
+			save_scope_as = bismarck_hs_kng_vanquished
+			set_variable = { name = bismarck_hs_kng_king_taken value = yes years = 5 }
+			random_list = {
+				50 = {
+					trigger = { NOT = { has_or_had_tag = POR } }
+					trigger_event_non_silently = bismarck_hs_kng.31
+				}
+				50 = {
+					trigger_event_non_silently = { id = bismarck_hs_kng.30 days = 3 }
+				}
+			}
+		}
+	}
+}
+
+# root is the country. bismarck_hs_kng_heirless was set during the last month of the old king's life.
+bismarck_hs_kng_king_is_dead = {
+	trigger = {
+		has_variable = bismarck_hs_kng_heirless
+		is_situation_active = situation:bismarck_three_kings
+		situation:bismarck_three_kings = {
+			NOT = { has_variable = bismarck_hs_kng_crown }
+			NOT = { has_variable = bismarck_hs_kng_result }
+		}
+		bismarck_hs_kng_is_crown_candidate = yes
+	}
+	effect = {
+		bismarck_hs_kng_empty_the_throne = yes
+	}
+}
+
+bismarck_hs_kng_war_is_won = {
+	trigger = {
+		is_situation_active = situation:bismarck_three_kings
+	}
+	effect = {
+		# Act one: a backer beat the realm in the claimant's name.
+		if = {
+			limit = {
+				situation:bismarck_three_kings = {
+					var:bismarck_hs_kng_realm ?= scope:loser
+					has_variable = bismarck_hs_kng_pretender
+				}
+				scope:war = {
+					casus_belli ?= casus_belli:bismarck_hs_kng_claimant_war
+					is_an_attacker = scope:winner
+				}
+				scope:winner = { has_variable = bismarck_hs_kng_backing }
+				scope:loser = { NOT = { has_variable = bismarck_hs_kng_beaten } }
+			}
+			scope:winner = { save_scope_as = bismarck_hs_kng_backer }
+			situation:bismarck_three_kings.var:bismarck_hs_kng_pretender = { save_scope_as = bismarck_hs_kng_prince }
+			scope:loser = {
+				set_variable = { name = bismarck_hs_kng_beaten value = yes days = 30 }
+				trigger_event_non_silently = bismarck_hs_kng.12
+			}
+		}
+		# Act two: the war for the empty throne.
+		else_if = {
+			limit = {
+				situation:bismarck_three_kings = {
+					NOT = { has_variable = bismarck_hs_kng_result }
+					var:bismarck_hs_kng_crown ?= scope:loser
+					var:bismarck_hs_kng_claimant ?= scope:winner
+				}
+				scope:war = { casus_belli ?= casus_belli:bismarck_hs_kng_crown_war }
+				scope:loser = { NOT = { has_variable = bismarck_hs_kng_beaten } }
+			}
+			scope:winner = { save_scope_as = bismarck_hs_kng_foreign_king }
+			scope:loser = {
+				save_scope_as = bismarck_hs_kng_throne
+				set_variable = { name = bismarck_hs_kng_beaten value = yes days = 30 }
+				trigger_event_non_silently = bismarck_hs_kng.55
+			}
+		}
+		else_if = {
+			limit = {
+				situation:bismarck_three_kings = {
+					NOT = { has_variable = bismarck_hs_kng_result }
+					var:bismarck_hs_kng_crown ?= scope:winner
+					var:bismarck_hs_kng_claimant ?= scope:loser
+				}
+				scope:war = { casus_belli ?= casus_belli:bismarck_hs_kng_crown_war }
+			}
+			scope:winner = { trigger_event_non_silently = bismarck_hs_kng.56 }
+			situation:bismarck_three_kings = { bismarck_hs_kng_settle = { result = 2 } }
+		}
+	}
+}

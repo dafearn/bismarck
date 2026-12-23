@@ -1,0 +1,11 @@
+﻿# The Inner Sea. See docs/AGENT_SITUATION_INNER_SEA.
+
+hint_bismarck_inner_sea = {
+	priority = {
+		can_see_situation = situation:bismarck_inner_sea
+	}
+	hide = {
+		NOT = { is_situation_active = situation:bismarck_inner_sea }
+	}
+	sort_priority = 200
+}

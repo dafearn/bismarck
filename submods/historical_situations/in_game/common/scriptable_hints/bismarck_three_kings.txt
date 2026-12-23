@@ -1,0 +1,11 @@
+﻿# Three Kings and an Empty Throne. See docs/AGENT_SITUATION_THREE_KINGS.
+
+hint_bismarck_three_kings = {
+	priority = {
+		can_see_situation = situation:bismarck_three_kings
+	}
+	hide = {
+		NOT = { is_situation_active = situation:bismarck_three_kings }
+	}
+	sort_priority = 200
+}

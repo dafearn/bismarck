@@ -1,0 +1,15 @@
+﻿# Lets the AI skip these actions unless it can see the situation. See docs/AGENT_SITUATION_INNER_SEA.
+
+bismarck_inner_sea_list = {
+	potential = {
+		is_situation_active = situation:bismarck_inner_sea
+		can_see_situation = situation:bismarck_inner_sea
+	}
+	actions = {
+		bismarck_hs_sea_patrol
+		bismarck_hs_sea_sell_harbors
+		bismarck_hs_sea_call_league
+		bismarck_hs_sea_challenge
+		bismarck_hs_sea_propose_line
+	}
+}

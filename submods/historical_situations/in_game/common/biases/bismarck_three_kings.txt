@@ -1,0 +1,51 @@
+﻿# Three Kings and an Empty Throne. See docs/AGENT_SITUATION_THREE_KINGS.
+
+bismarck_hs_kng_backed_claimant = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_hs_kng_bought = {
+	value = 15
+	yearly_decay = 1
+}
+
+bismarck_hs_kng_refused_money = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_hs_kng_claims_crown = {
+	value = -25
+	yearly_decay = 1
+}
+
+bismarck_hs_kng_sheltered_rival = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_hs_kng_sent_help = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_hs_kng_sent_nothing = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_hs_kng_let_us_go = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_hs_kng_kept_crown = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_hs_kng_freed_king = {
+	value = 10
+	yearly_decay = 1
+}
