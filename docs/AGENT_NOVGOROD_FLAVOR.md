@@ -68,7 +68,7 @@ All keys begin with `bismarck_nov_`.
 | Forms Russia, republic | 94 | 96 |
 | Forms Russia, monarchy | 88 | 90 |
 
-**The pack adds 1 to 2 points.** The republic was at 88 before the pack, above the band, and ends just below vanilla France (89.4 against 89.6, which is closer than this estimate can really tell). The monarchy is inside the band. The first version added 7 to 8 points and put the republic at 96, so one-time rewards were cut by a step or more, temporary bonuses last about 40 percent as long, most research and government power gains were removed, and the laws and privileges carry almost no net gain. Bringing the republic into the band would mean weakening vanilla content, such as Ivan's Hundred or the expanded posadnik reform. That has not been done. Forming Russia stays above France, as it is in vanilla.
+**The pack adds 1 to 2 points.** The republic was at 88 before the pack, above the band, and ends just below vanilla France (89.5 against 89.6, which is closer than this estimate can really tell). The monarchy is inside the band. The first version added 7 to 8 points and put the republic at 96, so one-time rewards were cut by a step or more, temporary bonuses last about 40 percent as long, most research and government power gains were removed, and the laws and privileges carry almost no net gain. Bringing the republic into the band would mean weakening vanilla content, such as Ivan's Hundred or the expanded posadnik reform. That has not been done. Forming Russia stays above France, as it is in vanilla.
 
 ## Events
 
