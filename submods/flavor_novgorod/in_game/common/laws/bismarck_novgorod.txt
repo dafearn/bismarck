@@ -1,0 +1,85 @@
+﻿# Novgorod flavor. See docs/AGENT_NOVGOROD_FLAVOR.md.
+
+bismarck_nov_assembly_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		has_or_had_tag = NOV
+		government_type = government_type:republic
+	}
+
+	bismarck_nov_assembly_shout = {
+		country_modifier = {
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_peasants_estate_power = 0.05
+			global_crown_estate_power = -0.03
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_free_subjects = societal_value_monthly_move
+		}
+		estate_preferences = { peasants_estate }
+		years = 2
+	}
+
+	bismarck_nov_assembly_belts = {
+		country_modifier = {
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_nobles_estate_power = 0.05
+			global_crown_estate_power = -0.03
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_aristocracy = societal_value_monthly_move
+		}
+		estate_preferences = { nobles_estate clergy_estate }
+		years = 2
+	}
+
+	bismarck_nov_assembly_streets = {
+		country_modifier = {
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			global_burghers_estate_power = 0.05
+			global_crown_estate_power = -0.03
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_plutocracy = societal_value_monthly_move
+		}
+		estate_preferences = { burghers_estate }
+		years = 2
+	}
+}
+
+bismarck_nov_north_law = {
+	unique = yes
+	law_category = administrative
+	potential = {
+		has_or_had_tag = NOV
+		location:kholmogory.owner ?= { this = root }
+	}
+
+	bismarck_nov_north_boyars = {
+		country_modifier = {
+			nobles_estate_target_satisfaction = tiny_permanent_target_satisfaction
+			global_fur_output_modifier = 0.1
+			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		}
+		estate_preferences = { nobles_estate }
+		years = 2
+	}
+
+	bismarck_nov_north_monks = {
+		country_modifier = {
+			global_salt_output_modifier = 0.1
+			clergy_estate_target_satisfaction = tiny_permanent_target_satisfaction
+			burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		}
+		estate_preferences = { clergy_estate }
+		years = 2
+	}
+
+	bismarck_nov_north_free = {
+		country_modifier = {
+			peasants_estate_target_satisfaction = tiny_permanent_target_satisfaction
+			global_sailors_modifier = 0.05
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		}
+		estate_preferences = { peasants_estate burghers_estate }
+		years = 2
+	}
+}

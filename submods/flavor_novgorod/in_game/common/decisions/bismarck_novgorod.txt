@@ -1,0 +1,127 @@
+﻿# Novgorod flavor. See docs/AGENT_NOVGOROD_FLAVOR.md.
+
+bismarck_nov_prince_for_hire = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_nov_prince_for_hire.historical_info
+
+	potential = {
+		has_or_had_tag = NOV
+		government_type = government_type:republic
+		OR = { current_year < 1430 current_year > 1480 }
+	}
+
+	allow = {
+		is_subject = no
+		custom_tooltip = {
+			text = bismarck_nov_prince_for_hire.cd
+			NOT = { has_variable = bismarck_nov_hired_prince }
+		}
+	}
+
+	ai_will_do = { value = 40 }
+
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+		location:vilnius.owner ?= { save_scope_as = bismarck_vilnius }
+		location:stockholm.owner ?= { save_scope_as = bismarck_stockholm }
+		location:tver.owner ?= { save_scope_as = bismarck_tver }
+	}
+
+	option = {
+		name = bismarck_nov_prince_for_hire.a
+		trigger = { location:vilnius.owner ?= { NOT = { this = root } NOT = { is_at_war_with = root } } }
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_nov_hired_prince value = yes years = 25 }
+			change_gold_effect = { scale = -3 }
+			hidden_effect = { save_scope_as = bismarck_novgorod }
+			location:vilnius.owner = { trigger_event_non_silently = { id = bismarck_novgorod.401 days = 20 } }
+		}
+	}
+	option = {
+		name = bismarck_nov_prince_for_hire.b
+		trigger = { location:stockholm.owner ?= { NOT = { this = root } NOT = { is_at_war_with = root } } }
+		ai_chance = { value = 25 }
+		effect = {
+			set_variable = { name = bismarck_nov_hired_prince value = yes years = 25 }
+			change_gold_effect = { scale = -3 }
+			hidden_effect = { save_scope_as = bismarck_novgorod }
+			location:stockholm.owner = { trigger_event_non_silently = { id = bismarck_novgorod.401 days = 20 } }
+		}
+	}
+	option = {
+		name = bismarck_nov_prince_for_hire.c
+		trigger = { location:tver.owner ?= { NOT = { this = root } NOT = { is_at_war_with = root } } }
+		ai_chance = { value = 25 }
+		effect = {
+			set_variable = { name = bismarck_nov_hired_prince value = yes years = 25 }
+			change_gold_effect = { scale = -3 }
+			hidden_effect = { save_scope_as = bismarck_novgorod }
+			location:tver.owner = { trigger_event_non_silently = { id = bismarck_novgorod.401 days = 20 } }
+		}
+	}
+	option = {
+		name = bismarck_nov_prince_for_hire.d
+		ai_chance = { value = 10 }
+		effect = {
+			set_variable = { name = bismarck_nov_hired_prince value = yes years = 5 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		}
+	}
+}
+
+bismarck_nov_summer_fleet = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_nov_summer_fleet.historical_info
+
+	potential = { has_or_had_tag = NOV }
+
+	allow = {
+		at_war = no
+		owns = location:kholmogory
+		custom_tooltip = {
+			text = bismarck_nov_summer_fleet.cd
+			NOT = { has_variable = bismarck_nov_sent_fleet }
+		}
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = exterior 10 = regular }
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_nov_summer_fleet.a
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_nov_sent_fleet value = yes years = 20 }
+			change_gold_effect = { scale = 6 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		}
+	}
+	option = {
+		name = bismarck_nov_summer_fleet.b
+		ai_chance = { value = 30 }
+		effect = {
+			set_variable = { name = bismarck_nov_sent_fleet value = yes years = 20 }
+			change_gold_effect = { scale = -3 }
+			add_navy_tradition = navy_tradition_severe_bonus
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		}
+	}
+	option = {
+		name = bismarck_nov_summer_fleet.c
+		ai_chance = { value = 30 }
+		effect = {
+			set_variable = { name = bismarck_nov_sent_fleet value = yes years = 20 }
+			change_gold_effect = { scale = -3 }
+			add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+		}
+	}
+}

@@ -1,0 +1,70 @@
+﻿# Novgorod flavor. See docs/AGENT_NOVGOROD_FLAVOR.md.
+
+bismarck_nov_contract_prince = {
+	age = age_1_traditions
+	unique = yes
+	government = republic
+	potential = { has_or_had_tag = NOV }
+	country_modifier = {
+		diplomatic_reputation = 1
+		army_maintenance_efficiency = 0.05
+		global_crown_estate_power = -0.05
+		burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+	}
+	years = 2
+}
+
+bismarck_nov_house_of_sophia = {
+	age = age_3_discovery
+	unique = yes
+	potential = {
+		has_or_had_tag = NOV
+		has_unlocked_government_reform_trigger = { type = bismarck_nov_house_of_sophia }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_nov_written_veche } }
+	country_modifier = {
+		clergy_estate_target_satisfaction = medium_permanent_target_satisfaction
+		global_clergy_estate_power = 0.1
+		cultural_influence_modifier = 0.1
+		monthly_towards_spiritualist = societal_value_monthly_move
+		research_speed_modifier = -0.02
+	}
+	years = 2
+}
+
+bismarck_nov_five_fifths = {
+	age = age_3_discovery
+	unique = yes
+	government = republic
+	potential = {
+		has_or_had_tag = NOV
+		has_unlocked_government_reform_trigger = { type = bismarck_nov_five_fifths }
+	}
+	country_modifier = {
+		global_max_control = 0.015
+		peasants_estate_target_satisfaction = medium_permanent_target_satisfaction
+		global_peasants_estate_power = 0.1
+		nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		monthly_towards_decentralization = societal_value_monthly_move
+	}
+	years = 2
+}
+
+bismarck_nov_written_veche = {
+	age = age_6_revolutions
+	unique = yes
+	government = republic
+	potential = {
+		has_or_had_tag = NOV
+		has_unlocked_government_reform_trigger = { type = bismarck_nov_written_veche }
+	}
+	allow = { NOT = { has_reform = government_reform:bismarck_nov_house_of_sophia } }
+	country_modifier = {
+		country_cabinet_efficiency = 0.05
+		global_max_literacy = 3
+		burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+		nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		monthly_towards_liberalism = societal_value_monthly_move
+	}
+	years = 2
+}

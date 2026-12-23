@@ -1,0 +1,4870 @@
+﻿# Novgorod flavor. Chains and event numbers are listed in docs/AGENT_NOVGOROD_FLAVOR.md.
+namespace = bismarck_novgorod
+
+bismarck_novgorod.101 = { # Paradise, Seen From a Boat
+	type = country_event
+	title = bismarck_novgorod.101.title
+	desc = bismarck_novgorod.101.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.101.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1340.1.1
+		to = 1352.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.101.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = { modifier = bismarck_nov_paradise_letter years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.101.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_nov_blue_mountain years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.101.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.105 = { # The Archbishop Is Sent For
+	type = country_event
+	title = bismarck_novgorod.105.title
+	desc = bismarck_novgorod.105.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.105.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1350.1.1
+		to = 1356.1.1
+		monthly_chance = 40
+	}
+
+	trigger = {
+		location:pskov.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		location:pskov.owner = { save_scope_as = bismarck_pskov }
+	}
+
+	option = {
+		name = bismarck_novgorod.105.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_extreme_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_penalty
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_kalikas_grave years = 40 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.105.b
+		ai_chance = { base = 30 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_severe_bonus
+		add_opinion = { target = scope:bismarck_pskov modifier = bismarck_nov_opinion_stayed_home }
+	}
+
+	option = {
+		name = bismarck_novgorod.105.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -5 }
+		scope:bismarck_pskov = { add_opinion = { target = root modifier = bismarck_nov_opinion_plague_bread } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.111 = { # Three Hundred Against One Bridge
+	type = country_event
+	title = bismarck_novgorod.111.title
+	desc = bismarck_novgorod.111.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.111.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1356.1.1
+		to = 1395.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		owns = location:novgorod
+		government_type = government_type:republic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.111.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_novgorod.111.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_novgorod.111.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_broken_bridge years = 5 mode = add_and_extend } }
+	}
+}
+
+bismarck_novgorod.115 = { # Wax, With Peas
+	type = country_event
+	title = bismarck_novgorod.115.title
+	desc = bismarck_novgorod.115.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.115.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1355.1.1
+		to = 1440.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		location:lubeck.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+		location:lubeck.owner = { save_scope_as = bismarck_lubeck }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.115.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		add_opinion_mutual_effect = { target = scope:bismarck_lubeck modifier = bismarck_nov_opinion_sealed_wax }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_nov_sealed_wax_mark years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.115.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_lubeck = { trigger_event_non_silently = { id = bismarck_novgorod.116 days = 20 } }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_novgorod.115.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 4 }
+		add_government_power = government_power_mild_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_lubeck modifier = bismarck_nov_opinion_unopened }
+	}
+}
+
+bismarck_novgorod.116 = { # The Cloth of Novgorod Is Shorter
+	type = country_event
+	title = bismarck_novgorod.116.title
+	desc = bismarck_novgorod.116.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.116.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_longer_cloth } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.116.b
+		ai_chance = { base = 35 }
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_pea_quarrel }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.116.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_penalty
+	}
+}
+
+bismarck_novgorod.121 = { # Two Thousand Men and Seventy Boats
+	type = country_event
+	title = bismarck_novgorod.121.title
+	desc = bismarck_novgorod.121.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.121.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1366.1.1
+		to = 1384.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:kostroma.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		location:kostroma.owner = { save_scope_as = bismarck_kostroma }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.121.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 7 }
+		add_army_tradition = army_tradition_mild_bonus
+		scope:bismarck_kostroma = { trigger_event_non_silently = { id = bismarck_novgorod.122 days = 20 } }
+		trigger_event_silently = { id = bismarck_novgorod.123 days = { 200 400 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.121.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -4 }
+		add_government_power = government_power_mild_bonus
+		scope:bismarck_kostroma = { add_opinion = { target = root modifier = bismarck_nov_opinion_returned_silver } }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_novgorod.121.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 5 }
+		add_army_tradition = army_tradition_mild_bonus
+		scope:bismarck_kostroma = { add_opinion = { target = root modifier = bismarck_nov_opinion_kostroma_sacked } }
+		scope:bismarck_kostroma = { add_casus_belli = { target = root type = casus_belli:cb_raiding_retaliation years = 10 } }
+		unlock_estate_privilege_effect = { type = bismarck_nov_river_companies }
+		trigger_event_silently = { id = bismarck_novgorod.123 days = { 200 400 } }
+	}
+}
+
+bismarck_novgorod.122 = { # Guests From the North
+	type = country_event
+	title = bismarck_novgorod.122.title
+	desc = bismarck_novgorod.122.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.122.a
+		ai_chance = { base = 40 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_boatmen }
+		add_casus_belli = { target = scope:bismarck_novgorod type = casus_belli:cb_raiding_retaliation years = 15 }
+	}
+
+	option = {
+		name = bismarck_novgorod.122.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -5 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		if = {
+			limit = { owns = location:kostroma }
+			location:kostroma = { add_location_modifier = { modifier = bismarck_nov_river_wall years = 30 mode = add_and_extend } }
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.122.c
+		ai_chance = { base = 25 }
+		add_diplomats = diplomats_severe_bonus
+		add_prestige = prestige_mild_bonus
+		add_opinion = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_boatmen2 }
+	}
+}
+
+bismarck_novgorod.123 = { # Received With Great Honor
+	type = country_event
+	title = bismarck_novgorod.123.title
+	desc = bismarck_novgorod.123.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.123.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.123.b
+		ai_chance = { base = 30 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_novgorod.123.c
+		ai_chance = { base = 25 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		change_gold_effect = { scale = -3 }
+		add_country_modifier = { modifier = bismarck_nov_volga_charts years = 25 mode = add_and_extend }
+	}
+}
+
+bismarck_novgorod.125 = { # The Month of Judgment
+	type = country_event
+	title = bismarck_novgorod.125.title
+	desc = bismarck_novgorod.125.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.125.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1380.1.1
+		to = 1398.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.125.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_penalty }
+		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_nov_opinion_month_of_judgment }
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_novgorod.126 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.125.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_paid_month } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_novgorod.125.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_diplomats = diplomats_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_over_our_head } }
+	}
+}
+
+bismarck_novgorod.126 = { # Under the Ban
+	type = country_event
+	title = bismarck_novgorod.126.title
+	desc = bismarck_novgorod.126.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.126.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_souls } }
+		add_casus_belli = { target = scope:bismarck_novgorod type = casus_belli:cb_fabricated_conquer_province years = 15 }
+	}
+
+	option = {
+		name = bismarck_novgorod.126.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 5 }
+		add_diplomats = diplomats_severe_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_mediator } }
+	}
+
+	option = {
+		name = bismarck_novgorod.126.c
+		ai_chance = { base = 25 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_no_quarrel } }
+	}
+}
+
+bismarck_novgorod.131 = { # A Bishop With an Axe
+	type = country_event
+	title = bismarck_novgorod.131.title
+	desc = bismarck_novgorod.131.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.131.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1379.1.1
+		to = 1396.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+	}
+
+	option = {
+		name = bismarck_novgorod.131.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_manpower = { value = root.monthly_manpower multiply = -2 }
+		change_gold_effect = { scale = -2 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_perm_raid } }
+		trigger_event_silently = { id = bismarck_novgorod.132 days = { 180 400 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.131.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_moscow modifier = bismarck_nov_opinion_bell_for_perm }
+		add_country_modifier = { modifier = bismarck_nov_squirrel_tax years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.131.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nov_karelian_letters years = 40 mode = add_and_extend }
+	}
+}
+
+bismarck_novgorod.132 = { # The Bishop Comes to Visit
+	type = country_event
+	title = bismarck_novgorod.132.title
+	desc = bismarck_novgorod.132.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+		location:moscow.owner ?= { save_scope_as = bismarck_moscow }
+	}
+
+	option = {
+		name = bismarck_novgorod.132.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -3 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.132.b
+		ai_chance = { base = 30 }
+		add_research_progress = research_progress_weak_bonus
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_nov_opinion_kept_stephen }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_kept_stephen2 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.132.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_novgorod.135 = { # The Last Will of King Magnus
+	type = country_event
+	title = bismarck_novgorod.135.title
+	desc = bismarck_novgorod.135.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.135.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1395.1.1
+		to = 1428.1.1
+		monthly_chance = 11
+	}
+
+	trigger = {
+		location:stockholm.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+		location:stockholm.owner = { save_scope_as = bismarck_sweden }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.135.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_novgorod.136 days = 20 } }
+		add_country_modifier = { modifier = bismarck_nov_magnus_warning years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.135.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		if = {
+			limit = { owns = location:novgorod }
+			location:novgorod = {
+				create_art = {
+					key = bismarck_nov_magnus_testament
+					quality = 60
+					type = work_of_art_type:scripture
+				}
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.135.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_research_progress = research_progress_weak_bonus
+	}
+}
+
+bismarck_novgorod.136 = { # Father Has Written
+	type = country_event
+	title = bismarck_novgorod.136.title
+	desc = bismarck_novgorod.136.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.136.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_diplomats = diplomats_mild_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_inheritance } }
+	}
+
+	option = {
+		name = bismarck_novgorod.136.b
+		ai_chance = { base = 35 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_opinion = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_false_will }
+	}
+
+	option = {
+		name = bismarck_novgorod.136.c
+		ai_chance = { base = 25 }
+		add_army_tradition = army_tradition_mild_penalty
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_heeded_magnus }
+	}
+}
+
+bismarck_novgorod.141 = { # The Man Who Was Thrown Off the Bridge
+	type = country_event
+	title = bismarck_novgorod.141.title
+	desc = bismarck_novgorod.141.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.141.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1408.1.1
+		to = 1429.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		owns = location:novgorod
+		government_type = government_type:republic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.141.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.141.b
+		ai_chance = { base = 35 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_novgorod.141.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_fishermans_house years = 30 mode = add_and_extend } }
+	}
+}
+
+bismarck_novgorod.145 = { # The Knight Who Took Notes
+	type = country_event
+	title = bismarck_novgorod.145.title
+	desc = bismarck_novgorod.145.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.145.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1408.1.1
+		to = 1424.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.145.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_mild_bonus
+		add_diplomats = diplomats_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.145.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_new_rampart years = 40 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.145.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+	}
+}
+
+bismarck_novgorod.151 = { # The Murmans Are Back
+	type = country_event
+	title = bismarck_novgorod.151.title
+	desc = bismarck_novgorod.151.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.151.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1405.1.1
+		to = 1429.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:vardo.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:arkhangelsk
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+		location:vardo.owner = { save_scope_as = bismarck_norway }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.151.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_manpower = { value = root.monthly_manpower multiply = -1 }
+		scope:bismarck_norway = { add_opinion = { target = root modifier = bismarck_nov_opinion_for_last_time } }
+		scope:bismarck_norway = { trigger_event_non_silently = { id = bismarck_novgorod.152 days = 40 } }
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_nov_white_sea_widows
+			save_scope_as = bismarck_nov_white_sea_widows_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_nov_white_sea_widows_scope }
+			scope:bismarck_nov_white_sea_widows_scope = { add_rebel_progress = 0.05 }
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.151.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		location:arkhangelsk = { add_location_modifier = { modifier = bismarck_nov_stone_church years = 40 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.151.c
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_severe_bonus
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_norway = { trigger_event_non_silently = { id = bismarck_novgorod.153 days = 40 } }
+	}
+}
+
+bismarck_novgorod.152 = { # For This Time
+	type = country_event
+	title = bismarck_novgorod.152.title
+	desc = bismarck_novgorod.152.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.152.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_northern_feud }
+	}
+
+	option = {
+		name = bismarck_novgorod.152.b
+		ai_chance = { base = 55 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_line_drawn }
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_novgorod.153 = { # A Man Who Counts
+	type = country_event
+	title = bismarck_novgorod.153.title
+	desc = bismarck_novgorod.153.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.153.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = 3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_counted_even }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.153.b
+		ai_chance = { base = 25 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_opinion = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_ten_to_eleven }
+	}
+
+	option = {
+		name = bismarck_novgorod.153.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_snow_border }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_novgorod.161 = { # A Palace Made by Germans
+	type = country_event
+	title = bismarck_novgorod.161.title
+	desc = bismarck_novgorod.161.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.161.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1430.1.1
+		to = 1445.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.161.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -6 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_faceted_chamber years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.161.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.161.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.165 = { # What Was Inside the Silver
+	type = country_event
+	title = bismarck_novgorod.165.title
+	desc = bismarck_novgorod.165.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.165.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1440.1.1
+		to = 1456.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.165.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_severe_penalty
+		change_gold_effect = { scale = 5 }
+	}
+
+	option = {
+		name = bismarck_novgorod.165.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -5 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_inflation = inflation_mild_penalty
+		add_country_modifier = { modifier = bismarck_nov_round_coins years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.165.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+	}
+}
+
+bismarck_novgorod.171 = { # The Seven Thousandth Year
+	type = country_event
+	title = bismarck_novgorod.171.title
+	desc = bismarck_novgorod.171.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.171.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1490.1.1
+		to = 1492.1.1
+		monthly_chance = 80
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.171.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_research_progress = research_progress_weak_bonus
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		trigger_event_silently = { id = bismarck_novgorod.172 days = { 400 500 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.171.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		trigger_event_silently = { id = bismarck_novgorod.172 days = { 400 500 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.171.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 8 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		trigger_event_silently = { id = bismarck_novgorod.172 days = { 400 500 } }
+	}
+}
+
+bismarck_novgorod.172 = { # The Morning After
+	type = country_event
+	title = bismarck_novgorod.172.title
+	desc = bismarck_novgorod.172.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.172.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_stability = stability_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.172.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		if = {
+			limit = { owns = location:novgorod }
+			location:novgorod = { add_location_modifier = { modifier = bismarck_nov_church_of_the_morning years = 40 mode = add_and_extend } }
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.172.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.175 = { # The Whole Bible
+	type = country_event
+	title = bismarck_novgorod.175.title
+	desc = bismarck_novgorod.175.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.175.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1490.1.1
+		to = 1505.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.175.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		location:novgorod = {
+			create_art = {
+				key = bismarck_nov_gennady_bible
+				quality = 95
+				type = work_of_art_type:scripture
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.175.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_nov_waiting_for_athos years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.175.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.178 = { # A Printer From Lübeck
+	type = country_event
+	title = bismarck_novgorod.178.title
+	desc = bismarck_novgorod.178.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.178.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1487.1.1
+		to = 1500.1.1
+		monthly_chance = 22
+	}
+
+	trigger = {
+		location:lubeck.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+		location:lubeck.owner = { save_scope_as = bismarck_lubeck }
+	}
+
+	option = {
+		name = bismarck_novgorod.178.a
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -6 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_lubeck modifier = bismarck_nov_opinion_ghotan }
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_ghotans_press years = 40 mode = add_and_extend } }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_novgorod.178.b
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.178.c
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_lubeck = { add_opinion = { target = root modifier = bismarck_nov_opinion_drowned_printer } }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+	}
+}
+
+bismarck_novgorod.181 = { # Forty-Nine Germans and One Kettle
+	type = country_event
+	title = bismarck_novgorod.181.title
+	desc = bismarck_novgorod.181.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.181.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1485.1.1
+		to = 1505.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		location:tallinn.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:tallinn.owner = { save_scope_as = bismarck_reval }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.181.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 9 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		scope:bismarck_reval = { add_opinion = { target = root modifier = bismarck_nov_opinion_locked_forty_nine } }
+		scope:bismarck_reval = { trigger_event_non_silently = { id = bismarck_novgorod.182 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.181.b
+		ai_chance = { base = 40 }
+		add_diplomats = diplomats_severe_bonus
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_reval = { trigger_event_non_silently = { id = bismarck_novgorod.183 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.181.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_diplomats = diplomats_severe_penalty
+		add_opinion_mutual_effect = { target = scope:bismarck_reval modifier = bismarck_nov_opinion_kettle }
+		add_casus_belli = { target = scope:bismarck_reval type = casus_belli:cb_insulted_us years = 10 }
+	}
+}
+
+bismarck_novgorod.182 = { # The Peterhof Is Closed
+	type = country_event
+	title = bismarck_novgorod.182.title
+	desc = bismarck_novgorod.182.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.182.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -8 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_peterhof_closed }
+	}
+
+	option = {
+		name = bismarck_novgorod.182.b
+		ai_chance = { base = 35 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_no_ship }
+		add_casus_belli = { target = scope:bismarck_novgorod type = casus_belli:cb_trade_conflict years = 10 }
+	}
+
+	option = {
+		name = bismarck_novgorod.182.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_mild_penalty
+		add_diplomats = diplomats_severe_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_melted_kettle } }
+	}
+}
+
+bismarck_novgorod.183 = { # The Price of a Kettle
+	type = country_event
+	title = bismarck_novgorod.183.title
+	desc = bismarck_novgorod.183.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.183.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_blood_money }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.183.b
+		ai_chance = { base = 30 }
+		add_government_power = government_power_mild_bonus
+		add_research_progress = research_progress_weak_bonus
+		add_opinion = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_blood_price }
+	}
+
+	option = {
+		name = bismarck_novgorod.183.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_half_price } }
+	}
+}
+
+bismarck_novgorod.191 = { # The White Cowl
+	type = country_event
+	title = bismarck_novgorod.191.title
+	desc = bismarck_novgorod.191.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.191.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1485.1.1
+		to = 1540.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+	}
+
+	option = {
+		name = bismarck_novgorod.191.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_diplomats = diplomats_severe_bonus
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_third_rome } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.191.b
+		ai_chance = { base = 35 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_rome_on_volkhov } }
+		unlock_government_reform_effect = { type = bismarck_nov_house_of_sophia }
+		add_country_modifier = { modifier = bismarck_nov_rome_on_the_volkhov years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.191.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.195 = { # The Sexton on the Roof
+	type = country_event
+	title = bismarck_novgorod.195.title
+	desc = bismarck_novgorod.195.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.195.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1504.1.1
+		to = 1512.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.195.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_daily_processions years = 10 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.195.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_government_power = government_power_mild_bonus
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_broad_street years = 50 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.195.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.201 = { # Will the Volkhov Learn to Grind?
+	type = country_event
+	title = bismarck_novgorod.201.title
+	desc = bismarck_novgorod.201.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.201.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1526.1.1
+		to = 1542.1.1
+		monthly_chance = 22
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.201.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		custom_tooltip = bismarck_novgorod.201.a.tt
+		hidden_effect = {
+			random_list = {
+				30 = { trigger_event_non_silently = { id = bismarck_novgorod.202 days = { 150 240 } } }
+				70 = { trigger_event_non_silently = { id = bismarck_novgorod.203 days = { 150 240 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.201.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		if = {
+			limit = { owns = location:staraya_russa }
+			location:staraya_russa = { add_location_modifier = { modifier = bismarck_nov_small_mills years = 40 mode = add_and_extend } }
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.201.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+	}
+}
+
+bismarck_novgorod.202 = { # It Grinds
+	type = country_event
+	title = bismarck_novgorod.202.title
+	desc = bismarck_novgorod.202.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.202.a
+		ai_chance = { base = 60 }
+		add_research_progress = research_progress_severe_bonus
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		if = {
+			limit = { owns = location:novgorod }
+			location:novgorod = { add_location_modifier = { modifier = bismarck_nov_volkhov_mill years = 60 mode = add_and_extend } }
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.202.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 8 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		if = {
+			limit = { owns = location:novgorod }
+			location:novgorod = { add_location_modifier = { modifier = bismarck_nov_volkhov_mill_toll years = 60 mode = add_and_extend } }
+		}
+	}
+}
+
+bismarck_novgorod.203 = { # The Volkhov Is Too Old to Learn
+	type = country_event
+	title = bismarck_novgorod.203.title
+	desc = bismarck_novgorod.203.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.203.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 1 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_weak_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.203.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_novgorod.203.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		add_research_progress = research_progress_weak_bonus
+	}
+}
+
+bismarck_novgorod.205 = { # How to Run a House
+	type = country_event
+	title = bismarck_novgorod.205.title
+	desc = bismarck_novgorod.205.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.205.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1540.1.1
+		to = 1565.1.1
+		monthly_chance = 12
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.205.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nov_domostroi years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.205.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.205.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_novgorod.211 = { # An Englishman in the Wrong Sea
+	type = country_event
+	title = bismarck_novgorod.211.title
+	desc = bismarck_novgorod.211.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.211.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1552.1.1
+		to = 1560.1.1
+		monthly_chance = 60
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:nyonoksa
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.211.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_novgorod.212 days = 40 } }
+		location:nyonoksa = { add_location_modifier = { modifier = bismarck_nov_english_anchorage years = 30 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.211.b
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_severe_bonus
+		add_prestige = prestige_mild_bonus
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_novgorod.212 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.211.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+		scope:bismarck_london = { add_opinion = { target = root modifier = bismarck_nov_opinion_buoys } }
+	}
+}
+
+bismarck_novgorod.212 = { # Not China
+	type = country_event
+	title = bismarck_novgorod.212.title
+	desc = bismarck_novgorod.212.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.212.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_dvina_trade }
+		scope:bismarck_novgorod = { trigger_event_non_silently = { id = bismarck_novgorod.213 days = 40 } }
+		add_country_modifier = { modifier = bismarck_nov_muscovy_house years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.212.b
+		ai_chance = { base = 30 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		change_gold_effect = { scale = -5 }
+		add_country_modifier = { modifier = bismarck_nov_north_east_passage years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.212.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = -2 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_bought_rope } }
+	}
+}
+
+bismarck_novgorod.213 = { # Free of All Custom
+	type = country_event
+	title = bismarck_novgorod.213.title
+	desc = bismarck_novgorod.213.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_london
+		owns = location:kholmogory
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.213.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 5 }
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_nov_opinion_white_sea_house }
+		unlock_estate_privilege_effect = { type = bismarck_nov_english_quay }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		location:kholmogory = { add_location_modifier = { modifier = bismarck_nov_english_house years = 50 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.213.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 7 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_london = { add_opinion = { target = root modifier = bismarck_nov_opinion_half_custom } }
+	}
+
+	option = {
+		name = bismarck_novgorod.213.c
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_severe_bonus
+		change_gold_effect = { scale = 4 }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+		scope:bismarck_london = { add_opinion = { target = root modifier = bismarck_nov_opinion_better_lions } }
+	}
+}
+
+bismarck_novgorod.215 = { # The Fleming Who Knew Too Much
+	type = country_event
+	title = bismarck_novgorod.215.title
+	desc = bismarck_novgorod.215.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.215.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1562.1.1
+		to = 1584.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:antwerp.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:kholmogory
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+		location:antwerp.owner = { save_scope_as = bismarck_antwerp }
+	}
+
+	option = {
+		name = bismarck_novgorod.215.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_antwerp modifier = bismarck_nov_opinion_brunel }
+		add_country_modifier = { modifier = bismarck_nov_brunels_road years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.215.b
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_severe_bonus
+		scope:bismarck_antwerp = { add_opinion = { target = root modifier = bismarck_nov_opinion_sent_brunel } }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_novgorod.215.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		scope:bismarck_antwerp = { add_opinion = { target = root modifier = bismarck_nov_opinion_kept_brunel } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_novgorod.221 = { # The Salt Boilers' War
+	type = country_event
+	title = bismarck_novgorod.221.title
+	desc = bismarck_novgorod.221.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.221.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1558.1.1
+		to = 1590.1.1
+		monthly_chance = 12
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.221.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_gold_effect = { scale = 3 }
+		unlock_estate_privilege_effect = { type = bismarck_nov_salt_boilers }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_novgorod.221.b
+		ai_chance = { base = 30 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.221.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -8 }
+		add_government_power = government_power_mild_bonus
+		add_country_modifier = { modifier = bismarck_nov_state_salt years = 40 mode = add_and_extend }
+	}
+}
+
+bismarck_novgorod.225 = { # A Letter Behind the Icon
+	type = country_event
+	title = bismarck_novgorod.225.title
+	desc = bismarck_novgorod.225.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.225.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1564.1.1
+		to = 1578.1.1
+		monthly_chance = 22
+	}
+
+	trigger = {
+		location:krakow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:clergy_estate }
+		location:krakow.owner = { save_scope_as = bismarck_krakow }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.225.a
+		ai_chance = { base = 45 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = -2 }
+	}
+
+	option = {
+		name = bismarck_novgorod.225.b
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_severe_bonus
+		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_novgorod.226 days = 20 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.225.c
+		ai_chance = { base = 25 }
+		add_opinion_mutual_effect = { target = scope:bismarck_krakow modifier = bismarck_nov_opinion_letter_behind_icon }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_letter_found } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_penalty
+	}
+}
+
+bismarck_novgorod.226 = { # It Came With a Beggar
+	type = country_event
+	title = bismarck_novgorod.226.title
+	desc = bismarck_novgorod.226.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.226.a
+		ai_chance = { base = 40 }
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_honest_forgery }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.226.b
+		ai_chance = { base = 35 }
+		add_government_power = government_power_mild_bonus
+		add_casus_belli = { target = scope:bismarck_novgorod type = casus_belli:cb_insulted_us years = 10 }
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_drawer } }
+	}
+
+	option = {
+		name = bismarck_novgorod.226.c
+		ai_chance = { base = 25 }
+		add_diplomats = diplomats_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_novgorod.231 = { # All the Bears in Novgorod
+	type = country_event
+	title = bismarck_novgorod.231.title
+	desc = bismarck_novgorod.231.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.231.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1565.1.1
+		to = 1590.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:moscow.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		location:moscow.owner = { save_scope_as = bismarck_moscow }
+	}
+
+	option = {
+		name = bismarck_novgorod.231.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 3 }
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_merry_people } }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+	}
+
+	option = {
+		name = bismarck_novgorod.231.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_bears_are_citizens } }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.231.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_novgorod.235 = { # The Monk on the Frozen Coast
+	type = country_event
+	title = bismarck_novgorod.235.title
+	desc = bismarck_novgorod.235.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.235.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1530.1.1
+		to = 1560.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		location:vardo.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		location:vardo.owner = { save_scope_as = bismarck_norway }
+	}
+
+	option = {
+		name = bismarck_novgorod.235.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_norway = { add_opinion = { target = root modifier = bismarck_nov_opinion_monk_on_the_coast } }
+		set_variable = { name = bismarck_nov_pechenga value = yes }
+	}
+
+	option = {
+		name = bismarck_novgorod.235.b
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_norway modifier = bismarck_nov_opinion_souls_and_salmon }
+		set_variable = { name = bismarck_nov_pechenga value = yes }
+	}
+
+	option = {
+		name = bismarck_novgorod.235.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_novgorod.236 = { # Christmas at Pechenga
+	type = country_event
+	title = bismarck_novgorod.236.title
+	desc = bismarck_novgorod.236.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.236.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1584.1.1
+		to = 1598.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:stockholm.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		has_variable = bismarck_nov_pechenga
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		location:stockholm.owner = { save_scope_as = bismarck_sweden }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.236.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_christmas_raid }
+	}
+
+	option = {
+		name = bismarck_novgorod.236.b
+		ai_chance = { base = 30 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_christmas_raid }
+		add_casus_belli = { target = scope:bismarck_sweden type = casus_belli:cb_raiding_retaliation years = 15 }
+		add_manpower = { value = root.monthly_manpower multiply = -1 }
+	}
+
+	option = {
+		name = bismarck_novgorod.236.c
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_severe_bonus
+		change_gold_effect = { scale = -2 }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_novgorod.237 days = 25 } }
+	}
+}
+
+bismarck_novgorod.237 = { # No Church in the North
+	type = country_event
+	title = bismarck_novgorod.237.title
+	desc = bismarck_novgorod.237.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.237.a
+		ai_chance = { base = 50 }
+		add_stability = stability_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_no_church }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.237.b
+		ai_chance = { base = 30 }
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_no_church2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.237.c
+		ai_chance = { base = 20 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_his_village } }
+	}
+}
+
+bismarck_novgorod.241 = { # Two Open Boats
+	type = country_event
+	title = bismarck_novgorod.241.title
+	desc = bismarck_novgorod.241.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.241.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1594.1.1
+		to = 1600.1.1
+		monthly_chance = 60
+	}
+
+	trigger = {
+		location:amsterdam.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		location:amsterdam.owner = { save_scope_as = bismarck_amsterdam }
+	}
+
+	option = {
+		name = bismarck_novgorod.241.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -1 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_amsterdam = { add_opinion = { target = root modifier = bismarck_nov_opinion_rye_bread } }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.241.b
+		ai_chance = { base = 25 }
+		add_research_progress = research_progress_weak_bonus
+		scope:bismarck_amsterdam = { add_opinion = { target = root modifier = bismarck_nov_opinion_took_charts } }
+		add_country_modifier = { modifier = bismarck_nov_barents_charts years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.241.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -4 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		scope:bismarck_amsterdam = { add_opinion = { target = root modifier = bismarck_nov_opinion_moved_in } }
+		add_country_modifier = { modifier = bismarck_nov_walrus_coast years = 30 mode = add_and_extend }
+	}
+}
+
+bismarck_novgorod.245 = { # The Road Behind the Ice
+	type = country_event
+	title = bismarck_novgorod.245.title
+	desc = bismarck_novgorod.245.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.245.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1600.1.1
+		to = 1625.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:london.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:kholmogory
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+		location:london.owner = { save_scope_as = bismarck_london }
+	}
+
+	option = {
+		name = bismarck_novgorod.245.a
+		historical_option = yes
+		ai_chance = { base = 30 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nov_closed_ice_road years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.245.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_navy_tradition = navy_tradition_mild_bonus
+		scope:bismarck_london = { add_opinion = { target = root modifier = bismarck_nov_opinion_tavern_lies } }
+		add_country_modifier = { modifier = bismarck_nov_road_behind_the_ice years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.245.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 10 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_nov_opinion_ice_chart }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.251 = { # A Prince, on Conditions
+	type = country_event
+	title = bismarck_novgorod.251.title
+	desc = bismarck_novgorod.251.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.251.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1604.1.1
+		to = 1618.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:stockholm.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:novgorod
+		government_type = government_type:republic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		location:stockholm.owner = { save_scope_as = bismarck_sweden }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.251.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		add_diplomats = diplomats_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_novgorod.252 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.251.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -7 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_novgorod.251.c
+		ai_chance = { base = 25 }
+		add_stability = stability_mild_bonus
+		add_prestige = prestige_mild_penalty
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.252 = { # Our Boy in Novgorod
+	type = country_event
+	title = bismarck_novgorod.252.title
+	desc = bismarck_novgorod.252.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.252.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_rented_prince }
+		scope:bismarck_novgorod = { trigger_event_non_silently = { id = bismarck_novgorod.253 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.252.b
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_boy_at_school }
+		scope:bismarck_novgorod = { trigger_event_non_silently = { id = bismarck_novgorod.254 days = 40 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.252.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_as_king } }
+		scope:bismarck_novgorod = { trigger_event_non_silently = { id = bismarck_novgorod.254 days = 40 } }
+	}
+}
+
+bismarck_novgorod.253 = { # He Has Read the Contract
+	type = country_event
+	title = bismarck_novgorod.253.title
+	desc = bismarck_novgorod.253.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.253.a
+		ai_chance = { base = 45 }
+		add_stability = stability_severe_bonus
+		add_army_tradition = army_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_contract_kept }
+		add_country_modifier = { modifier = bismarck_nov_prince_by_contract years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.253.b
+		ai_chance = { base = 30 }
+		add_government_power = government_power_severe_bonus
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_nov_opinion_general_outside } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.253.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -7 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_novgorod.254 = { # No Prince This Year
+	type = country_event
+	title = bismarck_novgorod.254.title
+	desc = bismarck_novgorod.254.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_sweden
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.254.a
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.254.b
+		ai_chance = { base = 50 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_novgorod.255 = { # An Icon for a Treaty
+	type = country_event
+	title = bismarck_novgorod.255.title
+	desc = bismarck_novgorod.255.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.255.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1612.1.1
+		to = 1622.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:stockholm.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:tikhvin
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		location:stockholm.owner = { save_scope_as = bismarck_sweden }
+	}
+
+	option = {
+		name = bismarck_novgorod.255.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_stolbovo }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.255.b
+		ai_chance = { base = 30 }
+		add_diplomats = diplomats_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_back_to_back }
+	}
+
+	option = {
+		name = bismarck_novgorod.255.c
+		ai_chance = { base = 25 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_turned_around }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_nov_opinion_icon_overnight } }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+}
+
+bismarck_novgorod.261 = { # Bread for Stockholm
+	type = country_event
+	title = bismarck_novgorod.261.title
+	desc = bismarck_novgorod.261.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.261.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1646.1.1
+		to = 1655.1.1
+		monthly_chance = 40
+	}
+
+	trigger = {
+		location:stockholm.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+		location:stockholm.owner = { save_scope_as = bismarck_sweden }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.261.a
+		historical_option = yes
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_nov_opinion_rye_paid } }
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_nov_zheglovs_men
+			save_scope_as = bismarck_nov_zheglovs_men_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_nov_zheglovs_men_scope }
+			scope:bismarck_nov_zheglovs_men_scope = { add_rebel_progress = 0.3 }
+		}
+		trigger_event_silently = { id = bismarck_novgorod.262 days = { 10 25 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.261.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_novgorod.263 days = 25 } }
+		trigger_event_silently = { id = bismarck_novgorod.262 days = { 10 25 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.261.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -7 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_nov_opinion_rye_paid } }
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_open_granary years = 10 mode = add_and_extend } }
+	}
+}
+
+bismarck_novgorod.262 = { # The Metropolitan Goes Out to Them
+	type = country_event
+	title = bismarck_novgorod.262.title
+	desc = bismarck_novgorod.262.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.262.historical_info
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		create_character = {
+			first_name = bismarck_nov_first_nikita
+			birth_date = 1605.5.7
+			adm = 78
+			dip = 40
+			mil = 30
+			estate = estate_type:clergy_estate
+			culture = culture:muscovite
+			save_scope_as = bismarck_nikon
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.262.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_bonus
+		scope:bismarck_nikon = { move_country = root }
+	}
+
+	option = {
+		name = bismarck_novgorod.262.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		hidden_effect = { kill_character_silently = scope:bismarck_nikon }
+	}
+
+	option = {
+		name = bismarck_novgorod.262.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nov_elected_elders years = 20 mode = add_and_extend }
+		hidden_effect = { kill_character_silently = scope:bismarck_nikon }
+	}
+}
+
+bismarck_novgorod.263 = { # The Rye Is Not Coming
+	type = country_event
+	title = bismarck_novgorod.263.title
+	desc = bismarck_novgorod.263.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.263.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 3 }
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_five_years } }
+	}
+
+	option = {
+		name = bismarck_novgorod.263.b
+		ai_chance = { base = 30 }
+		add_casus_belli = { target = scope:bismarck_novgorod type = casus_belli:cb_recover_defaulted_debt years = 10 }
+		add_opinion = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_no_rye }
+	}
+
+	option = {
+		name = bismarck_novgorod.263.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_forgave_half } }
+	}
+}
+
+bismarck_novgorod.265 = { # Two Fingers or Three
+	type = country_event
+	title = bismarck_novgorod.265.title
+	desc = bismarck_novgorod.265.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.265.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1653.1.1
+		to = 1668.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		religion = religion:orthodox
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.265.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -4 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		set_variable = { name = bismarck_nov_new_books value = yes }
+		add_country_modifier = { modifier = bismarck_nov_corrected_books years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.265.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+		add_country_modifier = { modifier = bismarck_nov_old_books years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.265.c
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_stability = stability_mild_bonus
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.268 = { # The Island Says No
+	type = country_event
+	title = bismarck_novgorod.268.title
+	desc = bismarck_novgorod.268.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.268.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1666.1.1
+		to = 1678.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		owns = location:solovetsky
+		has_variable = bismarck_nov_new_books
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.268.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_manpower = { value = root.monthly_manpower multiply = -3 }
+		change_gold_effect = { scale = -5 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		custom_tooltip = bismarck_novgorod.268.a.tt
+		hidden_effect = {
+			random_list = {
+				50 = { trigger_event_non_silently = { id = bismarck_novgorod.269 days = { 700 1500 } } }
+				50 = { trigger_event_non_silently = { id = bismarck_novgorod.270 days = { 700 1500 } } }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.268.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_severe_penalty
+		location:solovetsky = { add_location_modifier = { modifier = bismarck_nov_island_of_old_books years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.268.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_gold_effect = { scale = 2 }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
+	}
+}
+
+bismarck_novgorod.269 = { # A Window Badly Bricked Up
+	type = country_event
+	title = bismarck_novgorod.269.title
+	desc = bismarck_novgorod.269.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.269.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		if = {
+			limit = { owns = location:solovetsky }
+			location:solovetsky = { add_location_modifier = { modifier = bismarck_nov_silent_monastery years = 40 mode = add_and_extend } }
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.269.b
+		ai_chance = { base = 35 }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.269.c
+		ai_chance = { base = 25 }
+		add_research_progress = research_progress_weak_bonus
+		change_gold_effect = { scale = -2 }
+		if = {
+			limit = { owns = location:novgorod }
+			location:novgorod = {
+				create_art = {
+					key = bismarck_nov_solovki_library
+					quality = 85
+					type = work_of_art_type:scripture
+				}
+			}
+		}
+	}
+}
+
+bismarck_novgorod.270 = { # Eight Winters
+	type = country_event
+	title = bismarck_novgorod.270.title
+	desc = bismarck_novgorod.270.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.270.a
+		ai_chance = { base = 50 }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_penalty
+		if = {
+			limit = { owns = location:solovetsky }
+			location:solovetsky = { add_location_modifier = { modifier = bismarck_nov_eight_winters years = 60 mode = add_and_extend } }
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.270.b
+		ai_chance = { base = 50 }
+		add_government_power = government_power_mild_penalty
+		add_army_tradition = army_tradition_mild_penalty
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_novgorod.271 = { # The Brothers on the Vyg
+	type = country_event
+	title = bismarck_novgorod.271.title
+	desc = bismarck_novgorod.271.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.271.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1690.1.1
+		to = 1712.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		owns = location:vygozero
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.271.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		unlock_estate_privilege_effect = { type = bismarck_nov_vyg_community }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_novgorod.271.b
+		ai_chance = { base = 30 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		unlock_estate_privilege_effect = { type = bismarck_nov_vyg_community }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+	}
+
+	option = {
+		name = bismarck_novgorod.271.c
+		ai_chance = { base = 25 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_nov_vyg_brothers
+			save_scope_as = bismarck_nov_vyg_brothers_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_nov_vyg_brothers_scope }
+			scope:bismarck_nov_vyg_brothers_scope = { add_rebel_progress = 0.2 }
+		}
+	}
+}
+
+bismarck_novgorod.275 = { # A Report From the Edge of the World
+	type = country_event
+	title = bismarck_novgorod.275.title
+	desc = bismarck_novgorod.275.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.275.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1649.1.1
+		to = 1665.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:kholmogory
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.275.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.275.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_research_progress = research_progress_weak_bonus
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = { modifier = bismarck_nov_dezhnevs_cape years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.275.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -6 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+	}
+}
+
+bismarck_novgorod.281 = { # Bells or Cannon
+	type = country_event
+	title = bismarck_novgorod.281.title
+	desc = bismarck_novgorod.281.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.281.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1698.1.1
+		to = 1712.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		location:stockholm.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+		location:stockholm.owner = { save_scope_as = bismarck_sweden }
+	}
+
+	option = {
+		name = bismarck_novgorod.281.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 5 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_winter_earthworks years = 30 mode = add_and_extend } }
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+	}
+
+	option = {
+		name = bismarck_novgorod.281.b
+		ai_chance = { base = 30 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+	}
+
+	option = {
+		name = bismarck_novgorod.281.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -3 }
+		add_diplomats = diplomats_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_all_the_bells }
+	}
+}
+
+bismarck_novgorod.285 = { # A Basket at the Gate
+	type = country_event
+	title = bismarck_novgorod.285.title
+	desc = bismarck_novgorod.285.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.285.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1700.1.1
+		to = 1720.1.1
+		monthly_chance = 16
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.285.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_jobs_house years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.285.b
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_nov_jobs_boys years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.285.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.287 = { # Two Greeks, Slightly Used
+	type = country_event
+	title = bismarck_novgorod.287.title
+	desc = bismarck_novgorod.287.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.287.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1704.1.1
+		to = 1716.1.1
+		monthly_chance = 20
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.287.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -5 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_likhud_school years = 50 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.287.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -7 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_likhud_school2 years = 50 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.287.c
+		ai_chance = { base = 25 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_novgorod.291 = { # A Harbor on the Neva
+	type = country_event
+	title = bismarck_novgorod.291.title
+	desc = bismarck_novgorod.291.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.291.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1698.1.1
+		to = 1725.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:neva
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.291.a
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -14 }
+		add_manpower = { value = root.monthly_manpower multiply = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		add_prestige = prestige_severe_bonus
+		location:neva = { change_development = development_severe_bonus }
+		location:neva = { add_location_modifier = { modifier = bismarck_nov_city_on_piles years = 80 mode = add_and_extend } }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_novgorod.291.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		location:neva = { change_development = development_mild_bonus }
+		location:neva = { add_location_modifier = { modifier = bismarck_nov_plain_quay years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.291.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		if = {
+			limit = { owns = location:novgorod }
+			location:novgorod = { add_location_modifier = { modifier = bismarck_nov_towpath years = 60 mode = add_and_extend } }
+		}
+	}
+}
+
+bismarck_novgorod.295 = { # The Canal That Had No Water
+	type = country_event
+	title = bismarck_novgorod.295.title
+	desc = bismarck_novgorod.295.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.295.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1705.1.1
+		to = 1735.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		owns = location:vyshny_volochyok
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.295.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_research_progress = research_progress_weak_bonus
+		location:vyshny_volochyok = { add_location_modifier = { modifier = bismarck_nov_serdyukovs_lake years = 80 mode = add_and_extend } }
+		add_country_modifier = { modifier = bismarck_nov_two_seas years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.295.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -7 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		location:vyshny_volochyok = { add_location_modifier = { modifier = bismarck_nov_dutch_locks years = 40 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.295.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 2 }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+	}
+}
+
+bismarck_novgorod.301 = { # Twenty-Two Domes and One Axe
+	type = country_event
+	title = bismarck_novgorod.301.title
+	desc = bismarck_novgorod.301.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.301.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1708.1.1
+		to = 1725.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		owns = location:kizhi
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.301.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_prestige = prestige_severe_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		location:kizhi = { add_location_modifier = { modifier = bismarck_nov_kizhi_domes years = 80 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.301.b
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_army_tradition = army_tradition_mild_bonus
+		add_government_power = government_power_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.301.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+	}
+}
+
+bismarck_novgorod.305 = { # The Fisherman's Son Has Left
+	type = country_event
+	title = bismarck_novgorod.305.title
+	desc = bismarck_novgorod.305.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.305.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1728.1.1
+		to = 1740.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		owns = location:kholmogory
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+		create_character = {
+			first_name = bismarck_nov_first_mikhail
+			last_name = bismarck_nov_lomonosov
+			birth_date = 1711.11.19
+			adm = 60
+			dip = 35
+			mil = 12
+			estate = estate_type:burghers_estate
+			culture = culture:pomor
+			birth_location = location:kholmogory
+			save_scope_as = bismarck_lomonosov
+			create_in_limbo = yes
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.305.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_lomonosov = { move_country = root }
+		trigger_event_silently = { id = bismarck_novgorod.306 days = { 900 1500 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.305.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		scope:bismarck_lomonosov = { move_country = root }
+		trigger_event_silently = { id = bismarck_novgorod.306 days = { 900 1500 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.305.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		change_gold_effect = { scale = 1 }
+		hidden_effect = { kill_character_silently = scope:bismarck_lomonosov }
+	}
+}
+
+bismarck_novgorod.306 = { # He Has Proposals
+	type = country_event
+	title = bismarck_novgorod.306.title
+	desc = bismarck_novgorod.306.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.306.historical_info
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.306.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -7 }
+		add_research_progress = research_progress_severe_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		if = {
+			limit = { owns = location:novgorod }
+			location:novgorod = { add_location_modifier = { modifier = bismarck_nov_lomonosovs_university years = 80 mode = add_and_extend } }
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.306.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		if = {
+			limit = { owns = location:novgorod }
+			location:novgorod = {
+				create_art = {
+					key = bismarck_nov_lomonosov_mosaic
+					quality = 85
+					type = work_of_art_type:painting
+				}
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.306.c
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_nov_lomonosovs_ice years = 30 mode = add_and_extend }
+	}
+}
+
+bismarck_novgorod.311 = { # Six Winters
+	type = country_event
+	title = bismarck_novgorod.311.title
+	desc = bismarck_novgorod.311.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.311.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1746.1.1
+		to = 1756.1.1
+		monthly_chance = 35
+	}
+
+	trigger = {
+		location:amsterdam.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:kholmogory
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		location:amsterdam.owner = { save_scope_as = bismarck_amsterdam }
+	}
+
+	option = {
+		name = bismarck_novgorod.311.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -2 }
+		add_prestige = prestige_mild_bonus
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_amsterdam = { add_opinion = { target = root modifier = bismarck_nov_opinion_six_winters } }
+		if = {
+			limit = { owns = location:novgorod }
+			location:novgorod = {
+				create_art = {
+					key = bismarck_nov_six_winters_book
+					quality = 80
+					type = work_of_art_type:scripture
+				}
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.311.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -5 }
+		add_navy_tradition = navy_tradition_mild_bonus
+		add_country_modifier = { modifier = bismarck_nov_huts_on_the_ice years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.311.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+	}
+}
+
+bismarck_novgorod.315 = { # The Apple of the Earth
+	type = country_event
+	title = bismarck_novgorod.315.title
+	desc = bismarck_novgorod.315.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.315.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1762.1.1
+		to = 1780.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.315.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nov_fifty_seven_sacks years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.315.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -6 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_bonus
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_sievers_streets years = 60 mode = add_and_extend } }
+	}
+
+	option = {
+		name = bismarck_novgorod.315.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_mild_penalty
+		add_country_modifier = { modifier = bismarck_nov_stolen_potatoes years = 40 mode = add_and_extend }
+	}
+}
+
+bismarck_novgorod.318 = { # Marble From Tivdiya
+	type = country_event
+	title = bismarck_novgorod.318.title
+	desc = bismarck_novgorod.318.desc
+	outcome = negative
+	historical_info = bismarck_novgorod.318.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1766.1.1
+		to = 1782.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		owns = location:kizhi
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.318.a
+		historical_option = yes
+		ai_chance = { base = 30 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_mild_penalty
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_nov_kizhi_assembly
+			save_scope_as = bismarck_nov_kizhi_assembly_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_nov_kizhi_assembly_scope }
+			scope:bismarck_nov_kizhi_assembly_scope = { add_rebel_progress = 0.2 }
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.318.b
+		ai_chance = { base = 45 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		change_gold_effect = { scale = -2 }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_novgorod.318.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -7 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		location:kizhi = { add_location_modifier = { modifier = bismarck_nov_paid_marble years = 50 mode = add_and_extend } }
+	}
+}
+
+bismarck_novgorod.321 = { # Vadim Refuses to Kneel
+	type = country_event
+	title = bismarck_novgorod.321.title
+	desc = bismarck_novgorod.321.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.321.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1786.1.1
+		to = 1796.1.1
+		monthly_chance = 25
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.321.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_novgorod.321.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		location:novgorod = {
+			create_art = {
+				key = bismarck_nov_vadim
+				quality = 80
+				type = work_of_art_type:scripture
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.321.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -2 }
+		add_stability = stability_mild_bonus
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_novgorod.325 = { # The Traveler Has Stopped at Novgorod
+	type = country_event
+	title = bismarck_novgorod.325.title
+	desc = bismarck_novgorod.325.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.325.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1786.1.1
+		to = 1802.1.1
+		monthly_chance = 18
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.325.a
+		historical_option = yes
+		ai_chance = { base = 30 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_novgorod.325.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
+		add_research_progress = research_progress_weak_bonus
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nov_the_journey years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.325.c
+		ai_chance = { base = 30 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_gold_effect = { scale = -2 }
+		add_research_progress = research_progress_weak_bonus
+	}
+}
+
+bismarck_novgorod.331 = { # An Old Man Rings the Bells
+	type = country_event
+	title = bismarck_novgorod.331.title
+	desc = bismarck_novgorod.331.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.331.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1794.1.1
+		to = 1801.1.1
+		monthly_chance = 45
+	}
+
+	trigger = {
+		location:vienna.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:borovichi
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+		location:vienna.owner = { save_scope_as = bismarck_vienna }
+		create_character = {
+			first_name = bismarck_nov_first_aleksandr
+			last_name = bismarck_nov_suvorov
+			birth_date = 1730.11.24
+			adm = 30
+			dip = 25
+			mil = 97
+			estate = estate_type:nobles_estate
+			culture = culture:muscovite
+			save_scope_as = bismarck_suvorov
+			create_in_limbo = yes
+		}
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.331.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		add_manpower = { value = root.monthly_manpower multiply = -2 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_vienna = { trigger_event_non_silently = { id = bismarck_novgorod.332 days = 25 } }
+		trigger_event_silently = { id = bismarck_novgorod.333 days = { 250 400 } }
+		hidden_effect = { kill_character_silently = scope:bismarck_suvorov }
+	}
+
+	option = {
+		name = bismarck_novgorod.331.b
+		ai_chance = { base = 35 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		scope:bismarck_suvorov = { move_country = root }
+		add_country_modifier = { modifier = bismarck_nov_no_wigs years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.331.c
+		ai_chance = { base = 25 }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		hidden_effect = { kill_character_silently = scope:bismarck_suvorov }
+	}
+}
+
+bismarck_novgorod.332 = { # He Slept on Straw
+	type = country_event
+	title = bismarck_novgorod.332.title
+	desc = bismarck_novgorod.332.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.332.a
+		historical_option = yes
+		ai_chance = { base = 45 }
+		add_army_tradition = army_tradition_severe_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_field_marshal }
+		add_country_modifier = { modifier = bismarck_nov_field_marshal_on_straw years = 8 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.332.b
+		ai_chance = { base = 30 }
+		add_army_tradition = army_tradition_mild_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_half_an_army } }
+	}
+
+	option = {
+		name = bismarck_novgorod.332.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_no_rooster } }
+	}
+}
+
+bismarck_novgorod.333 = { # Over the Alps in the Snow
+	type = country_event
+	title = bismarck_novgorod.333.title
+	desc = bismarck_novgorod.333.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.333.a
+		historical_option = yes
+		ai_chance = { base = 50 }
+		add_prestige = prestige_extreme_bonus
+		add_army_tradition = army_tradition_severe_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+	}
+
+	option = {
+		name = bismarck_novgorod.333.b
+		ai_chance = { base = 30 }
+		add_research_progress = research_progress_weak_bonus
+		add_army_tradition = army_tradition_severe_bonus
+		add_country_modifier = { modifier = bismarck_nov_science_of_victory years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.333.c
+		ai_chance = { base = 20 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_novgorod.335 = { # A Town in California
+	type = country_event
+	title = bismarck_novgorod.335.title
+	desc = bismarck_novgorod.335.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.335.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1805.1.1
+		to = 1822.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		location:tenochtitlan.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:totma
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:peasants_estate }
+		location:tenochtitlan.owner = { save_scope_as = bismarck_mexico }
+		save_scope_as = bismarck_novgorod
+	}
+
+	option = {
+		name = bismarck_novgorod.335.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_mexico = { add_opinion = { target = root modifier = bismarck_nov_opinion_wooden_leg } }
+		add_country_modifier = { modifier = bismarck_nov_fort_ross years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.335.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = 7 }
+		scope:bismarck_mexico = { trigger_event_non_silently = { id = bismarck_novgorod.336 days = 60 } }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_novgorod.335.c
+		ai_chance = { base = 30 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_mild_bonus
+		location:totma = { add_location_modifier = { modifier = bismarck_nov_kuskovs_house years = 40 mode = add_and_extend } }
+	}
+}
+
+bismarck_novgorod.336 = { # A Fort for Sale
+	type = country_event
+	title = bismarck_novgorod.336.title
+	desc = bismarck_novgorod.336.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.336.a
+		ai_chance = { base = 50 }
+		change_gold_effect = { scale = -5 }
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_sold_fort }
+	}
+
+	option = {
+		name = bismarck_novgorod.336.b
+		ai_chance = { base = 30 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_not_for_sale } }
+	}
+
+	option = {
+		name = bismarck_novgorod.336.c
+		ai_chance = { base = 20 }
+		add_diplomats = diplomats_mild_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_friars_dine } }
+	}
+}
+
+bismarck_novgorod.341 = { # Pink Houses in a Row
+	type = country_event
+	title = bismarck_novgorod.341.title
+	desc = bismarck_novgorod.341.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.341.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1808.1.1
+		to = 1825.1.1
+		monthly_chance = 18
+	}
+
+	trigger = {
+		owns = location:gruzino
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.341.a
+		historical_option = yes
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 4 }
+		add_manpower = { value = root.monthly_manpower multiply = 3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_right }
+		add_country_modifier = { modifier = bismarck_nov_pink_houses years = 20 mode = add_and_extend }
+		trigger_event_silently = { id = bismarck_novgorod.342 days = { 1500 3500 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.341.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_army_tradition = army_tradition_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.341.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
+	}
+}
+
+bismarck_novgorod.342 = { # They Are Poisoning the Wells
+	type = country_event
+	title = bismarck_novgorod.342.title
+	desc = bismarck_novgorod.342.desc
+	outcome = negative
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.342.a
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
+		add_manpower = { value = root.monthly_manpower multiply = -1 }
+		create_rebel = {
+			category = estate
+			estate = peasants_estate
+			name = bismarck_nov_pink_villages
+			save_scope_as = bismarck_nov_pink_villages_scope
+		}
+		if = {
+			limit = { exists = scope:bismarck_nov_pink_villages_scope }
+			scope:bismarck_nov_pink_villages_scope = { add_rebel_progress = 0.3 }
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.342.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_army_tradition = army_tradition_severe_penalty
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.342.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = -2 }
+	}
+}
+
+bismarck_novgorod.345 = { # A Constitution With a Veche
+	type = country_event
+	title = bismarck_novgorod.345.title
+	desc = bismarck_novgorod.345.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.345.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1815.1.1
+		to = 1830.1.1
+		monthly_chance = 20
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.345.a
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
+		unlock_government_reform_effect = { type = bismarck_nov_written_veche }
+	}
+
+	option = {
+		name = bismarck_novgorod.345.b
+		historical_option = yes
+		ai_chance = { base = 35 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
+	}
+
+	option = {
+		name = bismarck_novgorod.345.c
+		ai_chance = { base = 30 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = -2 }
+	}
+}
+
+bismarck_novgorod.351 = { # Letters in the Mud
+	type = country_event
+	title = bismarck_novgorod.351.title
+	desc = bismarck_novgorod.351.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.351.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1790.1.1
+		to = 1836.1.1
+		monthly_chance = 9
+	}
+
+	trigger = {
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.351.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = -4 }
+		add_research_progress = research_progress_severe_bonus
+		add_prestige = prestige_severe_bonus
+		culture = { add_cultural_influence = cultural_influence_severe_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_letters_in_the_mud years = 80 mode = add_and_extend } }
+		location:novgorod = {
+			create_art = {
+				key = bismarck_nov_birch_letters
+				quality = 95
+				type = work_of_art_type:scripture
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_novgorod.351.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_research_progress = research_progress_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.351.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_mild_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_stability = stability_mild_bonus
+	}
+}
+
+bismarck_novgorod.361 = { # A City Is Not a Country
+	type = country_event
+	title = bismarck_novgorod.361.title
+	desc = bismarck_novgorod.361.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.361.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1484.1.1
+		to = 1580.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		owns = location:novgorod
+		government_type = government_type:republic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.361.a
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
+		add_government_power = government_power_mild_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		unlock_government_reform_effect = { type = bismarck_nov_five_fifths }
+		trigger_event_silently = { id = bismarck_novgorod.362 days = { 500 900 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.361.b
+		ai_chance = { base = 35 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_nov_elders_at_home years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.361.c
+		ai_chance = { base = 25 }
+		change_gold_effect = { scale = -3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+	}
+}
+
+bismarck_novgorod.362 = { # Three Hundred Men Who Have Never Met
+	type = country_event
+	title = bismarck_novgorod.362.title
+	desc = bismarck_novgorod.362.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.362.a
+		ai_chance = { base = 40 }
+		add_government_power = government_power_severe_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		change_gold_effect = { scale = 5 }
+		add_country_modifier = { modifier = bismarck_nov_open_rolls years = 30 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.362.b
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -6 }
+		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_nov_road_of_fifths years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.362.c
+		ai_chance = { base = 25 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		add_diplomats = diplomats_mild_bonus
+	}
+}
+
+bismarck_novgorod.365 = { # How Loud Is a Majority?
+	type = country_event
+	title = bismarck_novgorod.365.title
+	desc = bismarck_novgorod.365.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.365.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1560.1.1
+		to = 1720.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		owns = location:novgorod
+		government_type = government_type:republic
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.365.a
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = -2 }
+		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		add_country_modifier = { modifier = bismarck_nov_little_balls years = 40 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.365.b
+		ai_chance = { base = 40 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
+		add_stability = stability_mild_bonus
+	}
+
+	option = {
+		name = bismarck_novgorod.365.c
+		ai_chance = { base = 25 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_novgorod.368 = { # The Last German at Saint Peter's
+	type = country_event
+	title = bismarck_novgorod.368.title
+	desc = bismarck_novgorod.368.desc
+	outcome = neutral
+	historical_info = bismarck_novgorod.368.historical_info
+	fire_only_once = yes
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	dynamic_historical_event = {
+		tag = NOV
+		from = 1575.1.1
+		to = 1640.1.1
+		monthly_chance = 14
+	}
+
+	trigger = {
+		location:lubeck.owner ?= {
+			NOT = { this = root }
+			NOT = { is_at_war_with = root }
+		}
+		owns = location:novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:clergy_estate }
+		location:lubeck.owner = { save_scope_as = bismarck_lubeck }
+	}
+
+	option = {
+		name = bismarck_novgorod.368.a
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = -2 }
+		add_diplomats = diplomats_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_lubeck modifier = bismarck_nov_opinion_open_gate }
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = { modifier = bismarck_nov_peterhof_open years = 25 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.368.b
+		historical_option = yes
+		ai_chance = { base = 35 }
+		change_gold_effect = { scale = 5 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+	}
+
+	option = {
+		name = bismarck_novgorod.368.c
+		ai_chance = { base = 25 }
+		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+bismarck_novgorod.401 = { # Wanted: One Prince
+	type = country_event
+	title = bismarck_novgorod.401.title
+	desc = bismarck_novgorod.401.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_novgorod
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.401.a
+		ai_chance = { base = 45 }
+		change_gold_effect = { scale = 3 }
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_lent_cousin }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		scope:bismarck_novgorod = { trigger_event_non_silently = { id = bismarck_novgorod.402 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.401.b
+		ai_chance = { base = 30 }
+		change_gold_effect = { scale = -4 }
+		add_prestige = prestige_mild_bonus
+		add_opinion_mutual_effect = { target = scope:bismarck_novgorod modifier = bismarck_nov_opinion_best_man }
+		scope:bismarck_novgorod = { trigger_event_non_silently = { id = bismarck_novgorod.403 days = 30 } }
+	}
+
+	option = {
+		name = bismarck_novgorod.401.c
+		ai_chance = { base = 25 }
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_novgorod = { add_opinion = { target = root modifier = bismarck_nov_opinion_proud_cousins } }
+		scope:bismarck_novgorod = { trigger_event_non_silently = { id = bismarck_novgorod.404 days = 30 } }
+	}
+}
+
+bismarck_novgorod.402 = { # A Cousin
+	type = country_event
+	title = bismarck_novgorod.402.title
+	desc = bismarck_novgorod.402.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.402.a
+		ai_chance = { base = 50 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_country_modifier = { modifier = bismarck_nov_cousin_prince years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.402.b
+		ai_chance = { base = 50 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_manpower = { value = root.monthly_manpower multiply = 1 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+	}
+}
+
+bismarck_novgorod.403 = { # Better Than We Deserve
+	type = country_event
+	title = bismarck_novgorod.403.title
+	desc = bismarck_novgorod.403.desc
+	outcome = positive
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.403.a
+		ai_chance = { base = 50 }
+		add_army_tradition = army_tradition_extreme_bonus
+		add_stability = stability_mild_bonus
+		add_country_modifier = { modifier = bismarck_nov_best_man_prince years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_novgorod.403.b
+		ai_chance = { base = 50 }
+		add_army_tradition = army_tradition_mild_bonus
+		change_gold_effect = { scale = -4 }
+		if = {
+			limit = { owns = location:novgorod }
+			location:novgorod = { add_location_modifier = { modifier = bismarck_nov_princes_walls years = 40 mode = add_and_extend } }
+		}
+	}
+}
+
+bismarck_novgorod.404 = { # Nobody Has Applied
+	type = country_event
+	title = bismarck_novgorod.404.title
+	desc = bismarck_novgorod.404.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_novgorod.404.a
+		ai_chance = { base = 60 }
+		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+	}
+
+	option = {
+		name = bismarck_novgorod.404.b
+		ai_chance = { base = 40 }
+		change_gold_effect = { scale = 3 }
+		add_stability = stability_mild_bonus
+	}
+}
