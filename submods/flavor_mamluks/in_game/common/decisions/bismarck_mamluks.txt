@@ -1,0 +1,250 @@
+﻿# Mamluks flavor. See docs/AGENT_MAMLUKS_FLAVOR.md.
+
+bismarck_mam_mahmal = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_mam_mahmal.historical_info
+
+	potential = {
+		has_or_had_tag = MAM
+		religion.group = religion_group:muslim
+	}
+
+	allow = {
+		is_subject = no
+		owns = location:cairo
+		gold >= 1
+		custom_tooltip = {
+			text = bismarck_mam_mahmal.cd
+			NOT = { has_variable = bismarck_mam_mahmal_sent }
+		}
+	}
+
+	ai_will_do = { value = 50 }
+
+	illustration_tags = { 10 = exterior 10 = happy }
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_mam_mahmal.a
+		ai_chance = { value = 50 }
+		effect = {
+			set_variable = { name = bismarck_mam_mahmal_sent value = yes years = 15 }
+			change_gold_effect = { scale = -4 }
+			add_prestige = prestige_severe_bonus
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_bonus }
+			add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		}
+	}
+	option = {
+		name = bismarck_mam_mahmal.b
+		ai_chance = { value = 30 }
+		effect = {
+			set_variable = { name = bismarck_mam_mahmal_sent value = yes years = 15 }
+			change_gold_effect = { scale = -1 }
+			add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+			add_country_modifier = { modifier = bismarck_mam_caravan_of_bargains years = 10 mode = add_and_extend }
+		}
+	}
+	option = {
+		name = bismarck_mam_mahmal.c
+		ai_chance = { value = 20 }
+		effect = {
+			set_variable = { name = bismarck_mam_mahmal_sent value = yes years = 15 }
+			change_gold_effect = { scale = -5 }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+			add_government_power = government_power_mild_bonus
+			add_country_modifier = { modifier = bismarck_mam_wells_on_road years = 15 mode = add_and_extend }
+		}
+	}
+}
+
+bismarck_mam_games = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_mam_games.historical_info
+
+	potential = {
+		has_or_had_tag = MAM
+		NOT = { has_reform = government_reform:bismarck_mam_new_order }
+	}
+
+	allow = {
+		at_war = no
+		owns = location:cairo
+		gold >= 1
+		custom_tooltip = {
+			text = bismarck_mam_games.cd
+			NOT = { has_variable = bismarck_mam_games_held }
+		}
+	}
+
+	ai_will_do = { value = 40 }
+
+	illustration_tags = { 10 = exterior 10 = armed }
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = bismarck_mam_games.a
+		ai_chance = { value = 50 }
+		effect = {
+			set_variable = { name = bismarck_mam_games_held value = yes years = 15 }
+			change_gold_effect = { scale = -4 }
+			add_army_tradition = army_tradition_severe_bonus
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
+		}
+	}
+	option = {
+		name = bismarck_mam_games.b
+		ai_chance = { value = 30 }
+		effect = {
+			set_variable = { name = bismarck_mam_games_held value = yes years = 15 }
+			change_gold_effect = { scale = -3 }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+			add_prestige = prestige_mild_bonus
+			add_stability = stability_mild_bonus
+		}
+	}
+	option = {
+		name = bismarck_mam_games.c
+		ai_chance = { value = 20 }
+		effect = {
+			set_variable = { name = bismarck_mam_games_held value = yes years = 15 }
+			change_gold_effect = { scale = -4 }
+			add_army_tradition = army_tradition_mild_bonus
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+			add_country_modifier = { modifier = bismarck_mam_guns_and_lances years = 10 mode = add_and_extend }
+		}
+	}
+}
+
+bismarck_mam_nile_dam = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_mam_nile_dam.historical_info
+
+	potential = {
+		has_or_had_tag = MAM
+		owns = location:cairo
+	}
+
+	allow = {
+		is_subject = no
+		gold >= 1
+		custom_tooltip = {
+			text = bismarck_mam_nile_dam.cd
+			NOT = { has_variable = bismarck_mam_dam_cut }
+		}
+	}
+
+	ai_will_do = { value = 60 }
+
+	illustration_tags = { 10 = exterior 10 = happy }
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:burghers_estate }
+	}
+
+	option = {
+		name = bismarck_mam_nile_dam.a
+		ai_chance = { value = 50 }
+		effect = {
+			set_variable = { name = bismarck_mam_dam_cut value = yes years = 10 }
+			change_gold_effect = { scale = -2 }
+			custom_tooltip = bismarck_mam_nile_dam.tt
+			hidden_effect = {
+				random_list = {
+					75 = { trigger_event_non_silently = { id = bismarck_mamluks.501 days = { 20 40 } } }
+					25 = { trigger_event_non_silently = { id = bismarck_mamluks.502 days = { 20 40 } } }
+				}
+			}
+		}
+	}
+	option = {
+		name = bismarck_mam_nile_dam.b
+		ai_chance = { value = 25 }
+		effect = {
+			set_variable = { name = bismarck_mam_dam_cut value = yes years = 10 }
+			change_gold_effect = { scale = -6 }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+			add_country_modifier = { modifier = bismarck_mam_deep_canals years = 10 mode = add_and_extend }
+		}
+	}
+}
+
+bismarck_mam_robe = {
+	decision_category = country_specific_decisions
+	historical_info = bismarck_mam_robe.historical_info
+
+	potential = {
+		has_or_had_tag = MAM
+		religion = religion:sunni
+		NOT = { current_year >= 1600 }
+	}
+
+	allow = {
+		is_subject = no
+		owns = location:cairo
+		custom_tooltip = {
+			text = bismarck_mam_robe.cd
+			NOT = { has_variable = bismarck_mam_robe_sent }
+		}
+	}
+
+	ai_will_do = { value = 40 }
+
+	illustration_tags = { 10 = interior 10 = regular }
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		location:delhi.owner ?= { save_scope_as = bismarck_delhi }
+		location:constantinople.owner ?= { save_scope_as = bismarck_constantinople }
+		location:tunis.owner ?= { save_scope_as = bismarck_tunis }
+	}
+
+	option = {
+		name = bismarck_mam_robe.a
+		trigger = { location:delhi.owner ?= { NOT = { this = root } religion = religion:sunni NOT = { is_at_war_with = root } } }
+		ai_chance = { value = 40 }
+		effect = {
+			set_variable = { name = bismarck_mam_robe_sent value = yes years = 20 }
+			change_gold_effect = { scale = -2 }
+			add_diplomats = diplomats_mild_bonus
+			hidden_effect = { save_scope_as = bismarck_egypt }
+			location:delhi.owner = { trigger_event_non_silently = { id = bismarck_mamluks.505 days = 30 } }
+		}
+	}
+	option = {
+		name = bismarck_mam_robe.b
+		trigger = { location:constantinople.owner ?= { NOT = { this = root } religion = religion:sunni NOT = { is_at_war_with = root } } }
+		ai_chance = { value = 20 }
+		effect = {
+			set_variable = { name = bismarck_mam_robe_sent value = yes years = 20 }
+			change_gold_effect = { scale = -2 }
+			add_diplomats = diplomats_mild_bonus
+			hidden_effect = { save_scope_as = bismarck_egypt }
+			location:constantinople.owner = { trigger_event_non_silently = { id = bismarck_mamluks.505 days = 30 } }
+		}
+	}
+	option = {
+		name = bismarck_mam_robe.c
+		trigger = { location:tunis.owner ?= { NOT = { this = root } religion = religion:sunni NOT = { is_at_war_with = root } } }
+		ai_chance = { value = 30 }
+		effect = {
+			set_variable = { name = bismarck_mam_robe_sent value = yes years = 20 }
+			change_gold_effect = { scale = -2 }
+			add_diplomats = diplomats_mild_bonus
+			hidden_effect = { save_scope_as = bismarck_egypt }
+			location:tunis.owner = { trigger_event_non_silently = { id = bismarck_mamluks.505 days = 30 } }
+		}
+	}
+	option = {
+		name = bismarck_mam_robe.d
+		ai_chance = { value = 10 }
+		effect = {
+			set_variable = { name = bismarck_mam_robe_sent value = yes years = 5 }
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+			change_gold_effect = { scale = 1 }
+		}
+	}
+}

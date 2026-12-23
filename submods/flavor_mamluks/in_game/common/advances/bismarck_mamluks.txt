@@ -1,0 +1,105 @@
+﻿# Mamluks flavor. See docs/AGENT_MAMLUKS_FLAVOR.md.
+
+bismarck_mam_lance_book = {
+	age = age_1_traditions
+	icon = royal_mamluks
+	potential = { has_or_had_tag = MAM }
+	army_heavy_cavalry_power = 0.05
+	monthly_army_tradition = 0.03
+}
+
+bismarck_mam_cadastre = {
+	age = age_1_traditions
+	icon = court_accounting
+	potential = { has_or_had_tag = MAM }
+	tax_income_efficiency = 0.03
+	global_max_control = 0.01
+}
+
+bismarck_mam_hospital = {
+	age = age_2_renaissance
+	icon = hospital_advance
+	potential = { has_or_had_tag = MAM }
+	global_population_growth = 0.0002
+	global_max_literacy = 2
+}
+
+bismarck_mam_spice_road = {
+	age = age_2_renaissance
+	icon = port_customs
+	potential = { has_or_had_tag = MAM }
+	trade_income = 0.05
+	trade_sea_efficiency = 0.05
+}
+
+bismarck_mam_dynasty_of_judges = {
+	age = age_2_renaissance
+	icon = islamic_jurisprudence
+	potential = { has_or_had_tag = MAM }
+	country_cabinet_efficiency = 0.05
+	global_crown_estate_power = 0.05
+}
+
+bismarck_mam_citadel_foundry = {
+	age = age_3_discovery
+	icon = gunpowder_advance
+	potential = { has_or_had_tag = MAM }
+	army_artillery_power = 0.05
+	siege_ability = 0.05
+}
+
+bismarck_mam_sea_castles = {
+	age = age_3_discovery
+	icon = fortified_towns
+	potential = { has_or_had_tag = MAM }
+	global_defensive = 0.05
+	fort_maintenance_efficiency = 0.05
+}
+
+bismarck_mam_rural_judges = {
+	age = age_4_reformation
+	icon = islamic_courts
+	potential = { has_or_had_tag = MAM }
+	global_monthly_control = 0.001
+	country_cabinet_efficiency = 0.03
+}
+
+bismarck_mam_coffee_trade = {
+	age = age_4_reformation
+	icon = origin_of_coffee
+	potential = { has_or_had_tag = MAM }
+	trade_income = 0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_mam_households = {
+	age = age_5_absolutism
+	icon = mamluk_soldiers
+	potential = { has_or_had_tag = MAM }
+	global_manpower_modifier = 0.05
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_mam_two_harvests = {
+	age = age_5_absolutism
+	icon = valley_irrigation
+	potential = { has_or_had_tag = MAM }
+	global_production_efficiency = 0.025
+	global_monthly_food_modifier = 0.05
+}
+
+bismarck_mam_drill_square = {
+	age = age_6_revolutions
+	icon = drill_army_advance
+	potential = { has_or_had_tag = MAM }
+	land_morale_modifier = 0.03
+	global_manpower_modifier = 0.1
+}
+
+bismarck_mam_summer_canals = {
+	age = age_6_revolutions
+	icon = extensive_canal_works
+	potential = { has_or_had_tag = MAM }
+	global_production_efficiency = 0.025
+	global_population_growth = 0.0002
+}
