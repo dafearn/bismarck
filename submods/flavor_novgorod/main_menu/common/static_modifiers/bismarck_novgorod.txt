@@ -1,0 +1,674 @@
+﻿# Novgorod flavor modifiers. See docs/AGENT_NOVGOROD_FLAVOR.md.
+
+bismarck_nov_paradise_letter = {
+	game_data = {
+		category = country
+	}
+
+	monthly_towards_spiritualist = societal_value_monthly_move
+}
+
+bismarck_nov_blue_mountain = {
+	game_data = {
+		category = country
+	}
+
+	naval_range_modifier = 0.1
+}
+
+bismarck_nov_kalikas_grave = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.3
+	local_migration_attraction = 0.05
+}
+
+bismarck_nov_broken_bridge = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = -0.001
+	local_unrest = -0.5
+}
+
+bismarck_nov_sealed_wax_mark = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_nov_river_wall = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+}
+
+bismarck_nov_volga_charts = {
+	game_data = {
+		category = country
+	}
+
+	navy_galley_power = 0.1
+	global_sailors_modifier = 0.05
+}
+
+bismarck_nov_squirrel_tax = {
+	game_data = {
+		category = country
+	}
+
+	global_fur_output_modifier = 0.1
+}
+
+bismarck_nov_karelian_letters = {
+	game_data = {
+		category = country
+	}
+
+	global_pop_assimilation_speed_modifier = 0.1
+	global_max_literacy = 1
+}
+
+bismarck_nov_magnus_warning = {
+	game_data = {
+		category = country
+	}
+
+	global_defensive = 0.05
+}
+
+bismarck_nov_fishermans_house = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.3
+}
+
+bismarck_nov_new_rampart = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+}
+
+bismarck_nov_stone_church = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+	local_max_control = 0.02
+}
+
+bismarck_nov_faceted_chamber = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.03
+	local_migration_attraction = 0.1
+}
+
+bismarck_nov_round_coins = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_nov_church_of_the_morning = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.0005
+}
+
+bismarck_nov_waiting_for_athos = {
+	game_data = {
+		category = country
+	}
+
+	monthly_towards_spiritualist = societal_value_monthly_move
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+bismarck_nov_ghotans_press = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 5
+}
+
+bismarck_nov_rome_on_the_volkhov = {
+	game_data = {
+		category = country
+	}
+
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+	monthly_towards_spiritualist = societal_value_monthly_move
+}
+
+bismarck_nov_daily_processions = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.3
+	local_monthly_prosperity = -0.0005
+}
+
+bismarck_nov_broad_street = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+	local_defensive = 0.1
+}
+
+bismarck_nov_small_mills = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.0005
+}
+
+bismarck_nov_volkhov_mill = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+	local_production_efficiency = 0.05
+}
+
+bismarck_nov_volkhov_mill_toll = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_nov_domostroi = {
+	game_data = {
+		category = country
+	}
+
+	burghers_estate_target_satisfaction = tiny_permanent_target_satisfaction
+	global_max_literacy = 1
+}
+
+bismarck_nov_english_anchorage = {
+	game_data = {
+		category = location
+	}
+
+	local_trade_center_power = 0.1
+}
+
+bismarck_nov_muscovy_house = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.05
+}
+
+bismarck_nov_north_east_passage = {
+	game_data = {
+		category = country
+	}
+
+	exploration_mission_speed_modifier = 0.1
+}
+
+bismarck_nov_english_house = {
+	game_data = {
+		category = location
+	}
+
+	local_trade_center_power = 0.1
+	local_migration_attraction = 0.1
+}
+
+bismarck_nov_brunels_road = {
+	game_data = {
+		category = country
+	}
+
+	global_merchant_capacity_modifier = 0.05
+}
+
+bismarck_nov_state_salt = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.03
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_nov_barents_charts = {
+	game_data = {
+		category = country
+	}
+
+	naval_range_modifier = 0.1
+}
+
+bismarck_nov_walrus_coast = {
+	game_data = {
+		category = country
+	}
+
+	global_sailors_modifier = 0.1
+}
+
+bismarck_nov_closed_ice_road = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.02
+	naval_range_modifier = -0.1
+}
+
+bismarck_nov_road_behind_the_ice = {
+	game_data = {
+		category = country
+	}
+
+	global_fur_output_modifier = 0.1
+	naval_range_modifier = 0.05
+}
+
+bismarck_nov_prince_by_contract = {
+	game_data = {
+		category = country
+	}
+
+	army_maintenance_efficiency = 0.05
+	diplomatic_reputation = 1
+}
+
+bismarck_nov_open_granary = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.5
+}
+
+bismarck_nov_elected_elders = {
+	game_data = {
+		category = country
+	}
+
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+	global_max_control = -0.01
+}
+
+bismarck_nov_corrected_books = {
+	game_data = {
+		category = country
+	}
+
+	global_crown_estate_power = 0.03
+	monthly_rebel_growth = 0.0005
+}
+
+bismarck_nov_old_books = {
+	game_data = {
+		category = country
+	}
+
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+	research_speed_modifier = -0.02
+}
+
+bismarck_nov_island_of_old_books = {
+	game_data = {
+		category = location
+	}
+
+	local_unrest = -0.3
+	local_max_control = -0.1
+}
+
+bismarck_nov_silent_monastery = {
+	game_data = {
+		category = location
+	}
+
+	local_max_control = 0.05
+	local_unrest = 0.25
+}
+
+bismarck_nov_eight_winters = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+	local_unrest = -0.3
+}
+
+bismarck_nov_dezhnevs_cape = {
+	game_data = {
+		category = country
+	}
+
+	exploration_mission_speed_modifier = 0.1
+}
+
+bismarck_nov_winter_earthworks = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+}
+
+bismarck_nov_jobs_house = {
+	game_data = {
+		category = location
+	}
+
+	local_population_growth = 0.0005
+}
+
+bismarck_nov_jobs_boys = {
+	game_data = {
+		category = country
+	}
+
+	global_sailors_modifier = 0.05
+}
+
+bismarck_nov_likhud_school = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 5
+}
+
+bismarck_nov_likhud_school2 = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 8
+}
+
+bismarck_nov_city_on_piles = {
+	game_data = {
+		category = location
+	}
+
+	local_trade_center_power = 0.25
+	local_migration_attraction = 0.2
+}
+
+bismarck_nov_plain_quay = {
+	game_data = {
+		category = location
+	}
+
+	local_trade_center_power = 0.15
+}
+
+bismarck_nov_towpath = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_nov_serdyukovs_lake = {
+	game_data = {
+		category = location
+	}
+
+	local_trade_center_power = 0.15
+	local_monthly_prosperity = 0.001
+}
+
+bismarck_nov_two_seas = {
+	game_data = {
+		category = country
+	}
+
+	global_merchant_capacity_modifier = 0.05
+}
+
+bismarck_nov_dutch_locks = {
+	game_data = {
+		category = location
+	}
+
+	local_trade_center_power = 0.1
+}
+
+bismarck_nov_kizhi_domes = {
+	game_data = {
+		category = location
+	}
+
+	local_migration_attraction = 0.1
+	local_unrest = -0.3
+}
+
+bismarck_nov_lomonosovs_university = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 8
+	local_migration_attraction = 0.1
+}
+
+bismarck_nov_lomonosovs_ice = {
+	game_data = {
+		category = country
+	}
+
+	naval_range_modifier = 0.1
+	exploration_mission_speed_modifier = 0.1
+}
+
+bismarck_nov_huts_on_the_ice = {
+	game_data = {
+		category = country
+	}
+
+	global_sailors_modifier = 0.1
+	naval_range_modifier = 0.05
+}
+
+bismarck_nov_fifty_seven_sacks = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.03
+	global_population_growth = 0.0001
+}
+
+bismarck_nov_sievers_streets = {
+	game_data = {
+		category = location
+	}
+
+	local_monthly_prosperity = 0.001
+	local_max_control = 0.02
+}
+
+bismarck_nov_stolen_potatoes = {
+	game_data = {
+		category = country
+	}
+
+	global_monthly_food_modifier = 0.05
+}
+
+bismarck_nov_paid_marble = {
+	game_data = {
+		category = location
+	}
+
+	local_production_efficiency = 0.05
+	local_unrest = -0.3
+}
+
+bismarck_nov_the_journey = {
+	game_data = {
+		category = country
+	}
+
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+	research_speed_modifier = 0.01
+}
+
+bismarck_nov_no_wigs = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.03
+}
+
+bismarck_nov_field_marshal_on_straw = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.05
+}
+
+bismarck_nov_science_of_victory = {
+	game_data = {
+		category = country
+	}
+
+	army_maintenance_efficiency = 0.03
+	land_morale_modifier = 0.02
+}
+
+bismarck_nov_fort_ross = {
+	game_data = {
+		category = country
+	}
+
+	global_fur_output_modifier = 0.1
+}
+
+bismarck_nov_kuskovs_house = {
+	game_data = {
+		category = location
+	}
+
+	local_migration_attraction = 0.1
+}
+
+bismarck_nov_pink_houses = {
+	game_data = {
+		category = country
+	}
+
+	global_manpower_modifier = 0.1
+	army_maintenance_efficiency = 0.05
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+bismarck_nov_letters_in_the_mud = {
+	game_data = {
+		category = location
+	}
+
+	local_max_literacy = 5
+	local_migration_attraction = 0.1
+}
+
+bismarck_nov_elders_at_home = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.01
+}
+
+bismarck_nov_open_rolls = {
+	game_data = {
+		category = country
+	}
+
+	tax_income_efficiency = 0.02
+	nobles_estate_target_satisfaction = tiny_permanent_target_satisfaction_penalty
+}
+
+bismarck_nov_road_of_fifths = {
+	game_data = {
+		category = country
+	}
+
+	global_max_control = 0.015
+}
+
+bismarck_nov_little_balls = {
+	game_data = {
+		category = country
+	}
+
+	monthly_republican_tradition = 0.05
+	peasants_estate_target_satisfaction = tiny_permanent_target_satisfaction_penalty
+}
+
+bismarck_nov_peterhof_open = {
+	game_data = {
+		category = country
+	}
+
+	trade_income = 0.03
+}
+
+bismarck_nov_cousin_prince = {
+	game_data = {
+		category = country
+	}
+
+	army_maintenance_efficiency = 0.03
+}
+
+bismarck_nov_best_man_prince = {
+	game_data = {
+		category = country
+	}
+
+	land_morale_modifier = 0.03
+	army_maintenance_efficiency = 0.03
+}
+
+bismarck_nov_princes_walls = {
+	game_data = {
+		category = location
+	}
+
+	local_defensive = 0.25
+}

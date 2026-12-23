@@ -1,0 +1,466 @@
+﻿# Novgorod flavor opinions. See docs/AGENT_NOVGOROD_FLAVOR.md.
+
+bismarck_nov_opinion_stayed_home = {
+	value = -5
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_plague_bread = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_sealed_wax = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_unopened = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_longer_cloth = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_pea_quarrel = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_returned_silver = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_kostroma_sacked = {
+	value = -60
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_boatmen = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_boatmen2 = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_month_of_judgment = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_paid_month = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_over_our_head = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_souls = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_mediator = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_no_quarrel = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_perm_raid = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_bell_for_perm = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_kept_stephen = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_kept_stephen2 = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_inheritance = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_false_will = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_heeded_magnus = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_for_last_time = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_northern_feud = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_line_drawn = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_counted_even = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_ten_to_eleven = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_snow_border = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_ghotan = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_drowned_printer = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_locked_forty_nine = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_kettle = {
+	value = -80
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_peterhof_closed = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_no_ship = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_melted_kettle = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_blood_money = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_blood_price = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_half_price = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_third_rome = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_rome_on_volkhov = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_buoys = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_dvina_trade = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_bought_rope = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_white_sea_house = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_half_custom = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_better_lions = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_brunel = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_sent_brunel = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_kept_brunel = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_letter_behind_icon = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_letter_found = {
+	value = -50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_honest_forgery = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_drawer = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_merry_people = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_bears_are_citizens = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_monk_on_the_coast = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_souls_and_salmon = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_christmas_raid = {
+	value = -40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_no_church = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_no_church2 = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_his_village = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_rye_bread = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_took_charts = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_moved_in = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_tavern_lies = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_ice_chart = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_rented_prince = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_boy_at_school = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_as_king = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_contract_kept = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_general_outside = {
+	value = -10
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_stolbovo = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_back_to_back = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_turned_around = {
+	value = -5
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_icon_overnight = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_rye_paid = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_five_years = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_no_rye = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_forgave_half = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_all_the_bells = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_six_winters = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_field_marshal = {
+	value = 70
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_half_an_army = {
+	value = 10
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_no_rooster = {
+	value = -30
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_wooden_leg = {
+	value = 20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_sold_fort = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_not_for_sale = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_friars_dine = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_open_gate = {
+	value = 60
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_lent_cousin = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_nov_opinion_best_man = {
+	value = 80
+	yearly_decay = 2
+}
+
+bismarck_nov_opinion_proud_cousins = {
+	value = -10
+	yearly_decay = 1
+}

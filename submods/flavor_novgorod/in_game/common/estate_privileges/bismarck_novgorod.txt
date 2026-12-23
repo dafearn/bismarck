@@ -1,0 +1,59 @@
+﻿# Novgorod flavor. See docs/AGENT_NOVGOROD_FLAVOR.md.
+
+bismarck_nov_river_companies = {
+	estate = peasants_estate
+	potential = {
+		has_or_had_tag = NOV
+		has_unlocked_estate_privilege_trigger = { type = bismarck_nov_river_companies }
+	}
+	country_modifier = {
+		navy_galley_power = 0.1
+		global_sailors_modifier = 0.03
+		diplomatic_reputation = -1
+		global_peasants_estate_power = 0.1
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction
+	}
+}
+
+bismarck_nov_english_quay = {
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = NOV
+		has_unlocked_estate_privilege_trigger = { type = bismarck_nov_english_quay }
+	}
+	country_modifier = {
+		trade_income = 0.01
+		global_crown_estate_power = -0.02
+		global_burghers_estate_power = 0.1
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
+	}
+}
+
+bismarck_nov_salt_boilers = {
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = NOV
+		has_unlocked_estate_privilege_trigger = { type = bismarck_nov_salt_boilers }
+	}
+	country_modifier = {
+		global_salt_output_modifier = 0.1
+		global_burghers_estate_power = 0.15
+		global_max_control = -0.015
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
+	}
+}
+
+bismarck_nov_vyg_community = {
+	estate = peasants_estate
+	potential = {
+		has_or_had_tag = NOV
+		has_unlocked_estate_privilege_trigger = { type = bismarck_nov_vyg_community }
+	}
+	country_modifier = {
+		tax_income_efficiency = 0.02
+		global_iron_output_modifier = 0.05
+		global_peasants_estate_power = 0.1
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction
+		clergy_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+	}
+}
