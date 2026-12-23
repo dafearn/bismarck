@@ -1,0 +1,26 @@
+﻿# The Key to the Adriatic: the way out of a treaty payment.
+bismarck_hs_adr_stop_payments = {
+	decision_category = country_specific_decisions
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	potential = { has_variable = bismarck_hs_adr_pays_to }
+	allow = { at_war = no }
+	option = {
+		name = bismarck_hs_adr_stop_payments.a
+		effect = {
+			remove_country_modifier = bismarck_hs_adr_payments_made
+			custom_tooltip = bismarck_hs_adr_stop_payments_tt
+			hidden_effect = {
+				save_scope_as = bismarck_hs_adr_payer
+				var:bismarck_hs_adr_pays_to ?= {
+					remove_country_modifier = bismarck_hs_adr_payments_received
+					trigger_event_non_silently = { id = bismarck_hs_adr.90 }
+				}
+				remove_variable = bismarck_hs_adr_pays_to
+			}
+		}
+	}
+	ai_will_do = { value = -1 }
+}

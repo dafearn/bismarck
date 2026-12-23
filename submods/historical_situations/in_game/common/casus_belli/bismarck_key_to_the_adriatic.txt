@@ -1,0 +1,14 @@
+﻿# Given by event bismarck_hs_adr.21, six months after the other side was warned.
+# For one province.
+bismarck_hs_adr_cb = {
+	create_visible = { always = no }
+	create_enabled = { always = no }
+	war_goal_type = bismarck_hs_adr_war_goal
+}
+
+# Given by event bismarck_hs_adr.24, for a refused toll, a broken treaty or Tenedos.
+bismarck_hs_adr_cb_at_sea = {
+	create_visible = { always = no }
+	create_enabled = { always = no }
+	war_goal_type = bismarck_hs_adr_war_goal_at_sea
+}

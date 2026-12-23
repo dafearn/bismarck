@@ -1,0 +1,61 @@
+﻿# The Crown of Naples: the loser pays a tenth of its yearly income for ten years.
+# When Naples was a side in the running contest, this also settles it.
+bismarck_hs_nap_tribute_treaty = {
+	cost = {
+		add = {
+			desc = "DIPLOREASON_BASE"
+			value = 30
+		}
+	}
+	base_antagonism = 0
+
+	potential = {
+		scope:war = {
+			is_no_cb_war = no
+			casus_belli ?= casus_belli:bismarck_hs_nap_cb
+		}
+		scope:loser = { is_subject = no }
+	}
+
+	allow = {
+		scope:loser = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_no_other_tribute_tt
+				NOT = { has_variable = bismarck_hs_nap_tribute_to }
+			}
+		}
+	}
+
+	effect = {
+		scope:loser = { bismarck_hs_nap_start_tribute = { to = scope:winner } }
+		if = {
+			limit = {
+				is_situation_active = situation:bismarck_crown_of_naples
+				scope:loser = { tag = NAP }
+				scope:winner = { bismarck_hs_nap_is_claimant = yes }
+			}
+			bismarck_hs_nap_finish = { result = war }
+		}
+		else_if = {
+			limit = {
+				is_situation_active = situation:bismarck_crown_of_naples
+				scope:winner = { tag = NAP }
+				scope:loser = { bismarck_hs_nap_is_claimant = yes }
+			}
+			custom_tooltip = bismarck_hs_nap_claimant_beaten_tt
+			hidden_effect = {
+				scope:loser = {
+					set_variable = bismarck_hs_nap_gave_up_claim
+					bismarck_hs_nap_remove_claimant = yes
+				}
+			}
+		}
+	}
+
+	ai_desire = {
+		add = {
+			desc = "DIPLOREASON_BASE"
+			value = 40
+		}
+	}
+}

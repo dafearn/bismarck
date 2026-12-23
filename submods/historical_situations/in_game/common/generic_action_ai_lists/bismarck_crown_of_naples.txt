@@ -1,0 +1,16 @@
+﻿bismarck_crown_of_naples_list = {
+	potential = {
+		can_see_situation = situation:bismarck_crown_of_naples
+	}
+	actions = {
+		bismarck_hs_nap_court
+		bismarck_hs_nap_petition
+		bismarck_hs_nap_claim_in_arms
+		bismarck_hs_nap_sell_claim
+		bismarck_hs_nap_adopt_heir
+		bismarck_hs_nap_grant_fiefs
+		bismarck_hs_nap_sell_avignon
+		bismarck_hs_nap_hire_out_captains
+		bismarck_hs_nap_sell_passage
+	}
+}

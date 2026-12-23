@@ -1,0 +1,19 @@
+﻿# The Crown of Naples: yearly tribute, also after the situation has ended.
+yearly_country_pulse = {
+	on_actions = {
+		bismarck_hs_nap_yearly_tribute
+	}
+}
+
+bismarck_hs_nap_yearly_tribute = {
+	trigger = {
+		has_variable = bismarck_hs_nap_tribute_to
+		exists = var:bismarck_hs_nap_tribute_to
+	}
+	effect = {
+		transfer_yearly_gold = {
+			target = var:bismarck_hs_nap_tribute_to
+			value = 0.1
+		}
+	}
+}

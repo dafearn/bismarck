@@ -1,0 +1,33 @@
+﻿# The Crown of Naples. Every one of these has an end date.
+bismarck_hs_nap_papal_candidate = {
+	game_data = { category = country }
+	diplomatic_reputation = 0.5
+	monthly_prestige = 0.1
+}
+
+bismarck_hs_nap_granted_fiefs = {
+	game_data = { category = country }
+	tax_income_efficiency = -0.05
+}
+
+bismarck_hs_nap_hired_captains = {
+	game_data = { category = country }
+	mercenary_maintenance_efficiency = 0.2
+	land_morale_modifier = 0.05
+}
+
+bismarck_hs_nap_tribute_paid = {
+	game_data = { category = country }
+	monthly_prestige = -0.1
+}
+
+bismarck_hs_nap_tribute_received = {
+	game_data = { category = country }
+	monthly_prestige = 0.1
+}
+
+bismarck_hs_nap_crown_secured = {
+	game_data = { category = country }
+	monthly_legitimacy = 0.05
+	nobles_estate_target_satisfaction = 0.05
+}

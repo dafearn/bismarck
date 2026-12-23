@@ -1,0 +1,233 @@
+﻿# The Crown of Naples. See docs/AGENT_SITUATION_CROWN_OF_NAPLES.md.
+
+# Any scope: the undecided baronies are what is left of the 100.
+bismarck_hs_nap_recount = {
+	hidden_effect = {
+		set_local_variable = { name = bismarck_hs_nap_sum value = 0 }
+		c:NAP ?= {
+			if = {
+				limit = { has_variable = bismarck_hs_nap_barons }
+				change_local_variable = { name = bismarck_hs_nap_sum add = var:bismarck_hs_nap_barons }
+			}
+		}
+		every_in_global_list = {
+			variable = bismarck_hs_nap_claimants
+			limit = { has_variable = bismarck_hs_nap_barons }
+			change_local_variable = { name = bismarck_hs_nap_sum add = var:bismarck_hs_nap_barons }
+		}
+		situation:bismarck_crown_of_naples = {
+			set_variable = {
+				name = bismarck_hs_nap_loose
+				value = {
+					value = 100
+					subtract = local_var:bismarck_hs_nap_sum
+					min = 0
+				}
+			}
+		}
+	}
+}
+
+# Country scope (Naples or a claimant): win $amount$ baronies, from the undecided first.
+# What is still missing comes from Naples, or for Naples from the strongest claimant.
+bismarck_hs_nap_win_barons = {
+	custom_tooltip = bismarck_hs_nap_win_$amount$_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				is_situation_active = situation:bismarck_crown_of_naples
+				has_variable = bismarck_hs_nap_barons
+			}
+			set_local_variable = {
+				name = bismarck_hs_nap_part
+				value = {
+					value = $amount$
+					max = situation:bismarck_crown_of_naples.var:bismarck_hs_nap_loose
+				}
+			}
+			set_local_variable = {
+				name = bismarck_hs_nap_left
+				value = {
+					value = $amount$
+					subtract = local_var:bismarck_hs_nap_part
+				}
+			}
+			change_variable = { name = bismarck_hs_nap_barons add = local_var:bismarck_hs_nap_part }
+			if = {
+				limit = { local_var:bismarck_hs_nap_left > 0 }
+				if = {
+					limit = { tag = NAP }
+					ordered_in_global_list = {
+						variable = bismarck_hs_nap_claimants
+						limit = { has_variable = bismarck_hs_nap_barons }
+						order_by = var:bismarck_hs_nap_barons
+						max = 1
+						check_range_bounds = no
+						bismarck_hs_nap_give_up_left = yes
+					}
+				}
+				else = {
+					c:NAP ?= { bismarck_hs_nap_give_up_left = yes }
+				}
+				change_variable = { name = bismarck_hs_nap_barons add = local_var:bismarck_hs_nap_left }
+			}
+			bismarck_hs_nap_recount = yes
+		}
+	}
+}
+
+# Country scope, helper: hand over what the winner is still missing, as far as it goes.
+bismarck_hs_nap_give_up_left = {
+	set_local_variable = {
+		name = bismarck_hs_nap_left
+		value = {
+			value = local_var:bismarck_hs_nap_left
+			max = var:bismarck_hs_nap_barons
+		}
+	}
+	change_variable = { name = bismarck_hs_nap_barons subtract = local_var:bismarck_hs_nap_left }
+}
+
+# Country scope: $amount$ baronies go back to the undecided.
+bismarck_hs_nap_lose_barons = {
+	custom_tooltip = bismarck_hs_nap_lose_$amount$_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				is_situation_active = situation:bismarck_crown_of_naples
+				has_variable = bismarck_hs_nap_barons
+			}
+			set_variable = {
+				name = bismarck_hs_nap_barons
+				value = {
+					value = var:bismarck_hs_nap_barons
+					subtract = $amount$
+					min = 0
+				}
+			}
+			bismarck_hs_nap_recount = yes
+		}
+	}
+}
+
+# Country scope: enter the contest with 8 baronies.
+bismarck_hs_nap_add_claimant = {
+	hidden_effect = {
+		if = {
+			limit = { bismarck_hs_nap_is_claimant = no }
+			add_to_global_variable_list = { name = bismarck_hs_nap_claimants target = this }
+			set_variable = { name = bismarck_hs_nap_barons value = 8 }
+		}
+	}
+}
+
+# Country scope: leave the contest. The baronies become undecided.
+bismarck_hs_nap_remove_claimant = {
+	hidden_effect = {
+		save_scope_as = bismarck_hs_nap_leaver
+		if = {
+			limit = { bismarck_hs_nap_is_claimant = yes }
+			remove_list_global_variable = { name = bismarck_hs_nap_claimants target = this }
+		}
+		if = {
+			limit = { has_variable = bismarck_hs_nap_barons }
+			remove_variable = bismarck_hs_nap_barons
+		}
+		if = {
+			limit = { situation:bismarck_crown_of_naples.var:bismarck_hs_nap_candidate ?= scope:bismarck_hs_nap_leaver }
+			situation:bismarck_crown_of_naples = { remove_variable = bismarck_hs_nap_candidate }
+			remove_country_modifier = bismarck_hs_nap_papal_candidate
+		}
+		c:NAP ?= {
+			if = {
+				limit = { var:bismarck_hs_nap_heir ?= scope:bismarck_hs_nap_leaver }
+				remove_variable = bismarck_hs_nap_heir
+			}
+			if = {
+				limit = { var:bismarck_hs_nap_second_heir ?= scope:bismarck_hs_nap_leaver }
+				remove_variable = bismarck_hs_nap_second_heir
+			}
+		}
+		bismarck_hs_nap_recount = yes
+	}
+}
+
+# Country scope: pay $amount$ gold to $to$.
+bismarck_hs_nap_pay = {
+	add_gold = {
+		value = $amount$
+		multiply = -1
+	}
+	$to$ ?= { add_gold = $amount$ }
+}
+
+# Country scope: warn $against$. The casus belli comes six months later (event 21).
+bismarck_hs_nap_give_notice = {
+	custom_tooltip = bismarck_hs_nap_give_notice_tt
+	hidden_effect = {
+		save_scope_as = bismarck_hs_nap_attacker
+		$against$ ?= { save_scope_as = bismarck_hs_nap_defender }
+		if = {
+			limit = {
+				exists = scope:bismarck_hs_nap_defender
+				NOT = { has_variable = bismarck_hs_nap_notice }
+			}
+			set_variable = { name = bismarck_hs_nap_notice value = scope:bismarck_hs_nap_defender years = 6 }
+			scope:bismarck_hs_nap_defender = { trigger_event_non_silently = { id = bismarck_hs_nap.20 } }
+			trigger_event_non_silently = { id = bismarck_hs_nap.21 months = 6 }
+		}
+	}
+}
+
+# Country scope: pay $to$ a tenth of each year's income for ten years.
+bismarck_hs_nap_start_tribute = {
+	custom_tooltip = bismarck_hs_nap_start_tribute_tt
+	hidden_effect = {
+		$to$ ?= {
+			save_scope_as = bismarck_hs_nap_tribute_receiver
+			add_country_modifier = { modifier = bismarck_hs_nap_tribute_received years = 10 mode = add_and_extend }
+		}
+		set_variable = { name = bismarck_hs_nap_tribute_to value = scope:bismarck_hs_nap_tribute_receiver years = 10 }
+	}
+	add_country_modifier = { modifier = bismarck_hs_nap_tribute_paid years = 10 mode = add_and_extend }
+}
+
+# Country scope: the Pope's candidate from now on.
+bismarck_hs_nap_crown = {
+	custom_tooltip = bismarck_hs_nap_crown_tt
+	hidden_effect = {
+		save_scope_as = bismarck_hs_nap_crowned
+		situation:bismarck_crown_of_naples.var:bismarck_hs_nap_candidate ?= {
+			if = {
+				limit = { NOT = { this = scope:bismarck_hs_nap_crowned } }
+				remove_country_modifier = bismarck_hs_nap_papal_candidate
+				bismarck_hs_nap_lose_barons = { amount = 5 }
+			}
+		}
+		situation:bismarck_crown_of_naples = { set_variable = { name = bismarck_hs_nap_candidate value = scope:bismarck_hs_nap_crowned } }
+	}
+	add_country_modifier = { modifier = bismarck_hs_nap_papal_candidate years = 25 mode = add_and_extend }
+}
+
+# Any scope: end the contest at the next monthly check, with the outcome of that name.
+bismarck_hs_nap_finish = {
+	hidden_effect = {
+		if = {
+			limit = {
+				is_situation_active = situation:bismarck_crown_of_naples
+				NOT = { has_global_variable = bismarck_hs_nap_result }
+			}
+			set_global_variable = { name = bismarck_hs_nap_result value = flag:$result$ }
+		}
+	}
+}
+
+# Any scope: everyone with a role gets the event $id$.
+bismarck_hs_nap_tell_everyone = {
+	hidden_effect = {
+		every_country = {
+			limit = { bismarck_hs_nap_participant = yes }
+			trigger_event_non_silently = { id = $id$ }
+		}
+	}
+}

@@ -1,0 +1,9 @@
+﻿hint_bismarck_key_to_the_adriatic = {
+	priority = {
+		can_see_situation = situation:bismarck_key_to_the_adriatic
+	}
+	hide = {
+		NOT = { is_situation_active = situation:bismarck_key_to_the_adriatic }
+	}
+	sort_priority = 200
+}
