@@ -1,0 +1,74 @@
+﻿# Treaty of Tordesillas by colonial region. See docs/AGENT_TORDESILLAS.md.
+
+REPLACE:distribute_world = {
+	situation:treaty_of_tordesillas = {
+		#Divide the non claimed parts of the world
+		#Ex:
+		#This next trigger is TRUE
+		#location:kururupu = { #Brasil
+		#	is_east_of = location:marien #Hispaniola
+		#}
+		var:var_line_location.province_definition = {
+			every_east_of_province_definition = {
+				limit = {
+					#Only land provinces
+					any_location_in_province_definition = {
+						is_land = yes
+					}
+					NOR = {
+						any_location_in_province_definition = {
+							has_owner = yes
+							owner = {
+								is_country_religion_pagan = no
+							}
+						}
+						situation:treaty_of_tordesillas.var:var_west_country ?= {
+							has_colonial_claim = prev
+						}
+						situation:treaty_of_tordesillas.var:var_east_country ?= {
+							has_colonial_claim = prev
+						}
+					}
+					is_geographically_correct = yes
+				}
+				situation:treaty_of_tordesillas.var:var_east_country = {
+					add_colonial_claim = {
+						province_definition = prev
+						reason = claim_reason_treaty_of_tordesillas
+						category = same_religion
+					}
+				}
+			}
+			every_west_of_province_definition = {
+				limit = {
+					#Only land provinces
+					any_location_in_province_definition = {
+						is_land = yes
+					}
+					NOR = {
+						any_location_in_province_definition = {
+							has_owner = yes
+							owner = {
+								is_country_religion_pagan = no
+							}
+						}
+						situation:treaty_of_tordesillas.var:var_west_country ?= {
+							has_colonial_claim = prev
+						}
+						situation:treaty_of_tordesillas.var:var_east_country ?= {
+							has_colonial_claim = prev
+						}
+					}
+					is_geographically_correct = yes
+				}
+				situation:treaty_of_tordesillas.var:var_west_country = {
+					add_colonial_claim = {
+						province_definition = prev
+						reason = claim_reason_treaty_of_tordesillas
+						category = same_religion
+					}
+				}
+			}
+		}
+	}
+}
