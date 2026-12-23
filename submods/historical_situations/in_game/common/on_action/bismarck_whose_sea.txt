@@ -1,0 +1,43 @@
+﻿# Whose Sea Is It? Won sea battles between the rivals or their backers move command of the sea.
+# scope:actor = winning unit, scope:target = losing unit, scope:killed_navy_units = ships destroyed.
+on_battle_won = { on_actions = { bismarck_hs_mar_battle_won } }
+
+bismarck_hs_mar_battle_won = {
+	trigger = {
+		is_situation_active = situation:bismarck_whose_sea
+		scope:actor ?= { is_navy = yes }
+		scope:target ?= { is_navy = yes }
+	}
+	effect = {
+		scope:actor.owner ?= {
+			save_scope_as = bismarck_hs_mar_battle_winner
+		}
+		scope:target.owner ?= {
+			save_scope_as = bismarck_hs_mar_battle_loser
+		}
+		save_scope_value_as = {
+			name = bismarck_hs_mar_battle_gain
+			value = {
+				value = scope:killed_navy_units
+				multiply = 0.25
+				min = 1
+				max = 8
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:bismarck_hs_mar_battle_loser
+				scope:bismarck_hs_mar_battle_winner ?= { bismarck_hs_mar_is_rival = yes }
+				scope:bismarck_hs_mar_battle_loser = {
+					OR = {
+						bismarck_hs_mar_is_rival = yes
+						has_variable = bismarck_hs_mar_side
+					}
+				}
+			}
+			scope:bismarck_hs_mar_battle_winner = {
+				bismarck_hs_mar_gain_command = { AMOUNT = scope:bismarck_hs_mar_battle_gain }
+			}
+		}
+	}
+}

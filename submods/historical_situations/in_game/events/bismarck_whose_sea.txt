@@ -1,0 +1,914 @@
+﻿namespace = bismarck_hs_mar
+
+# Every trading state, at the start: open or closed?
+bismarck_hs_mar.1 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.1.title
+	desc = bismarck_hs_mar.1.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_mar.1.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 2 NOT = { bismarck_hs_mar_is_rival = yes } }
+			modifier = { factor = 2 has_variable = bismarck_hs_mar_share var:bismarck_hs_mar_share >= 20 }
+		}
+		bismarck_hs_mar_open_the_sea = yes
+	}
+
+	option = {
+		name = bismarck_hs_mar.1.b
+		ai_chance = {
+			base = 45
+		}
+		bismarck_hs_mar_close_the_sea = yes
+	}
+}
+
+# A country whose trade has grown enough to matter.
+bismarck_hs_mar.2 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.2.title
+	desc = bismarck_hs_mar.2.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		bismarck_hs_mar_is_trader = yes
+		is_situation_active = situation:bismarck_whose_sea
+	}
+
+	option = {
+		name = bismarck_hs_mar.2.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 2 NOT = { bismarck_hs_mar_is_rival = yes } }
+			modifier = { factor = 2 has_variable = bismarck_hs_mar_share var:bismarck_hs_mar_share >= 20 }
+		}
+		bismarck_hs_mar_open_the_sea = yes
+	}
+
+	option = {
+		name = bismarck_hs_mar.2.b
+		ai_chance = {
+			base = 40
+		}
+		bismarck_hs_mar_close_the_sea = yes
+	}
+}
+
+# Everyone else, when a country closes its sea. Also names the refuser for .11.
+bismarck_hs_mar.10 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.10.title
+	desc = bismarck_hs_mar.10.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_closer
+		is_situation_active = situation:bismarck_whose_sea
+		scope:bismarck_hs_mar_closer = { bismarck_hs_mar_is_closed = yes }
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hs_mar_refuser
+	}
+
+	option = {
+		name = bismarck_hs_mar.10.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 3 navy_size < scope:bismarck_hs_mar_closer.navy_size }
+			modifier = { factor = 0.2 is_rival_of = scope:bismarck_hs_mar_closer }
+		}
+		add_prestige = prestige_weak_penalty
+		scope:bismarck_hs_mar_closer = {
+			add_prestige = prestige_weak_bonus
+			add_opinion = { target = root modifier = bismarck_hs_mar_saluted }
+			hidden_effect = {
+				add_to_variable_list = { name = bismarck_hs_mar_saluted_by target = root }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_mar.10.b
+		ai_chance = {
+			base = 50
+			modifier = { factor = 3 bismarck_hs_mar_is_rival = yes }
+		}
+		scope:bismarck_hs_mar_closer = {
+			add_opinion = { target = root modifier = bismarck_hs_mar_refused_salute }
+			trigger_event_non_silently = { id = bismarck_hs_mar.11 days = 5 }
+		}
+		custom_tooltip = bismarck_hs_mar.10.b.tt
+	}
+}
+
+# The closed-sea power, about one refusal.
+bismarck_hs_mar.11 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.11.title
+	desc = bismarck_hs_mar.11.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_refuser
+		is_situation_active = situation:bismarck_whose_sea
+		bismarck_hs_mar_is_closed = yes
+	}
+
+	option = {
+		name = bismarck_hs_mar.11.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.3 opinion = { target = scope:bismarck_hs_mar_refuser value >= 50 } }
+		}
+		bismarck_hs_mar_bar = { WHO = scope:bismarck_hs_mar_refuser }
+		scope:bismarck_hs_mar_refuser = {
+			add_opinion = { target = root modifier = bismarck_hs_mar_barred }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_mar.11.b
+		ai_chance = {
+			base = 40
+		}
+		add_prestige = prestige_weak_penalty
+		scope:bismarck_hs_mar_refuser = {
+			add_opinion = { target = root modifier = bismarck_hs_mar_let_pass }
+		}
+	}
+}
+
+# The country that a rival wants to buy.
+bismarck_hs_mar.20 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.20.title
+	desc = bismarck_hs_mar.20.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_briber
+		is_situation_active = situation:bismarck_whose_sea
+	}
+
+	option = {
+		name = bismarck_hs_mar.20.a
+		trigger = {
+			scope:bismarck_hs_mar_briber = { gold >= root.bismarck_hs_mar_bribe }
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 opinion = { target = scope:bismarck_hs_mar_briber value >= 25 } }
+			modifier = { factor = 0.2 is_rival_of = scope:bismarck_hs_mar_briber }
+		}
+		hidden_effect = { remove_variable = bismarck_hs_mar_offer_pending }
+		add_gold = bismarck_hs_mar_bribe
+		scope:bismarck_hs_mar_briber = {
+			add_gold = { value = root.bismarck_hs_mar_bribe multiply = -1 }
+			trigger_event_non_silently = bismarck_hs_mar.21
+		}
+		custom_tooltip = bismarck_hs_mar.20.a.tt
+		hidden_effect = {
+			set_variable = { name = bismarck_hs_mar_secret value = scope:bismarck_hs_mar_briber }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_mar.20.b
+		ai_chance = {
+			base = 40
+		}
+		hidden_effect = { remove_variable = bismarck_hs_mar_offer_pending }
+		scope:bismarck_hs_mar_briber = { trigger_event_non_silently = bismarck_hs_mar.22 }
+	}
+
+	option = {
+		name = bismarck_hs_mar.20.c
+		ai_chance = {
+			base = 10
+		}
+		hidden_effect = { remove_variable = bismarck_hs_mar_offer_pending }
+		scope:bismarck_hs_mar_briber = { add_opinion = { target = root modifier = bismarck_hs_mar_broke_word } }
+		custom_tooltip = bismarck_hs_mar.20.c.tt
+		hidden_effect = {
+			set_variable = { name = bismarck_hs_mar_secret value = scope:bismarck_hs_mar_briber }
+			bismarck_hs_mar_tell_the_other_rival = yes
+			remove_variable = bismarck_hs_mar_secret
+		}
+	}
+}
+
+bismarck_hs_mar.21 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.21.title
+	desc = bismarck_hs_mar.21.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_target
+	}
+
+	option = {
+		name = bismarck_hs_mar.21.a
+	}
+}
+
+bismarck_hs_mar.22 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.22.title
+	desc = bismarck_hs_mar.22.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_target
+	}
+
+	option = {
+		name = bismarck_hs_mar.22.a
+	}
+}
+
+# The rival who did not pay finds out.
+bismarck_hs_mar.23 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.23.title
+	desc = bismarck_hs_mar.23.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_traitor
+		exists = scope:bismarck_hs_mar_briber
+	}
+
+	option = {
+		name = bismarck_hs_mar.23.a
+		ai_chance = {
+			base = 70
+		}
+		scope:bismarck_hs_mar_traitor = {
+			add_prestige = prestige_mild_penalty
+			hidden_effect = { remove_variable = bismarck_hs_mar_secret }
+		}
+		scope:bismarck_hs_mar_briber = { add_prestige = prestige_weak_penalty }
+		add_opinion = { target = scope:bismarck_hs_mar_briber modifier = bismarck_hs_mar_exposed }
+		add_opinion = { target = scope:bismarck_hs_mar_traitor modifier = bismarck_hs_mar_exposed }
+		custom_tooltip = bismarck_hs_mar.23.a.tt
+	}
+
+	option = {
+		name = bismarck_hs_mar.23.b
+		ai_chance = {
+			base = 30
+		}
+		add_opinion = { target = scope:bismarck_hs_mar_briber modifier = bismarck_hs_mar_exposed }
+	}
+}
+
+# A patron whose backer had been bought.
+bismarck_hs_mar.25 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.25.title
+	desc = bismarck_hs_mar.25.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_traitor
+		exists = scope:bismarck_hs_mar_briber
+	}
+
+	option = {
+		name = bismarck_hs_mar.25.a
+		ai_chance = {
+			base = 40
+		}
+		add_opinion = { target = scope:bismarck_hs_mar_traitor modifier = bismarck_hs_mar_betrayed }
+	}
+
+	option = {
+		name = bismarck_hs_mar.25.b
+		ai_chance = {
+			base = 20
+		}
+		add_opinion = { target = scope:bismarck_hs_mar_traitor modifier = bismarck_hs_mar_betrayed }
+		bismarck_hs_mar_give_notice = { AGAINST = scope:bismarck_hs_mar_traitor }
+	}
+}
+
+# Flash point: a missed salute. Sent to the closed-sea power.
+bismarck_hs_mar.30 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.30.title
+	desc = bismarck_hs_mar.30.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_a
+		exists = scope:bismarck_hs_mar_b
+		is_situation_active = situation:bismarck_whose_sea
+	}
+
+	option = {
+		name = bismarck_hs_mar.30.a
+		ai_chance = {
+			base = 60
+		}
+		custom_tooltip = bismarck_hs_mar.30.a.tt
+		scope:bismarck_hs_mar_b = { trigger_event_non_silently = bismarck_hs_mar.31 }
+	}
+
+	option = {
+		name = bismarck_hs_mar.30.b
+		ai_chance = {
+			base = 40
+		}
+		add_prestige = prestige_weak_penalty
+		scope:bismarck_hs_mar_b = { add_opinion = { target = root modifier = bismarck_hs_mar_let_pass } }
+	}
+}
+
+bismarck_hs_mar.31 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.31.title
+	desc = bismarck_hs_mar.31.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_a
+		exists = scope:bismarck_hs_mar_b
+		is_situation_active = situation:bismarck_whose_sea
+	}
+
+	option = {
+		name = bismarck_hs_mar.31.a
+		ai_chance = {
+			base = 40
+		}
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_hs_mar_a = {
+			add_prestige = prestige_weak_bonus
+			add_opinion = { target = root modifier = bismarck_hs_mar_saluted }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_mar.31.b
+		trigger = {
+			gold >= { value = bismarck_hs_mar_damages multiply = 0.5 }
+		}
+		ai_chance = {
+			base = 30
+		}
+		add_gold = { value = bismarck_hs_mar_damages multiply = -0.5 }
+		scope:bismarck_hs_mar_a = {
+			add_gold = { value = root.bismarck_hs_mar_damages multiply = 0.5 }
+			add_opinion = { target = root modifier = bismarck_hs_mar_settled }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_mar.31.c
+		ai_chance = {
+			base = 30
+		}
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_hs_mar_a = {
+			add_opinion = { target = root modifier = bismarck_hs_mar_outrage }
+			save_scope_as = bismarck_hs_mar_claimant
+			root = { save_scope_as = bismarck_hs_mar_accused }
+			trigger_event_non_silently = bismarck_hs_mar.39
+		}
+	}
+}
+
+# Flash point: a searched merchant ship. Sent to the injured country.
+bismarck_hs_mar.33 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.33.title
+	desc = bismarck_hs_mar.33.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_a
+		exists = scope:bismarck_hs_mar_b
+		is_situation_active = situation:bismarck_whose_sea
+	}
+
+	option = {
+		name = bismarck_hs_mar.33.a
+		ai_chance = {
+			base = 60
+		}
+		custom_tooltip = bismarck_hs_mar.33.a.tt
+		scope:bismarck_hs_mar_a = { trigger_event_non_silently = bismarck_hs_mar.34 }
+	}
+
+	option = {
+		name = bismarck_hs_mar.33.b
+		ai_chance = {
+			base = 25
+		}
+		add_gold = { value = bismarck_hs_mar_damages multiply = -0.25 }
+		scope:bismarck_hs_mar_a = { add_opinion = { target = root modifier = bismarck_hs_mar_let_pass } }
+	}
+
+	option = {
+		name = bismarck_hs_mar.33.c
+		ai_chance = {
+			base = 15
+		}
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_hs_mar_searched_cargoes years = 3 mode = add_and_extend }
+	}
+}
+
+bismarck_hs_mar.34 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.34.title
+	desc = bismarck_hs_mar.34.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_a
+		exists = scope:bismarck_hs_mar_b
+		is_situation_active = situation:bismarck_whose_sea
+	}
+
+	option = {
+		name = bismarck_hs_mar.34.a
+		trigger = {
+			gold >= scope:bismarck_hs_mar_b.bismarck_hs_mar_damages
+		}
+		ai_chance = {
+			base = 45
+		}
+		add_gold = { value = scope:bismarck_hs_mar_b.bismarck_hs_mar_damages multiply = -1 }
+		scope:bismarck_hs_mar_b = {
+			add_gold = bismarck_hs_mar_damages
+			add_opinion = { target = root modifier = bismarck_hs_mar_settled }
+			trigger_event_non_silently = bismarck_hs_mar.42
+		}
+	}
+
+	option = {
+		name = bismarck_hs_mar.34.b
+		ai_chance = {
+			base = 30
+		}
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_hs_mar_b = { add_opinion = { target = root modifier = bismarck_hs_mar_settled } }
+	}
+
+	option = {
+		name = bismarck_hs_mar.34.c
+		ai_chance = {
+			base = 25
+		}
+		add_gold = { value = scope:bismarck_hs_mar_b.bismarck_hs_mar_damages multiply = 0.25 }
+		scope:bismarck_hs_mar_b = {
+			add_opinion = { target = root modifier = bismarck_hs_mar_outrage }
+			save_scope_as = bismarck_hs_mar_claimant
+			root = { save_scope_as = bismarck_hs_mar_accused }
+			trigger_event_non_silently = bismarck_hs_mar.39
+		}
+	}
+}
+
+# Flash point: a colony within reach.
+bismarck_hs_mar.36 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.36.title
+	desc = bismarck_hs_mar.36.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_a
+		exists = scope:bismarck_hs_mar_b
+		is_situation_active = situation:bismarck_whose_sea
+		scope:bismarck_hs_mar_colony ?= { owner ?= scope:bismarck_hs_mar_b }
+	}
+
+	option = {
+		name = bismarck_hs_mar.36.a
+		ai_chance = {
+			base = 35
+		}
+		custom_tooltip = bismarck_hs_mar.36.a.tt
+		scope:bismarck_hs_mar_b = { trigger_event_non_silently = bismarck_hs_mar.37 }
+	}
+
+	option = {
+		name = bismarck_hs_mar.36.b
+		ai_chance = {
+			base = 65
+		}
+		scope:bismarck_hs_mar_b = { add_opinion = { target = root modifier = bismarck_hs_mar_let_pass } }
+	}
+}
+
+bismarck_hs_mar.37 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.37.title
+	desc = bismarck_hs_mar.37.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_a
+		exists = scope:bismarck_hs_mar_b
+		is_situation_active = situation:bismarck_whose_sea
+		scope:bismarck_hs_mar_colony ?= { owner ?= scope:bismarck_hs_mar_b }
+	}
+
+	option = {
+		name = bismarck_hs_mar.37.a
+		trigger = {
+			gold >= bismarck_hs_mar_damages
+		}
+		ai_chance = {
+			base = 35
+		}
+		add_gold = { value = bismarck_hs_mar_damages multiply = -1 }
+		scope:bismarck_hs_mar_a = {
+			add_gold = root.bismarck_hs_mar_damages
+		}
+		add_opinion = { target = scope:bismarck_hs_mar_a modifier = bismarck_hs_mar_outrage }
+	}
+
+	option = {
+		name = bismarck_hs_mar.37.b
+		ai_chance = {
+			base = 40
+		}
+		random_list = {
+			50 = {
+				desc = bismarck_hs_mar.37.held
+				add_prestige = prestige_mild_bonus
+				scope:bismarck_hs_mar_a = { add_prestige = prestige_mild_penalty }
+				add_opinion = { target = scope:bismarck_hs_mar_a modifier = bismarck_hs_mar_outrage }
+			}
+			50 = {
+				desc = bismarck_hs_mar.37.lost
+				scope:bismarck_hs_mar_colony = { change_location_owner = scope:bismarck_hs_mar_a }
+				add_opinion = { target = scope:bismarck_hs_mar_a modifier = bismarck_hs_mar_outrage }
+				bismarck_hs_mar_give_notice = { AGAINST = scope:bismarck_hs_mar_a }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_mar.37.c
+		ai_chance = {
+			base = 25
+		}
+		scope:bismarck_hs_mar_colony = { change_location_owner = scope:bismarck_hs_mar_a }
+		add_opinion = { target = scope:bismarck_hs_mar_a modifier = bismarck_hs_mar_outrage }
+		bismarck_hs_mar_give_notice = { AGAINST = scope:bismarck_hs_mar_a }
+	}
+}
+
+# The injured country, after a refusal.
+bismarck_hs_mar.39 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.39.title
+	desc = bismarck_hs_mar.39.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_claimant
+		exists = scope:bismarck_hs_mar_accused
+	}
+
+	option = {
+		name = bismarck_hs_mar.39.a
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.3 at_war = yes }
+		}
+		bismarck_hs_mar_give_notice = { AGAINST = scope:bismarck_hs_mar_accused }
+	}
+
+	option = {
+		name = bismarck_hs_mar.39.b
+		ai_chance = {
+			base = 60
+		}
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+# The accused country: pay, or face a casus belli in six months.
+bismarck_hs_mar.40 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.40.title
+	desc = bismarck_hs_mar.40.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_claimant
+		exists = scope:bismarck_hs_mar_accused
+		scope:bismarck_hs_mar_claimant = { is_target_in_variable_list = { name = bismarck_hs_mar_grievances target = root } }
+	}
+
+	option = {
+		name = bismarck_hs_mar.40.a
+		trigger = {
+			gold >= scope:bismarck_hs_mar_claimant.bismarck_hs_mar_damages
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 2 navy_size < scope:bismarck_hs_mar_claimant.navy_size }
+		}
+		add_gold = { value = scope:bismarck_hs_mar_claimant.bismarck_hs_mar_damages multiply = -1 }
+		scope:bismarck_hs_mar_claimant = {
+			add_gold = bismarck_hs_mar_damages
+			add_opinion = { target = root modifier = bismarck_hs_mar_settled }
+			hidden_effect = { bismarck_hs_mar_drop_notice = { AGAINST = root } }
+			trigger_event_non_silently = bismarck_hs_mar.42
+		}
+	}
+
+	option = {
+		name = bismarck_hs_mar.40.b
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = bismarck_hs_mar.40.b.tt
+	}
+}
+
+# The injured country, six months later.
+bismarck_hs_mar.41 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.41.title
+	desc = bismarck_hs_mar.41.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_claimant
+		exists = scope:bismarck_hs_mar_accused
+		is_target_in_variable_list = { name = bismarck_hs_mar_grievances target = scope:bismarck_hs_mar_accused }
+		NOT = { is_at_war_with = scope:bismarck_hs_mar_accused }
+		NOT = { has_truce_with = scope:bismarck_hs_mar_accused }
+	}
+
+	option = {
+		name = bismarck_hs_mar.41.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.3 at_war = yes }
+		}
+		add_casus_belli = { target = scope:bismarck_hs_mar_accused type = casus_belli:cb_bismarck_hs_mar_quarrel years = 2 }
+		hidden_effect = {
+			remove_list_variable = { name = bismarck_hs_mar_grievances target = scope:bismarck_hs_mar_accused }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_mar.41.b
+		ai_chance = {
+			base = 40
+		}
+		hidden_effect = { bismarck_hs_mar_drop_notice = { AGAINST = scope:bismarck_hs_mar_accused } }
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+bismarck_hs_mar.42 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.42.title
+	desc = bismarck_hs_mar.42.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_mar.42.a
+	}
+}
+
+# The other rival: a treaty on free shipping.
+bismarck_hs_mar.45 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.45.title
+	desc = bismarck_hs_mar.45.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_proposer
+		is_situation_active = situation:bismarck_whose_sea
+	}
+
+	option = {
+		name = bismarck_hs_mar.45.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 2 opinion = { target = scope:bismarck_hs_mar_proposer value >= 0 } }
+			modifier = { factor = 0.3 is_rival_of = scope:bismarck_hs_mar_proposer }
+		}
+		situation:bismarck_whose_sea = { set_variable = { name = bismarck_hs_mar_treaty_signed value = 1 } }
+		custom_tooltip = bismarck_hs_mar.45.a.tt
+	}
+
+	option = {
+		name = bismarck_hs_mar.45.b
+		ai_chance = {
+			base = 50
+		}
+		scope:bismarck_hs_mar_proposer = { trigger_event_non_silently = bismarck_hs_mar.46 }
+	}
+}
+
+bismarck_hs_mar.46 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.46.title
+	desc = bismarck_hs_mar.46.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_other_rival
+	}
+
+	option = {
+		name = bismarck_hs_mar.46.a
+	}
+}
+
+# Endings.
+bismarck_hs_mar.50 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.50.title
+	desc = bismarck_hs_mar.50.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_one
+		exists = scope:bismarck_hs_mar_two
+	}
+
+	option = {
+		name = bismarck_hs_mar.50.a
+	}
+}
+
+bismarck_hs_mar.51 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.51.title
+	desc = bismarck_hs_mar.51.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_mar_winner
+		exists = scope:bismarck_hs_mar_loser
+	}
+
+	option = {
+		name = bismarck_hs_mar.51.a
+	}
+}
+
+bismarck_hs_mar.52 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.52.title
+	desc = bismarck_hs_mar.52.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_mar.52.a
+	}
+}
+
+bismarck_hs_mar.53 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_mar.53.title
+	desc = bismarck_hs_mar.53.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_mar.53.a
+	}
+}

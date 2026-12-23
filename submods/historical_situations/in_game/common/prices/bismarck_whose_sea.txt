@@ -1,0 +1,5 @@
+﻿# Whose Sea Is It? See docs/AGENT_SITUATION_WHOSE_SEA.md.
+
+bismarck_hs_mar_policy_price = {
+	government_power = 5
+}

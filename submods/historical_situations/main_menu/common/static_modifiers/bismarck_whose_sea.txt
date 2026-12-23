@@ -1,0 +1,37 @@
+﻿# Whose Sea Is It? See docs/AGENT_SITUATION_WHOSE_SEA.md.
+
+# The first four last while the situation runs. The others have end dates.
+bismarck_hs_mar_open_busy = {
+	game_data = { category = country }
+	trade_income = 0.10
+	global_merchant_power = 0.05
+}
+
+bismarck_hs_mar_open_alone = {
+	game_data = { category = country }
+	trade_income = -0.05
+}
+
+bismarck_hs_mar_closed = {
+	game_data = { category = country }
+	merchant_power_from_maritime_modifier = 0.10
+	trade_income = 0.03
+}
+
+bismarck_hs_mar_naval_stores = {
+	game_data = { category = country }
+	navy_heavy_ship_build_cost_modifier = -0.1
+	navy_maintenance_efficiency = 0.05
+}
+
+bismarck_hs_mar_command_of_the_sea = {
+	game_data = { category = country }
+	merchant_power_from_maritime_modifier = 0.10
+	monthly_prestige = 0.1
+	naval_morale_modifier = 0.05
+}
+
+bismarck_hs_mar_searched_cargoes = {
+	game_data = { category = country }
+	trade_income = -0.03
+}

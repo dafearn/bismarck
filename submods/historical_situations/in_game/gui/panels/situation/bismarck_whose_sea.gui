@@ -1,0 +1,76 @@
+﻿# Whose Sea Is It? See docs/AGENT_SITUATION_WHOSE_SEA.md.
+situation_panel = {
+	blockoverride "situation_panel_image" {
+		using = two_countries_header_template
+
+		blockoverride "FirstCountryContext" {
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_mar_first').GetCountry]"
+		}
+		blockoverride "SecondCountryContext" {
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_mar_second').GetCountry]"
+		}
+		blockoverride "first_character_portrait_anchor" {
+			parentanchor = bottom|left
+		}
+		blockoverride "second_character_portrait_anchor" {
+			parentanchor = bottom|right
+		}
+		blockoverride "character_religion_visibility" {
+			visible = no
+		}
+		blockoverride "character_name_maximumsize" {
+			maximumsize = { 270 -1 }
+		}
+		blockoverride "country_header_extra" {
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				expand = {}
+			}
+		}
+	}
+
+	blockoverride "situation_subheader_content" {}
+
+	blockoverride "situation_panel_outcome_hint" {
+		action_tooltip = {
+			title = "OPEN_HINT"
+			on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_bismarck_whose_sea')]"
+		}
+	}
+
+	blockoverride "situation_panel_main_content" {
+		bismarck_hs_track = {
+			blockoverride "track_name" { text = "bismarck_hs_mar_balance_name" }
+			blockoverride "track_number" { text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_mar_balance').GetValue|0]" }
+			blockoverride "track_value" { value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_mar_balance').GetValue)]" }
+			blockoverride "track_note" { text = "bismarck_hs_mar_balance_note" }
+		}
+		bismarck_hs_track = {
+			blockoverride "track_name" { text = "bismarck_hs_mar_openness_name" }
+			blockoverride "track_number" { text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_mar_openness').GetValue|0]" }
+			blockoverride "track_value" { value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_mar_openness').GetValue)]" }
+			blockoverride "track_note" { text = "bismarck_hs_mar_openness_note" }
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			visible = "[GetPlayer.MakeScope.GetVariable('bismarck_hs_mar_policy').IsSet]"
+
+			bismarck_hs_note = {
+				visible = "[EqualTo_float(FixedPointToFloat(GetPlayer.MakeScope.GetVariable('bismarck_hs_mar_policy').GetValue), '(float)1.0')]"
+				blockoverride "note_title" { text = "bismarck_hs_mar_policy_name" }
+				blockoverride "note_text" { text = "bismarck_hs_mar_policy_open" }
+			}
+			bismarck_hs_note = {
+				visible = "[EqualTo_float(FixedPointToFloat(GetPlayer.MakeScope.GetVariable('bismarck_hs_mar_policy').GetValue), '(float)2.0')]"
+				blockoverride "note_title" { text = "bismarck_hs_mar_policy_name" }
+				blockoverride "note_text" { text = "bismarck_hs_mar_policy_closed" }
+			}
+		}
+		bismarck_hs_note = {
+			visible = "[Not(GetPlayer.MakeScope.GetVariable('bismarck_hs_mar_policy').IsSet)]"
+			blockoverride "note_title" { text = "bismarck_hs_mar_policy_name" }
+			blockoverride "note_text" { text = "bismarck_hs_mar_policy_none" }
+		}
+	}
+}

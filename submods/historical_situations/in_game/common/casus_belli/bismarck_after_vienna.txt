@@ -1,0 +1,23 @@
+﻿# After Vienna. See docs/AGENT_SITUATION_AFTER_VIENNA.md.
+
+# Given to every sworn member by bismarck_hs_vie.4, six months after its oath.
+cb_bismarck_hs_vie_holy_league = {
+	create_visible = {
+		always = no
+	}
+	create_enabled = {
+		always = no
+	}
+	war_goal_type = superiority
+}
+
+# Given by bismarck_hs_vie.47 after six months of notice: on the Rhine, or over the spoils.
+cb_bismarck_hs_vie_grievance = {
+	create_visible = {
+		always = no
+	}
+	create_enabled = {
+		always = no
+	}
+	war_goal_type = superiority
+}

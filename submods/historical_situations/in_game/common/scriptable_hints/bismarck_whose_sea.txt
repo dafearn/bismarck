@@ -1,0 +1,11 @@
+﻿# Whose Sea Is It? See docs/AGENT_SITUATION_WHOSE_SEA.md.
+
+hint_bismarck_whose_sea = {
+	priority = {
+		can_see_situation = situation:bismarck_whose_sea
+	}
+	hide = {
+		NOT = { is_situation_active = situation:bismarck_whose_sea }
+	}
+	sort_priority = 200
+}
