@@ -1,0 +1,421 @@
+﻿# The Queen of Cities See docs/AGENT_SITUATION_QUEEN_OF_CITIES.md.
+
+PERFORM_bismarck_hs_qoc_raise_castle_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_raise_castle_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_raise_castle_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_supply_towns_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_supply_towns_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_supply_towns_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_gunfounder_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_gunfounder_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_gunfounder_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_demand_tribute_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_demand_tribute_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_demand_tribute_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_announce_siege_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_announce_siege_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_announce_siege_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_mend_walls_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_mend_walls_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_mend_walls_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_embassy_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_embassy_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_embassy_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_proclaim_union_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_proclaim_union_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_proclaim_union_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_renounce_union_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_renounce_union_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_renounce_union_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_pretender_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_pretender_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_pretender_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_keep_pledge_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_keep_pledge_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_keep_pledge_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_eastern_league_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_eastern_league_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_eastern_league_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_claim_rome_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_claim_rome_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_claim_rome_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_qoc_welcome_exiles_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_qoc_welcome_exiles_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_qoc_welcome_exiles_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}

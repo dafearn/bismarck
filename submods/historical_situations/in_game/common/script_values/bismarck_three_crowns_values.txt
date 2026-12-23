@@ -1,0 +1,54 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+# Country scope: the small change of diplomacy, about four months of income.
+bismarck_hs_dan_purse = {
+	value = monthly_income_total
+	multiply = 4
+	min = 10
+	max = 1000
+	round = yes
+}
+
+# Country scope: the price of a province in pledge, about ten months of income.
+bismarck_hs_dan_ransom = {
+	value = monthly_income_total
+	multiply = 10
+	min = 40
+	max = 4000
+	round = yes
+}
+
+# Country scope: one yearly payment to the disappointed court.
+bismarck_hs_dan_yearly_payment = {
+	value = monthly_income_total
+	multiply = 0.8
+	min = 5
+	max = 400
+	round = yes
+}
+
+# Country scope: how the nobles of scope:bismarck_hs_dan_crown rate this court.
+bismarck_hs_dan_rating_at_crown = {
+	value = 0
+	if = {
+		limit = {
+			tag = BOH
+			scope:bismarck_hs_dan_crown = { has_variable = bismarck_hs_dan_rating_boh }
+		}
+		add = scope:bismarck_hs_dan_crown.var:bismarck_hs_dan_rating_boh
+	}
+	if = {
+		limit = {
+			tag = HUN
+			scope:bismarck_hs_dan_crown = { has_variable = bismarck_hs_dan_rating_hun }
+		}
+		add = scope:bismarck_hs_dan_crown.var:bismarck_hs_dan_rating_hun
+	}
+	if = {
+		limit = {
+			tag = HAB
+			scope:bismarck_hs_dan_crown = { has_variable = bismarck_hs_dan_rating_hab }
+		}
+		add = scope:bismarck_hs_dan_crown.var:bismarck_hs_dan_rating_hab
+	}
+}

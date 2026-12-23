@@ -1,0 +1,102 @@
+﻿# The Queen of Cities See docs/AGENT_SITUATION_QUEEN_OF_CITIES.md.
+
+bismarck_hs_qoc_is_emperor = {
+	exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor
+	situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor ?= this
+}
+
+bismarck_hs_qoc_is_sultan = {
+	exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_sultan
+	situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_sultan ?= this
+}
+
+bismarck_hs_qoc_is_west = {
+	is_subject = no
+	religion = religion:catholic
+	OR = {
+		has_or_had_tag = VEN
+		has_or_had_tag = GEN
+		has_or_had_tag = HUN
+		has_or_had_tag = NAP
+		has_or_had_tag = SIC
+		has_or_had_tag = ARA
+		has_or_had_tag = SPA
+		has_or_had_tag = PAP
+		has_or_had_tag = FRA
+		has_or_had_tag = HAB
+		has_or_had_tag = POL
+		has_or_had_tag = PLC
+		has_or_had_tag = KNI
+		has_or_had_tag = MLO
+		has_or_had_tag = BUR
+	}
+}
+
+bismarck_hs_qoc_is_orthodox_court = {
+	is_subject = no
+	religion = religion:orthodox
+	num_locations >= 5
+}
+
+bismarck_hs_qoc_is_eastern_rival = {
+	is_subject = no
+	religion.group = religion_group:muslim
+	OR = {
+		has_or_had_tag = AQQ
+		has_or_had_tag = QAR
+		has_or_had_tag = TIM
+		has_or_had_tag = KAR
+		has_or_had_tag = MAM
+		has_or_had_tag = PER
+	}
+}
+
+bismarck_hs_qoc_participant = {
+	OR = {
+		has_or_had_tag = BYZ
+		has_or_had_tag = TUR
+		bismarck_hs_qoc_is_west = yes
+		has_or_had_tag = MOS
+		has_or_had_tag = RUS
+		has_or_had_tag = GEO
+		has_or_had_tag = SER
+		has_or_had_tag = TRE
+		bismarck_hs_qoc_is_eastern_rival = yes
+	}
+}
+
+bismarck_hs_qoc_holds_both_shores = {
+	religion.group = religion_group:muslim
+	is_subject = no
+	any_owned_location = { area = area:thrace_area }
+	any_owned_location = { area = area:marmara_area }
+}
+
+bismarck_hs_qoc_map_is_ready = {
+	country_exists = c:BYZ
+	c:BYZ ?= { is_subject = no owns = location:constantinople }
+	any_country = {
+		bismarck_hs_qoc_holds_both_shores = yes
+		NOT = { is_at_war_with = c:BYZ }
+		expected_army_size > c:BYZ.expected_army_size
+	}
+}
+
+bismarck_hs_qoc_city_stands = {
+	exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor
+	situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor ?= {
+		owns = location:constantinople
+	}
+}
+
+bismarck_hs_qoc_first_phase = {
+	NOT = {
+		situation:bismarck_queen_of_cities = { has_variable = bismarck_hs_qoc_fallen }
+	}
+	bismarck_hs_qoc_city_stands = yes
+	exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_sultan
+}
+
+bismarck_hs_qoc_second_phase = {
+	situation:bismarck_queen_of_cities = { has_variable = bismarck_hs_qoc_fallen }
+}

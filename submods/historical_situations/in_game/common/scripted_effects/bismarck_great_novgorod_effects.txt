@@ -1,0 +1,80 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+bismarck_hs_nov_shift_moscow = {
+	custom_description = {
+		text = bismarck_hs_nov_shift_moscow_tt
+		value = $value$
+		situation:bismarck_great_novgorod ?= {
+			change_variable = { name = bismarck_hs_nov_moscow add = $value$ }
+			clamp_variable = { name = bismarck_hs_nov_moscow min = 0 max = 100 }
+		}
+	}
+}
+
+bismarck_hs_nov_shift_lithuania_party = {
+	custom_description = {
+		text = bismarck_hs_nov_shift_lithuania_party_tt
+		value = $value$
+		situation:bismarck_great_novgorod ?= {
+			change_variable = { name = bismarck_hs_nov_lithuania_party add = $value$ }
+			clamp_variable = { name = bismarck_hs_nov_lithuania_party min = 0 max = 100 }
+		}
+	}
+}
+
+bismarck_hs_nov_shift_free = {
+	custom_description = {
+		text = bismarck_hs_nov_shift_free_tt
+		value = $value$
+		situation:bismarck_great_novgorod ?= {
+			change_variable = { name = bismarck_hs_nov_free add = $value$ }
+			clamp_variable = { name = bismarck_hs_nov_free min = 0 max = 100 }
+		}
+	}
+}
+
+bismarck_hs_nov_save_scopes = {
+	situation:bismarck_great_novgorod.var:bismarck_hs_nov_republic ?= {
+		save_scope_as = bismarck_hs_republic
+	}
+	situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy ?= {
+		save_scope_as = bismarck_hs_muscovy
+	}
+	situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania ?= {
+		save_scope_as = bismarck_hs_lithuania
+	}
+	situation:bismarck_great_novgorod.var:bismarck_hs_nov_sweden ?= {
+		save_scope_as = bismarck_hs_sweden
+	}
+}
+
+bismarck_hs_nov_tell_backer = {
+	$who$ ?= {
+		trigger_event_non_silently = { id = $event$ days = 1 }
+	}
+}
+
+bismarck_hs_nov_take_gift = {
+	save_scope_value_as = { name = bismarck_hs_nov_sum value = bismarck_hs_nov_gift }
+	add_gold = scope:bismarck_hs_nov_sum
+}
+
+bismarck_hs_nov_send = {
+	save_scope_value_as = { name = bismarck_hs_nov_sum value = $amount$ }
+	add_gold = { value = scope:bismarck_hs_nov_sum multiply = -1 }
+	$to$ = { add_gold = scope:bismarck_hs_nov_sum }
+}
+
+bismarck_hs_nov_pay = {
+	add_gold = { value = bismarck_hs_nov_small_gift multiply = -1 }
+}
+
+bismarck_hs_nov_settle = {
+	if = {
+		limit = { is_ai = no }
+		make_subject_of = { target = $overlord$ type = subject_type:tributary }
+	}
+	else = {
+		make_subject_of = { target = $overlord$ type = subject_type:vassal }
+	}
+}

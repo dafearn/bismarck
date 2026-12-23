@@ -1,0 +1,60 @@
+﻿# The Emperor's Vote. See docs/AGENT_SITUATION_EMPERORS_VOTE.md.
+
+# Country scope: a king outside the Empire who could be elected emperor.
+bismarck_hs_vot_outside_king = {
+	is_subject = no
+	government_type = government_type:monarchy
+	capital ?= { continent = continent:europe }
+	country_rank_level >= 3
+	NOT = { is_member_of_international_organization = international_organization:hre }
+	can_lead_international_organization = international_organization:hre
+}
+
+# Country scope: may stand in this election.
+bismarck_hs_vot_may_stand = {
+	is_subject = no
+	can_lead_international_organization = international_organization:hre
+	OR = {
+		is_member_of_international_organization = international_organization:hre
+		bismarck_hs_vot_outside_king = yes
+	}
+}
+
+# Country scope: a candidate in this election.
+bismarck_hs_vot_is_candidate = {
+	has_variable = bismarck_hs_vot_slot
+}
+
+# Country scope: an elector.
+bismarck_hs_vot_is_voter = {
+	is_elector_in_international_organization = international_organization:hre
+}
+
+# Any scope: the world is ready for an open election. Does not look at the throne itself.
+bismarck_hs_vot_time_is_ripe = {
+	current_date >= 1500.1.1
+	current_date < 1560.1.1
+	exists = international_organization:hre
+	bismarck_hs_may_start = { key = bismarck_emperors_vote }
+	international_organization:hre = {
+		num_of_electors >= 3
+		NOT = { international_organization_has_policy = policy:erbkaisertum_policy }
+	}
+	bismarck_hs_enough_players = { participant = bismarck_hs_vot_outside_king }
+}
+
+# Any scope: vanilla must not choose an emperor yet, because the bidding is open or is about
+# to open. The second half gives up after a year without an emperor, in case it cannot start.
+bismarck_hs_vot_holds_election = {
+	OR = {
+		has_global_variable = bismarck_hs_vot_bidding
+		AND = {
+			exists = international_organization:hre
+			international_organization:hre = {
+				international_organization_has_leader = no
+				international_organization_leader_reign < 1
+			}
+			bismarck_hs_vot_time_is_ripe = yes
+		}
+	}
+}

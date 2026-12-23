@@ -1,0 +1,15 @@
+﻿# The Queen of Cities See docs/AGENT_SITUATION_QUEEN_OF_CITIES.md.
+
+bismarck_hs_qoc_castle_price = { scaled_gold = 1 max_scale = 500 }
+
+bismarck_hs_qoc_supply_price = { scaled_gold = 0.5 max_scale = 300 }
+
+bismarck_hs_qoc_founder_price = { scaled_gold = 1 max_scale = 600 }
+
+bismarck_hs_qoc_walls_price = { scaled_gold = 0.5 max_scale = 200 }
+
+bismarck_hs_qoc_pretender_price = { scaled_gold = 0.5 max_scale = 200 }
+
+bismarck_hs_qoc_embassy_price = { scaled_gold = 0.2 max_scale = 100 }
+
+bismarck_hs_qoc_claim_price = { religious_influence = 15 }

@@ -1,0 +1,15 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+bismarck_hs_nov_kept_faith = { value = 40 yearly_decay = 1 }
+
+bismarck_hs_nov_took_our_offer = { value = 25 yearly_decay = 1 }
+
+bismarck_hs_nov_spurned = { value = -25 yearly_decay = 1 }
+
+bismarck_hs_nov_blockaded_us = { value = -40 yearly_decay = 1 }
+
+bismarck_hs_nov_fed_us = { value = 30 yearly_decay = 1 }
+
+bismarck_hs_nov_abandoned_us = { value = -40 yearly_decay = 1 }
+
+bismarck_hs_nov_sheltered_enemy = { value = -30 yearly_decay = 1 }

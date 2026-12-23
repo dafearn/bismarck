@@ -1,0 +1,29 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+bismarck_hs_nov_gift = {
+	value = monthly_income_total
+	multiply = 4
+	min = 20
+	max = 600
+}
+
+bismarck_hs_nov_purse = {
+	value = monthly_income_total
+	multiply = 1.5
+	min = 8
+	max = 250
+}
+
+bismarck_hs_nov_tribute = {
+	value = monthly_income_total
+	multiply = 6
+	min = 30
+	max = 900
+}
+
+bismarck_hs_nov_small_gift = {
+	value = monthly_income_total
+	multiply = 2
+	min = 10
+	max = 300
+}

@@ -1,0 +1,11 @@
+﻿# The Emperor's Vote. See docs/AGENT_SITUATION_EMPERORS_VOTE.md.
+
+hint_bismarck_emperors_vote = {
+	priority = {
+		can_see_situation = situation:bismarck_emperors_vote
+	}
+	hide = {
+		NOT = { is_situation_active = situation:bismarck_emperors_vote }
+	}
+	sort_priority = 200
+}

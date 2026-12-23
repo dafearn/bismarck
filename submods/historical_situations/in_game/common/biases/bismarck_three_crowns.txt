@@ -1,0 +1,41 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+bismarck_hs_dan_sent_help = {
+	value = 40
+	yearly_decay = 2
+}
+
+bismarck_hs_dan_bought_nobles = {
+	value = -20
+	yearly_decay = 2
+}
+
+bismarck_hs_dan_stood_aside = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_hs_dan_refused_claim = {
+	value = -50
+	yearly_decay = 2
+}
+
+bismarck_hs_dan_pressed_claim = {
+	value = -30
+	yearly_decay = 2
+}
+
+bismarck_hs_dan_signed_pact = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hs_dan_stole_title = {
+	value = -20
+	yearly_decay = 2
+}
+
+bismarck_hs_dan_caught_robbers = {
+	value = 20
+	yearly_decay = 2
+}

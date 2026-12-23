@@ -1,0 +1,331 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+PERFORM_bismarck_hs_nov_ring_bell_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_ring_bell_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_ring_bell_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_nov_exile_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_exile_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_exile_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_nov_feed_assembly_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_feed_assembly_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_feed_assembly_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_nov_appeal_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_appeal_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_appeal_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_nov_buy_streets_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_buy_streets_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_buy_streets_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_nov_church_court_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_church_court_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_church_court_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_nov_blockade_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_blockade_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_blockade_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_nov_ultimatum_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_ultimatum_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_ultimatum_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_nov_charter_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_charter_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_charter_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_nov_silver_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_silver_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_silver_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+PERFORM_bismarck_hs_nov_neva_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+WE_PERFORM_bismarck_hs_nov_neva_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}
+
+OTHER_PERFORMS_bismarck_hs_nov_neva_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = diplomacy
+}

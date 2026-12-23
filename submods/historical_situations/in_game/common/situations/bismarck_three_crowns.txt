@@ -1,0 +1,271 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+bismarck_three_crowns = {
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	hint_tag = hint_bismarck_three_crowns
+	can_start = {
+		current_date >= 1430.1.1
+		current_date < 1530.1.1
+		bismarck_hs_may_start = { key = bismarck_three_crowns }
+		custom_tooltip = {
+			text = bismarck_hs_dan_two_crowns_tt
+			bismarck_hs_dan_two_crowns_stand = yes
+		}
+		custom_tooltip = {
+			text = bismarck_hs_dan_no_heir_tt
+			OR = {
+				c:BOH ?= { bismarck_hs_dan_participant = yes bismarck_hs_dan_no_adult_heir = yes }
+				c:HUN ?= { bismarck_hs_dan_participant = yes bismarck_hs_dan_no_adult_heir = yes }
+				c:HAB ?= { bismarck_hs_dan_participant = yes bismarck_hs_dan_no_adult_heir = yes }
+			}
+		}
+		NOT = { bismarck_hs_dan_buda_has_fallen = yes }
+		bismarck_hs_enough_players = { participant = bismarck_hs_dan_participant }
+	}
+	outcome = {
+		name = "bismarck_three_crowns_pact"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_dan_pact_tt
+				has_variable = bismarck_hs_dan_pact_first
+				has_variable = bismarck_hs_dan_pact_second
+			}
+		}
+		effect = {
+			var:bismarck_hs_dan_pact_first ?= { trigger_event_non_silently = { id = bismarck_hs_dan.31 } }
+			var:bismarck_hs_dan_pact_second ?= { trigger_event_non_silently = { id = bismarck_hs_dan.31 } }
+		}
+	}
+	outcome = {
+		name = "bismarck_three_crowns_one_house"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_dan_one_house_tt
+				has_variable = bismarck_hs_dan_house_first
+				has_variable = bismarck_hs_dan_house_second
+			}
+		}
+		effect = {
+			var:bismarck_hs_dan_house_first ?= { save_scope_as = bismarck_hs_dan_house_first_country }
+			var:bismarck_hs_dan_house_second ?= { save_scope_as = bismarck_hs_dan_house_second_country }
+			if = {
+				limit = {
+					exists = scope:bismarck_hs_dan_house_first_country
+					exists = scope:bismarck_hs_dan_house_second_country
+					scope:bismarck_hs_dan_house_first_country.country_tax_base >= scope:bismarck_hs_dan_house_second_country.country_tax_base
+				}
+				scope:bismarck_hs_dan_house_first_country = { trigger_event_non_silently = { id = bismarck_hs_dan.30 } }
+			}
+			else_if = {
+				limit = { exists = scope:bismarck_hs_dan_house_second_country }
+				scope:bismarck_hs_dan_house_second_country = { trigger_event_non_silently = { id = bismarck_hs_dan.30 } }
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_three_crowns_buda_falls"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_dan_buda_falls_tt
+				bismarck_hs_dan_buda_has_fallen = yes
+			}
+		}
+		effect = {
+			if = {
+				limit = { c:HUN ?= { is_subject = no } }
+				c:HUN = { trigger_event_non_silently = { id = bismarck_hs_dan.40 } }
+			}
+			else = {
+				c:BOH ?= { trigger_event_non_silently = { id = bismarck_hs_dan.42 } }
+				c:HAB ?= { trigger_event_non_silently = { id = bismarck_hs_dan.42 } }
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_three_crowns_lapse"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_dan_lapse_tt
+				OR = {
+					years_since_situation_start >= 90
+					NOT = { bismarck_hs_dan_two_crowns_stand = yes }
+				}
+			}
+		}
+		effect = {
+			c:BOH ?= { trigger_event_non_silently = { id = bismarck_hs_dan.32 } }
+			c:HUN ?= { trigger_event_non_silently = { id = bismarck_hs_dan.32 } }
+			c:HAB ?= { trigger_event_non_silently = { id = bismarck_hs_dan.32 } }
+		}
+	}
+	visible = {
+		OR = {
+			tag = BOH
+			tag = HUN
+			tag = HAB
+			c:BOH ?= { is_neighbor_of = root }
+			c:HUN ?= { is_neighbor_of = root }
+			c:HAB ?= { is_neighbor_of = root }
+		}
+	}
+	on_start = {
+		bismarck_hs_mark_started = { key = bismarck_three_crowns }
+		hidden_effect = {
+			c:BOH ?= {
+				bismarck_hs_dan_first_rating = { tag = HUN key = hun }
+				bismarck_hs_dan_first_rating = { tag = HAB key = hab }
+			}
+			c:HUN ?= {
+				bismarck_hs_dan_first_rating = { tag = BOH key = boh }
+				bismarck_hs_dan_first_rating = { tag = HAB key = hab }
+			}
+			c:HAB ?= {
+				bismarck_hs_dan_first_rating = { tag = BOH key = boh }
+				bismarck_hs_dan_first_rating = { tag = HUN key = hun }
+			}
+		}
+		c:BOH ?= { trigger_event_non_silently = { id = bismarck_hs_dan.1 } }
+		c:HUN ?= { trigger_event_non_silently = { id = bismarck_hs_dan.1 } }
+		c:HAB ?= { trigger_event_non_silently = { id = bismarck_hs_dan.1 } }
+	}
+	on_monthly = {
+		custom_tooltip = {
+			text = bismarck_three_crowns_monthly
+			hidden_effect = {
+				c:BOH ?= {
+					bismarck_hs_dan_monthly_rating = { tag = HUN key = hun }
+					bismarck_hs_dan_monthly_rating = { tag = HAB key = hab }
+					if = {
+						limit = {
+							bismarck_hs_dan_participant = yes
+							NOT = { has_variable = bismarck_hs_dan_recent_story }
+						}
+						random_list = {
+							98 = { }
+							2 = {
+								set_variable = { name = bismarck_hs_dan_recent_story years = 5 }
+								random_list = {
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.20 } }
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.21 } }
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.22 } }
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.23 } }
+								}
+							}
+						}
+					}
+				}
+				c:HUN ?= {
+					bismarck_hs_dan_monthly_rating = { tag = BOH key = boh }
+					bismarck_hs_dan_monthly_rating = { tag = HAB key = hab }
+					if = {
+						limit = {
+							bismarck_hs_dan_participant = yes
+							NOT = { has_variable = bismarck_hs_dan_recent_story }
+						}
+						random_list = {
+							98 = { }
+							2 = {
+								set_variable = { name = bismarck_hs_dan_recent_story years = 5 }
+								random_list = {
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.20 } }
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.21 } }
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.22 } }
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.23 } }
+								}
+							}
+						}
+					}
+				}
+				c:HAB ?= {
+					bismarck_hs_dan_monthly_rating = { tag = BOH key = boh }
+					bismarck_hs_dan_monthly_rating = { tag = HUN key = hun }
+					if = {
+						limit = {
+							bismarck_hs_dan_participant = yes
+							NOT = { has_variable = bismarck_hs_dan_recent_story }
+						}
+						random_list = {
+							98 = { }
+							2 = {
+								set_variable = { name = bismarck_hs_dan_recent_story years = 5 }
+								random_list = {
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.20 } }
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.21 } }
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.22 } }
+									1 = { trigger_event_non_silently = { id = bismarck_hs_dan.23 } }
+								}
+							}
+						}
+					}
+				}
+				bismarck_hs_dan_count_house = { first = BOH second = HUN name = bohhun }
+				bismarck_hs_dan_count_house = { first = BOH second = HAB name = bohhab }
+				bismarck_hs_dan_count_house = { first = HUN second = HAB name = hunhab }
+			}
+		}
+	}
+	on_ended = {
+		c:BOH ?= { if = {
+				limit = { has_variable = bismarck_hs_dan_rating_boh }
+				remove_variable = bismarck_hs_dan_rating_boh
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_dan_rating_hun }
+				remove_variable = bismarck_hs_dan_rating_hun
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_dan_rating_hab }
+				remove_variable = bismarck_hs_dan_rating_hab
+			} }
+		c:HUN ?= { if = {
+				limit = { has_variable = bismarck_hs_dan_rating_boh }
+				remove_variable = bismarck_hs_dan_rating_boh
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_dan_rating_hun }
+				remove_variable = bismarck_hs_dan_rating_hun
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_dan_rating_hab }
+				remove_variable = bismarck_hs_dan_rating_hab
+			} }
+		c:HAB ?= { if = {
+				limit = { has_variable = bismarck_hs_dan_rating_boh }
+				remove_variable = bismarck_hs_dan_rating_boh
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_dan_rating_hun }
+				remove_variable = bismarck_hs_dan_rating_hun
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_dan_rating_hab }
+				remove_variable = bismarck_hs_dan_rating_hab
+			} }
+	}
+	tooltip = {
+		if = {
+			limit = { has_variable = bismarck_hs_dan_pledged_by }
+			custom_tooltip = bismarck_hs_dan_pledged_land_tt
+		}
+	}
+	map_color = {
+		if = {
+			limit = { owner ?= { OR = { tag = BOH tag = HUN tag = HAB } } }
+			value = root.owner.country_color
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+	secondary_map_color = {
+		if = {
+			limit = { has_variable = bismarck_hs_dan_pledged_by }
+			value = yellow_dark
+		}
+	}
+	legend_key = {
+		desc = "bismarck_hs_dan_pledged_legend"
+		color = yellow_dark
+		require_color_on_map = yes
+	}
+}

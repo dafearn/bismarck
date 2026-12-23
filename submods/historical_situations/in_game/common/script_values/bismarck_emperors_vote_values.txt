@@ -1,0 +1,121 @@
+﻿# The Emperor's Vote. See docs/AGENT_SITUATION_EMPERORS_VOTE.md.
+
+# Country scope: a purse, about four months of income.
+bismarck_hs_vot_purse = {
+	value = monthly_income_total
+	multiply = 4
+	min = 15
+	max = 1500
+	round = yes
+}
+
+# Country scope: a chest, about a year of income.
+bismarck_hs_vot_chest = {
+	value = bismarck_hs_vot_purse
+	multiply = 3
+}
+
+# Country scope: what the bankers lend at a time, about fifteen months of income.
+bismarck_hs_vot_bank_loan = {
+	value = monthly_income_total
+	multiply = 15
+	min = 60
+	max = 6000
+	round = yes
+}
+
+# Elector scope: how much the sum on the table (scope:bismarck_hs_vot_sum) moves this elector. A
+# month of the elector's own income is worth 1.5, so a rich king outbids a poor one.
+bismarck_hs_vot_weight_of_gold = {
+	value = scope:bismarck_hs_vot_sum
+	divide = {
+		value = monthly_income_total
+		min = 2
+	}
+	multiply = 1.5
+	min = 4
+	max = 35
+	round = yes
+}
+
+# Candidate scope: standing with the elector saved as scope:bismarck_hs_vot_elector.
+bismarck_hs_vot_standing = {
+	value = 1
+	if = {
+		limit = {
+			var:bismarck_hs_vot_slot = 1
+			scope:bismarck_hs_vot_elector = { has_variable = bismarck_hs_vot_bid_1 }
+		}
+		add = scope:bismarck_hs_vot_elector.var:bismarck_hs_vot_bid_1
+	}
+	if = {
+		limit = {
+			var:bismarck_hs_vot_slot = 2
+			scope:bismarck_hs_vot_elector = { has_variable = bismarck_hs_vot_bid_2 }
+		}
+		add = scope:bismarck_hs_vot_elector.var:bismarck_hs_vot_bid_2
+	}
+	if = {
+		limit = {
+			var:bismarck_hs_vot_slot = 3
+			scope:bismarck_hs_vot_elector = { has_variable = bismarck_hs_vot_bid_3 }
+		}
+		add = scope:bismarck_hs_vot_elector.var:bismarck_hs_vot_bid_3
+	}
+	if = {
+		limit = {
+			var:bismarck_hs_vot_slot = 4
+			scope:bismarck_hs_vot_elector = { has_variable = bismarck_hs_vot_bid_4 }
+		}
+		add = scope:bismarck_hs_vot_elector.var:bismarck_hs_vot_bid_4
+	}
+	if = {
+		limit = {
+			var:bismarck_hs_vot_slot = 5
+			scope:bismarck_hs_vot_elector = { has_variable = bismarck_hs_vot_bid_5 }
+		}
+		add = scope:bismarck_hs_vot_elector.var:bismarck_hs_vot_bid_5
+	}
+	if = {
+		limit = {
+			var:bismarck_hs_vot_slot = 6
+			scope:bismarck_hs_vot_elector = { has_variable = bismarck_hs_vot_bid_6 }
+		}
+		add = scope:bismarck_hs_vot_elector.var:bismarck_hs_vot_bid_6
+	}
+	if = {
+		limit = { this = scope:bismarck_hs_vot_elector }
+		add = 1000
+	}
+	if = {
+		limit = { scope:bismarck_hs_vot_elector = { opinion = { target = prev value >= 50 } } }
+		add = 5
+	}
+	if = {
+		limit = { scope:bismarck_hs_vot_elector = { opinion = { target = prev value >= 125 } } }
+		add = 5
+	}
+	if = {
+		limit = { scope:bismarck_hs_vot_elector = { opinion = { target = prev value <= -25 } } }
+		subtract = 10
+	}
+	if = {
+		limit = { scope:bismarck_hs_vot_elector = { is_at_war_with = prev } }
+		subtract = 100
+	}
+	if = {
+		limit = { religion = scope:bismarck_hs_vot_elector.religion }
+		add = 5
+	}
+	if = {
+		limit = { is_member_of_international_organization = international_organization:hre }
+		add = 5
+	}
+	if = {
+		limit = {
+			has_global_variable = bismarck_hs_vot_last_emperor
+			global_var:bismarck_hs_vot_last_emperor = this
+		}
+		add = 8
+	}
+}
