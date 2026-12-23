@@ -1,0 +1,13 @@
+﻿# Treaty of Tordesillas by colonial region. See docs/AGENT_TORDESILLAS.md.
+
+# Vanilla on_annexed ratifies the treaty with this effect when a signatory falls.
+REPLACE:distribute_world = {
+	situation:treaty_of_tordesillas = {
+		if = {
+			limit = { NOT = { has_variable_list = bismarck_tordesillas_regions } }
+			bismarck_tordesillas_remove_claims = yes
+			bismarck_tordesillas_setup = yes
+		}
+		bismarck_tordesillas_ratify = yes
+	}
+}

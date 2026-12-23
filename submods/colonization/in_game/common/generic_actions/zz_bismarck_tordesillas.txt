@@ -1,0 +1,801 @@
+﻿# Treaty of Tordesillas by colonial region. See docs/AGENT_TORDESILLAS.md.
+
+REPLACE:tordesillas_claim_area = { #Used by the Main countries during the "first phase" to claim the world
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	potential = {
+		situation:treaty_of_tordesillas = {
+			has_variable = var_west_country
+			has_variable = var_east_country
+		}
+		trigger_if = {
+			limit = {
+				situation:treaty_of_tordesillas = {
+					has_variable = var_west_country
+					has_variable = var_east_country
+				}
+			}
+			OR = {
+				scope:actor = situation:treaty_of_tordesillas.var:var_west_country
+				scope:actor = situation:treaty_of_tordesillas.var:var_east_country
+			}
+		}
+		#Only Phase 1
+		situation:treaty_of_tordesillas.var:var_treaty_phase ?= 1.0
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	price = price:tordesillas_claim_area_price
+	# Bismarck: times the number of regions the country already holds.
+	price_modifier = {
+		value = 0
+		situation:treaty_of_tordesillas = {
+			every_in_list = {
+				variable = bismarck_tordesillas_regions
+				limit = { bismarck_tordesillas_region_held_by = { country = scope:actor } }
+				add = 1
+			}
+		}
+		min = 1
+	}
+
+	cooldown = {
+		type = tordesillas_claim_area_cooldown
+		years = 1
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:treaty_of_tordesillas = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = scripted_geography
+		interaction_source_list = {
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_regions
+					add_to_list = source
+				}
+			}
+		}
+		target_flag = target_area
+		name = "bismarck_tordesillas_claim_region_select_title"
+		none_available_msg_key = "bismarck_tordesillas_no_regions"
+		column = { data = name }
+		visible = {
+			bismarck_tordesillas_region_held = no
+			bismarck_tordesillas_region_in_reach_of = { country = scope:actor }
+			# A region that another Catholic power has settled is settled by arbitration or
+			# at ratification.
+			NOT = { bismarck_tordesillas_settled_by_rival_of = { country = scope:actor } }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_tordesillas_claim_region.tt
+			bismarck_tordesillas_grant_region = {
+				region = scope:target_area
+				country = scope:actor
+			}
+		}
+	}
+
+	ai_will_do = {
+		#This action should be used a lot if the country prioritizes colonialism
+		add =  scope:actor.societal_value:land_vs_naval
+		add = {
+			value = {
+				add =  scope:actor.societal_value:outward_vs_inward
+				multiply = -1
+			}
+		}
+		if = {
+			limit = { scope:actor.modifier:bias_for_colonialist_policies > 0 }
+			add = {
+				value = {
+					value = scope:actor.modifier:bias_for_colonialist_policies
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:actor = {
+					country_tax_base > 50
+				}
+			}
+			scope:target_area = {
+				every_ownable_location_in_scripted_geography = { add = population }
+			}
+			# Bismarck: secure what we have settled first, then Portugal looks to Brazil.
+			if = {
+				limit = {
+					scope:target_area = { bismarck_tordesillas_settled_by = { country = scope:actor } }
+				}
+				add = 10000
+			}
+			if = {
+				limit = {
+					scope:actor = { tag = POR }
+					scope:target_area = { this = scripted_geography:bismarck_cr_brazil }
+				}
+				add = 5000
+			}
+		}
+		else = {
+			add = -1000
+		}
+
+		#bias against doing anything
+		subtract = {
+			desc = "bias against doing stuff"
+			value = 1
+		}
+	}
+}
+
+REPLACE:tordesillas_claim_conflicting_area = {
+	icon = tordesillas_claim_area #Used by the Main countries to claim a conflicting area
+	type = situation
+
+	potential = {
+		situation:treaty_of_tordesillas = {
+			has_variable = var_west_country
+			has_variable = var_east_country
+		}
+		trigger_if = {
+			limit = {
+				situation:treaty_of_tordesillas = {
+					has_variable = var_west_country
+					has_variable = var_east_country
+				}
+			}
+			OR = {
+				scope:actor = situation:treaty_of_tordesillas.var:var_west_country
+				scope:actor = situation:treaty_of_tordesillas.var:var_east_country
+			}
+		}
+		#Only Phase 1
+		situation:treaty_of_tordesillas.var:var_treaty_phase ?= 1.0
+	}
+	allow = {
+		trigger_if = {
+			limit = {
+				scope:actor = situation:treaty_of_tordesillas.var:var_west_country
+			}
+			#More Diplo Rep
+			scope:actor.modifier:diplomatic_reputation > situation:treaty_of_tordesillas.var:var_east_country.modifier:diplomatic_reputation
+			#More or equal opinion with PAP
+			"c:PAP.opinion(scope:actor)">= "c:PAP.opinion(situation:treaty_of_tordesillas.var:var_east_country)"
+		}
+		trigger_else = {
+			#More Diplo Rep
+			scope:actor.modifier:diplomatic_reputation > situation:treaty_of_tordesillas.var:var_west_country.modifier:diplomatic_reputation
+			#More or equal opinion with PAP
+			"c:PAP.opinion(scope:actor)">= "c:PAP.opinion(situation:treaty_of_tordesillas.var:var_west_country)"
+		}
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	price = {
+		#If the country has no claims the action is free
+		if = {
+			limit = {
+				scope:actor = {
+					any_colonial_claim_province_definition = {
+						count > 0
+					}
+				}
+			}
+			value = price:tordesillas_claim_conflicting_area_price
+		}
+	}
+
+
+	cooldown = {
+		type = tordesillas_claim_area_cooldown
+		years = 1
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:treaty_of_tordesillas = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = scripted_geography
+		interaction_source_list = {
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_regions
+					add_to_list = source
+				}
+			}
+		}
+		target_flag = target_area
+		name = "bismarck_tordesillas_claim_region_select_title"
+		none_available_msg_key = "bismarck_tordesillas_no_regions"
+		column = { data = name }
+		visible = {
+			# Both signatories have settled the region and the actor does not hold it.
+			bismarck_tordesillas_settled_by = { country = situation:treaty_of_tordesillas.var:var_east_country }
+			bismarck_tordesillas_settled_by = { country = situation:treaty_of_tordesillas.var:var_west_country }
+			NOT = { bismarck_tordesillas_region_held_by = { country = scope:actor } }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_tordesillas_claim_region.tt
+			bismarck_tordesillas_grant_region = {
+				region = scope:target_area
+				country = scope:actor
+			}
+		}
+		c:PAP = {
+			add_favors = { target = scope:actor value = 2 }
+			add_opinion = { target = scope:actor modifier = opinion_asked_for_favor }
+		}
+	}
+
+	ai_will_do = {
+		#This action should be used a lot if the country prioritizes colonialism
+		add =  scope:actor.societal_value:land_vs_naval
+		add = {
+			value = {
+				add =  scope:actor.societal_value:outward_vs_inward
+				multiply = -1
+			}
+		}
+		if = {
+			limit = { scope:actor.modifier:bias_for_colonialist_policies > 0 }
+			add = {
+				value = {
+					value = scope:actor.modifier:bias_for_colonialist_policies
+				}
+			}
+		}
+		#If the country has no claims the action is very important
+		if = {
+			limit = {
+				scope:actor = {
+					any_colonial_claim_province_definition = {
+						count = 0
+					}
+				}
+			}
+			add = 1000
+		}
+		#bias against doing anything
+		subtract = {
+			desc = "bias against doing stuff"
+			value = 1
+		}
+	}
+}
+
+REPLACE:tordesillas_revoke_claim = {
+	icon = tordesillas_demand_transfer_colony
+	type = situation
+
+	potential = {
+		situation:treaty_of_tordesillas = {
+			has_variable = var_west_country
+			has_variable = var_east_country
+		}
+		trigger_if = {
+			limit = {
+				situation:treaty_of_tordesillas = {
+					has_variable = var_west_country
+					has_variable = var_east_country
+				}
+			}
+			OR = {
+				scope:actor = situation:treaty_of_tordesillas.var:var_west_country
+				scope:actor = situation:treaty_of_tordesillas.var:var_east_country
+			}
+		}
+		#Only Phase 1
+		situation:treaty_of_tordesillas.var:var_treaty_phase ?= 1.0
+	}
+
+	allow = {
+		trigger_if = {
+			limit = {
+				scope:actor = situation:treaty_of_tordesillas.var:var_west_country
+			}
+			#More Diplo Rep
+			scope:actor.modifier:diplomatic_reputation > situation:treaty_of_tordesillas.var:var_east_country.modifier:diplomatic_reputation
+			#More or equal opinion with PAP
+			"c:PAP.opinion(scope:actor)">= "c:PAP.opinion(situation:treaty_of_tordesillas.var:var_east_country)"
+		}
+		trigger_else = {
+			#More Diplo Rep
+			scope:actor.modifier:diplomatic_reputation > situation:treaty_of_tordesillas.var:var_west_country.modifier:diplomatic_reputation
+			#More or equal opinion with PAP
+			"c:PAP.opinion(scope:actor)">= "c:PAP.opinion(situation:treaty_of_tordesillas.var:var_west_country)"
+		}
+	}
+
+	price = price:tordesillas_revoke_claim
+
+	cooldown = {
+		type = tordesillas_revoke_claim
+		years = 1
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:treaty_of_tordesillas = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = scripted_geography
+		interaction_source_list = {
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_regions
+					add_to_list = source
+				}
+			}
+		}
+		target_flag = target_area
+		name = "bismarck_tordesillas_revoke_select_title"
+		none_available_msg_key = "bismarck_tordesillas_no_regions"
+		column = { data = name }
+		visible = {
+			bismarck_tordesillas_region_in_reach_of = { country = scope:actor }
+			# Held by the other signatory, who has not settled it.
+			trigger_if = {
+				limit = { scope:actor = situation:treaty_of_tordesillas.var:var_west_country }
+				bismarck_tordesillas_region_held_by = { country = situation:treaty_of_tordesillas.var:var_east_country }
+				NOT = { bismarck_tordesillas_settled_by = { country = situation:treaty_of_tordesillas.var:var_east_country } }
+			}
+			trigger_else = {
+				bismarck_tordesillas_region_held_by = { country = situation:treaty_of_tordesillas.var:var_west_country }
+				NOT = { bismarck_tordesillas_settled_by = { country = situation:treaty_of_tordesillas.var:var_west_country } }
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_tordesillas_open_region.tt
+			bismarck_tordesillas_open_region = { region = scope:target_area }
+		}
+
+		c:PAP = {
+			add_favors = { target = scope:actor value = 2 }
+			add_opinion = { target = scope:actor modifier = opinion_asked_for_favor }
+		}
+		if = {
+			limit = {
+				scope:actor ?= situation:treaty_of_tordesillas.var:var_west_country
+			}
+			situation:treaty_of_tordesillas.var:var_east_country ?= {
+				add_opinion = { target = scope:actor modifier = opinion_got_our_claim_revoked }
+			}
+		}
+		#If actor is var_east_country
+		else = {
+			situation:treaty_of_tordesillas.var:var_west_country ?= {
+				add_opinion = { target = scope:actor modifier = opinion_got_our_claim_revoked }
+			}
+		}
+	}
+
+	ai_will_do = {
+		#This action should be used a lot if the country prioritizes colonialism
+		add =  scope:actor.societal_value:land_vs_naval
+		add = {
+			value = {
+				add =  scope:actor.societal_value:outward_vs_inward
+				multiply = -1
+			}
+		}
+		if = {
+			limit = { scope:actor.modifier:bias_for_colonialist_policies > 0 }
+			add = {
+				value = {
+					value = scope:actor.modifier:bias_for_colonialist_policies
+				}
+			}
+		}
+		#bias against doing anything
+		subtract = {
+			desc = "bias against doing stuff"
+			value = 1
+		}
+	}
+}
+
+REPLACE:violate_treaty_of_tordesillas = {
+	icon = tordesillas_claim_area
+	type = situation
+
+	ai_prerequisite = {
+		ai_country_should_colonize = yes
+	}
+
+	potential = {
+		situation:treaty_of_tordesillas = {
+			has_variable = var_east_country
+		}
+		scope:actor ?= {
+			# Bismarck: the treaty binds Catholics even after a signatory leaves the Church.
+			OR = {
+				religion = religion:catholic
+				top_overlord ?= {
+					religion = religion:catholic
+				}
+			}
+			NOT = {
+				has_country_modifier = violate_treaty_of_tordesillas
+			}
+			#Cannot do this action if actor is both east and west country (maybe one annexed the other)
+			trigger_if = {
+				limit = {
+					situation:treaty_of_tordesillas = {
+						has_variable = var_west_country
+						has_variable = var_east_country
+					}
+				}
+				NAND = {
+					scope:actor = situation:treaty_of_tordesillas.var:var_west_country
+					scope:actor = situation:treaty_of_tordesillas.var:var_east_country
+				}
+			}
+		}
+		#Only Phase 2
+		situation:treaty_of_tordesillas.var:var_treaty_phase ?= 2.0
+	}
+
+	allow = {
+		scope:actor ?= {
+			#If we are a subject and of top overlord is one of the signatories
+			trigger_if = {
+				limit = {
+					is_subject = yes
+					exists = top_overlord
+					OR = {
+						scope:actor.top_overlord = situation:treaty_of_tordesillas.var:var_east_country
+						scope:actor.top_overlord = situation:treaty_of_tordesillas.var:var_west_country
+					}
+				}
+				#We can only violate the treaty if our overlord is doing it
+				scope:actor.top_overlord ?= {
+					has_country_modifier = violate_treaty_of_tordesillas
+				}
+
+			}
+		}
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	price = price:violate_treaty_of_tordesillas
+
+	cooldown = {
+		type = violate_treaty_of_tordesillas
+		years = 1
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:treaty_of_tordesillas = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+        #Gives to the actor a modifier that allows them to ignore the religious claims created
+		#by this situation
+		scope:actor ?= {
+			add_country_modifier = { modifier = violate_treaty_of_tordesillas years = -1	mode = add_and_extend }
+
+			drop_antagonism_bomb = {
+				modifier = antagonism_violate_treaty_of_tordesillas
+				target = capital
+			}
+		}
+	}
+
+	ai_will_do = {
+		#add negative effect of getting the mad modifier
+		add = "scope:actor.add_static_modifier_utility(violate_treaty_of_tordesillas)"
+
+		add = {
+			desc = "bias from our colonialist policies"
+			value = scope:actor.modifier:bias_for_colonialist_policies
+		}
+	}
+}
+
+REPLACE:stop_violate_treaty_of_tordesillas = {
+	icon = tordesillas_demand_transfer_colony
+	type = situation
+
+	potential = {
+		scope:actor ?= {
+			has_country_modifier = violate_treaty_of_tordesillas
+		}
+		#Only Phase 2
+		situation:treaty_of_tordesillas.var:var_treaty_phase ?= 2.0
+	}
+
+	allow = {
+		scope:actor = {
+			NOT = { has_cooldown = violate_treaty_of_tordesillas }
+		}
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	cooldown = {
+		type = violate_treaty_of_tordesillas
+		years = 1
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:treaty_of_tordesillas = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			remove_country_modifier = violate_treaty_of_tordesillas
+
+			# Bismarck: abandon charters in every region held by another country, not only
+			# in those of the two signatories.
+			every_colonial_charter = {
+				limit = {
+					province_definition = {
+						bismarck_tordesillas_province_claimed = yes
+						scope:actor = { NOT = { has_colonial_claim = prev } }
+					}
+				}
+				abandon_colonial_charter = this
+			}
+		}
+	}
+
+	ai_will_do = {
+		# Add the score from having a bad modifier
+		add = "scope:actor.add_static_modifier_utility(violate_treaty_of_tordesillas)"
+		multiply = -1 # the modifier is bad so we need to invert it since we are removing it
+
+		add = {
+			desc = "bias from our colonialist policies"
+			value = scope:actor.modifier:bias_for_colonialist_policies
+			multiply = -1
+		}
+	}
+}
+
+REPLACE:tordesillas_swap_claim = {
+	icon = tordesillas_demand_transfer_colony
+	type = situation
+
+	# Bismarck: from the start of the talks, not only after ratification.
+	potential = {
+		scope:actor = {
+			religion = religion:catholic
+			any_colonial_claim_province_definition = {
+				count > 0
+			}
+		}
+	}
+
+	# Bismarck: vanilla charged the price of revoking a claim.
+	price = price:tordesillas_swap_claim
+
+	cooldown = {
+		type = tordesillas_swap_claim
+		years = 1
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:treaty_of_tordesillas = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = scripted_geography
+		interaction_source_list = {
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_regions
+					add_to_list = source
+				}
+			}
+		}
+		target_flag = target_actor_region
+		name = "bismarck_tordesillas_swap_give_select_title"
+		none_available_msg_key = "bismarck_tordesillas_no_regions"
+		column = { data = name }
+		visible = {
+			bismarck_tordesillas_region_held_by = { country = scope:actor }
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = scripted_geography
+		interaction_source_list = {
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_regions
+					add_to_list = source
+				}
+			}
+		}
+		target_flag = target_recipient_region
+		name = "bismarck_tordesillas_swap_get_select_title"
+		none_available_msg_key = "bismarck_tordesillas_no_regions"
+		column = { data = name }
+		visible = {
+			bismarck_tordesillas_region_held = yes
+			NOT = { bismarck_tordesillas_region_held_by = { country = scope:actor } }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_tordesillas_swap.tt
+			religion:catholic = {
+				every_country_in_religion = {
+					limit = {
+						NOT = { this = scope:actor }
+						any_colonial_claim_province_definition = {
+							is_in_scripted_geography = scope:target_recipient_region
+						}
+					}
+					save_scope_as = target_country_scope
+				}
+			}
+			bismarck_tordesillas_save_site = {
+				region = scope:target_actor_region
+				site = bismarck_tordesillas_offered_site
+			}
+			bismarck_tordesillas_save_site = {
+				region = scope:target_recipient_region
+				site = bismarck_tordesillas_asked_site
+			}
+			scope:target_country_scope ?= {
+				trigger_event_non_silently = { id = bismarck_tordesillas.3 days = 7 }
+			}
+		}
+	}
+
+	ai_will_do = {
+		# The AI only asks for a region it has settled, and only offers one it has not.
+		add = -100
+		if = {
+			limit = {
+				scope:target_recipient_region = { bismarck_tordesillas_settled_by = { country = scope:actor } }
+				scope:target_actor_region = { NOT = { bismarck_tordesillas_settled_by = { country = scope:actor } } }
+			}
+			add = 200
+		}
+	}
+}
+
+# Retired: the first region already costs little.
+REPLACE:tordesillas_free_claim_area = {
+	icon = tordesillas_demand_transfer_colony
+	type = situation
+
+	potential = {
+		always = no
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:treaty_of_tordesillas = this
+		}
+	}
+
+	effect = { }
+
+	ai_will_do = {
+		add = -1000
+	}
+}
+
+# Retired: there is no line.
+REPLACE:tordesillas_move_the_line = {
+	icon = tordesillas_demand_transfer_colony
+	type = situation
+
+	potential = {
+		always = no
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:treaty_of_tordesillas = this
+		}
+	}
+
+	effect = { }
+
+	ai_will_do = {
+		add = -1000
+	}
+}
+
+# Retired: there are no sides.
+REPLACE:tordesillas_swap_sides = {
+	icon = tordesillas_demand_transfer_colony
+	type = situation
+
+	potential = {
+		always = no
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:treaty_of_tordesillas = this
+		}
+	}
+
+	effect = { }
+
+	ai_will_do = {
+		add = -1000
+	}
+}

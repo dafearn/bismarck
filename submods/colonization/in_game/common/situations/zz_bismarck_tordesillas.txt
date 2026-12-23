@@ -1,0 +1,382 @@
+﻿# Treaty of Tordesillas by colonial region. See docs/AGENT_TORDESILLAS.md.
+
+REPLACE:treaty_of_tordesillas = {
+	monthly_spawn_chance = 0
+	hint_tag = hint_treaty_of_tordesillas
+
+	custom_description = GetTreatyOfToredesillasDesc
+
+
+	can_start = {
+		#Activated by treaty_of_tordesillas.2
+		always = no
+	}
+
+	outcome = {
+		name = "treaty_of_tordesillas_line_endures"
+		trigger = {
+			#If the situation has reached the second phase and treaty relevance has been depleted
+			custom_tooltip = {
+				text = treaty_of_tordesillas_can_end_tt
+				situation:treaty_of_tordesillas.var:var_treaty_phase = 2.0
+				situation:treaty_of_tordesillas.var:var_treaty_progress <= 0.0
+			}
+		}
+	}
+	outcome = {
+		name = "treaty_of_tordesillas_signatories_collapse"
+		trigger = {
+			custom_tooltip = {
+				text = treaty_of_tordesillas_signatories_collapse_tt
+				has_variable = var_west_country
+				has_variable = var_east_country
+				var:var_west_country = var:var_east_country
+			}
+		}
+	}
+	visible = {
+		religion ?= religion:catholic
+
+		#On the first Stage
+		trigger_if = {
+			limit = {
+				situation:treaty_of_tordesillas = {
+					situation_is_active = yes
+					has_variable = var_treaty_phase
+					var:var_treaty_phase = 1.0
+				}
+			}
+			#only Signatory countries
+			OR = {
+				this = situation:treaty_of_tordesillas.var:var_west_country
+				this = situation:treaty_of_tordesillas.var:var_east_country
+			}
+		}
+	}
+
+	on_start = {
+		#Settlement of the Treaty Progress
+		set_variable = {
+			name = var_treaty_progress
+			value = { value = 0.0 }
+		}
+		set_variable = {
+			name = var_treaty_phase
+			value = { value = 1.0 }
+		}
+		set_variable = {
+			name = var_treaty_subtract
+			value = { value = 0.1 }
+		}
+		#Fallback treaty location
+		if = {
+			limit = {
+				NOT = {exists = var:treaty_location}
+			}
+			set_variable = {
+				name = treaty_location
+				value = location:tordesillas
+			}
+		}
+		#Fallback colony location
+		if = {
+			limit = {
+				NOT = {exists = var:var_east_colony}
+			}
+			set_variable = {
+				name = var_east_colony
+				value = location:kururupu
+			}
+		}
+		if = {
+			limit = {
+				NOT = {exists = var:var_west_colony}
+			}
+			set_variable = {
+				name = var_west_colony
+				value = location:lokono
+			}
+		}
+		#Fallback countries
+		if = {
+			limit = {
+				NOT = {exists = var:var_east_country}
+			}
+			set_variable = {
+				name = var_east_country
+				value = var:var_east_colony.owner
+			}
+		}
+		if = {
+			limit = {
+				NOT = {exists = var:var_west_country}
+			}
+			set_variable = {
+				name = var_west_country
+				value = var:var_west_colony.owner
+			}
+		}
+
+		# Bismarck: there is no line. The vanilla panel reads this variable, so it holds
+		# the place of signature (label changed in localization/english/replace).
+		set_variable = {
+			name = var_line_location
+			value = var:treaty_location
+		}
+		# Bismarck: whole colonial regions instead of the areas around each colony.
+		bismarck_tordesillas_setup = yes
+	}
+
+	on_monthly = {
+		# Bismarck: a treaty that started before this version still has the vanilla line.
+		if = {
+			limit = { NOT = { has_variable_list = bismarck_tordesillas_regions } }
+			bismarck_tordesillas_remove_claims = yes
+			set_variable = {
+				name = var_line_location
+				value = var:treaty_location
+			}
+			bismarck_tordesillas_setup = yes
+			if = {
+				limit = { var:var_treaty_phase = 2.0 }
+				bismarck_tordesillas_ratify = yes
+			}
+		}
+		#On the first Stage
+		if = {
+			limit = {
+				var:var_treaty_phase = 1.0
+			}
+			#Move the progress forward
+			change_variable = { name = var_treaty_progress add = 0.5 }
+			clamp_variable = { name = var_treaty_progress max = 100 min = 0.0 }
+
+			#If the treaty is complete
+			if = {
+				limit = {
+					var:var_treaty_progress >= 100
+				}
+				set_variable = { name = var_treaty_progress value = { value = 100 } }
+				set_variable = { name = var_treaty_phase value = { value = 2.0 } }
+
+				#Launch treaty complete event
+				religion:catholic = {
+					every_country_in_religion = {
+						trigger_event_silently = {
+							id = treaty_of_tordesillas.3
+						}
+					}
+				}
+				bismarck_tordesillas_ratify = yes
+			}
+		}
+		else_if = {
+			#On the second Stage
+			limit = {
+				var:var_treaty_phase = 2.0
+			}
+			#Move the relevance value downwards
+			set_variable = { name = var_treaty_subtract value = 0.0 }
+			every_country = {
+				limit = {
+					has_country_modifier = violate_treaty_of_tordesillas
+				}
+				situation:treaty_of_tordesillas = {
+					change_variable = { name = var_treaty_subtract add = 0.1 }
+				}
+			}
+			change_variable = { name = var_treaty_subtract add = 0.1 }
+			change_variable = { name = var_treaty_progress subtract = var:var_treaty_subtract }
+			clamp_variable = { name = var_treaty_progress max = 100 min = 0.0 }
+
+			# Bismarck: once a year, lapse unused regions and award newly settled ones.
+			if = {
+				limit = { current_month = 1 }
+				bismarck_tordesillas_review = yes
+			}
+		}
+	}
+
+	on_ending = {
+		religion:catholic = {
+			every_country_in_religion = {
+				limit = {
+					can_see_situation = situation:treaty_of_tordesillas
+				}
+				trigger_event_non_silently = treaty_of_tordesillas.4
+			}
+		}
+	}
+
+	on_ended = {
+		#Remove all claims
+		bismarck_tordesillas_remove_claims = yes
+		every_country = {
+			limit = {
+				has_country_modifier = violate_treaty_of_tordesillas
+			}
+			remove_country_modifier = violate_treaty_of_tordesillas
+		}
+	}
+
+	tooltip = {
+		# Bismarck: who holds this colonial region.
+		if = {
+			limit = {
+				bismarck_is_in_colonial_region = yes
+				situation:treaty_of_tordesillas.var:var_east_country ?= {
+					has_colonial_claim = root.province_definition
+				}
+			}
+			custom_tooltip = "bismarck_tordesillas.tt.region_east"
+		}
+		else_if = {
+			limit = {
+				bismarck_is_in_colonial_region = yes
+				situation:treaty_of_tordesillas.var:var_west_country ?= {
+					has_colonial_claim = root.province_definition
+				}
+			}
+			custom_tooltip = "bismarck_tordesillas.tt.region_west"
+		}
+		else_if = {
+			limit = {
+				bismarck_is_in_colonial_region = yes
+				bismarck_tordesillas_location_of_other_power = yes
+			}
+			situation:treaty_of_tordesillas = {
+				every_in_list = {
+					variable = bismarck_tordesillas_powers
+					limit = { has_colonial_claim = root.province_definition }
+					custom_tooltip = "bismarck_tordesillas.tt.region_power"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				bismarck_is_in_colonial_region = yes
+				situation:treaty_of_tordesillas.var:var_treaty_phase = 1.0
+			}
+			custom_tooltip = "bismarck_tordesillas.tt.region_undecided"
+		}
+		else_if = {
+			limit = { bismarck_is_in_colonial_region = yes }
+			custom_tooltip = "bismarck_tordesillas.tt.region_open"
+		}
+		#Location is controlled by a Main country
+		if = {
+			limit = {
+				situation:treaty_of_tordesillas = {
+					has_variable = var_east_country
+				}
+				has_owner = yes
+				top_owner ?= situation:treaty_of_tordesillas.var:var_east_country
+			}
+			custom_tooltip = "treaty_of_tordesillas.tt.location_is_first_country"
+		}
+		else_if = {
+			limit = {
+				situation:treaty_of_tordesillas = {
+					has_variable = var_west_country
+				}
+				has_owner = yes
+				top_owner ?= situation:treaty_of_tordesillas.var:var_west_country
+			}
+			custom_tooltip = "treaty_of_tordesillas.tt.location_is_second_country"
+		}
+	}
+
+	map_color = {
+		#Location is controlled by a Main country
+		if = {
+			limit = {
+				scope:target ?= {
+					has_variable = var_east_country
+				}
+				has_owner = yes
+				top_owner ?= scope:target.var:var_east_country
+			}
+			value = top_owner.country_color
+		}
+		else_if = {
+			limit = {
+				scope:target ?= {
+					has_variable = var_west_country
+				}
+				has_owner = yes
+				top_owner ?= scope:target.var:var_west_country
+			}
+			value = top_owner.country_color
+		}
+		# Bismarck: another Catholic power that holds a region.
+		else_if = {
+			limit = {
+				has_owner = yes
+				bismarck_is_in_colonial_region = yes
+				bismarck_tordesillas_owned_by_other_power = yes
+			}
+			value = top_owner.country_color
+		}
+		#Neutral
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+
+	legend_key = {
+		limit = {
+			scope:target ?= {
+				has_variable = var_east_country
+			}
+			has_owner = yes
+			top_owner ?= scope:target.var:var_east_country
+		}
+		desc = "bismarck_tordesillas_legend_first"
+		color = top_owner.country_color
+	}
+	legend_key = {
+		limit = {
+			scope:target ?= {
+				has_variable = var_west_country
+			}
+			has_owner = yes
+			top_owner ?= scope:target.var:var_west_country
+		}
+		desc = "bismarck_tordesillas_legend_second"
+		color = top_owner.country_color
+	}
+
+	legend_key = {
+		desc = "bismarck_tordesillas_legend_other"
+		color = rgb { 0.502 0 0.612 }
+		require_color_on_map = yes
+	}
+
+	secondary_map_color = {
+		#Location has a claim or is controlled by a Main country
+		if = {
+			limit = {
+				is_location_claimed_or_owned_by_country = {
+					owner_country = scope:target.var:var_east_country
+				}
+			}
+			value = scope:target.var:var_east_country.country_color
+		}
+		else_if = {
+			limit = {
+				is_location_claimed_or_owned_by_country = {
+					owner_country = scope:target.var:var_west_country
+				}
+			}
+			value = scope:target.var:var_west_country.country_color
+		}
+		# Bismarck: held by another Catholic power, whose name is in the tooltip.
+		else_if = {
+			limit = {
+				bismarck_is_in_colonial_region = yes
+				bismarck_tordesillas_location_of_other_power = yes
+			}
+			value = rgb { 0.502 0 0.612 } #dark purple
+		}
+	}
+}

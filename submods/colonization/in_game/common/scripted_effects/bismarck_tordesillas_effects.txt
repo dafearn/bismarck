@@ -1,0 +1,249 @@
+﻿# Treaty of Tordesillas by colonial region. See docs/AGENT_TORDESILLAS.md.
+
+# Any scope. region = scripted geography, country = the new holder. Takes the region away
+# from whoever held it.
+bismarck_tordesillas_grant_region = {
+	$country$ = { save_scope_as = bismarck_tordesillas_holder }
+	$region$ = {
+		every_province_definition_in_scripted_geography = {
+			limit = {
+				any_location_in_province_definition = { is_ownable = yes }
+			}
+			remove_colonial_claim = this
+			scope:bismarck_tordesillas_holder = {
+				add_colonial_claim = {
+					province_definition = prev
+					reason = claim_reason_treaty_of_tordesillas
+					category = same_religion
+				}
+			}
+		}
+	}
+	# Holders other than the two signatories are listed, so that they can be looped over.
+	situation:treaty_of_tordesillas = {
+		if = {
+			limit = {
+				NOR = {
+					var:var_east_country ?= scope:bismarck_tordesillas_holder
+					var:var_west_country ?= scope:bismarck_tordesillas_holder
+					AND = {
+						has_variable_list = bismarck_tordesillas_powers
+						is_target_in_variable_list = {
+							name = bismarck_tordesillas_powers
+							target = scope:bismarck_tordesillas_holder
+						}
+					}
+				}
+			}
+			add_to_variable_list = {
+				name = bismarck_tordesillas_powers
+				target = scope:bismarck_tordesillas_holder
+			}
+		}
+	}
+}
+
+# Any scope. region = scripted geography.
+bismarck_tordesillas_open_region = {
+	$region$ = {
+		every_province_definition_in_scripted_geography = {
+			limit = {
+				any_location_in_province_definition = { is_ownable = yes }
+			}
+			remove_colonial_claim = this
+		}
+	}
+}
+
+# Situation scope. The region cannot lapse for the next 30 years.
+bismarck_tordesillas_protect_region = {
+	if = {
+		limit = {
+			has_variable_list = bismarck_tordesillas_protected
+			is_target_in_variable_list = {
+				name = bismarck_tordesillas_protected
+				target = $region$
+			}
+		}
+		remove_list_variable = { name = bismarck_tordesillas_protected target = $region$ }
+	}
+	add_to_variable_list = {
+		name = bismarck_tordesillas_protected
+		target = $region$
+		years = 30
+	}
+}
+
+# Any scope. For event text: any location of the region, read with GetBismarckColonialRegion.
+bismarck_tordesillas_save_site = {
+	$region$ = {
+		random_location_in_scripted_geography = {
+			limit = { is_ownable = yes }
+			save_scope_as = $site$
+		}
+	}
+}
+
+# Situation scope. Talks begin: each signatory gets the regions where it is the only
+# Catholic power with settlements.
+bismarck_tordesillas_setup = {
+	bismarck_tordesillas_list_regions = yes
+	every_in_list = {
+		variable = bismarck_tordesillas_regions
+		save_scope_as = bismarck_tordesillas_region
+		if = {
+			limit = {
+				bismarck_tordesillas_settled_by = { country = situation:treaty_of_tordesillas.var:var_east_country }
+				NOT = { bismarck_tordesillas_settled_by_rival_of = { country = situation:treaty_of_tordesillas.var:var_east_country } }
+			}
+			bismarck_tordesillas_grant_region = {
+				region = scope:bismarck_tordesillas_region
+				country = situation:treaty_of_tordesillas.var:var_east_country
+			}
+		}
+		else_if = {
+			limit = {
+				bismarck_tordesillas_settled_by = { country = situation:treaty_of_tordesillas.var:var_west_country }
+				NOT = { bismarck_tordesillas_settled_by_rival_of = { country = situation:treaty_of_tordesillas.var:var_west_country } }
+			}
+			bismarck_tordesillas_grant_region = {
+				region = scope:bismarck_tordesillas_region
+				country = situation:treaty_of_tordesillas.var:var_west_country
+			}
+		}
+	}
+}
+
+# Situation scope. Each region without a holder goes to the Catholic power with the most
+# settled locations there. Regions nobody has settled stay open.
+bismarck_tordesillas_award_settled_regions = {
+	every_in_list = {
+		variable = bismarck_tordesillas_regions
+		limit = {
+			bismarck_tordesillas_region_held = no
+			bismarck_tordesillas_settled_by_catholics = yes
+		}
+		save_scope_as = bismarck_tordesillas_region
+		religion:catholic = {
+			ordered_country_in_religion = {
+				limit = {
+					bismarck_tordesillas_can_hold_regions = yes
+					NOT = { has_country_modifier = violate_treaty_of_tordesillas }
+					bismarck_tordesillas_has_settled_saved_region = yes
+				}
+				order_by = {
+					value = 0
+					every_owned_location = {
+						limit = {
+							is_in_scripted_geography = scope:bismarck_tordesillas_region
+							population > 0
+						}
+						add = 1
+					}
+					every_subject_or_below = {
+						every_owned_location = {
+							limit = {
+								is_in_scripted_geography = scope:bismarck_tordesillas_region
+								population > 0
+							}
+							add = 1
+						}
+					}
+				}
+				max = 1
+				save_scope_as = bismarck_tordesillas_winner
+				bismarck_tordesillas_grant_region = {
+					region = scope:bismarck_tordesillas_region
+					country = scope:bismarck_tordesillas_winner
+				}
+				if = {
+					limit = {
+						situation:treaty_of_tordesillas = { has_variable = bismarck_tordesillas_ratified }
+					}
+					bismarck_tordesillas_save_site = {
+						region = scope:bismarck_tordesillas_region
+						site = bismarck_tordesillas_site
+					}
+					trigger_event_non_silently = bismarck_tordesillas.1
+				}
+			}
+		}
+	}
+}
+
+# Situation scope. The treaty comes into force.
+bismarck_tordesillas_ratify = {
+	bismarck_tordesillas_award_settled_regions = yes
+	every_in_list = {
+		variable = bismarck_tordesillas_regions
+		limit = { bismarck_tordesillas_region_held = yes }
+		save_scope_as = bismarck_tordesillas_region
+		situation:treaty_of_tordesillas = {
+			bismarck_tordesillas_protect_region = { region = scope:bismarck_tordesillas_region }
+		}
+	}
+	set_variable = bismarck_tordesillas_ratified
+}
+
+# Situation scope. Every January after ratification.
+bismarck_tordesillas_review = {
+	var:var_east_country ?= { bismarck_tordesillas_review_holder = yes }
+	var:var_west_country ?= { bismarck_tordesillas_review_holder = yes }
+	if = {
+		limit = { has_variable_list = bismarck_tordesillas_powers }
+		every_in_list = {
+			variable = bismarck_tordesillas_powers
+			bismarck_tordesillas_review_holder = yes
+		}
+	}
+	bismarck_tordesillas_award_settled_regions = yes
+}
+
+# Country scope. The country loses regions it has not settled in time, and all of them if
+# it has left the Catholic Church.
+bismarck_tordesillas_review_holder = {
+	save_scope_as = bismarck_tordesillas_reviewed
+	situation:treaty_of_tordesillas = {
+		every_in_list = {
+			variable = bismarck_tordesillas_regions
+			limit = {
+				bismarck_tordesillas_region_held_by = { country = scope:bismarck_tordesillas_reviewed }
+				OR = {
+					scope:bismarck_tordesillas_reviewed = { NOT = { religion = religion:catholic } }
+					AND = {
+						bismarck_tordesillas_is_protected = no
+						NOT = { bismarck_tordesillas_settled_by = { country = scope:bismarck_tordesillas_reviewed } }
+						bismarck_tordesillas_chartered_by_reviewed = no
+					}
+				}
+			}
+			save_scope_as = bismarck_tordesillas_region
+			bismarck_tordesillas_open_region = { region = scope:bismarck_tordesillas_region }
+			bismarck_tordesillas_save_site = {
+				region = scope:bismarck_tordesillas_region
+				site = bismarck_tordesillas_site
+			}
+			scope:bismarck_tordesillas_reviewed = {
+				trigger_event_non_silently = bismarck_tordesillas.2
+			}
+		}
+	}
+}
+
+# Situation scope. Removes every claim that comes from the treaty.
+bismarck_tordesillas_remove_claims = {
+	var:var_east_country ?= {
+		every_colonial_claim_province_definition = { remove_colonial_claim = this }
+	}
+	var:var_west_country ?= {
+		every_colonial_claim_province_definition = { remove_colonial_claim = this }
+	}
+	if = {
+		limit = { has_variable_list = bismarck_tordesillas_powers }
+		every_in_list = {
+			variable = bismarck_tordesillas_powers
+			every_colonial_claim_province_definition = { remove_colonial_claim = this }
+		}
+		clear_variable_list = bismarck_tordesillas_powers
+	}
+}

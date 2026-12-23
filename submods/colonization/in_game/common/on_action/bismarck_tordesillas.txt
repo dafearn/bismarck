@@ -1,0 +1,17 @@
+﻿# Treaty of Tordesillas by colonial region: a colony finished in an open region is awarded
+# at once instead of at the yearly review. Root = colonizer, scope:target = the charter's
+# province. See docs/AGENT_TORDESILLAS.md.
+on_colonial_charter_finished = { on_actions = { bismarck_tordesillas_charter_finished } }
+bismarck_tordesillas_charter_finished = {
+	trigger = {
+		is_situation_active = situation:treaty_of_tordesillas
+		situation:treaty_of_tordesillas = { has_variable = bismarck_tordesillas_ratified }
+		OR = {
+			religion = religion:catholic
+			top_overlord ?= { religion = religion:catholic }
+		}
+	}
+	effect = {
+		situation:treaty_of_tordesillas = { bismarck_tordesillas_award_settled_regions = yes }
+	}
+}
