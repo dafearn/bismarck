@@ -1,0 +1,67 @@
+﻿situation_panel = {
+	blockoverride "situation_subheader_content" {}
+
+	blockoverride "situation_panel_outcome_hint" {
+		action_tooltip = {
+			title = "OPEN_HINT"
+			on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_bismarck_key_to_the_adriatic')]"
+		}
+	}
+
+	blockoverride "situation_panel_main_content" {
+		bismarck_hs_note = {
+			blockoverride "note_title" { text = "bismarck_hs_adr_panel_title" }
+			blockoverride "note_text" { text = "bismarck_hs_adr_panel_text" }
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			datacontext = "[GetCountry('VEN')]"
+			bismarck_hs_track = {
+				blockoverride "track_name" { text = "bismarck_hs_adr_panel_side" }
+				blockoverride "track_number" { text = "[Country.MakeScope.GetVariable('bismarck_hs_adr_ports').GetValue|0]" }
+				blockoverride "track_value" { value = "[FixedPointToFloat(Country.MakeScope.GetVariable('bismarck_hs_adr_ports_bar').GetValue)]" }
+				blockoverride "track_note" { text = "bismarck_hs_adr_panel_side_note" }
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			datacontext = "[GetCountry('HUN')]"
+			bismarck_hs_track = {
+				blockoverride "track_name" { text = "bismarck_hs_adr_panel_side" }
+				blockoverride "track_number" { text = "[Country.MakeScope.GetVariable('bismarck_hs_adr_ports').GetValue|0]" }
+				blockoverride "track_value" { value = "[FixedPointToFloat(Country.MakeScope.GetVariable('bismarck_hs_adr_ports_bar').GetValue)]" }
+				blockoverride "track_note" { text = "bismarck_hs_adr_panel_side_note" }
+			}
+		}
+
+		bismarck_hs_country = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_adr_tenant').IsSet]"
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_adr_tenant').GetCountry]"
+			blockoverride "country_role" { text = "bismarck_hs_adr_panel_tenant" }
+		}
+
+		bismarck_hs_note = {
+			blockoverride "note_title" { text = "bismarck_hs_adr_panel_towns_title" }
+			blockoverride "note_text" { text = "bismarck_hs_adr_panel_towns_text" }
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			datamodel = "[GetGlobalList('bismarck_hs_adr_towns')]"
+			item = {
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					datacontext = "[Scope.GetLocation]"
+					bismarck_hs_track = {
+						blockoverride "track_name" { text = "bismarck_hs_adr_panel_town" }
+						blockoverride "track_number" { text = "[Location.MakeScope.GetVariable('bismarck_hs_adr_mood').GetValue|0]" }
+						blockoverride "track_value" { value = "[FixedPointToFloat(Location.MakeScope.GetVariable('bismarck_hs_adr_mood').GetValue)]" }
+						blockoverride "track_note" { text = "bismarck_hs_adr_panel_town_note" }
+					}
+				}
+			}
+		}
+	}
+}

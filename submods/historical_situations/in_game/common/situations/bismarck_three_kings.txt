@@ -1,0 +1,267 @@
+﻿# Three Kings and an Empty Throne. See docs/AGENT_SITUATION_THREE_KINGS.
+
+bismarck_three_kings = {
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	hint_tag = hint_bismarck_three_kings
+
+	can_start = {
+		current_date >= 1550.1.1
+		current_date < 1583.1.1
+		bismarck_hs_may_start = { key = bismarck_three_kings }
+		# A kingdom in Morocco with its own king, and an Iberian or Turkish crown to meddle in it.
+		any_country = { bismarck_hs_kng_is_realm_candidate = yes }
+		any_country = {
+			is_subject = no
+			is_rebel_country = no
+			government_type = government_type:monarchy
+			OR = {
+				has_or_had_tag = POR
+				has_or_had_tag = CAS
+				has_or_had_tag = SPA
+				has_or_had_tag = TUR
+			}
+		}
+		bismarck_hs_enough_players = { participant = bismarck_hs_kng_participant }
+	}
+
+	outcome = {
+		name = "bismarck_three_kings_foreign_king"
+		desc = "bismarck_three_kings_foreign_king_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_three_kings_foreign_king_tt
+				has_variable = bismarck_hs_kng_result
+				var:bismarck_hs_kng_result = 1
+				NOT = { has_variable = bismarck_hs_kng_realm }
+			}
+		}
+		immediate = {
+			if = {
+				limit = {
+					has_variable = bismarck_hs_kng_crown
+					has_variable = bismarck_hs_kng_claimant
+				}
+				var:bismarck_hs_kng_crown = { save_scope_as = bismarck_hs_kng_throne }
+				var:bismarck_hs_kng_claimant = { save_scope_as = bismarck_hs_kng_foreign_king }
+			}
+			bismarck_hs_kng_tell_courts = { event = bismarck_hs_kng.90 }
+		}
+	}
+	outcome = {
+		name = "bismarck_three_kings_own_king"
+		desc = "bismarck_three_kings_own_king_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_three_kings_own_king_tt
+				has_variable = bismarck_hs_kng_result
+				var:bismarck_hs_kng_result = 2
+				NOT = { has_variable = bismarck_hs_kng_realm }
+			}
+		}
+		immediate = {
+			bismarck_hs_kng_tell_courts = { event = bismarck_hs_kng.91 }
+		}
+	}
+	outcome = {
+		name = "bismarck_three_kings_bought_peace"
+		desc = "bismarck_three_kings_bought_peace_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_three_kings_bought_peace_tt
+				has_variable = bismarck_hs_kng_result
+				var:bismarck_hs_kng_result = 3
+				NOT = { has_variable = bismarck_hs_kng_realm }
+			}
+		}
+		immediate = {
+			bismarck_hs_kng_tell_courts = { event = bismarck_hs_kng.92 }
+		}
+	}
+	outcome = {
+		name = "bismarck_three_kings_quiet"
+		desc = "bismarck_three_kings_quiet_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_three_kings_quiet_tt
+				NOT = { has_variable = bismarck_hs_kng_realm }
+				OR = {
+					AND = {
+						has_variable = bismarck_hs_kng_result
+						var:bismarck_hs_kng_result = 4
+					}
+					AND = {
+						NOT = { has_variable = bismarck_hs_kng_crown }
+						OR = {
+							years_since_situation_start >= 15
+							current_date >= 1600.1.1
+						}
+					}
+				}
+			}
+		}
+		immediate = {
+			bismarck_hs_kng_tell_courts = { event = bismarck_hs_kng.93 }
+		}
+	}
+	visible = {
+		OR = {
+			bismarck_hs_kng_is_court = yes
+			has_presence_in = region:iberia_region
+			has_presence_in = region:maghreb_region
+		}
+	}
+
+	on_start = {
+		bismarck_hs_mark_started = { key = bismarck_three_kings }
+		set_variable = { name = bismarck_hs_kng_act_one_months value = 0 }
+		set_variable = { name = bismarck_hs_kng_top_backing value = 0 }
+		set_variable = { name = bismarck_hs_kng_month value = 0 }
+		bismarck_hs_kng_list_courts = yes
+		ordered_in_list = {
+			variable = bismarck_hs_kng_courts
+			limit = { bismarck_hs_kng_is_realm_candidate = yes }
+			order_by = bismarck_hs_kng_court_score
+			max = 1
+			check_range_bounds = no
+			save_scope_as = bismarck_hs_kng_morocco
+			situation:bismarck_three_kings = {
+				set_variable = { name = bismarck_hs_kng_realm value = scope:bismarck_hs_kng_morocco }
+			}
+			trigger_event_non_silently = bismarck_hs_kng.2
+		}
+		every_in_list = {
+			variable = bismarck_hs_kng_courts
+			limit = { this != scope:bismarck_hs_kng_morocco }
+			trigger_event_non_silently = bismarck_hs_kng.1
+		}
+	}
+
+	on_monthly = {
+		change_variable = { name = bismarck_hs_kng_month add = 1 }
+		if = {
+			limit = { var:bismarck_hs_kng_month >= 12 }
+			set_variable = { name = bismarck_hs_kng_month value = 0 }
+			bismarck_hs_kng_list_courts = yes
+		}
+		if = {
+			limit = { has_variable = bismarck_hs_kng_realm }
+			if = {
+				limit = {
+					country_exists = var:bismarck_hs_kng_realm
+					var:bismarck_hs_kng_realm = { is_subject = no }
+				}
+				if = {
+					limit = { has_variable = bismarck_hs_kng_pretender }
+					bismarck_hs_kng_run_act_one = yes
+				}
+			}
+			else = {
+				bismarck_hs_kng_close_act_one = yes
+			}
+		}
+		if = {
+			limit = {
+				has_variable = bismarck_hs_kng_crown
+				NOT = { has_variable = bismarck_hs_kng_result }
+			}
+			bismarck_hs_kng_run_act_two = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_variable = bismarck_hs_kng_crown }
+				NOT = { has_variable = bismarck_hs_kng_result }
+			}
+			# A crown without a sure heir is marked for a little more than a month. If its king
+			# dies while the mark is there, the throne is empty.
+			every_in_list = {
+				variable = bismarck_hs_kng_courts
+				limit = {
+					bismarck_hs_kng_is_crown_candidate = yes
+					bismarck_hs_kng_has_weak_succession = yes
+				}
+				set_variable = { name = bismarck_hs_kng_heirless value = yes days = 40 }
+				if = {
+					limit = { NOT = { has_variable = bismarck_hs_kng_warned } }
+					set_variable = { name = bismarck_hs_kng_warned value = yes years = 10 }
+					trigger_event_non_silently = bismarck_hs_kng.40
+				}
+			}
+		}
+	}
+
+	on_ended = {
+		bismarck_hs_kng_clean_up = yes
+	}
+
+	tooltip = {
+		if = {
+			limit = { owner ?= { bismarck_hs_kng_is_realm = yes } }
+			custom_tooltip = bismarck_hs_kng_map_realm
+		}
+		else_if = {
+			limit = { owner ?= { bismarck_hs_kng_is_crown = yes } }
+			custom_tooltip = bismarck_hs_kng_map_crown
+		}
+		else_if = {
+			limit = { owner ?= { bismarck_hs_kng_is_claimant = yes } }
+			custom_tooltip = bismarck_hs_kng_map_claimant
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					has_variable = bismarck_hs_kng_backing
+					var:bismarck_hs_kng_backing > 0
+				}
+			}
+			custom_tooltip = bismarck_hs_kng_map_backer
+		}
+	}
+
+	map_color = {
+		if = {
+			limit = { owner ?= { bismarck_hs_kng_is_realm = yes } }
+			value = green
+		}
+		else_if = {
+			limit = { owner ?= { bismarck_hs_kng_is_crown = yes } }
+			value = yellow
+		}
+		else_if = {
+			limit = { owner ?= { bismarck_hs_kng_is_claimant = yes } }
+			value = red
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					has_variable = bismarck_hs_kng_backing
+					var:bismarck_hs_kng_backing > 0
+				}
+			}
+			value = blue
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+
+	legend_key = {
+		desc = "bismarck_hs_kng_map_realm"
+		color = green
+		require_color_on_map = yes
+	}
+	legend_key = {
+		desc = "bismarck_hs_kng_map_crown"
+		color = yellow
+		require_color_on_map = yes
+	}
+	legend_key = {
+		desc = "bismarck_hs_kng_map_claimant"
+		color = red
+		require_color_on_map = yes
+	}
+	legend_key = {
+		desc = "bismarck_hs_kng_map_backer"
+		color = blue
+		require_color_on_map = yes
+	}
+}

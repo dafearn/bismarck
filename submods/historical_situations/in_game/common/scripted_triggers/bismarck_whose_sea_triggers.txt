@@ -1,0 +1,104 @@
+﻿# Whose Sea Is It? See docs/AGENT_SITUATION_WHOSE_SEA.md.
+
+# Location scope: on the North Sea, the Channel, the Baltic or the Atlantic coast of Europe.
+bismarck_hs_mar_in_northern_waters = {
+	OR = {
+		region = region:great_britain_region
+		region = region:ireland_region
+		region = region:north_german_region
+		region = region:scandinavian_region
+		region = region:france_region
+		region = region:baltic_region
+	}
+}
+
+# Country scope: an independent state of Atlantic or northern Europe that lives partly by the sea.
+bismarck_hs_mar_is_trader = {
+	country_type = location
+	is_rebel_country = no
+	is_subject = no
+	num_of_ports >= 3
+	capital ?= {
+		OR = {
+			bismarck_hs_mar_in_northern_waters = yes
+			region = region:iberia_region
+		}
+	}
+}
+
+# Country scope: big enough, and near enough to the northern seas, to claim them.
+bismarck_hs_mar_contender = {
+	bismarck_hs_mar_is_trader = yes
+	any_port_in_country = { bismarck_hs_mar_in_northern_waters = yes }
+	bismarck_hs_mar_income >= {
+		value = bismarck_hs_mar_total_now
+		multiply = 0.12
+	}
+}
+
+# Country scope: big enough to matter to the contenders. Used to count players.
+bismarck_hs_mar_participant = {
+	bismarck_hs_mar_is_trader = yes
+	bismarck_hs_mar_income >= {
+		value = bismarck_hs_mar_total_now
+		multiply = 0.04
+	}
+}
+
+# Country scope: has answered the question of the sea.
+bismarck_hs_mar_in_play = {
+	has_variable = bismarck_hs_mar_policy
+	is_subject = no
+}
+bismarck_hs_mar_is_open = {
+	has_variable = bismarck_hs_mar_policy
+	var:bismarck_hs_mar_policy = 1
+}
+bismarck_hs_mar_is_closed = {
+	has_variable = bismarck_hs_mar_policy
+	var:bismarck_hs_mar_policy = 2
+}
+
+# Country scope: one of the two rivals for the sea.
+bismarck_hs_mar_is_rival = {
+	OR = {
+		situation:bismarck_whose_sea.var:bismarck_hs_mar_first ?= this
+		situation:bismarck_whose_sea.var:bismarck_hs_mar_second ?= this
+	}
+}
+
+# Country scope: openly, or secretly, behind PATRON.
+bismarck_hs_mar_backs = {
+	has_variable = bismarck_hs_mar_side
+	var:bismarck_hs_mar_side = $PATRON$
+}
+bismarck_hs_mar_secretly_backs = {
+	has_variable = bismarck_hs_mar_secret
+	var:bismarck_hs_mar_secret = $PATRON$
+}
+
+# Country scope: has already lowered its flag to TO.
+bismarck_hs_mar_has_saluted = {
+	$TO$ = {
+		is_target_in_variable_list = { name = bismarck_hs_mar_saluted_by target = prev }
+	}
+}
+
+# Any scope: both rivals still stand on their own.
+bismarck_hs_mar_rivals_stand = {
+	situation:bismarck_whose_sea.var:bismarck_hs_mar_first ?= { is_subject = no num_of_ports >= 1 }
+	situation:bismarck_whose_sea.var:bismarck_hs_mar_second ?= { is_subject = no num_of_ports >= 1 }
+}
+
+# Any scope: one ruler over both rivals, by union or by submission.
+bismarck_hs_mar_rivals_joined = {
+	situation:bismarck_whose_sea.var:bismarck_hs_mar_first ?= {
+		OR = {
+			in_union_with = situation:bismarck_whose_sea.var:bismarck_hs_mar_second
+			is_subject_or_below_of = situation:bismarck_whose_sea.var:bismarck_hs_mar_second
+			situation:bismarck_whose_sea.var:bismarck_hs_mar_second ?= {
+				is_subject_or_below_of = situation:bismarck_whose_sea.var:bismarck_hs_mar_first
+			}
+		}
+	}
+}

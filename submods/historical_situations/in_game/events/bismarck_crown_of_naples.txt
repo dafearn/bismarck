@@ -1,0 +1,1317 @@
+﻿namespace = bismarck_hs_nap
+
+# The Crown of Naples. See docs/AGENT_SITUATION_CROWN_OF_NAPLES.md.
+# 1-4 opening  10-13 the Pope  20-21 claim in arms  25-27 sale of a claim
+# 30-37 adoption and testament  40-42 Avignon  45-46 backers  50-51 terms
+# 60-64 stories  70-71 Naples outlasts them  75-79 endings  80 unpaid tribute
+
+bismarck_hs_nap.1 = { # Naples: the contest opens
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.1.title
+	desc = bismarck_hs_nap.1.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.1.a
+		ai_chance = { base = 50 }
+		bismarck_hs_nap_win_barons = { amount = 3 }
+	}
+	option = {
+		name = bismarck_hs_nap.1.b
+		ai_chance = { base = 40 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_hs_nap.2 = { # Claimants: the contest opens
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.2.title
+	desc = bismarck_hs_nap.2.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.2.a
+		ai_chance = { base = 60 }
+		bismarck_hs_nap_win_barons = { amount = 3 }
+	}
+	option = {
+		name = bismarck_hs_nap.2.b
+		ai_chance = { base = 30 }
+		add_prestige = prestige_mild_bonus
+	}
+	option = {
+		name = bismarck_hs_nap.2.c
+		ai_chance = { base = 5 }
+		set_variable = bismarck_hs_nap_gave_up_claim
+		bismarck_hs_nap_remove_claimant = yes
+		custom_tooltip = bismarck_hs_nap_withdraw_tt
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_hs_nap.3 = { # Backers: the contest opens
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.3.title
+	desc = bismarck_hs_nap.3.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.3.a
+		ai_chance = { base = 60 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = 2 min = 20 max = 200 }
+	}
+	option = {
+		name = bismarck_hs_nap.3.b
+		ai_chance = { base = 40 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_nap.4 = { # Pope: the contest opens
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.4.title
+	desc = bismarck_hs_nap.4.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.4.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+	}
+	option = {
+		name = bismarck_hs_nap.4.b
+		ai_chance = { base = 50 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = 2 min = 20 max = 200 }
+	}
+}
+
+bismarck_hs_nap.10 = { # Pope: a petition for the crown
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.10.title
+	desc = bismarck_hs_nap.10.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = religious
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.10.a
+		ai_chance = { base = 40
+			modifier = {
+				factor = 2
+				opinion = { target = scope:bismarck_hs_nap_claimant value > 50 }
+			}
+			modifier = {
+				factor = 0.3
+				opinion = { target = scope:bismarck_hs_nap_claimant value < 0 }
+		} }
+		scope:bismarck_hs_nap_claimant = {
+			bismarck_hs_nap_pay = { to = c:PAP amount = scope:bismarck_hs_nap_price }
+			bismarck_hs_nap_crown = yes
+			bismarck_hs_nap_win_barons = { amount = 8 }
+			trigger_event_non_silently = { id = bismarck_hs_nap.11 }
+		}
+	}
+	option = {
+		name = bismarck_hs_nap.10.b
+		ai_chance = { base = 30 }
+		custom_tooltip = bismarck_hs_nap_double_price_tt
+		hidden_effect = {
+			save_scope_value_as = {
+				name = bismarck_hs_nap_price
+				value = {
+					value = scope:bismarck_hs_nap_price
+					multiply = 2
+				}
+			}
+			scope:bismarck_hs_nap_claimant = { trigger_event_non_silently = { id = bismarck_hs_nap.12 } }
+		}
+	}
+	option = {
+		name = bismarck_hs_nap.10.c
+		ai_chance = { base = 30 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_hs_nap_claimant = { trigger_event_non_silently = { id = bismarck_hs_nap.13 } }
+	}
+}
+
+bismarck_hs_nap.11 = { # Claimant: crowned
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.11.title
+	desc = bismarck_hs_nap.11.desc
+	outcome = positive
+	illustration_tags = {
+		10 = religious
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.11.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_nap.12 = { # Claimant: the Pope wants double
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.12.title
+	desc = bismarck_hs_nap.12.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = religious
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.12.a
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_can_pay_tt
+				gold >= scope:bismarck_hs_nap_price
+			}
+		}
+		ai_chance = { base = 50
+			modifier = {
+				factor = 0.2
+				gold < { value = scope:bismarck_hs_nap_price multiply = 1.5 }
+		} }
+		bismarck_hs_nap_pay = { to = c:PAP amount = scope:bismarck_hs_nap_price }
+		bismarck_hs_nap_crown = yes
+		bismarck_hs_nap_win_barons = { amount = 8 }
+	}
+	option = {
+		name = bismarck_hs_nap.12.b
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_no_change_tt
+	}
+}
+
+bismarck_hs_nap.13 = { # Claimant: refused
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.13.title
+	desc = bismarck_hs_nap.13.desc
+	outcome = negative
+	illustration_tags = {
+		10 = religious
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.13.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_no_change_tt
+	}
+}
+
+bismarck_hs_nap.20 = { # Target: a claim in arms is announced
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.20.title
+	desc = bismarck_hs_nap.20.desc
+	outcome = negative
+	illustration_tags = {
+		10 = military
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.20.a
+		ai_chance = { base = 50 }
+		add_army_tradition = 2
+	}
+	option = {
+		name = bismarck_hs_nap.20.b
+		ai_chance = { base = 50 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_hs_nap.21 = { # Claimant: the notice has run out
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.21.title
+	desc = bismarck_hs_nap.21.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = military
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.21.a
+		ai_chance = { base = 80 }
+		if = {
+			limit = { exists = scope:bismarck_hs_nap_defender }
+			add_casus_belli = {
+				target = scope:bismarck_hs_nap_defender
+				type = casus_belli:bismarck_hs_nap_cb
+				years = 5
+			}
+		}
+		else = { custom_tooltip = bismarck_hs_nap_no_change_tt }
+	}
+	option = {
+		name = bismarck_hs_nap.21.b
+		ai_chance = { base = 20 }
+		remove_variable = bismarck_hs_nap_notice
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_hs_nap_defender ?= { add_opinion = { target = root modifier = bismarck_hs_nap_withdrew_claim } }
+	}
+}
+
+bismarck_hs_nap.25 = { # Buyer: a claim for sale
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.25.title
+	desc = bismarck_hs_nap.25.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.25.a
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_can_pay_tt
+				gold >= scope:bismarck_hs_nap_price
+			}
+			scope:bismarck_hs_nap_seller ?= { bismarck_hs_nap_is_claimant = yes }
+		}
+		ai_chance = { base = 60
+			modifier = {
+				factor = 0.2
+				gold < { value = scope:bismarck_hs_nap_price multiply = 1.5 }
+		} }
+		bismarck_hs_nap_pay = { to = scope:bismarck_hs_nap_seller amount = scope:bismarck_hs_nap_price }
+		custom_tooltip = bismarck_hs_nap_buy_claim_tt
+		hidden_effect = {
+			set_local_variable = { name = bismarck_hs_nap_bought value = 0 }
+			scope:bismarck_hs_nap_seller = {
+				if = {
+					limit = { has_variable = bismarck_hs_nap_barons }
+					set_local_variable = { name = bismarck_hs_nap_bought value = var:bismarck_hs_nap_barons }
+				}
+				set_variable = bismarck_hs_nap_gave_up_claim
+				bismarck_hs_nap_remove_claimant = yes
+				trigger_event_non_silently = { id = bismarck_hs_nap.26 }
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_nap_barons }
+				change_variable = { name = bismarck_hs_nap_barons add = local_var:bismarck_hs_nap_bought }
+			}
+			bismarck_hs_nap_recount = yes
+		}
+	}
+	option = {
+		name = bismarck_hs_nap.25.b
+		ai_chance = { base = 40 }
+		scope:bismarck_hs_nap_seller ?= { trigger_event_non_silently = { id = bismarck_hs_nap.27 } }
+	}
+}
+
+bismarck_hs_nap.26 = { # Seller: sold
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.26.title
+	desc = bismarck_hs_nap.26.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.26.a
+		ai_chance = { base = 50 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_hs_nap.27 = { # Seller: no sale
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.27.title
+	desc = bismarck_hs_nap.27.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.27.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_no_change_tt
+	}
+}
+
+bismarck_hs_nap.30 = { # Claimant: offered adoption
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.30.title
+	desc = bismarck_hs_nap.30.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.30.a
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_can_pay_tt
+				gold >= scope:bismarck_hs_nap_price
+			}
+			bismarck_hs_nap_is_claimant = yes
+			c:NAP ?= { is_subject = no }
+		}
+		ai_chance = { base = 70
+			modifier = {
+				factor = 0.2
+				gold < { value = scope:bismarck_hs_nap_price multiply = 1.5 }
+		} }
+		bismarck_hs_nap_pay = { to = c:NAP amount = scope:bismarck_hs_nap_price }
+		bismarck_hs_nap_win_barons = { amount = 5 }
+		custom_tooltip = bismarck_hs_nap_adopted_tt
+		hidden_effect = {
+			save_scope_as = bismarck_hs_nap_claimant
+			set_variable = { name = bismarck_hs_nap_paid_for_promise value = scope:bismarck_hs_nap_price }
+			c:NAP = {
+				if = {
+					limit = { exists = var:bismarck_hs_nap_heir }
+					set_variable = { name = bismarck_hs_nap_second_heir value = scope:bismarck_hs_nap_claimant }
+				}
+				else = { set_variable = { name = bismarck_hs_nap_heir value = scope:bismarck_hs_nap_claimant } }
+				trigger_event_non_silently = { id = bismarck_hs_nap.31 }
+			}
+		}
+	}
+	option = {
+		name = bismarck_hs_nap.30.b
+		ai_chance = { base = 30 }
+		c:NAP ?= { trigger_event_non_silently = { id = bismarck_hs_nap.34 } }
+	}
+}
+
+bismarck_hs_nap.31 = { # Naples: the adoption is accepted
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.31.title
+	desc = bismarck_hs_nap.31.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.31.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_promise_made_tt
+	}
+}
+
+bismarck_hs_nap.32 = { # Naples: the second promise is discovered
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.32.title
+	desc = bismarck_hs_nap.32.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.32.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_penalty
+		hidden_effect = {
+			remove_variable = bismarck_hs_nap_second_heir
+			scope:bismarck_hs_nap_second = { trigger_event_non_silently = { id = bismarck_hs_nap.33 } }
+		}
+		custom_tooltip = bismarck_hs_nap_drop_second_tt
+	}
+	option = {
+		name = bismarck_hs_nap.32.b
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_penalty
+		hidden_effect = {
+			save_scope_as = bismarck_hs_nap_swap
+			set_variable = { name = bismarck_hs_nap_heir value = scope:bismarck_hs_nap_second }
+			remove_variable = bismarck_hs_nap_second_heir
+			scope:bismarck_hs_nap_claimant = { trigger_event_non_silently = { id = bismarck_hs_nap.33 } }
+		}
+		custom_tooltip = bismarck_hs_nap_drop_first_tt
+	}
+}
+
+bismarck_hs_nap.33 = { # Claimant: cast aside
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.33.title
+	desc = bismarck_hs_nap.33.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		if = {
+			limit = { has_variable = bismarck_hs_nap_paid_for_promise }
+			save_scope_value_as = { name = bismarck_hs_nap_refund value = var:bismarck_hs_nap_paid_for_promise }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nap.33.a
+		ai_chance = { base = 60 }
+		bismarck_hs_nap_give_notice = { against = c:NAP }
+	}
+	option = {
+		name = bismarck_hs_nap.33.b
+		trigger = {
+			has_variable = bismarck_hs_nap_paid_for_promise
+		}
+		ai_chance = { base = 40 }
+		c:NAP ?= { bismarck_hs_nap_pay = { to = root amount = scope:bismarck_hs_nap_refund } }
+		remove_variable = bismarck_hs_nap_paid_for_promise
+	}
+}
+
+bismarck_hs_nap.34 = { # Naples: the adoption is refused
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.34.title
+	desc = bismarck_hs_nap.34.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.34.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_no_change_tt
+	}
+}
+
+bismarck_hs_nap.35 = { # Naples: the testament
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.35.title
+	desc = bismarck_hs_nap.35.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.35.a
+		historical_option = yes
+		trigger = {
+			scope:bismarck_hs_nap_claimant ?= {
+				is_subject = no
+				NOT = { is_at_war_with = c:NAP }
+			}
+		}
+		ai_chance = { base = 30
+			modifier = {
+				factor = 2
+				opinion = { target = scope:bismarck_hs_nap_claimant value > 50 }
+			}
+			modifier = {
+				factor = 2
+				military_strength < scope:bismarck_hs_nap_claimant.military_strength
+			}
+			modifier = {
+				factor = 0.2
+				is_ai = no
+		} }
+		hidden_effect = { set_variable = { name = bismarck_hs_nap_union_with value = scope:bismarck_hs_nap_claimant } }
+		scope:bismarck_hs_nap_claimant = { create_union = c:NAP }
+		custom_tooltip = bismarck_hs_nap_union_can_end_tt
+		hidden_effect = {
+			scope:bismarck_hs_nap_claimant = { trigger_event_non_silently = { id = bismarck_hs_nap.36 } }
+		}
+		bismarck_hs_nap_finish = { result = heir }
+	}
+	option = {
+		name = bismarck_hs_nap.35.b
+		trigger = {
+			exists = scope:bismarck_hs_nap_second
+			scope:bismarck_hs_nap_second ?= {
+				is_subject = no
+				NOT = { is_at_war_with = c:NAP }
+			}
+		}
+		ai_chance = { base = 15 }
+		hidden_effect = { set_variable = { name = bismarck_hs_nap_union_with value = scope:bismarck_hs_nap_second } }
+		scope:bismarck_hs_nap_second = { create_union = c:NAP }
+		custom_tooltip = bismarck_hs_nap_union_can_end_tt
+		hidden_effect = {
+			scope:bismarck_hs_nap_second = { trigger_event_non_silently = { id = bismarck_hs_nap.36 } }
+		}
+		bismarck_hs_nap_finish = { result = heir }
+		hidden_effect = {
+			scope:bismarck_hs_nap_claimant ?= { trigger_event_non_silently = { id = bismarck_hs_nap.33 } }
+		}
+	}
+	option = {
+		name = bismarck_hs_nap.35.c
+		trigger = {
+			owns = location:lecce
+			scope:bismarck_hs_nap_claimant ?= {
+				is_subject = no
+				NOT = { is_at_war_with = c:NAP }
+			}
+		}
+		ai_chance = { base = 25 }
+		location:lecce = { change_location_owner = scope:bismarck_hs_nap_claimant }
+		bismarck_hs_nap_start_tribute = { to = scope:bismarck_hs_nap_claimant }
+		hidden_effect = {
+			scope:bismarck_hs_nap_claimant = { trigger_event_non_silently = { id = bismarck_hs_nap.37 } }
+		}
+		bismarck_hs_nap_finish = { result = heir }
+	}
+	option = {
+		name = bismarck_hs_nap.35.d
+		ai_chance = { base = 35 }
+		add_prestige = prestige_mild_penalty
+		bismarck_hs_nap_win_barons = { amount = 5 }
+		hidden_effect = {
+			remove_variable = bismarck_hs_nap_heir
+			remove_variable = bismarck_hs_nap_second_heir
+			scope:bismarck_hs_nap_claimant ?= { trigger_event_non_silently = { id = bismarck_hs_nap.33 } }
+			if = {
+				limit = { exists = scope:bismarck_hs_nap_second }
+				scope:bismarck_hs_nap_second = { trigger_event_non_silently = { id = bismarck_hs_nap.33 } }
+			}
+		}
+		custom_tooltip = bismarck_hs_nap_set_aside_tt
+	}
+}
+
+bismarck_hs_nap.36 = { # Heir: the crowns are joined
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.36.title
+	desc = bismarck_hs_nap.36.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.36.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_nap.37 = { # Heir: bought off
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.37.title
+	desc = bismarck_hs_nap.37.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.37.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_no_change_tt
+	}
+}
+
+bismarck_hs_nap.40 = { # Pope: Avignon for sale
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.40.title
+	desc = bismarck_hs_nap.40.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = religious
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.40.a
+		historical_option = yes
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_can_pay_tt
+				gold >= scope:bismarck_hs_nap_price
+			}
+			c:PRO ?= { has_core = location:avignon }
+		}
+		ai_chance = { base = 70
+			modifier = {
+				factor = 0.2
+				gold < { value = scope:bismarck_hs_nap_price multiply = 1.5 }
+		} }
+		bismarck_hs_nap_pay = { to = c:NAP amount = scope:bismarck_hs_nap_price }
+		location:avignon = { remove_core = c:PRO }
+		add_prestige = prestige_mild_bonus
+		hidden_effect = {
+			c:NAP ?= { trigger_event_non_silently = { id = bismarck_hs_nap.41 } }
+		}
+	}
+	option = {
+		name = bismarck_hs_nap.40.b
+		ai_chance = { base = 30 }
+		c:NAP ?= { trigger_event_non_silently = { id = bismarck_hs_nap.42 } }
+	}
+}
+
+bismarck_hs_nap.41 = { # Naples: Avignon sold
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.41.title
+	desc = bismarck_hs_nap.41.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.41.a
+		ai_chance = { base = 60 }
+		add_country_modifier = { modifier = bismarck_hs_nap_hired_captains years = 2 mode = add_and_extend }
+	}
+	option = {
+		name = bismarck_hs_nap.41.b
+		ai_chance = { base = 40 }
+		bismarck_hs_nap_win_barons = { amount = 5 }
+	}
+}
+
+bismarck_hs_nap.42 = { # Naples: the Pope declines
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.42.title
+	desc = bismarck_hs_nap.42.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.42.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_no_change_tt
+	}
+}
+
+bismarck_hs_nap.45 = { # Side: captains for hire
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.45.title
+	desc = bismarck_hs_nap.45.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = military
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.45.a
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_can_pay_tt
+				gold >= scope:bismarck_hs_nap_price
+			}
+		}
+		ai_chance = { base = 60
+			modifier = {
+				factor = 0.2
+				gold < { value = scope:bismarck_hs_nap_price multiply = 1.5 }
+		} }
+		bismarck_hs_nap_pay = { to = scope:bismarck_hs_nap_seller amount = scope:bismarck_hs_nap_price }
+		add_country_modifier = { modifier = bismarck_hs_nap_hired_captains years = 2 mode = add_and_extend }
+		bismarck_hs_nap_win_barons = { amount = 4 }
+		scope:bismarck_hs_nap_seller ?= { add_opinion = { target = root modifier = bismarck_hs_nap_good_business } }
+	}
+	option = {
+		name = bismarck_hs_nap.45.b
+		ai_chance = { base = 40 }
+		custom_tooltip = bismarck_hs_nap_no_change_tt
+	}
+}
+
+bismarck_hs_nap.46 = { # Side: ships and roads
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.46.title
+	desc = bismarck_hs_nap.46.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.46.a
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_nap_can_pay_tt
+				gold >= scope:bismarck_hs_nap_price
+			}
+			exists = scope:bismarck_hs_nap_seller
+		}
+		ai_chance = { base = 55
+			modifier = {
+				factor = 0.2
+				gold < { value = scope:bismarck_hs_nap_price multiply = 1.5 }
+		} }
+		bismarck_hs_nap_pay = { to = scope:bismarck_hs_nap_seller amount = scope:bismarck_hs_nap_price }
+		create_relation = { first = scope:bismarck_hs_nap_seller second = root type = relation_type:military_access years = 5 }
+		create_relation = { first = scope:bismarck_hs_nap_seller second = root type = relation_type:fleet_basing_rights years = 5 }
+		scope:bismarck_hs_nap_seller ?= { add_opinion = { target = root modifier = bismarck_hs_nap_good_business } }
+	}
+	option = {
+		name = bismarck_hs_nap.46.b
+		ai_chance = { base = 45 }
+		custom_tooltip = bismarck_hs_nap_no_change_tt
+	}
+}
+
+bismarck_hs_nap.50 = { # Naples: the Pope's candidate is ahead
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.50.title
+	desc = bismarck_hs_nap.50.desc
+	outcome = negative
+	illustration_tags = {
+		10 = religious
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.50.a
+		trigger = {
+			exists = scope:bismarck_hs_nap_claimant
+		}
+		ai_chance = { base = 50 }
+		bismarck_hs_nap_start_tribute = { to = scope:bismarck_hs_nap_claimant }
+		add_country_modifier = { modifier = bismarck_hs_nap_crown_secured years = 10 mode = add_and_extend }
+		hidden_effect = {
+			scope:bismarck_hs_nap_claimant = { trigger_event_non_silently = { id = bismarck_hs_nap.51 } }
+		}
+		bismarck_hs_nap_finish = { result = pope }
+	}
+	option = {
+		name = bismarck_hs_nap.50.b
+		trigger = {
+			exists = scope:bismarck_hs_nap_claimant
+			owns = location:lecce
+		}
+		ai_chance = { base = 20 }
+		location:lecce = { change_location_owner = scope:bismarck_hs_nap_claimant }
+		add_country_modifier = { modifier = bismarck_hs_nap_crown_secured years = 10 mode = add_and_extend }
+		hidden_effect = {
+			scope:bismarck_hs_nap_claimant = { trigger_event_non_silently = { id = bismarck_hs_nap.51 } }
+		}
+		bismarck_hs_nap_finish = { result = pope }
+	}
+	option = {
+		name = bismarck_hs_nap.50.c
+		ai_chance = { base = 30 }
+		bismarck_hs_nap_win_barons = { amount = 8 }
+		scope:bismarck_hs_nap_claimant ?= { bismarck_hs_nap_give_notice = { against = c:NAP } }
+	}
+}
+
+bismarck_hs_nap.51 = { # Claimant: Naples accepts terms
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.51.title
+	desc = bismarck_hs_nap.51.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.51.a
+		ai_chance = { base = 50 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_nap.60 = { # Naples: two purses
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.60.title
+	desc = bismarck_hs_nap.60.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		hidden_effect = { set_variable = { name = bismarck_hs_nap_story_60 value = yes years = 15 } }
+	}
+
+	option = {
+		name = bismarck_hs_nap.60.a
+		ai_chance = { base = 50 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = -3 max = -30 }
+		bismarck_hs_nap_win_barons = { amount = 5 }
+	}
+	option = {
+		name = bismarck_hs_nap.60.b
+		ai_chance = { base = 50 }
+		bismarck_hs_nap_lose_barons = { amount = 3 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_hs_nap.61 = { # Naples: the black banner
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.61.title
+	desc = bismarck_hs_nap.61.desc
+	outcome = negative
+	illustration_tags = {
+		10 = military
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		hidden_effect = { set_variable = { name = bismarck_hs_nap_story_61 value = yes years = 15 } }
+	}
+
+	option = {
+		name = bismarck_hs_nap.61.a
+		ai_chance = { base = 50 }
+		add_stability = stability_weak_penalty
+		bismarck_hs_nap_win_barons = { amount = 5 }
+	}
+	option = {
+		name = bismarck_hs_nap.61.b
+		ai_chance = { base = 50 }
+		bismarck_hs_nap_lose_barons = { amount = 3 }
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+bismarck_hs_nap.62 = { # Naples: the prince of Taranto
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.62.title
+	desc = bismarck_hs_nap.62.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		hidden_effect = { set_variable = { name = bismarck_hs_nap_story_62 value = yes years = 15 } }
+	}
+
+	option = {
+		name = bismarck_hs_nap.62.a
+		ai_chance = { base = 45 }
+		bismarck_hs_nap_win_barons = { amount = 8 }
+		add_country_modifier = { modifier = bismarck_hs_nap_granted_fiefs years = 5 mode = add_and_extend }
+	}
+	option = {
+		name = bismarck_hs_nap.62.b
+		ai_chance = { base = 35 }
+		bismarck_hs_nap_lose_barons = { amount = 5 }
+		add_legitimacy = 5
+	}
+	option = {
+		name = bismarck_hs_nap.62.c
+		ai_chance = { base = 20 }
+		add_gold = { value = monthly_income_trade_and_tax multiply = -5 max = -60 }
+		bismarck_hs_nap_win_barons = { amount = 5 }
+	}
+}
+
+bismarck_hs_nap.63 = { # Naples: Sicilian grain
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.63.title
+	desc = bismarck_hs_nap.63.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = navy
+		10 = exterior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:nobles_estate }
+		hidden_effect = { set_variable = { name = bismarck_hs_nap_story_63 value = yes years = 15 } }
+		save_scope_value_as = { name = bismarck_hs_nap_price value = bismarck_hs_nap_grain_price }
+	}
+
+	option = {
+		name = bismarck_hs_nap.63.a
+		trigger = {
+			location:palermo.owner ?= { NOT = { is_at_war_with = root } }
+		}
+		ai_chance = { base = 50 }
+		bismarck_hs_nap_pay = { to = location:palermo.owner amount = scope:bismarck_hs_nap_price }
+		bismarck_hs_nap_win_barons = { amount = 3 }
+	}
+	option = {
+		name = bismarck_hs_nap.63.b
+		ai_chance = { base = 30 }
+		add_stability = stability_weak_penalty
+	}
+	option = {
+		name = bismarck_hs_nap.63.c
+		ai_chance = { base = 20 }
+		bismarck_hs_nap_lose_barons = { amount = 3 }
+		location:palermo.owner ?= { bismarck_hs_nap_win_barons = { amount = 3 } }
+	}
+}
+
+bismarck_hs_nap.64 = { # Naples: the hermit
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.64.title
+	desc = bismarck_hs_nap.64.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = religious
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:clergy_estate background = estate_type:nobles_estate }
+		hidden_effect = { set_variable = { name = bismarck_hs_nap_story_64 value = yes years = 15 } }
+	}
+
+	option = {
+		name = bismarck_hs_nap.64.a
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { estate = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		bismarck_hs_nap_win_barons = { amount = 3 }
+	}
+	option = {
+		name = bismarck_hs_nap.64.b
+		ai_chance = { base = 50 }
+		add_estate_satisfaction = { estate = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_legitimacy = 5
+	}
+}
+
+bismarck_hs_nap.70 = { # Naples: outlasted them all
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.70.title
+	desc = bismarck_hs_nap.70.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.70.a
+		trigger = {
+			location:palermo.owner ?= {
+				NOT = { this = root }
+				is_subject = no
+			}
+		}
+		ai_chance = { base = 60 }
+		add_country_modifier = { modifier = bismarck_hs_nap_crown_secured years = 20 mode = add_and_extend }
+		custom_tooltip = bismarck_hs_nap_demand_homage_tt
+		hidden_effect = {
+			location:palermo.owner = { trigger_event_non_silently = { id = bismarck_hs_nap.71 } }
+		}
+	}
+	option = {
+		name = bismarck_hs_nap.70.b
+		ai_chance = { base = 40 }
+		add_country_modifier = { modifier = bismarck_hs_nap_crown_secured years = 20 mode = add_and_extend }
+		add_stability = stability_weak_bonus
+	}
+}
+
+bismarck_hs_nap.71 = { # Sicily: Naples demands homage
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.71.title
+	desc = bismarck_hs_nap.71.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.71.a
+		trigger = {
+			exists = c:NAP
+		}
+		ai_chance = { base = 35 }
+		bismarck_hs_nap_start_tribute = { to = c:NAP }
+	}
+	option = {
+		name = bismarck_hs_nap.71.b
+		ai_chance = { base = 65 }
+		add_prestige = prestige_mild_bonus
+		c:NAP ?= { bismarck_hs_nap_give_notice = { against = root } }
+	}
+}
+
+bismarck_hs_nap.75 = { # Everyone: pope
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.75.title
+	desc = bismarck_hs_nap.75.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.75.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_contest_over_tt
+	}
+}
+
+bismarck_hs_nap.76 = { # Everyone: heir
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.76.title
+	desc = bismarck_hs_nap.76.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.76.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_contest_over_tt
+	}
+}
+
+bismarck_hs_nap.77 = { # Everyone: war
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.77.title
+	desc = bismarck_hs_nap.77.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.77.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_contest_over_tt
+	}
+}
+
+bismarck_hs_nap.78 = { # Everyone: naples
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.78.title
+	desc = bismarck_hs_nap.78.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.78.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_contest_over_tt
+	}
+}
+
+bismarck_hs_nap.79 = { # Everyone: lapse
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.79.title
+	desc = bismarck_hs_nap.79.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.79.a
+		ai_chance = { base = 50 }
+		custom_tooltip = bismarck_hs_nap_contest_over_tt
+	}
+}
+
+bismarck_hs_nap.80 = { # Receiver: the tribute stops
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nap.80.title
+	desc = bismarck_hs_nap.80.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:nobles_estate }
+	}
+
+	option = {
+		name = bismarck_hs_nap.80.a
+		ai_chance = { base = 60 }
+		bismarck_hs_nap_give_notice = { against = scope:bismarck_hs_nap_payer }
+	}
+	option = {
+		name = bismarck_hs_nap.80.b
+		ai_chance = { base = 40 }
+		add_prestige = prestige_mild_penalty
+	}
+}

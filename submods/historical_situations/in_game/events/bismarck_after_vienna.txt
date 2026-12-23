@@ -1,0 +1,978 @@
+﻿namespace = bismarck_hs_vie
+
+# The empire, at the start.
+bismarck_hs_vie.1 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.1.title
+	desc = bismarck_hs_vie.1.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+	}
+
+	option = {
+		name = bismarck_hs_vie.1.a
+		ai_chance = {
+			base = 60
+		}
+		add_stability = stability_weak_penalty
+		custom_tooltip = bismarck_hs_vie_pressure_less_5_tt
+		hidden_effect = { situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = -5 } } }
+	}
+
+	option = {
+		name = bismarck_hs_vie.1.b
+		ai_chance = {
+			base = 40
+		}
+		add_prestige = prestige_mild_bonus
+		add_army_tradition = army_tradition_weak_penalty
+	}
+}
+
+# Every Christian state near the empire: swear and mark land, or stay out.
+bismarck_hs_vie.2 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.2.title
+	desc = bismarck_hs_vie.2.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		bismarck_hs_vie_eligible = yes
+		NOT = { has_variable = bismarck_hs_vie_front }
+	}
+
+	option = {
+		name = bismarck_hs_vie.2.a
+		trigger = {
+			situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= {
+				any_owned_location = { bismarck_hs_vie_in_danube = yes is_capital = no }
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 6
+				capital ?= { OR = { bismarck_hs_vie_in_danube = yes region = region:south_german_region } }
+			}
+			modifier = {
+				factor = 4
+				any_owned_location = { OR = { bismarck_hs_vie_in_danube = yes region = region:south_german_region } }
+			}
+		}
+		bismarck_hs_vie_swear = { FRONT = 1 }
+	}
+
+	option = {
+		name = bismarck_hs_vie.2.b
+		trigger = {
+			situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= {
+				any_owned_location = { bismarck_hs_vie_in_sea = yes is_capital = no }
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 6
+				capital ?= { OR = { bismarck_hs_vie_in_sea = yes region = region:italy_region } }
+			}
+			modifier = {
+				factor = 4
+				any_owned_location = { OR = { bismarck_hs_vie_in_sea = yes region = region:italy_region } }
+			}
+		}
+		bismarck_hs_vie_swear = { FRONT = 2 }
+	}
+
+	option = {
+		name = bismarck_hs_vie.2.c
+		trigger = {
+			situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= {
+				any_owned_location = { bismarck_hs_vie_in_black_sea = yes is_capital = no }
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 6
+				capital ?= { OR = { bismarck_hs_vie_in_black_sea = yes region = region:russian_region } }
+			}
+			modifier = {
+				factor = 4
+				any_owned_location = { OR = { bismarck_hs_vie_in_black_sea = yes region = region:russian_region } }
+			}
+		}
+		bismarck_hs_vie_swear = { FRONT = 3 }
+	}
+
+	option = {
+		name = bismarck_hs_vie.2.d
+		trigger = {
+			situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= {
+				any_owned_location = { bismarck_hs_vie_in_caucasus = yes is_capital = no }
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 6
+				capital ?= { bismarck_hs_vie_in_caucasus = yes }
+			}
+			modifier = {
+				factor = 4
+				any_owned_location = { bismarck_hs_vie_in_caucasus = yes }
+			}
+		}
+		bismarck_hs_vie_swear = { FRONT = 4 }
+	}
+
+	option = {
+		name = bismarck_hs_vie.2.e
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+bismarck_hs_vie.3 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.3.title
+	desc = bismarck_hs_vie.3.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_claimant
+		is_situation_active = situation:bismarck_after_vienna
+	}
+
+	option = {
+		name = bismarck_hs_vie.3.a
+	}
+}
+
+# Six months after the oath.
+bismarck_hs_vie.4 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.4.title
+	desc = bismarck_hs_vie.4.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		bismarck_hs_vie_is_member = yes
+		exists = situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan
+	}
+
+	option = {
+		name = bismarck_hs_vie.4.a
+		add_casus_belli = { target = situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan type = casus_belli:cb_bismarck_hs_vie_holy_league years = 15 }
+		hidden_effect = { set_variable = { name = bismarck_hs_vie_ready value = 1 } }
+	}
+}
+
+# A member that swore but does not fight.
+bismarck_hs_vie.12 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.12.title
+	desc = bismarck_hs_vie.12.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_comrade_calling
+		bismarck_hs_vie_is_member = yes
+		bismarck_hs_vie_is_fighting = no
+		scope:bismarck_hs_vie_comrade_calling = { bismarck_hs_vie_is_fighting = yes }
+	}
+
+	option = {
+		name = bismarck_hs_vie.12.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 at_war = yes }
+		}
+		bismarck_hs_vie_march = yes
+		scope:bismarck_hs_vie_comrade_calling = { add_opinion = { target = root modifier = bismarck_hs_vie_answered_call } }
+	}
+
+	option = {
+		name = bismarck_hs_vie.12.b
+		ai_chance = {
+			base = 40
+		}
+		custom_tooltip = bismarck_hs_vie_half_ledger_tt
+		hidden_effect = { change_variable = { name = bismarck_hs_vie_ledger multiply = 0.5 } }
+		scope:bismarck_hs_vie_comrade_calling = { add_opinion = { target = root modifier = bismarck_hs_vie_ignored_call } }
+	}
+}
+
+# The empire, asked to a congress.
+bismarck_hs_vie.20 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.20.title
+	desc = bismarck_hs_vie.20.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		bismarck_hs_vie_is_sultan = yes
+		exists = scope:bismarck_hs_vie_caller
+	}
+
+	option = {
+		name = bismarck_hs_vie.20.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 2 situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure >= 80 }
+		}
+		custom_tooltip = bismarck_hs_vie_sign_tt
+		hidden_effect = {
+			situation:bismarck_after_vienna = { set_variable = { name = bismarck_hs_vie_signed value = 1 } }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_vie.20.b
+		ai_chance = {
+			base = 40
+		}
+		custom_tooltip = bismarck_hs_vie_pressure_more_5_tt
+		hidden_effect = { situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = 5 } } }
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# The member with the longest page, asked for peace.
+bismarck_hs_vie.21 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.21.title
+	desc = bismarck_hs_vie.21.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		bismarck_hs_vie_is_member = yes
+	}
+
+	option = {
+		name = bismarck_hs_vie.21.a
+		ai_chance = {
+			base = 40
+			modifier = { factor = 3 situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure >= 60 }
+			modifier = { factor = 0.3 situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure < 30 }
+		}
+		custom_tooltip = bismarck_hs_vie_sign_tt
+		hidden_effect = {
+			situation:bismarck_after_vienna = { set_variable = { name = bismarck_hs_vie_signed value = 1 } }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_vie.21.b
+		ai_chance = {
+			base = 50
+		}
+		situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= { trigger_event_non_silently = bismarck_hs_vie.22 }
+	}
+}
+
+bismarck_hs_vie.22 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.22.title
+	desc = bismarck_hs_vie.22.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+	}
+
+	option = {
+		name = bismarck_hs_vie.22.a
+		add_prestige = prestige_weak_bonus
+		custom_tooltip = bismarck_hs_vie_pressure_less_3_tt
+		hidden_effect = { situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = -3 } } }
+	}
+}
+
+# A member whose war ended while others fight. The war leader may have made peace for it, so it can go back.
+bismarck_hs_vie.30 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.30.title
+	desc = bismarck_hs_vie.30.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		bismarck_hs_vie_is_member = yes
+		bismarck_hs_vie_is_fighting = no
+		bismarck_hs_vie_others_fighting = yes
+	}
+
+	option = {
+		name = bismarck_hs_vie.30.a
+		ai_chance = {
+			base = 50
+		}
+		bismarck_hs_vie_march = yes
+	}
+
+	option = {
+		name = bismarck_hs_vie.30.b
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 war_exhaustion >= 8 }
+		}
+		bismarck_hs_vie_break_oath = yes
+	}
+}
+
+bismarck_hs_vie.32 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.32.title
+	desc = bismarck_hs_vie.32.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_breaker
+	}
+
+	option = {
+		name = bismarck_hs_vie.32.a
+	}
+}
+
+# A member, offered a separate peace.
+bismarck_hs_vie.40 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.40.title
+	desc = bismarck_hs_vie.40.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		exists = scope:bismarck_hs_vie_buyer
+		bismarck_hs_vie_is_member = yes
+		bismarck_hs_vie_is_fighting = yes
+	}
+
+	option = {
+		name = bismarck_hs_vie.40.a
+		trigger = {
+			scope:bismarck_hs_vie_buyer = { gold >= root.bismarck_hs_vie_year }
+		}
+		ai_chance = {
+			base = 25
+			modifier = { factor = 3 war_exhaustion >= 8 }
+		}
+		scope:bismarck_hs_vie_buyer = { add_gold = { value = root.bismarck_hs_vie_year multiply = -1 } }
+		add_gold = bismarck_hs_vie_year
+		leave_all_wars_with = scope:bismarck_hs_vie_buyer
+		add_truce_with = { target = scope:bismarck_hs_vie_buyer years = 5 mutual = yes }
+		if = {
+			limit = { bismarck_hs_vie_others_fighting = yes }
+			bismarck_hs_vie_break_oath = yes
+		}
+		else = {
+			custom_tooltip = bismarck_hs_vie_leave_quietly_tt
+			hidden_effect = { bismarck_hs_vie_forget_oath = yes }
+		}
+		hidden_effect = {
+			situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = -8 } }
+		}
+		scope:bismarck_hs_vie_buyer = {
+			add_opinion = { target = root modifier = bismarck_hs_vie_bought }
+			trigger_event_non_silently = bismarck_hs_vie.41
+		}
+	}
+
+	option = {
+		name = bismarck_hs_vie.40.b
+		ai_chance = {
+			base = 50
+		}
+		add_prestige = prestige_weak_bonus
+		custom_tooltip = bismarck_hs_vie_ledger_plus_3_tt
+		hidden_effect = { bismarck_hs_vie_write_down = { AMOUNT = 3 } }
+		scope:bismarck_hs_vie_buyer = { trigger_event_non_silently = bismarck_hs_vie.42 }
+	}
+}
+
+bismarck_hs_vie.41 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.41.title
+	desc = bismarck_hs_vie.41.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_bought_one
+	}
+
+	option = {
+		name = bismarck_hs_vie.41.a
+	}
+}
+
+bismarck_hs_vie.42 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.42.title
+	desc = bismarck_hs_vie.42.desc
+	outcome = negative
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_bought_one
+	}
+
+	option = {
+		name = bismarck_hs_vie.42.a
+	}
+}
+
+# A Christian great power behind the League.
+bismarck_hs_vie.45 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.45.title
+	desc = bismarck_hs_vie.45.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		exists = scope:bismarck_hs_vie_buyer
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hs_vie_rhine_friend
+	}
+
+	option = {
+		name = bismarck_hs_vie.45.a
+		trigger = {
+			scope:bismarck_hs_vie_buyer = { gold >= bismarck_hs_vie_half_year }
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 opinion = { target = scope:bismarck_hs_vie_buyer value >= 0 } }
+			modifier = { factor = 0.3 at_war = yes }
+		}
+		scope:bismarck_hs_vie_buyer = { add_gold = { value = bismarck_hs_vie_half_year multiply = -1 } }
+		add_gold = scope:bismarck_hs_vie_buyer.bismarck_hs_vie_half_year
+		if = {
+			limit = { scope:bismarck_hs_vie_buyer = { has_markets = yes NOT = { giving_scripted_relation = { type = relation_type:tariff_exemption target = root } } } }
+			create_relation = {
+				type = relation_type:tariff_exemption
+				first = scope:bismarck_hs_vie_buyer
+				second = root
+				years = 20
+			}
+		}
+		hidden_effect = {
+			set_variable = { name = bismarck_hs_vie_rhine value = 1 }
+			ordered_country = {
+				limit = {
+					bismarck_hs_vie_is_member = yes
+					NOT = { is_allied_with = { target = root } }
+					NOT = { is_at_war_with = root }
+					OR = {
+						is_neighbor_of = root
+						is_rival_of = root
+						root = { is_rival_of = prev }
+					}
+				}
+				order_by = var:bismarck_hs_vie_ledger
+				max = 1
+				check_range_bounds = no
+				save_scope_as = bismarck_hs_vie_rhine_target
+			}
+			situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = -5 } }
+		}
+		if = {
+			limit = { exists = scope:bismarck_hs_vie_rhine_target }
+			bismarck_hs_vie_give_notice = { AGAINST = scope:bismarck_hs_vie_rhine_target }
+		}
+		scope:bismarck_hs_vie_buyer = {
+			add_opinion = { target = root modifier = bismarck_hs_vie_rhine }
+			trigger_event_non_silently = bismarck_hs_vie.48
+		}
+	}
+
+	option = {
+		name = bismarck_hs_vie.45.b
+		ai_chance = {
+			base = 60
+		}
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_hs_vie_buyer = { add_opinion = { target = root modifier = bismarck_hs_vie_refused_us } }
+	}
+}
+
+# Whoever was given six months of notice.
+bismarck_hs_vie.46 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.46.title
+	desc = bismarck_hs_vie.46.desc
+	outcome = negative
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_claimant
+		exists = scope:bismarck_hs_vie_accused
+	}
+
+	option = {
+		name = bismarck_hs_vie.46.a
+		add_opinion = { target = scope:bismarck_hs_vie_claimant modifier = bismarck_hs_vie_knife }
+	}
+}
+
+# The end of the notice.
+bismarck_hs_vie.47 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.47.title
+	desc = bismarck_hs_vie.47.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_claimant
+		exists = scope:bismarck_hs_vie_accused
+		is_target_in_variable_list = { name = bismarck_hs_vie_grievances target = scope:bismarck_hs_vie_accused }
+		NOT = { is_at_war_with = scope:bismarck_hs_vie_accused }
+		NOT = { has_truce_with = scope:bismarck_hs_vie_accused }
+	}
+
+	option = {
+		name = bismarck_hs_vie.47.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.3 at_war = yes }
+		}
+		add_casus_belli = { target = scope:bismarck_hs_vie_accused type = casus_belli:cb_bismarck_hs_vie_grievance years = 2 }
+		hidden_effect = {
+			remove_list_variable = { name = bismarck_hs_vie_grievances target = scope:bismarck_hs_vie_accused }
+			bismarck_clear_war_intent = { TARGET = scope:bismarck_hs_vie_accused }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_vie.47.b
+		ai_chance = {
+			base = 40
+		}
+		add_prestige = prestige_weak_penalty
+		hidden_effect = {
+			remove_list_variable = { name = bismarck_hs_vie_grievances target = scope:bismarck_hs_vie_accused }
+			bismarck_clear_war_intent = { TARGET = scope:bismarck_hs_vie_accused }
+		}
+	}
+}
+
+bismarck_hs_vie.48 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.48.title
+	desc = bismarck_hs_vie.48.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_rhine_friend
+	}
+
+	option = {
+		name = bismarck_hs_vie.48.a
+	}
+}
+
+# Reforms at home.
+bismarck_hs_vie.50 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.50.title
+	desc = bismarck_hs_vie.50.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		bismarck_hs_vie_is_sultan = yes
+	}
+
+	option = {
+		name = bismarck_hs_vie.50.a
+		trigger = {
+			gold >= bismarck_hs_vie_half_year
+		}
+		ai_chance = {
+			base = 40
+		}
+		add_gold = { value = bismarck_hs_vie_half_year multiply = -1 }
+		add_country_modifier = { modifier = bismarck_hs_vie_new_army years = 5 mode = add_and_extend }
+		custom_tooltip = bismarck_hs_vie_pressure_less_5_tt
+		hidden_effect = { situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = -5 } } }
+	}
+
+	option = {
+		name = bismarck_hs_vie.50.b
+		ai_chance = {
+			base = 30
+		}
+		add_stability = stability_mild_penalty
+		add_country_modifier = { modifier = bismarck_hs_vie_counted_villages years = 5 mode = add_and_extend }
+		custom_tooltip = bismarck_hs_vie_pressure_less_5_tt
+		hidden_effect = { situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = -5 } } }
+	}
+
+	option = {
+		name = bismarck_hs_vie.50.c
+		ai_chance = {
+			base = 30
+		}
+		add_gold = { value = bismarck_hs_vie_half_year multiply = -0.5 }
+		add_stability = stability_weak_penalty
+		custom_tooltip = bismarck_hs_vie_pressure_less_8_tt
+		hidden_effect = { situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = -8 } } }
+	}
+}
+
+# A borderland, courted by a member.
+bismarck_hs_vie.60 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.60.title
+	desc = bismarck_hs_vie.60.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		exists = scope:bismarck_hs_vie_suitor
+		bismarck_hs_vie_is_borderland = yes
+	}
+
+	option = {
+		name = bismarck_hs_vie.60.a
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure >= 50 }
+		}
+		hidden_effect = { set_variable = { name = bismarck_hs_vie_court value = 1 } }
+		custom_tooltip = bismarck_hs_vie_court_league_tt
+		add_opinion = { target = scope:bismarck_hs_vie_suitor modifier = bismarck_hs_vie_protection }
+		scope:bismarck_hs_vie_suitor = {
+			custom_tooltip = bismarck_hs_vie_ledger_three_tt
+			hidden_effect = { bismarck_hs_vie_write_down = { AMOUNT = 3 } }
+		}
+		hidden_effect = { situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = 3 } } }
+	}
+
+	option = {
+		name = bismarck_hs_vie.60.b
+		ai_chance = {
+			base = 50
+		}
+		scope:bismarck_hs_vie_suitor = { add_opinion = { target = root modifier = bismarck_hs_vie_refused_us } }
+	}
+}
+
+# A borderland, courted by the empire.
+bismarck_hs_vie.61 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.61.title
+	desc = bismarck_hs_vie.61.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_after_vienna
+		exists = scope:bismarck_hs_vie_suitor
+		bismarck_hs_vie_is_borderland = yes
+	}
+
+	option = {
+		name = bismarck_hs_vie.61.a
+		ai_chance = {
+			base = 45
+		}
+		hidden_effect = { set_variable = { name = bismarck_hs_vie_court value = 2 } }
+		add_prestige = prestige_mild_bonus
+		add_opinion = { target = scope:bismarck_hs_vie_suitor modifier = bismarck_hs_vie_autonomy }
+		if = {
+			limit = { is_subject_of = scope:bismarck_hs_vie_suitor }
+			scope:bismarck_hs_vie_suitor = { add_gold = { value = root.bismarck_hs_vie_half_year multiply = -1 } }
+			add_gold = bismarck_hs_vie_half_year
+			add_liberty_desire = liberty_desire_severe_minus
+		}
+		else = {
+			add_truce_with = { target = scope:bismarck_hs_vie_suitor years = 10 mutual = yes }
+		}
+		custom_tooltip = bismarck_hs_vie_court_sultan_tt
+		hidden_effect = { situation:bismarck_after_vienna = { bismarck_hs_vie_press = { AMOUNT = -3 } } }
+	}
+
+	option = {
+		name = bismarck_hs_vie.61.b
+		ai_chance = {
+			base = 50
+		}
+		scope:bismarck_hs_vie_suitor = { add_opinion = { target = root modifier = bismarck_hs_vie_refused_us } }
+	}
+}
+
+# Endings.
+bismarck_hs_vie.70 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.70.title
+	desc = bismarck_hs_vie.70.desc
+	outcome = positive
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_empire
+	}
+
+	option = {
+		name = bismarck_hs_vie.70.a
+	}
+}
+
+bismarck_hs_vie.71 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.71.title
+	desc = bismarck_hs_vie.71.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_empire
+	}
+
+	option = {
+		name = bismarck_hs_vie.71.a
+		trigger = {
+			scope:bismarck_hs_vie_empire = root
+		}
+		add_prestige = prestige_severe_bonus
+		add_country_modifier = { modifier = bismarck_hs_vie_restored_name years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = bismarck_hs_vie.71.b
+		trigger = {
+			NOT = { scope:bismarck_hs_vie_empire = root }
+		}
+	}
+}
+
+# Each member, after a recovery.
+bismarck_hs_vie.72 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.72.title
+	desc = bismarck_hs_vie.72.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_empire
+		NOT = { scope:bismarck_hs_vie_empire = root }
+	}
+
+	option = {
+		name = bismarck_hs_vie.72.a
+		trigger = {
+			gold >= bismarck_hs_vie_half_year
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 war_exhaustion >= 5 }
+		}
+		add_gold = { value = bismarck_hs_vie_half_year multiply = -1 }
+		scope:bismarck_hs_vie_empire = { add_gold = root.bismarck_hs_vie_half_year }
+		if = {
+			limit = { is_at_war_with = scope:bismarck_hs_vie_empire }
+			leave_all_wars_with = scope:bismarck_hs_vie_empire
+		}
+		add_truce_with = { target = scope:bismarck_hs_vie_empire years = 10 mutual = yes }
+	}
+
+	option = {
+		name = bismarck_hs_vie.72.b
+		ai_chance = {
+			base = 50
+		}
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+bismarck_hs_vie.73 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.73.title
+	desc = bismarck_hs_vie.73.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_empire
+	}
+
+	option = {
+		name = bismarck_hs_vie.73.a
+	}
+}
+
+bismarck_hs_vie.74 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.74.title
+	desc = bismarck_hs_vie.74.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_vie.74.a
+	}
+}
+
+# Two members who marked the same land, after the League breaks.
+bismarck_hs_vie.75 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_vie.75.title
+	desc = bismarck_hs_vie.75.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_vie_claimant
+		exists = scope:bismarck_hs_vie_accused
+	}
+
+	option = {
+		name = bismarck_hs_vie.75.a
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0.3 at_war = yes }
+		}
+		bismarck_hs_vie_give_notice = { AGAINST = scope:bismarck_hs_vie_accused }
+	}
+
+	option = {
+		name = bismarck_hs_vie.75.b
+		ai_chance = {
+			base = 60
+		}
+		add_opinion = { target = scope:bismarck_hs_vie_accused modifier = bismarck_hs_vie_congress }
+	}
+}

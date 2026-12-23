@@ -1,0 +1,56 @@
+﻿# After Vienna. See docs/AGENT_SITUATION_AFTER_VIENNA.md.
+
+bismarck_hs_vie_broke_oath = {
+	value = -75
+	yearly_decay = 2
+}
+
+bismarck_hs_vie_paid_the_league = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hs_vie_answered_call = {
+	value = 40
+	yearly_decay = 1
+}
+
+bismarck_hs_vie_ignored_call = {
+	value = -40
+	yearly_decay = 2
+}
+
+bismarck_hs_vie_bought = {
+	value = 30
+	yearly_decay = 1
+}
+
+bismarck_hs_vie_rhine = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_hs_vie_knife = {
+	value = -75
+	yearly_decay = 2
+}
+
+bismarck_hs_vie_protection = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_hs_vie_autonomy = {
+	value = 50
+	yearly_decay = 1
+}
+
+bismarck_hs_vie_refused_us = {
+	value = -20
+	yearly_decay = 1
+}
+
+bismarck_hs_vie_congress = {
+	value = 25
+	yearly_decay = 1
+}

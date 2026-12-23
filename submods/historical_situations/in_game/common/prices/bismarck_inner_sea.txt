@@ -1,0 +1,15 @@
+﻿# The Inner Sea. See docs/AGENT_SITUATION_INNER_SEA.
+
+bismarck_hs_sea_patrol_price = {
+	scaled_gold = 1
+	sailors = 0.25
+}
+
+bismarck_hs_sea_league_price = {
+	scaled_gold = 1
+	prestige = 10
+}
+
+bismarck_hs_sea_challenge_price = {
+	prestige = 10
+}

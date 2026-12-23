@@ -1,0 +1,132 @@
+﻿# One on/off rule per situation, plus the number of players a situation needs.
+bismarck_hs_players = {
+	default = bismarck_hs_players_two
+
+	bismarck_hs_players_two = {
+		flag = flavour_rule
+	}
+
+	bismarck_hs_players_one = {
+		flag = flavour_rule
+	}
+}
+
+bismarck_crown_of_naples_rule = {
+	default = bismarck_crown_of_naples_on
+
+	bismarck_crown_of_naples_on = {
+		flag = flavour_rule
+	}
+
+	bismarck_crown_of_naples_off = {
+		flag = flavour_rule
+	}
+}
+
+bismarck_key_to_the_adriatic_rule = {
+	default = bismarck_key_to_the_adriatic_on
+
+	bismarck_key_to_the_adriatic_on = {
+		flag = flavour_rule
+	}
+
+	bismarck_key_to_the_adriatic_off = {
+		flag = flavour_rule
+	}
+}
+
+bismarck_great_novgorod_rule = {
+	default = bismarck_great_novgorod_on
+
+	bismarck_great_novgorod_on = {
+		flag = flavour_rule
+	}
+
+	bismarck_great_novgorod_off = {
+		flag = flavour_rule
+	}
+}
+
+bismarck_queen_of_cities_rule = {
+	default = bismarck_queen_of_cities_on
+
+	bismarck_queen_of_cities_on = {
+		flag = flavour_rule
+	}
+
+	bismarck_queen_of_cities_off = {
+		flag = flavour_rule
+	}
+}
+
+bismarck_three_crowns_rule = {
+	default = bismarck_three_crowns_on
+
+	bismarck_three_crowns_on = {
+		flag = flavour_rule
+	}
+
+	bismarck_three_crowns_off = {
+		flag = flavour_rule
+	}
+}
+
+bismarck_emperors_vote_rule = {
+	default = bismarck_emperors_vote_on
+
+	bismarck_emperors_vote_on = {
+		flag = flavour_rule
+	}
+
+	bismarck_emperors_vote_off = {
+		flag = flavour_rule
+	}
+}
+
+bismarck_inner_sea_rule = {
+	default = bismarck_inner_sea_on
+
+	bismarck_inner_sea_on = {
+		flag = flavour_rule
+	}
+
+	bismarck_inner_sea_off = {
+		flag = flavour_rule
+	}
+}
+
+bismarck_three_kings_rule = {
+	default = bismarck_three_kings_on
+
+	bismarck_three_kings_on = {
+		flag = flavour_rule
+	}
+
+	bismarck_three_kings_off = {
+		flag = flavour_rule
+	}
+}
+
+bismarck_whose_sea_rule = {
+	default = bismarck_whose_sea_on
+
+	bismarck_whose_sea_on = {
+		flag = flavour_rule
+	}
+
+	bismarck_whose_sea_off = {
+		flag = flavour_rule
+	}
+}
+
+bismarck_after_vienna_rule = {
+	default = bismarck_after_vienna_on
+
+	bismarck_after_vienna_on = {
+		flag = flavour_rule
+	}
+
+	bismarck_after_vienna_off = {
+		flag = flavour_rule
+	}
+}

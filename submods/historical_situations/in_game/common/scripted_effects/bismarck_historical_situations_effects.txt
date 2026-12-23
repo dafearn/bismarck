@@ -1,0 +1,41 @@
+﻿# Shared by every situation in this pack.
+
+# Any scope. First line of every on_start, so that the situation cannot run twice.
+bismarck_hs_mark_started = {
+	set_global_variable = $key$_started
+}
+
+# Any scope. Call it where a casus belli is announced. When $from$ and $to$ are both players, it is
+# also the announcement that the core's six-month rule asks for (bismarck_war_intent). Without it,
+# every player would be told that $from$ broke the rule.
+bismarck_hs_announce_war = {
+	hidden_effect = {
+		if = {
+			limit = {
+				exists = $from$
+				exists = $to$
+			}
+			$from$ = { save_scope_as = bismarck_hs_announcer }
+			$to$ = { save_scope_as = bismarck_hs_announced }
+			if = {
+				limit = {
+					scope:bismarck_hs_announcer = {
+						is_ai = no
+						NOT = { is_target_in_variable_list = { name = bismarck_war_intents target = scope:bismarck_hs_announced } }
+					}
+					scope:bismarck_hs_announced = { is_ai = no }
+				}
+				scope:bismarck_hs_announcer = {
+					save_scope_as = bismarck_war_intent_actor
+					add_to_variable_list = { name = bismarck_war_intents target = scope:bismarck_hs_announced months = 30 }
+					add_to_variable_list = { name = bismarck_war_notice target = scope:bismarck_hs_announced months = 6 }
+				}
+				scope:bismarck_hs_announced = { save_scope_as = bismarck_war_intent_target }
+				every_country = {
+					limit = { is_ai = no }
+					trigger_event_non_silently = { id = bismarck_war_intent.1 }
+				}
+			}
+		}
+	}
+}

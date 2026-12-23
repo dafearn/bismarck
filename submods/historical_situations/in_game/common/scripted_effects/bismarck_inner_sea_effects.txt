@@ -1,0 +1,679 @@
+﻿# The Inner Sea. See docs/AGENT_SITUATION_INNER_SEA.
+
+# Situation scope: everyone who owns a port here, once a year. Subjects count through their
+# overlord unless a player leads them.
+bismarck_hs_sea_list_powers = {
+	clear_variable_list = bismarck_hs_sea_powers
+	bismarck_hs_sea_list_powers_in = { area = alboran_sea_area }
+	bismarck_hs_sea_list_powers_in = { area = western_mediterranean_sea_area }
+	bismarck_hs_sea_list_powers_in = { area = tyrrhenian_sea }
+	bismarck_hs_sea_list_powers_in = { area = ionian_sea_area }
+	bismarck_hs_sea_list_powers_in = { area = central_mediterranean_sea_area }
+	bismarck_hs_sea_list_powers_in = { area = adriatic_sea_area }
+	bismarck_hs_sea_list_powers_in = { area = aegean_sea_area }
+	bismarck_hs_sea_list_powers_in = { area = levantine_sea_area }
+}
+
+bismarck_hs_sea_list_powers_in = {
+	area:$area$ = {
+		every_adjacent_ports_to_area = {
+			limit = {
+				owner ?= {
+					is_rebel_country = no
+					OR = {
+						is_subject = no
+						is_ai = no
+					}
+					OR = {
+						religion.group = religion_group:christian
+						religion.group = religion_group:muslim
+					}
+					bismarck_hs_sea_is_power = no
+				}
+			}
+			owner = {
+				save_temporary_scope_as = bismarck_hs_sea_new_power
+				situation:bismarck_inner_sea = {
+					add_to_variable_list = {
+						name = bismarck_hs_sea_powers
+						target = scope:bismarck_hs_sea_new_power
+					}
+				}
+			}
+		}
+	}
+}
+
+# Situation scope: the strongest navy on each side leads it. Players are preferred.
+bismarck_hs_sea_choose_leaders = {
+	bismarck_hs_sea_choose_leader = { side = cross }
+	bismarck_hs_sea_choose_leader = { side = crescent }
+}
+
+bismarck_hs_sea_choose_leader = {
+	if = {
+		limit = { has_variable = bismarck_hs_sea_$side$_leader }
+		remove_variable = bismarck_hs_sea_$side$_leader
+	}
+	ordered_in_list = {
+		variable = bismarck_hs_sea_powers
+		limit = {
+			bismarck_hs_sea_is_$side$ = yes
+			is_subject = no
+		}
+		order_by = bismarck_hs_sea_leader_score
+		max = 1
+		check_range_bounds = no
+		save_temporary_scope_as = bismarck_hs_sea_new_leader
+		situation:bismarck_inner_sea = {
+			set_variable = {
+				name = bismarck_hs_sea_$side$_leader
+				value = scope:bismarck_hs_sea_new_leader
+			}
+		}
+	}
+}
+
+# Situation scope: one month of one basin. The track runs from 0 (Crescent) to 100 (Cross).
+# It moves up to 2 points toward the balance of ports and stations.
+bismarck_hs_sea_update_basin = {
+	set_variable = { name = bismarck_hs_sea_ports_cross value = 0 }
+	set_variable = { name = bismarck_hs_sea_ports_crescent value = 0 }
+	set_variable = { name = bismarck_hs_sea_stations value = 0 }
+	every_in_list = {
+		variable = bismarck_hs_sea_powers
+		set_variable = { name = bismarck_hs_sea_weight value = 0 }
+	}
+	bismarck_hs_sea_count_$basin$ = yes
+	set_variable = {
+		name = bismarck_hs_sea_balance
+		value = {
+			value = 50
+			add = {
+				value = var:bismarck_hs_sea_stations
+				multiply = 9
+			}
+			if = {
+				limit = {
+					OR = {
+						var:bismarck_hs_sea_ports_cross > 0
+						var:bismarck_hs_sea_ports_crescent > 0
+					}
+				}
+				add = {
+					value = var:bismarck_hs_sea_ports_cross
+					subtract = var:bismarck_hs_sea_ports_crescent
+					divide = {
+						value = var:bismarck_hs_sea_ports_cross
+						add = var:bismarck_hs_sea_ports_crescent
+					}
+					multiply = 25
+				}
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_sea_cross_league }
+				add = 10
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_sea_crescent_league }
+				subtract = 10
+			}
+			min = 0
+			max = 100
+		}
+	}
+	if = {
+		limit = { var:bismarck_hs_sea_$basin$ < var:bismarck_hs_sea_balance }
+		change_variable = { name = bismarck_hs_sea_$basin$ add = 2 }
+		if = {
+			limit = { var:bismarck_hs_sea_$basin$ > var:bismarck_hs_sea_balance }
+			set_variable = { name = bismarck_hs_sea_$basin$ value = var:bismarck_hs_sea_balance }
+		}
+	}
+	else_if = {
+		limit = { var:bismarck_hs_sea_$basin$ > var:bismarck_hs_sea_balance }
+		change_variable = { name = bismarck_hs_sea_$basin$ subtract = 2 }
+		if = {
+			limit = { var:bismarck_hs_sea_$basin$ < var:bismarck_hs_sea_balance }
+			set_variable = { name = bismarck_hs_sea_$basin$ value = var:bismarck_hs_sea_balance }
+		}
+	}
+	bismarck_hs_sea_settle_basin = { basin = $basin$ index = $index$ }
+}
+
+bismarck_hs_sea_count_west = {
+	bismarck_hs_sea_count_ports = { area = alboran_sea_area }
+	bismarck_hs_sea_count_ports = { area = western_mediterranean_sea_area }
+	bismarck_hs_sea_count_station = { station = strait_of_gibraltar }
+	bismarck_hs_sea_count_station = { station = bay_algiers }
+	bismarck_hs_sea_count_station = { station = gulf_of_lion }
+}
+
+bismarck_hs_sea_count_center = {
+	bismarck_hs_sea_count_ports = { area = tyrrhenian_sea }
+	bismarck_hs_sea_count_ports = { area = ionian_sea_area }
+	bismarck_hs_sea_count_ports = { area = central_mediterranean_sea_area }
+	bismarck_hs_sea_count_station = { station = strait_messina }
+	bismarck_hs_sea_count_station = { station = strait_malta }
+	bismarck_hs_sea_count_station = { station = gulf_tunis }
+}
+
+bismarck_hs_sea_count_adriatic = {
+	bismarck_hs_sea_count_ports = { area = adriatic_sea_area }
+	bismarck_hs_sea_count_station = { station = gulf_venice }
+	bismarck_hs_sea_count_station = { station = korcula_strait }
+	bismarck_hs_sea_count_station = { station = strait_otranto }
+}
+
+bismarck_hs_sea_count_levant = {
+	bismarck_hs_sea_count_ports = { area = aegean_sea_area }
+	bismarck_hs_sea_count_ports = { area = levantine_sea_area }
+	bismarck_hs_sea_count_station = { station = chania_bay }
+	bismarck_hs_sea_count_station = { station = bay_beirut }
+	bismarck_hs_sea_count_station = { station = rosetta_mouth }
+}
+
+# Situation scope.
+bismarck_hs_sea_count_ports = {
+	area:$area$ = {
+		every_adjacent_ports_to_area = {
+			limit = { has_owner = yes }
+			owner = {
+				if = {
+					limit = { bismarck_hs_sea_harbors_serve_cross = yes }
+					situation:bismarck_inner_sea = {
+						change_variable = { name = bismarck_hs_sea_ports_cross add = 1 }
+					}
+				}
+				else_if = {
+					limit = { bismarck_hs_sea_harbors_serve_crescent = yes }
+					situation:bismarck_inner_sea = {
+						change_variable = { name = bismarck_hs_sea_ports_crescent add = 1 }
+					}
+				}
+				if = {
+					limit = { has_variable = bismarck_hs_sea_weight }
+					change_variable = { name = bismarck_hs_sea_weight add = 1 }
+				}
+				else_if = {
+					limit = {
+						is_subject = yes
+						top_overlord ?= { has_variable = bismarck_hs_sea_weight }
+					}
+					top_overlord = {
+						change_variable = { name = bismarck_hs_sea_weight add = 1 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Situation scope: the power with the most maritime presence in a key sea zone holds it.
+bismarck_hs_sea_count_station = {
+	location:$station$ = {
+		if = {
+			limit = { has_variable = bismarck_hs_sea_holder }
+			remove_variable = bismarck_hs_sea_holder
+		}
+		set_variable = { name = bismarck_hs_sea_presence value = 5 }
+	}
+	every_in_list = {
+		variable = bismarck_hs_sea_powers
+		save_temporary_scope_as = bismarck_hs_sea_patroller
+		location:$station$ = {
+			if = {
+				limit = {
+					location_maritime_presence_power = {
+						country = scope:bismarck_hs_sea_patroller
+						value > location:$station$.var:bismarck_hs_sea_presence
+					}
+				}
+				set_variable = {
+					name = bismarck_hs_sea_presence
+					value = "location_maritime_presence_power(scope:bismarck_hs_sea_patroller)"
+				}
+				set_variable = {
+					name = bismarck_hs_sea_holder
+					value = scope:bismarck_hs_sea_patroller
+				}
+			}
+		}
+	}
+	location:$station$.var:bismarck_hs_sea_holder ?= {
+		change_variable = { name = bismarck_hs_sea_weight add = 5 }
+		if = {
+			limit = { bismarck_hs_sea_is_cross = yes }
+			situation:bismarck_inner_sea = {
+				change_variable = { name = bismarck_hs_sea_stations add = 1 }
+			}
+		}
+		else_if = {
+			limit = { bismarck_hs_sea_is_crescent = yes }
+			situation:bismarck_inner_sea = {
+				change_variable = { name = bismarck_hs_sea_stations subtract = 1 }
+			}
+		}
+	}
+}
+
+# Situation scope: a side takes a basin at 65 (or 35) and loses it when the track crosses
+# back over 55 (or 45). _held is 0 for nobody, 1 for the Cross and 2 for the Crescent.
+bismarck_hs_sea_settle_basin = {
+	set_variable = { name = bismarck_hs_sea_before value = var:bismarck_hs_sea_$basin$_held }
+	if = {
+		limit = { var:bismarck_hs_sea_$basin$ >= 65 }
+		set_variable = { name = bismarck_hs_sea_$basin$_held value = 1 }
+	}
+	else_if = {
+		limit = { var:bismarck_hs_sea_$basin$ <= 35 }
+		set_variable = { name = bismarck_hs_sea_$basin$_held value = 2 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				AND = {
+					var:bismarck_hs_sea_$basin$_held = 1
+					var:bismarck_hs_sea_$basin$ < 55
+				}
+				AND = {
+					var:bismarck_hs_sea_$basin$_held = 2
+					var:bismarck_hs_sea_$basin$ > 45
+				}
+			}
+		}
+		set_variable = { name = bismarck_hs_sea_$basin$_held value = 0 }
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_sea_$basin$_admiral }
+		remove_variable = bismarck_hs_sea_$basin$_admiral
+	}
+	if = {
+		limit = { var:bismarck_hs_sea_$basin$_held = 1 }
+		change_variable = { name = bismarck_hs_sea_cross_basins add = 1 }
+		bismarck_hs_sea_choose_admiral = { basin = $basin$ side = cross }
+	}
+	else_if = {
+		limit = { var:bismarck_hs_sea_$basin$_held = 2 }
+		change_variable = { name = bismarck_hs_sea_crescent_basins add = 1 }
+		bismarck_hs_sea_choose_admiral = { basin = $basin$ side = crescent }
+	}
+	if = {
+		limit = {
+			NOT = { var:bismarck_hs_sea_$basin$_held = var:bismarck_hs_sea_before }
+			var:bismarck_hs_sea_$basin$_held > 0
+			has_variable = bismarck_hs_sea_$basin$_admiral
+		}
+		save_scope_value_as = { name = bismarck_hs_sea_news_basin value = $index$ }
+		var:bismarck_hs_sea_$basin$_admiral = { save_scope_as = bismarck_hs_sea_admiral }
+		every_in_list = {
+			variable = bismarck_hs_sea_powers
+			trigger_event_non_silently = bismarck_hs_sea.10
+		}
+	}
+}
+
+bismarck_hs_sea_choose_admiral = {
+	ordered_in_list = {
+		variable = bismarck_hs_sea_powers
+		limit = {
+			bismarck_hs_sea_is_$side$ = yes
+			var:bismarck_hs_sea_weight > 0
+		}
+		order_by = var:bismarck_hs_sea_weight
+		max = 1
+		check_range_bounds = no
+		save_temporary_scope_as = bismarck_hs_sea_new_admiral
+		situation:bismarck_inner_sea = {
+			set_variable = {
+				name = bismarck_hs_sea_$basin$_admiral
+				value = scope:bismarck_hs_sea_new_admiral
+			}
+		}
+	}
+}
+
+# Situation scope: once a year, corsairs of a basin's admiral plunder one enemy port there,
+# and every enemy power with a port in the basin pays the admiral.
+bismarck_hs_sea_raid_basin = {
+	if = {
+		limit = { has_variable = bismarck_hs_sea_$basin$_admiral }
+		var:bismarck_hs_sea_$basin$_admiral = { save_temporary_scope_as = bismarck_hs_sea_raider }
+		every_in_list = {
+			variable = bismarck_hs_sea_powers
+			limit = {
+				bismarck_hs_sea_is_opponent_of = { country = scope:bismarck_hs_sea_raider }
+				save_temporary_scope_as = bismarck_hs_sea_victim
+				bismarck_hs_sea_has_port_in_$basin$ = yes
+			}
+			save_temporary_scope_as = bismarck_hs_sea_victim
+			transfer_yearly_gold = {
+				value = 0.02
+				target = scope:bismarck_hs_sea_raider
+			}
+		}
+		bismarck_hs_sea_raid_port_in_$basin$ = yes
+	}
+}
+
+bismarck_hs_sea_raid_port_in_west = {
+	random_list = {
+		1 = { bismarck_hs_sea_raid_port = { area = alboran_sea_area } }
+		1 = { bismarck_hs_sea_raid_port = { area = western_mediterranean_sea_area } }
+	}
+}
+
+bismarck_hs_sea_raid_port_in_center = {
+	random_list = {
+		1 = { bismarck_hs_sea_raid_port = { area = tyrrhenian_sea } }
+		1 = { bismarck_hs_sea_raid_port = { area = ionian_sea_area } }
+		1 = { bismarck_hs_sea_raid_port = { area = central_mediterranean_sea_area } }
+	}
+}
+
+bismarck_hs_sea_raid_port_in_adriatic = {
+	random_list = {
+		1 = { bismarck_hs_sea_raid_port = { area = adriatic_sea_area } }
+	}
+}
+
+bismarck_hs_sea_raid_port_in_levant = {
+	random_list = {
+		1 = { bismarck_hs_sea_raid_port = { area = aegean_sea_area } }
+		1 = { bismarck_hs_sea_raid_port = { area = levantine_sea_area } }
+	}
+}
+
+bismarck_hs_sea_raid_port = {
+	area:$area$ = {
+		random_adjacent_ports_to_area = {
+			limit = {
+				owner ?= { bismarck_hs_sea_is_opponent_of = { country = scope:bismarck_hs_sea_raider } }
+				NOT = { has_location_modifier = bismarck_hs_sea_raided }
+			}
+			add_location_modifier = {
+				modifier = bismarck_hs_sea_raided
+				years = 1
+				mode = add_and_extend
+			}
+			save_temporary_scope_as = bismarck_hs_sea_raided_port
+			owner = {
+				# Captives: at most one story every ten years for a country.
+				if = {
+					limit = {
+						NOT = { has_variable = bismarck_hs_sea_captives_told }
+						bismarck_hs_sea_is_power = yes
+					}
+					set_variable = { name = bismarck_hs_sea_captives_told value = yes years = 10 }
+					scope:bismarck_hs_sea_raided_port = { save_scope_as = bismarck_hs_sea_port }
+					scope:bismarck_hs_sea_raider = { save_scope_as = bismarck_hs_sea_admiral }
+					trigger_event_non_silently = bismarck_hs_sea.12
+				}
+			}
+		}
+	}
+}
+
+# Country scope: strengthen our presence at the three stations of a basin.
+bismarck_hs_sea_patrol_west = {
+	location:strait_of_gibraltar = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+	location:bay_algiers = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+	location:gulf_of_lion = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+}
+
+bismarck_hs_sea_patrol_center = {
+	location:strait_messina = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+	location:strait_malta = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+	location:gulf_tunis = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+}
+
+bismarck_hs_sea_patrol_adriatic = {
+	location:gulf_venice = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+	location:korcula_strait = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+	location:strait_otranto = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+}
+
+bismarck_hs_sea_patrol_levant = {
+	location:chania_bay = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+	location:bay_beirut = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+	location:rosetta_mouth = {
+		change_maritime_presence_power = {
+			country = scope:actor
+			value = maritime_presence_extreme_bonus
+		}
+	}
+}
+
+# Any scope. A won sea battle: swing is a value, positive for the Cross.
+bismarck_hs_sea_swing_basin = {
+	situation:bismarck_inner_sea = {
+		change_variable = { name = bismarck_hs_sea_$basin$ add = $swing$ }
+		clamp_variable = { name = bismarck_hs_sea_$basin$ min = 0 max = 100 }
+	}
+}
+
+# Country scope: lease all our harbors to $tenant$ for ten years.
+bismarck_hs_sea_lease_harbors = {
+	set_variable = { name = bismarck_hs_sea_tenant value = $tenant$ years = 10 }
+	if = {
+		limit = {
+			can_add_relation = {
+				first = this
+				second = $tenant$
+				type = relation_type:fleet_basing_rights
+			}
+		}
+		create_relation = {
+			first = this
+			second = $tenant$
+			type = relation_type:fleet_basing_rights
+			years = 10
+		}
+	}
+}
+
+bismarck_hs_sea_end_lease = {
+	if = {
+		limit = { has_variable = bismarck_hs_sea_tenant }
+		var:bismarck_hs_sea_tenant = { save_temporary_scope_as = bismarck_hs_sea_old_tenant }
+		remove_variable = bismarck_hs_sea_tenant
+		save_temporary_scope_as = bismarck_hs_sea_landlord
+		if = {
+			limit = { gives_fleet_basing_rights_to = scope:bismarck_hs_sea_old_tenant }
+			remove_relation = {
+				first = scope:bismarck_hs_sea_landlord
+				second = scope:bismarck_hs_sea_old_tenant
+				type = relation_type:fleet_basing_rights
+			}
+		}
+	}
+}
+
+# Any scope: both leaders stop fighting each other and swear a truce.
+bismarck_hs_sea_leaders_make_peace = {
+	situation:bismarck_inner_sea = {
+		var:bismarck_hs_sea_cross_leader = { save_temporary_scope_as = bismarck_hs_sea_peace_cross }
+		var:bismarck_hs_sea_crescent_leader = { save_temporary_scope_as = bismarck_hs_sea_peace_crescent }
+	}
+	scope:bismarck_hs_sea_peace_cross = {
+		every_current_war = {
+			limit = {
+				OR = {
+					AND = {
+						attacker_leader = scope:bismarck_hs_sea_peace_cross
+						defender_leader = scope:bismarck_hs_sea_peace_crescent
+					}
+					AND = {
+						attacker_leader = scope:bismarck_hs_sea_peace_crescent
+						defender_leader = scope:bismarck_hs_sea_peace_cross
+					}
+				}
+			}
+			save_temporary_scope_as = bismarck_hs_sea_peace_war
+			white_peace = scope:bismarck_hs_sea_peace_war
+		}
+		add_truce_with = {
+			target = scope:bismarck_hs_sea_peace_crescent
+			years = 10
+			mutual = yes
+		}
+	}
+}
+
+# Situation scope: the beaten side opens its harbors to the winning leader for 20 years.
+bismarck_hs_sea_reward_dominion = {
+	if = {
+		limit = { has_variable = bismarck_hs_sea_$side$_leader }
+		var:bismarck_hs_sea_$side$_leader = {
+			save_scope_as = bismarck_hs_sea_victor
+			add_prestige = prestige_extreme_bonus
+			add_navy_tradition = navy_tradition_extreme_bonus
+		}
+		every_in_list = {
+			variable = bismarck_hs_sea_powers
+			limit = {
+				bismarck_hs_sea_is_opponent_of = { country = scope:bismarck_hs_sea_victor }
+				NOT = { is_at_war_with = scope:bismarck_hs_sea_victor }
+				is_subject = no
+			}
+			save_temporary_scope_as = bismarck_hs_sea_beaten
+			if = {
+				limit = {
+					can_add_relation = {
+						first = scope:bismarck_hs_sea_beaten
+						second = scope:bismarck_hs_sea_victor
+						type = relation_type:fleet_basing_rights
+					}
+				}
+				create_relation = {
+					first = scope:bismarck_hs_sea_beaten
+					second = scope:bismarck_hs_sea_victor
+					type = relation_type:fleet_basing_rights
+					years = 20
+				}
+			}
+		}
+	}
+}
+
+# Situation scope.
+bismarck_hs_sea_tell_powers = {
+	every_in_list = {
+		variable = bismarck_hs_sea_powers
+		trigger_event_non_silently = $event$
+	}
+}
+
+# Situation scope: wipe what the situation left on countries and sea zones.
+bismarck_hs_sea_clean_up = {
+	every_in_list = {
+		variable = bismarck_hs_sea_powers
+		bismarck_hs_sea_forget = yes
+	}
+	location:strait_of_gibraltar = { bismarck_hs_sea_forget_station = yes }
+	location:bay_algiers = { bismarck_hs_sea_forget_station = yes }
+	location:gulf_of_lion = { bismarck_hs_sea_forget_station = yes }
+	location:strait_messina = { bismarck_hs_sea_forget_station = yes }
+	location:strait_malta = { bismarck_hs_sea_forget_station = yes }
+	location:gulf_tunis = { bismarck_hs_sea_forget_station = yes }
+	location:gulf_venice = { bismarck_hs_sea_forget_station = yes }
+	location:korcula_strait = { bismarck_hs_sea_forget_station = yes }
+	location:strait_otranto = { bismarck_hs_sea_forget_station = yes }
+	location:chania_bay = { bismarck_hs_sea_forget_station = yes }
+	location:bay_beirut = { bismarck_hs_sea_forget_station = yes }
+	location:rosetta_mouth = { bismarck_hs_sea_forget_station = yes }
+	clear_variable_list = bismarck_hs_sea_powers
+}
+
+bismarck_hs_sea_forget = {
+	if = {
+		limit = { has_variable = bismarck_hs_sea_weight }
+		remove_variable = bismarck_hs_sea_weight
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_sea_lean }
+		remove_variable = bismarck_hs_sea_lean
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_sea_closed }
+		remove_variable = bismarck_hs_sea_closed
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_sea_pledged }
+		remove_variable = bismarck_hs_sea_pledged
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_sea_captives_told }
+		remove_variable = bismarck_hs_sea_captives_told
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_sea_tenant }
+		remove_variable = bismarck_hs_sea_tenant
+	}
+}
+
+bismarck_hs_sea_forget_station = {
+	if = {
+		limit = { has_variable = bismarck_hs_sea_holder }
+		remove_variable = bismarck_hs_sea_holder
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_sea_presence }
+		remove_variable = bismarck_hs_sea_presence
+	}
+}

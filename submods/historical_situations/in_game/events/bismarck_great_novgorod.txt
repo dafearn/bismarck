@@ -1,0 +1,1466 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+namespace = bismarck_hs_nov
+
+bismarck_hs_nov.1 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.1.title
+	desc = bismarck_hs_nov.1.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+	historical_info = bismarck_hs_nov.1.historical_info
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.1.a
+		custom_tooltip = bismarck_hs_nov_intro_tt
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.10 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.10.title
+	desc = bismarck_hs_nov.10.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.10.a
+		trigger = {
+			exists = scope:bismarck_hs_muscovy
+		}
+		add_gold = bismarck_hs_nov_purse
+		bismarck_hs_nov_shift_moscow = { value = 10 }
+		bismarck_hs_nov_shift_free = { value = -3 }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0.3
+				situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow >= 50
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.10.b
+		trigger = {
+			exists = scope:bismarck_hs_lithuania
+		}
+		add_manpower = { value = max_manpower multiply = 0.1 }
+		bismarck_hs_nov_shift_lithuania_party = { value = 10 }
+		scope:bismarck_hs_muscovy ?= {
+			add_opinion = { target = root modifier = bismarck_hs_nov_spurned }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0.3
+				situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania_party >= 60
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.10.c
+		trigger = {
+			exists = scope:bismarck_hs_sweden
+		}
+		add_estate_satisfaction = {
+			type = estate_type:burghers_estate
+			value = estate_satisfaction_mild_bonus
+		}
+		bismarck_hs_nov_shift_free = { value = 5 }
+		bismarck_hs_nov_shift_moscow = { value = -3 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.10.d
+		bismarck_hs_nov_pay = yes
+		bismarck_hs_nov_shift_free = { value = 8 }
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_weak_penalty
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow >= 50
+			}
+		}
+	}
+}
+
+bismarck_hs_nov.11 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.11.title
+	desc = bismarck_hs_nov.11.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania
+		bismarck_hs_nov_is_republic = yes
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.11.a
+		bismarck_hs_nov_shift_lithuania_party = { value = 12 }
+		add_country_modifier = {
+			modifier = bismarck_hs_nov_charter
+			years = 10
+			mode = add_and_extend
+		}
+		situation:bismarck_great_novgorod = { set_variable = bismarck_hs_nov_charter_sealed }
+		scope:bismarck_hs_lithuania = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_took_our_offer }
+			if = {
+				limit = {
+					NOT = { is_at_war_with = root }
+					root = { is_subject = no }
+				}
+				create_relation = { type = relation_type:guarantee first = this second = root }
+			}
+			trigger_event_non_silently = { id = bismarck_hs_nov.18 days = 5 }
+		}
+		scope:bismarck_hs_muscovy ?= {
+			add_opinion = { target = root modifier = bismarck_hs_nov_spurned }
+			trigger_event_non_silently = { id = bismarck_hs_nov.17 days = 20 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow >= 45
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.11.b
+		bismarck_hs_nov_shift_lithuania_party = { value = 4 }
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_hs_lithuania = {
+			trigger_event_non_silently = { id = bismarck_hs_nov.19 days = 5 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.11.c
+		bismarck_hs_nov_shift_free = { value = 6 }
+		bismarck_hs_nov_shift_lithuania_party = { value = -6 }
+		scope:bismarck_hs_lithuania = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_spurned }
+			trigger_event_non_silently = { id = bismarck_hs_nov.19 days = 5 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.15 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.15.title
+	desc = bismarck_hs_nov.15.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.15.a
+		bismarck_hs_nov_shift_moscow = { value = 8 }
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_mild_bonus
+		}
+		scope:bismarck_hs_muscovy = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_took_our_offer }
+			trigger_event_non_silently = { id = bismarck_hs_nov.18 days = 5 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.15.b
+		bismarck_hs_nov_pay = yes
+		bismarck_hs_nov_shift_moscow = { value = 3 }
+		scope:bismarck_hs_muscovy = {
+			trigger_event_non_silently = { id = bismarck_hs_nov.19 days = 5 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.15.c
+		bismarck_hs_nov_shift_free = { value = 8 }
+		bismarck_hs_nov_shift_moscow = { value = -4 }
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_mild_penalty
+		}
+		scope:bismarck_hs_muscovy = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_spurned }
+			trigger_event_non_silently = { id = bismarck_hs_nov.19 days = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow >= 50
+			}
+		}
+	}
+}
+
+bismarck_hs_nov.17 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.17.title
+	desc = bismarck_hs_nov.17.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.17.a
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.17.b
+		bismarck_hs_nov_pay = yes
+		bismarck_hs_nov_shift_moscow = { value = 5 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.18 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.18.title
+	desc = bismarck_hs_nov.18.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.18.a
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.19 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.19.title
+	desc = bismarck_hs_nov.19.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.19.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.20 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.20.title
+	desc = bismarck_hs_nov.20.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_sweden
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.20.a
+		bismarck_hs_nov_take_gift = yes
+		bismarck_hs_nov_shift_free = { value = 10 }
+		situation:bismarck_great_novgorod = {
+			change_variable = { name = bismarck_hs_nov_silver_taken add = 1 }
+		}
+		scope:bismarck_hs_sweden = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_took_our_offer }
+			trigger_event_non_silently = { id = bismarck_hs_nov.18 days = 5 }
+		}
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.20.b
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_hs_sweden = {
+			trigger_event_non_silently = { id = bismarck_hs_nov.19 days = 5 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.21 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.21.title
+	desc = bismarck_hs_nov.21.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+	historical_info = bismarck_hs_nov.21.historical_info
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_sweden
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.21.a
+		trigger = {
+			owns = location:oreshek
+		}
+		bismarck_hs_nov_take_gift = yes
+		location:oreshek = { change_location_owner = scope:bismarck_hs_sweden }
+		bismarck_hs_nov_shift_free = { value = -8 }
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_hs_sweden = {
+			trigger_event_non_silently = { id = bismarck_hs_nov.18 days = 5 }
+		}
+		ai_chance = {
+			factor = 0.3
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.21.b
+		location:novgorod.market ?= {
+			add_merchant_power = {
+				country = scope:bismarck_hs_sweden
+				key = bismarck_hs_nov_quay
+				months = 240
+				power = merchant_power_severe_bonus
+			}
+		}
+		bismarck_hs_nov_shift_free = { value = 3 }
+		scope:bismarck_hs_sweden = {
+			trigger_event_non_silently = { id = bismarck_hs_nov.18 days = 5 }
+		}
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.21.c
+		situation:bismarck_great_novgorod = {
+			set_variable = { name = bismarck_hs_nov_silver_taken value = 0 }
+		}
+		scope:bismarck_hs_sweden = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_spurned }
+			trigger_event_non_silently = { id = bismarck_hs_nov.19 days = 5 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.22 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.22.title
+	desc = bismarck_hs_nov.22.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+	historical_info = bismarck_hs_nov.22.historical_info
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.22.a
+		trigger = {
+			at_war = no
+		}
+		custom_tooltip = bismarck_hs_nov_submit_tt
+		hidden_effect = {
+			situation:bismarck_great_novgorod = {
+				set_variable = { name = bismarck_hs_nov_result value = flag:moscow }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow >= 75
+			}
+			modifier = {
+				factor = 0.2
+				situation:bismarck_great_novgorod.var:bismarck_hs_nov_moscow < 60
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.22.b
+		bismarck_hs_nov_shift_moscow = { value = -10 }
+		bismarck_hs_nov_shift_free = { value = 10 }
+		add_prestige = prestige_mild_bonus
+		custom_tooltip = bismarck_hs_nov_war_warning_tt
+		scope:bismarck_hs_muscovy = {
+			trigger_event_non_silently = { id = bismarck_hs_nov.23 days = 3 }
+			trigger_event_silently = { id = bismarck_hs_nov.24 days = 185 }
+			bismarck_hs_announce_war = { from = scope:bismarck_hs_muscovy to = root }
+		}
+		scope:bismarck_hs_lithuania ?= {
+			trigger_event_non_silently = { id = bismarck_hs_nov.25 days = 10 }
+		}
+		scope:bismarck_hs_sweden ?= {
+			trigger_event_non_silently = { id = bismarck_hs_nov.25 days = 10 }
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+}
+
+bismarck_hs_nov.23 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.23.title
+	desc = bismarck_hs_nov.23.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.23.a
+		custom_tooltip = bismarck_hs_nov_war_warning_tt
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.24 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.24.title
+	desc = bismarck_hs_nov.24.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_is_muscovy = yes
+		bismarck_hs_nov_republic_is_free = yes
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.24.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_republic
+			type = casus_belli:cb_subjugation
+			years = 5
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 0.2 at_war = yes }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.24.b
+		scope:bismarck_hs_republic = {
+			bismarck_hs_nov_send = {
+				amount = bismarck_hs_nov_tribute
+				to = scope:bismarck_hs_muscovy
+			}
+		}
+		bismarck_hs_nov_shift_moscow = { value = 5 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.25 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.25.title
+	desc = bismarck_hs_nov.25.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_republic_is_free = yes
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.25.a
+		trigger = {
+			NOT = { has_truce_with = scope:bismarck_hs_muscovy }
+		}
+		scope:bismarck_hs_republic = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_kept_faith }
+		}
+		if = {
+			limit = { bismarck_hs_nov_is_lithuania = yes }
+			bismarck_hs_nov_shift_lithuania_party = { value = 10 }
+		}
+		else = {
+			bismarck_hs_nov_shift_free = { value = 10 }
+		}
+		if = {
+			limit = {
+				is_subject = no
+				NOT = {
+					has_mutual_scripted_relation = {
+						type = relation_type:alliance
+						target = scope:bismarck_hs_republic
+					}
+				}
+				NOT = { is_at_war_with = scope:bismarck_hs_republic }
+			}
+			create_relation = {
+				type = relation_type:alliance
+				first = root
+				second = scope:bismarck_hs_republic
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.2 at_war = yes }
+			modifier = { factor = 2 is_rival_of = scope:bismarck_hs_muscovy }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.25.b
+		bismarck_hs_nov_send = {
+			amount = bismarck_hs_nov_small_gift
+			to = scope:bismarck_hs_republic
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.25.c
+		scope:bismarck_hs_republic = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_abandoned_us }
+		}
+		if = {
+			limit = { bismarck_hs_nov_is_lithuania = yes }
+			bismarck_hs_nov_shift_lithuania_party = { value = -12 }
+		}
+		else = {
+			bismarck_hs_nov_shift_free = { value = -5 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.27 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.27.title
+	desc = bismarck_hs_nov.27.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_republic_is_free = yes
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.27.a
+		bismarck_hs_nov_send = {
+			amount = bismarck_hs_nov_small_gift
+			to = scope:bismarck_hs_republic
+		}
+		scope:bismarck_hs_republic = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_kept_faith }
+		}
+		if = {
+			limit = { bismarck_hs_nov_is_lithuania = yes }
+			bismarck_hs_nov_shift_lithuania_party = { value = 6 }
+		}
+		else = {
+			bismarck_hs_nov_shift_free = { value = 6 }
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.27.b
+		scope:bismarck_hs_republic = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_abandoned_us }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.28 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.28.title
+	desc = bismarck_hs_nov.28.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.28.a
+		bismarck_hs_nov_pay = yes
+		add_estate_satisfaction = {
+			type = estate_type:peasants_estate
+			value = estate_satisfaction_mild_bonus
+		}
+		bismarck_hs_nov_shift_free = { value = 4 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.28.b
+		bismarck_hs_nov_shift_moscow = { value = -6 }
+		add_stability = stability_weak_penalty
+		add_estate_satisfaction = {
+			type = estate_type:peasants_estate
+			value = estate_satisfaction_weak_penalty
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.28.c
+		remove_country_modifier = bismarck_hs_nov_blockade
+		bismarck_hs_nov_shift_moscow = { value = 12 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.29 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.29.title
+	desc = bismarck_hs_nov.29.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_republic_is_free = yes
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.29.a
+		bismarck_hs_nov_shift_lithuania_party = { value = 8 }
+		scope:bismarck_hs_republic = {
+			remove_country_modifier = bismarck_hs_nov_blockade
+			add_opinion = { target = root modifier = bismarck_hs_nov_fed_us }
+		}
+		scope:bismarck_hs_muscovy = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_spurned }
+		}
+		bismarck_hs_nov_pay = yes
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.29.b
+		add_gold = bismarck_hs_nov_purse
+		bismarck_hs_nov_shift_lithuania_party = { value = 2 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.30 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.30.title
+	desc = bismarck_hs_nov.30.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.30.a
+		bismarck_hs_nov_shift_moscow = { value = 8 }
+		add_stability = stability_weak_bonus
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.30.b
+		bismarck_hs_nov_shift_moscow = { value = -22 }
+		add_stability = stability_mild_penalty
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_severe_penalty
+		}
+		scope:bismarck_hs_muscovy ?= {
+			add_opinion = { target = root modifier = bismarck_hs_nov_spurned }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.30.c
+		bismarck_hs_nov_pay = yes
+		bismarck_hs_nov_shift_moscow = { value = -12 }
+		bismarck_hs_nov_shift_free = { value = 10 }
+		add_stability = stability_weak_penalty
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.31 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.31.title
+	desc = bismarck_hs_nov.31.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.31.a
+		bismarck_hs_nov_shift_lithuania_party = { value = 8 }
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_mild_bonus
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.31.b
+		bismarck_hs_nov_shift_lithuania_party = { value = -22 }
+		add_stability = stability_mild_penalty
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_severe_penalty
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.31.c
+		bismarck_hs_nov_shift_lithuania_party = { value = -12 }
+		bismarck_hs_nov_shift_moscow = { value = 8 }
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_mild_bonus
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.32 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.32.title
+	desc = bismarck_hs_nov.32.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.32.a
+		bismarck_hs_nov_pay = yes
+		bismarck_hs_nov_shift_free = { value = -5 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.32.b
+		bismarck_hs_nov_shift_moscow = { value = -6 }
+		bismarck_hs_nov_shift_lithuania_party = { value = -6 }
+		scope:bismarck_hs_muscovy ?= {
+			add_opinion = { target = root modifier = bismarck_hs_nov_spurned }
+		}
+		scope:bismarck_hs_lithuania ?= {
+			add_opinion = { target = root modifier = bismarck_hs_nov_spurned }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.40 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.40.title
+	desc = bismarck_hs_nov.40.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.40.a
+		trigger = {
+			at_war = no
+		}
+		custom_tooltip = bismarck_hs_nov_submit_tt
+		hidden_effect = {
+			situation:bismarck_great_novgorod = {
+				set_variable = { name = bismarck_hs_nov_result value = flag:moscow }
+			}
+		}
+		ai_chance = {
+			factor = 4
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.40.b
+		bismarck_hs_nov_shift_moscow = { value = -30 }
+		add_stability = stability_severe_penalty
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_severe_penalty
+		}
+		custom_tooltip = bismarck_hs_nov_war_warning_tt
+		scope:bismarck_hs_muscovy = {
+			trigger_event_non_silently = { id = bismarck_hs_nov.23 days = 3 }
+			trigger_event_silently = { id = bismarck_hs_nov.24 days = 185 }
+			bismarck_hs_announce_war = { from = scope:bismarck_hs_muscovy to = root }
+		}
+		scope:bismarck_hs_lithuania ?= {
+			trigger_event_non_silently = { id = bismarck_hs_nov.25 days = 10 }
+		}
+		scope:bismarck_hs_sweden ?= {
+			trigger_event_non_silently = { id = bismarck_hs_nov.25 days = 10 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.41 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.41.title
+	desc = bismarck_hs_nov.41.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.41.a
+		trigger = {
+			at_war = no
+		}
+		custom_tooltip = bismarck_hs_nov_client_tt
+		hidden_effect = {
+			situation:bismarck_great_novgorod = {
+				set_variable = { name = bismarck_hs_nov_result value = flag:lithuania }
+			}
+		}
+		ai_chance = {
+			factor = 4
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.41.b
+		bismarck_hs_nov_shift_lithuania_party = { value = -30 }
+		add_stability = stability_severe_penalty
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_severe_penalty
+		}
+		scope:bismarck_hs_lithuania = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_spurned }
+			trigger_event_non_silently = { id = bismarck_hs_nov.19 days = 5 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.50 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.50.title
+	desc = bismarck_hs_nov.50.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+	historical_info = bismarck_hs_nov.50.historical_info
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.50.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.51 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.51.title
+	desc = bismarck_hs_nov.51.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.51.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.52 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.52.title
+	desc = bismarck_hs_nov.52.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.52.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.53 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.53.title
+	desc = bismarck_hs_nov.53.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.53.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.60 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.60.title
+	desc = bismarck_hs_nov.60.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.60.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_hs_nov_lord_novgorod years = 30 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.60.b
+		add_country_modifier = { modifier = bismarck_hs_nov_northern_road years = 30 }
+		random_country = {
+			limit = {
+				is_neighbor_of = root
+				is_subject = no
+				NOT = { this = scope:bismarck_hs_muscovy }
+				capital.region = region:russian_region
+				expected_army_size < root.expected_army_size
+			}
+			save_scope_as = bismarck_hs_north
+			scope:bismarck_hs_north = {
+				trigger_event_non_silently = { id = bismarck_hs_nov.61 days = 5 }
+			}
+			root = {
+				trigger_event_silently = { id = bismarck_hs_nov.62 days = 185 }
+				bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_north }
+			}
+		}
+		custom_tooltip = bismarck_hs_nov_north_warning_tt
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.60.c
+		trigger = {
+			exists = scope:bismarck_hs_muscovy
+		}
+		custom_tooltip = bismarck_hs_nov_revenge_warning_tt
+		scope:bismarck_hs_muscovy = {
+			trigger_event_non_silently = { id = bismarck_hs_nov.61 days = 5 }
+		}
+		trigger_event_silently = { id = bismarck_hs_nov.63 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_muscovy }
+		add_prestige = prestige_mild_bonus
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.60.d
+		trigger = {
+			exists = scope:bismarck_hs_sweden
+			situation:bismarck_great_novgorod.var:bismarck_hs_nov_silver_taken >= 3
+			at_war = no
+		}
+		make_subject_of = { target = scope:bismarck_hs_sweden type = subject_type:tributary }
+		scope:bismarck_hs_sweden = {
+			add_country_modifier = { modifier = bismarck_hs_nov_protector years = 25 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+bismarck_hs_nov.61 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.61.title
+	desc = bismarck_hs_nov.61.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.61.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.62 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.62.title
+	desc = bismarck_hs_nov.62.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		is_subject = no
+		scope:bismarck_hs_north ?= { is_subject = no }
+	}
+
+	option = {
+		name = bismarck_hs_nov.62.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_north
+			type = casus_belli:cb_subjugation
+			years = 10
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.63 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.63.title
+	desc = bismarck_hs_nov.63.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		is_subject = no
+		exists = scope:bismarck_hs_muscovy
+	}
+
+	option = {
+		name = bismarck_hs_nov.63.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_muscovy
+			type = casus_belli:cb_border_war
+			years = 10
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.70 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.70.title
+	desc = bismarck_hs_nov.70.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.70.a
+		add_prestige = prestige_weak_penalty
+		bismarck_hs_nov_shift_moscow = { value = -3 }
+		bismarck_hs_nov_shift_lithuania_party = { value = -3 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.70.b
+		bismarck_hs_nov_shift_moscow = { value = 6 }
+		add_stability = stability_weak_bonus
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.70.c
+		bismarck_hs_nov_shift_lithuania_party = { value = 6 }
+		add_stability = stability_weak_bonus
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.71 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.71.title
+	desc = bismarck_hs_nov.71.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+	historical_info = bismarck_hs_nov.71.historical_info
+	fire_only_once = yes
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_muscovy
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.71.a
+		historical_option = yes
+		bismarck_hs_nov_shift_free = { value = 6 }
+		bismarck_hs_nov_shift_moscow = { value = -6 }
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_hs_muscovy = {
+			add_opinion = { target = root modifier = bismarck_hs_nov_sheltered_enemy }
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.71.b
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.71.c
+		bismarck_hs_nov_shift_moscow = { value = 8 }
+		add_gold = bismarck_hs_nov_purse
+		add_prestige = prestige_mild_penalty
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.72 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.72.title
+	desc = bismarck_hs_nov.72.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+	historical_info = bismarck_hs_nov.72.historical_info
+	fire_only_once = yes
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+		exists = situation:bismarck_great_novgorod.var:bismarck_hs_nov_lithuania
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.72.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_hs_nov_service_prince years = 3 }
+		bismarck_hs_nov_shift_lithuania_party = { value = 7 }
+		add_army_tradition = army_tradition_weak_bonus
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.72.b
+		bismarck_hs_nov_shift_free = { value = 4 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_nov.73 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_nov.73.title
+	desc = bismarck_hs_nov.73.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_great_novgorod.dds"
+	fire_only_once = yes
+
+	trigger = {
+		bismarck_hs_nov_is_republic = yes
+	}
+
+	immediate = {
+		bismarck_hs_nov_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_nov.73.a
+		add_prestige = prestige_weak_bonus
+		bismarck_hs_nov_shift_moscow = { value = 3 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.73.b
+		bismarck_hs_nov_shift_free = { value = 6 }
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_weak_penalty
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_nov.73.c
+		bismarck_hs_nov_shift_free = { value = 2 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}

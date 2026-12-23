@@ -1,0 +1,250 @@
+﻿# After Vienna. See docs/AGENT_SITUATION_AFTER_VIENNA.md.
+# A great Ottoman defeat brings the Christian states around the empire into one League. Variables:
+#   on the situation: bismarck_hs_vie_sultan, _pressure (0 to 100), _table (locations a congress gives)
+#   on members: _front (the land marked, 1 to 4), _ledger, _share (percent), _award (locations)
+#   on borderlands: _court (1 with the League, 2 with the sultan)
+bismarck_after_vienna = {
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	hint_tag = hint_bismarck_after_vienna
+
+	can_start = {
+		current_date >= 1650.1.1
+		current_date < 1750.1.1
+		bismarck_hs_may_start = { key = bismarck_after_vienna }
+		custom_tooltip = {
+			text = bismarck_hs_vie_shaken_tt
+			any_country = {
+				has_variable = bismarck_hs_vie_shaken
+				bismarck_hs_vie_sultan_power = yes
+			}
+		}
+		bismarck_hs_enough_players = { participant = bismarck_hs_vie_participant }
+		custom_tooltip = {
+			text = bismarck_hs_vie_two_allies_tt
+			any_country = {
+				count >= 2
+				bismarck_hs_vie_eligible = yes
+			}
+		}
+	}
+
+	outcome = {
+		name = "bismarck_hs_vie_outcome_congress"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_vie_outcome_congress_tt
+				situation:bismarck_after_vienna = { has_variable = bismarck_hs_vie_signed }
+			}
+		}
+		effect = {
+			situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= { save_scope_as = bismarck_hs_vie_empire }
+			situation:bismarck_after_vienna = { bismarck_hs_vie_congress_terms = yes }
+			every_country = {
+				limit = { can_see_situation = situation:bismarck_after_vienna }
+				trigger_event_non_silently = bismarck_hs_vie.70
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_hs_vie_outcome_fallen"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_vie_outcome_fallen_tt
+				bismarck_hs_vie_sultan_stands = no
+			}
+		}
+		effect = {
+			every_country = {
+				limit = { can_see_situation = situation:bismarck_after_vienna }
+				trigger_event_non_silently = bismarck_hs_vie.74
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_hs_vie_outcome_recovery"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_vie_outcome_recovery_tt
+				bismarck_hs_vie_sultan_stands = yes
+				OR = {
+					situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure <= 0
+					situation:bismarck_after_vienna = { years_since_situation_start >= 50 }
+				}
+			}
+		}
+		effect = {
+			situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= { save_scope_as = bismarck_hs_vie_empire }
+			every_country = {
+				limit = { bismarck_hs_vie_is_member = yes }
+				trigger_event_non_silently = { id = bismarck_hs_vie.72 days = 10 }
+			}
+			every_country = {
+				limit = { can_see_situation = situation:bismarck_after_vienna }
+				trigger_event_non_silently = bismarck_hs_vie.71
+			}
+		}
+	}
+	outcome = {
+		name = "bismarck_hs_vie_outcome_broken"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_hs_vie_outcome_broken_tt
+				bismarck_hs_vie_sultan_stands = yes
+				situation:bismarck_after_vienna = { years_since_situation_start >= 2 }
+				bismarck_hs_vie_league_broken = yes
+			}
+		}
+		effect = {
+			situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= { save_scope_as = bismarck_hs_vie_empire }
+			# Members who marked the same land fall out over it.
+			every_country = {
+				limit = { bismarck_hs_vie_is_member = yes }
+				save_scope_as = bismarck_hs_vie_claimant
+				random_country = {
+					limit = {
+						bismarck_hs_vie_is_member = yes
+						NOT = { this = scope:bismarck_hs_vie_claimant }
+						var:bismarck_hs_vie_front = scope:bismarck_hs_vie_claimant.var:bismarck_hs_vie_front
+						NOT = { is_at_war_with = scope:bismarck_hs_vie_claimant }
+						NOT = { is_allied_with = { target = scope:bismarck_hs_vie_claimant } }
+					}
+					save_scope_as = bismarck_hs_vie_accused
+					scope:bismarck_hs_vie_claimant = {
+						trigger_event_non_silently = { id = bismarck_hs_vie.75 days = 10 }
+					}
+				}
+			}
+			every_country = {
+				limit = { can_see_situation = situation:bismarck_after_vienna }
+				trigger_event_non_silently = bismarck_hs_vie.73
+			}
+		}
+	}
+
+	visible = {
+		OR = {
+			has_variable = bismarck_hs_vie_front
+			bismarck_hs_vie_participant = yes
+			bismarck_hs_vie_is_borderland = yes
+			has_variable = bismarck_hs_vie_rhine
+			bismarck_hs_vie_friend_on_the_rhine = yes
+		}
+	}
+
+	on_start = {
+		bismarck_hs_mark_started = { key = bismarck_after_vienna }
+		ordered_country = {
+			limit = {
+				has_variable = bismarck_hs_vie_shaken
+				bismarck_hs_vie_sultan_power = yes
+			}
+			order_by = num_locations
+			max = 1
+			check_range_bounds = no
+			save_scope_as = bismarck_hs_vie_empire
+		}
+		set_variable = { name = bismarck_hs_vie_sultan value = scope:bismarck_hs_vie_empire }
+		set_variable = { name = bismarck_hs_vie_pressure value = 40 }
+		set_variable = { name = bismarck_hs_vie_table value = 0 }
+		scope:bismarck_hs_vie_empire = {
+			remove_variable = bismarck_hs_vie_shaken
+			trigger_event_non_silently = bismarck_hs_vie.1
+		}
+		every_country = {
+			limit = { bismarck_hs_vie_eligible = yes }
+			set_variable = { name = bismarck_hs_vie_asked value = 1 years = 10 }
+			trigger_event_non_silently = { id = bismarck_hs_vie.2 days = 10 }
+		}
+	}
+
+	on_monthly = {
+		if = {
+			limit = { bismarck_hs_vie_sultan_stands = yes }
+			bismarck_hs_vie_monthly = yes
+		}
+	}
+
+	on_ended = {
+		every_country = {
+			limit = {
+				OR = {
+					has_variable = bismarck_hs_vie_front
+					has_variable = bismarck_hs_vie_asked
+					has_variable = bismarck_hs_vie_court
+					has_variable = bismarck_hs_vie_rhine
+					has_variable = bismarck_hs_vie_shaken
+				}
+			}
+			bismarck_hs_vie_retire = yes
+		}
+		remove_variable = bismarck_hs_vie_signed
+	}
+
+	tooltip = {
+		if = {
+			limit = {
+				owner ?= { bismarck_hs_vie_is_sultan = yes }
+			}
+			custom_tooltip = bismarck_hs_vie_map_sultan_tt
+			if = {
+				limit = { bismarck_hs_vie_marked = yes }
+				custom_tooltip = bismarck_hs_vie_map_marked_tt
+			}
+		}
+		else_if = {
+			limit = {
+				owner ?= { bismarck_hs_vie_is_member = yes }
+			}
+			custom_tooltip = bismarck_hs_vie_map_member_tt
+		}
+		else_if = {
+			limit = {
+				owner ?= { bismarck_hs_vie_is_borderland = yes }
+			}
+			custom_tooltip = bismarck_hs_vie_map_borderland_tt
+		}
+	}
+
+	map_color = {
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						bismarck_hs_vie_is_sultan = yes
+						bismarck_hs_vie_is_member = yes
+					}
+				}
+			}
+			value = owner.country_color
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+
+	# Stripes: land the League has marked, and borderlands that both sides court.
+	secondary_map_color = {
+		if = {
+			limit = {
+				owner ?= { bismarck_hs_vie_is_sultan = yes }
+				bismarck_hs_vie_marked = yes
+			}
+			value = red
+		}
+		else_if = {
+			limit = {
+				owner ?= { bismarck_hs_vie_is_borderland = yes }
+			}
+			value = yellow
+		}
+	}
+
+	legend_key = {
+		desc = "bismarck_hs_vie_legend_marked"
+		color = red
+	}
+	legend_key = {
+		desc = "bismarck_hs_vie_legend_borderland"
+		color = yellow
+	}
+}

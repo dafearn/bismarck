@@ -1,0 +1,9 @@
+﻿# After Vienna. See docs/AGENT_SITUATION_AFTER_VIENNA.md.
+
+bismarck_hs_vie_diplomacy_price = {
+	government_power = 5
+}
+
+bismarck_hs_vie_reform_price = {
+	government_power = 10
+}

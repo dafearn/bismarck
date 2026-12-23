@@ -1,0 +1,9 @@
+﻿hint_bismarck_crown_of_naples = {
+	priority = {
+		can_see_situation = situation:bismarck_crown_of_naples
+	}
+	hide = {
+		NOT = { is_situation_active = situation:bismarck_crown_of_naples }
+	}
+	sort_priority = 200
+}

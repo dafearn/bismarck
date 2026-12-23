@@ -1,0 +1,458 @@
+﻿# Situation actions of bismarck_whose_sea. They appear in its panel by themselves.
+
+# Switch to an open sea. The five years between changes are for each action, so a country cannot flip back and forth.
+bismarck_hs_mar_declare_open = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_mar_is_trader = yes
+			bismarck_hs_mar_is_open = no
+		}
+	}
+	price = price:bismarck_hs_mar_policy_price
+
+	cooldown = {
+		type = bismarck_hs_mar_declare_open
+		years = 5
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_whose_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = { bismarck_hs_mar_open_the_sea = yes }
+	}
+
+	ai_will_do = {
+		value = -5
+		if = {
+			limit = { situation:bismarck_whose_sea.var:bismarck_hs_mar_openness >= 60 }
+			add = 15
+		}
+		if = {
+			limit = { scope:actor = { bismarck_hs_mar_is_rival = yes at_war = yes } }
+			add = -20
+		}
+	}
+}
+
+# Switch to a closed sea and demand salutes.
+bismarck_hs_mar_declare_closed = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_mar_is_trader = yes
+			bismarck_hs_mar_is_closed = no
+		}
+	}
+	price = price:bismarck_hs_mar_policy_price
+
+	cooldown = {
+		type = bismarck_hs_mar_declare_closed
+		years = 5
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_whose_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = { bismarck_hs_mar_close_the_sea = yes }
+	}
+
+	ai_will_do = {
+		value = -5
+		if = {
+			limit = { situation:bismarck_whose_sea.var:bismarck_hs_mar_openness < 35 }
+			add = 15
+		}
+	}
+}
+
+# A country that is not a rival lends its ports to one of the two.
+bismarck_hs_mar_choose_side = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_mar_is_trader = yes
+			bismarck_hs_mar_is_rival = no
+		}
+	}
+	price = price:bismarck_hs_mar_policy_price
+
+	cooldown = {
+		type = bismarck_hs_mar_choose_side
+		years = 3
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_whose_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target_country
+		name = "choose_bismarck_hs_mar_rival"
+		none_available_msg_key = "no_suitable_countries"
+		column = {
+			data = name
+		}
+		visible = {
+			bismarck_hs_mar_is_rival = yes
+			NOT = { is_at_war_with = scope:actor }
+			NOT = {
+				scope:actor = { bismarck_hs_mar_backs = { PATRON = prev } }
+			}
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			bismarck_hs_mar_take_side = { PATRON = scope:target_country }
+		}
+		scope:target_country = {
+			add_opinion = { target = scope:actor modifier = bismarck_hs_mar_joined }
+		}
+	}
+
+	ai_will_do = {
+		value = -10
+		if = {
+			limit = { exists = scope:target_country }
+			if = {
+				limit = { scope:actor = { NOT = { has_variable = bismarck_hs_mar_side } } }
+				add = 5
+			}
+			if = {
+				limit = { scope:actor = { is_allied_with = { target = scope:target_country } } }
+				add = 15
+			}
+			if = {
+				limit = { scope:actor = { opinion = { target = scope:target_country value >= 50 } } }
+				add = 10
+			}
+			if = {
+				limit = { scope:actor = { is_rival_of = scope:target_country } }
+				add = -50
+			}
+		}
+	}
+}
+
+# Stop backing anyone.
+bismarck_hs_mar_withdraw_ports = {
+	type = situation
+	potential = {
+		scope:actor = {
+			has_variable = bismarck_hs_mar_side
+		}
+	}
+	price = price:bismarck_hs_mar_policy_price
+
+	cooldown = {
+		type = bismarck_hs_mar_withdraw_ports
+		years = 3
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_whose_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = { bismarck_hs_mar_leave_side = yes }
+	}
+
+	ai_will_do = {
+		value = -10
+		if = {
+			limit = { scope:actor = { opinion = { target = var:bismarck_hs_mar_side value < -25 } } }
+			add = 20
+		}
+	}
+}
+
+# A rival buys a promise. Nobody else gets a message.
+bismarck_hs_mar_secret_offer = {
+	type = situation
+	show_message = no
+	show_message_to_target = no
+	potential = {
+		scope:actor = {
+			bismarck_hs_mar_is_rival = yes
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_mar_secret_offer
+		years = 2
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_whose_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target_country
+		name = "choose_bismarck_hs_mar_swing"
+		none_available_msg_key = "bismarck_hs_mar_no_swing"
+		column = {
+			data = name
+		}
+		visible = {
+			has_variable = bismarck_hs_mar_policy
+			is_subject = no
+			bismarck_hs_mar_is_rival = no
+			NOT = { is_at_war_with = scope:actor }
+		}
+		enabled = {
+			custom_tooltip = {
+				text = bismarck_hs_mar_afford_bribe_tt
+				scope:actor = { gold >= prev.bismarck_hs_mar_bribe }
+			}
+			custom_tooltip = {
+				text = bismarck_hs_mar_not_bound_tt
+				NOT = { bismarck_hs_mar_backs = { PATRON = scope:actor } }
+				NOT = { bismarck_hs_mar_secretly_backs = { PATRON = scope:actor } }
+				NOT = { has_variable = bismarck_hs_mar_offer_pending }
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = bismarck_hs_mar_secret_offer_tt
+		hidden_effect = {
+			scope:actor = { save_scope_as = bismarck_hs_mar_briber }
+			scope:target_country = {
+				save_scope_as = bismarck_hs_mar_target
+				set_variable = { name = bismarck_hs_mar_offer_pending value = 1 years = 1 }
+				trigger_event_non_silently = { id = bismarck_hs_mar.20 days = 3 }
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = -5
+		if = {
+			limit = { exists = scope:target_country }
+			if = {
+				limit = { scope:actor = { gold >= { value = scope:target_country.bismarck_hs_mar_bribe multiply = 2 } } }
+				add = 12
+			}
+			if = {
+				limit = { scope:actor = { is_rival_of = scope:target_country } }
+				add = -20
+			}
+		}
+	}
+}
+
+# A bought country keeps its secret promise in the open.
+bismarck_hs_mar_throw_off_mask = {
+	type = situation
+	potential = {
+		scope:actor = {
+			has_variable = bismarck_hs_mar_secret
+			is_subject = no
+		}
+	}
+	allow = {
+		scope:actor = {
+			NOT = { is_at_war_with = var:bismarck_hs_mar_secret }
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_mar_throw_off_mask
+		years = 1
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_whose_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			save_scope_as = bismarck_hs_mar_traitor
+			var:bismarck_hs_mar_secret = { save_scope_as = bismarck_hs_mar_briber }
+			if = {
+				limit = {
+					has_variable = bismarck_hs_mar_side
+					NOT = { var:bismarck_hs_mar_side = scope:bismarck_hs_mar_briber }
+				}
+				var:bismarck_hs_mar_side ?= { trigger_event_non_silently = bismarck_hs_mar.25 }
+			}
+			bismarck_hs_mar_take_side = { PATRON = scope:bismarck_hs_mar_briber }
+			hidden_effect = { remove_variable = bismarck_hs_mar_secret }
+		}
+		scope:bismarck_hs_mar_briber = {
+			add_opinion = { target = scope:actor modifier = bismarck_hs_mar_kept_word }
+			custom_tooltip = bismarck_hs_mar_mask_gain_tt
+			hidden_effect = { bismarck_hs_mar_gain_command = { AMOUNT = 10 } }
+		}
+	}
+
+	ai_will_do = {
+		value = 2
+	}
+}
+
+# The peaceful ending. The other rival answers in bismarck_hs_mar.45.
+bismarck_hs_mar_free_ships = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_mar_is_rival = yes
+			bismarck_hs_mar_is_open = yes
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			text = bismarck_hs_mar_rival_open_tt
+			situation:bismarck_whose_sea.var:bismarck_hs_mar_first ?= { bismarck_hs_mar_is_open = yes }
+			situation:bismarck_whose_sea.var:bismarck_hs_mar_second ?= { bismarck_hs_mar_is_open = yes }
+		}
+		custom_tooltip = {
+			text = bismarck_hs_mar_sixty_open_tt
+			situation:bismarck_whose_sea.var:bismarck_hs_mar_openness >= 60
+		}
+		scope:actor = {
+			NOT = { is_at_war_with = situation:bismarck_whose_sea.var:bismarck_hs_mar_first }
+			NOT = { is_at_war_with = situation:bismarck_whose_sea.var:bismarck_hs_mar_second }
+		}
+	}
+	price = price:bismarck_hs_mar_policy_price
+
+	cooldown = {
+		type = bismarck_hs_mar_free_ships
+		years = 3
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_whose_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = bismarck_hs_mar_free_ships_tt
+		hidden_effect = {
+			scope:actor = { save_scope_as = bismarck_hs_mar_proposer }
+			situation:bismarck_whose_sea = {
+				if = {
+					limit = { var:bismarck_hs_mar_first = scope:actor }
+					var:bismarck_hs_mar_second = { save_scope_as = bismarck_hs_mar_other_rival }
+				}
+				else = {
+					var:bismarck_hs_mar_first = { save_scope_as = bismarck_hs_mar_other_rival }
+				}
+			}
+			scope:bismarck_hs_mar_other_rival = { trigger_event_non_silently = bismarck_hs_mar.45 }
+		}
+	}
+
+	ai_will_do = {
+		value = -5
+		if = {
+			limit = { situation:bismarck_whose_sea = { years_since_situation_start >= 15 } }
+			add = 7
+		}
+	}
+}

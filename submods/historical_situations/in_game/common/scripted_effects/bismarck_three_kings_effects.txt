@@ -1,0 +1,419 @@
+﻿# Three Kings and an Empty Throne. See docs/AGENT_SITUATION_THREE_KINGS.
+
+# Situation scope: every independent court that takes part, refreshed once a year.
+bismarck_hs_kng_list_courts = {
+	clear_variable_list = bismarck_hs_kng_courts
+	every_country = {
+		limit = {
+			bismarck_hs_kng_participant = yes
+			OR = {
+				is_subject = no
+				is_ai = no
+			}
+		}
+		save_temporary_scope_as = bismarck_hs_kng_new_court
+		situation:bismarck_three_kings = {
+			add_to_variable_list = {
+				name = bismarck_hs_kng_courts
+				target = scope:bismarck_hs_kng_new_court
+			}
+		}
+	}
+}
+
+bismarck_hs_kng_tell_courts = {
+	every_in_list = {
+		variable = bismarck_hs_kng_courts
+		trigger_event_non_silently = $event$
+	}
+}
+
+# Country scope: a man of the ruling house appears, saved as scope:$scope$.
+bismarck_hs_kng_create_prince = {
+	create_character = {
+		religion = root.religion
+		culture = root.culture
+		dynasty = root.ruler.dynasty
+		estate = estate_type:crown_estate
+		female = no
+		age = $age$
+		create_in_limbo = yes
+		save_scope_as = $scope$
+	}
+}
+
+# ---------------------------------------------------------------- act one
+
+# Situation scope: act one is settled. Everything it left on the courts goes away.
+bismarck_hs_kng_close_act_one = {
+	if = {
+		limit = { has_variable = bismarck_hs_kng_realm }
+		var:bismarck_hs_kng_realm = { save_temporary_scope_as = bismarck_hs_kng_old_realm }
+		every_in_list = {
+			variable = bismarck_hs_kng_courts
+			if = {
+				limit = { has_variable = bismarck_hs_kng_backing }
+				remove_variable = bismarck_hs_kng_backing
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_kng_bought_off }
+				remove_variable = bismarck_hs_kng_bought_off
+			}
+			if = {
+				limit = {
+					has_casus_belli_of_type_on = {
+						type = casus_belli:bismarck_hs_kng_claimant_war
+						target = scope:bismarck_hs_kng_old_realm
+					}
+				}
+				remove_casus_belli = {
+					target = scope:bismarck_hs_kng_old_realm
+					type = casus_belli:bismarck_hs_kng_claimant_war
+				}
+			}
+		}
+		scope:bismarck_hs_kng_old_realm = {
+			if = {
+				limit = { has_variable = bismarck_hs_kng_trap }
+				remove_variable = bismarck_hs_kng_trap
+			}
+		}
+		remove_variable = bismarck_hs_kng_realm
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_kng_pretender }
+		remove_variable = bismarck_hs_kng_pretender
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_kng_top_backer }
+		remove_variable = bismarck_hs_kng_top_backer
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_kng_top_backing }
+		remove_variable = bismarck_hs_kng_top_backing
+	}
+}
+
+# Country scope, a backer. $amount$ is added to its hold over the claimant, from 0 to 100.
+bismarck_hs_kng_change_backing = {
+	if = {
+		limit = { NOT = { has_variable = bismarck_hs_kng_backing } }
+		set_variable = { name = bismarck_hs_kng_backing value = 0 }
+	}
+	change_variable = { name = bismarck_hs_kng_backing add = $amount$ }
+	clamp_variable = { name = bismarck_hs_kng_backing min = 0 max = 100 }
+}
+
+# Situation scope, monthly. Support that is not renewed cools by half a point a month.
+bismarck_hs_kng_run_act_one = {
+	set_variable = { name = bismarck_hs_kng_top_backing value = 0 }
+	if = {
+		limit = { has_variable = bismarck_hs_kng_top_backer }
+		remove_variable = bismarck_hs_kng_top_backer
+	}
+	every_in_list = {
+		variable = bismarck_hs_kng_courts
+		limit = { has_variable = bismarck_hs_kng_backing }
+		bismarck_hs_kng_change_backing = { amount = -0.5 }
+		if = {
+			limit = { var:bismarck_hs_kng_backing > situation:bismarck_three_kings.var:bismarck_hs_kng_top_backing }
+			save_temporary_scope_as = bismarck_hs_kng_leading_backer
+			situation:bismarck_three_kings = {
+				set_variable = {
+					name = bismarck_hs_kng_top_backing
+					value = scope:bismarck_hs_kng_leading_backer.var:bismarck_hs_kng_backing
+				}
+				set_variable = {
+					name = bismarck_hs_kng_top_backer
+					value = scope:bismarck_hs_kng_leading_backer
+				}
+			}
+		}
+	}
+	change_variable = { name = bismarck_hs_kng_act_one_months add = 1 }
+	# The claimant marches when one backer has given him all he asked for.
+	if = {
+		limit = {
+			var:bismarck_hs_kng_top_backing >= 99
+			has_variable = bismarck_hs_kng_top_backer
+			NOT = { has_variable = bismarck_hs_kng_rising }
+			var:bismarck_hs_kng_pretender ?= { is_alive = yes }
+		}
+		set_variable = { name = bismarck_hs_kng_rising value = yes months = 6 }
+		var:bismarck_hs_kng_top_backer = { save_scope_as = bismarck_hs_kng_backer }
+		var:bismarck_hs_kng_pretender = { save_scope_as = bismarck_hs_kng_prince }
+		var:bismarck_hs_kng_realm = { trigger_event_non_silently = bismarck_hs_kng.10 }
+	}
+	# After twelve years, or if he dies, he is an old story.
+	else_if = {
+		limit = {
+			OR = {
+				var:bismarck_hs_kng_act_one_months >= 144
+				NOT = {
+					var:bismarck_hs_kng_pretender ?= { is_alive = yes }
+				}
+			}
+		}
+		var:bismarck_hs_kng_realm = { trigger_event_non_silently = bismarck_hs_kng.15 }
+		if = {
+			limit = { has_variable = bismarck_hs_kng_pretender }
+			var:bismarck_hs_kng_pretender ?= {
+				save_temporary_scope_as = bismarck_hs_kng_old_prince
+				if = {
+					limit = { is_alive = yes }
+					kill_character_silently = scope:bismarck_hs_kng_old_prince
+				}
+			}
+		}
+		bismarck_hs_kng_close_act_one = yes
+	}
+}
+
+# Country scope, the realm: pay tribute to scope:bismarck_hs_kng_backer and lend it our harbors.
+bismarck_hs_kng_pay_backer = {
+	transfer_yearly_gold = {
+		value = $share$
+		target = scope:bismarck_hs_kng_backer
+	}
+	if = {
+		limit = {
+			has_ports = yes
+			can_add_relation = {
+				first = root
+				second = scope:bismarck_hs_kng_backer
+				type = relation_type:fleet_basing_rights
+			}
+		}
+		create_relation = {
+			first = root
+			second = scope:bismarck_hs_kng_backer
+			type = relation_type:fleet_basing_rights
+			years = 20
+		}
+	}
+}
+
+# ---------------------------------------------------------------- act two
+
+# Country scope: the king is dead and nobody close to him is left. Finds the claimant, brings
+# in the rival king and sets the vote of the estates two years from now.
+bismarck_hs_kng_empty_the_throne = {
+	save_scope_as = bismarck_hs_kng_throne
+	situation:bismarck_three_kings = {
+		ordered_in_list = {
+			variable = bismarck_hs_kng_courts
+			limit = { bismarck_hs_kng_can_claim_crown = { crown = scope:bismarck_hs_kng_throne } }
+			order_by = bismarck_hs_kng_court_score
+			max = 1
+			check_range_bounds = no
+			save_scope_as = bismarck_hs_kng_foreign_king
+		}
+	}
+	if = {
+		limit = { exists = scope:bismarck_hs_kng_foreign_king }
+		bismarck_hs_kng_create_prince = { age = 45 scope = bismarck_hs_kng_bastard }
+		situation:bismarck_three_kings = {
+			if = {
+				limit = { var:bismarck_hs_kng_realm ?= scope:bismarck_hs_kng_throne }
+				bismarck_hs_kng_close_act_one = yes
+			}
+			set_variable = { name = bismarck_hs_kng_crown value = scope:bismarck_hs_kng_throne }
+			set_variable = { name = bismarck_hs_kng_claimant value = scope:bismarck_hs_kng_foreign_king }
+			set_variable = { name = bismarck_hs_kng_rival value = scope:bismarck_hs_kng_bastard }
+			set_variable = { name = bismarck_hs_kng_estates value = 40 }
+			set_variable = { name = bismarck_hs_kng_vote_months value = 24 }
+			set_variable = { name = bismarck_hs_kng_standoff_months value = 0 }
+			every_in_list = {
+				variable = bismarck_hs_kng_courts
+				limit = {
+					this != scope:bismarck_hs_kng_throne
+					this != scope:bismarck_hs_kng_foreign_king
+				}
+				trigger_event_non_silently = bismarck_hs_kng.43
+			}
+		}
+		trigger_event_non_silently = bismarck_hs_kng.41
+		scope:bismarck_hs_kng_foreign_king = { trigger_event_non_silently = bismarck_hs_kng.42 }
+	}
+}
+
+bismarck_hs_kng_change_estates = {
+	situation:bismarck_three_kings = {
+		change_variable = { name = bismarck_hs_kng_estates add = $amount$ }
+		clamp_variable = { name = bismarck_hs_kng_estates min = 0 max = 100 }
+	}
+}
+
+# Country scope, the claimant: a casus belli matures in six months, once.
+bismarck_hs_kng_give_notice = {
+	if = {
+		limit = { NOT = { has_variable = bismarck_hs_kng_notice_given } }
+		set_variable = { name = bismarck_hs_kng_notice_given value = yes years = 4 }
+		save_scope_as = bismarck_hs_kng_foreign_king
+		trigger_event_non_silently = { id = bismarck_hs_kng.46 days = 185 }
+		bismarck_hs_announce_war = { from = scope:bismarck_hs_kng_foreign_king to = situation:bismarck_three_kings.var:bismarck_hs_kng_crown }
+		situation:bismarck_three_kings.var:bismarck_hs_kng_crown = {
+			save_scope_as = bismarck_hs_kng_throne
+			trigger_event_non_silently = bismarck_hs_kng.45
+		}
+	}
+}
+
+# Situation scope, monthly.
+bismarck_hs_kng_run_act_two = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { country_exists = var:bismarck_hs_kng_crown }
+				NOT = { country_exists = var:bismarck_hs_kng_claimant }
+				var:bismarck_hs_kng_crown = { is_subject = yes }
+				var:bismarck_hs_kng_claimant = { is_subject = yes }
+			}
+		}
+		bismarck_hs_kng_settle = { result = 4 }
+	}
+	else_if = {
+		limit = { var:bismarck_hs_kng_crown = { in_union_with = situation:bismarck_three_kings.var:bismarck_hs_kng_claimant } }
+		bismarck_hs_kng_settle = { result = 1 }
+	}
+	else = {
+		var:bismarck_hs_kng_claimant = { save_scope_as = bismarck_hs_kng_foreign_king }
+		var:bismarck_hs_kng_crown = { save_scope_as = bismarck_hs_kng_throne }
+		# Vanilla can hand out a claim on the throne the day the king dies. Ours comes with
+		# six months of warning, so the early one is taken back.
+		scope:bismarck_hs_kng_foreign_king = {
+			if = {
+				limit = {
+					has_casus_belli_of_type_on = {
+						type = casus_belli:cb_claim_throne
+						target = scope:bismarck_hs_kng_throne
+					}
+					NOT = { is_at_war_with = scope:bismarck_hs_kng_throne }
+				}
+				remove_casus_belli = {
+					target = scope:bismarck_hs_kng_throne
+					type = casus_belli:cb_claim_throne
+				}
+			}
+		}
+		# The vote.
+		if = {
+			limit = { has_variable = bismarck_hs_kng_vote_months }
+			change_variable = { name = bismarck_hs_kng_vote_months subtract = 1 }
+			if = {
+				limit = {
+					var:bismarck_hs_kng_vote_months <= 0
+					# Nobody votes with an enemy army in the country.
+					scope:bismarck_hs_kng_throne = { is_at_war_with = scope:bismarck_hs_kng_foreign_king }
+				}
+				set_variable = { name = bismarck_hs_kng_vote_months value = 1 }
+			}
+			else_if = {
+				limit = { var:bismarck_hs_kng_vote_months <= 0 }
+				remove_variable = bismarck_hs_kng_vote_months
+				var:bismarck_hs_kng_rival = { save_scope_as = bismarck_hs_kng_bastard }
+				scope:bismarck_hs_kng_throne = { trigger_event_non_silently = bismarck_hs_kng.50 }
+			}
+		}
+		# The estates have spoken. The claimant has four years to act on it.
+		else_if = {
+			limit = { NOT = { scope:bismarck_hs_kng_throne = { is_at_war_with = scope:bismarck_hs_kng_foreign_king } } }
+			change_variable = { name = bismarck_hs_kng_standoff_months add = 1 }
+			if = {
+				limit = { var:bismarck_hs_kng_standoff_months >= 48 }
+				bismarck_hs_kng_settle = { result = 2 }
+			}
+		}
+	}
+}
+
+# Situation scope. 1: foreign king. 2: a king of our own. 3: bought peace. 4: no settlement.
+bismarck_hs_kng_settle = {
+	set_variable = { name = bismarck_hs_kng_result value = $result$ }
+	if = {
+		limit = {
+			has_variable = bismarck_hs_kng_claimant
+			country_exists = var:bismarck_hs_kng_claimant
+			country_exists = var:bismarck_hs_kng_crown
+		}
+		var:bismarck_hs_kng_crown = { save_temporary_scope_as = bismarck_hs_kng_settled_crown }
+		var:bismarck_hs_kng_claimant = {
+			if = {
+				limit = {
+					has_casus_belli_of_type_on = {
+						type = casus_belli:bismarck_hs_kng_crown_war
+						target = scope:bismarck_hs_kng_settled_crown
+					}
+				}
+				remove_casus_belli = {
+					target = scope:bismarck_hs_kng_settled_crown
+					type = casus_belli:bismarck_hs_kng_crown_war
+				}
+			}
+			if = {
+				limit = { has_variable = bismarck_hs_kng_notice_given }
+				remove_variable = bismarck_hs_kng_notice_given
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = bismarck_hs_kng_vote_months }
+		remove_variable = bismarck_hs_kng_vote_months
+	}
+}
+
+# Country scope, the crown: the claimant becomes our king. We keep our laws, colonies and
+# government as the junior partner of a union, and a day is set to ask for the crown back.
+bismarck_hs_kng_accept_foreign_king = {
+	save_scope_as = bismarck_hs_kng_throne
+	situation:bismarck_three_kings.var:bismarck_hs_kng_claimant = {
+		save_scope_as = bismarck_hs_kng_foreign_king
+		create_union_of_level = {
+			target = scope:bismarck_hs_kng_throne
+			level = 1
+		}
+		set_senior_partner = yes
+	}
+	set_variable = { name = bismarck_hs_kng_foreign_king_is value = scope:bismarck_hs_kng_foreign_king }
+	if = {
+		limit = { situation:bismarck_three_kings = { has_variable = bismarck_hs_kng_shelter } }
+		trigger_event_non_silently = { id = bismarck_hs_kng.70 years = 10 }
+	}
+	else = {
+		trigger_event_non_silently = { id = bismarck_hs_kng.70 years = 20 }
+	}
+	situation:bismarck_three_kings = { bismarck_hs_kng_settle = { result = 1 } }
+}
+
+# Situation scope: remove what is left on the courts.
+bismarck_hs_kng_clean_up = {
+	bismarck_hs_kng_close_act_one = yes
+	every_in_list = {
+		variable = bismarck_hs_kng_courts
+		if = {
+			limit = { has_variable = bismarck_hs_kng_heirless }
+			remove_variable = bismarck_hs_kng_heirless
+		}
+		if = {
+			limit = { has_variable = bismarck_hs_kng_warned }
+			remove_variable = bismarck_hs_kng_warned
+		}
+		if = {
+			limit = { has_variable = bismarck_hs_kng_notice_given }
+			remove_variable = bismarck_hs_kng_notice_given
+		}
+		if = {
+			limit = { has_variable = bismarck_hs_kng_bought_off }
+			remove_variable = bismarck_hs_kng_bought_off
+		}
+		if = {
+			limit = { has_variable = bismarck_hs_kng_backing }
+			remove_variable = bismarck_hs_kng_backing
+		}
+		if = {
+			limit = { has_variable = bismarck_hs_kng_army_promised }
+			remove_variable = bismarck_hs_kng_army_promised
+		}
+	}
+	clear_variable_list = bismarck_hs_kng_courts
+}

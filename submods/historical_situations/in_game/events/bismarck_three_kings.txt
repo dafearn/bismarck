@@ -1,0 +1,1240 @@
+﻿namespace = bismarck_hs_kng
+
+# Events of Three Kings and an Empty Throne. See docs/AGENT_SITUATION_THREE_KINGS.
+
+# Every court but Morocco, when the situation starts.
+bismarck_hs_kng.1 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.1.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					bismarck_hs_kng_is_backer = yes
+					religion.group = religion_group:muslim
+				}
+				desc = bismarck_hs_kng.1.desc.muslim
+			}
+			triggered_desc = {
+				trigger = {
+					bismarck_hs_kng_is_backer = yes
+				}
+				desc = bismarck_hs_kng.1.desc.iberian
+			}
+			triggered_desc = {
+				desc = bismarck_hs_kng.1.desc
+			}
+		}
+	}
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	option = {
+		name = bismarck_hs_kng.1.a
+		trigger = {
+			NOT = { bismarck_hs_kng_is_backer = yes }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.1.b
+		trigger = {
+			bismarck_hs_kng_is_backer = yes
+		}
+		custom_tooltip = bismarck_hs_kng.1.b.tt
+	}
+}
+
+# Morocco, when the situation starts. Creates the claimant.
+bismarck_hs_kng.2 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.2.title
+	desc = bismarck_hs_kng.2.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	immediate = {
+		bismarck_hs_kng_create_prince = { age = 32 scope = bismarck_hs_kng_prince }
+		situation:bismarck_three_kings = {
+			set_variable = { name = bismarck_hs_kng_pretender value = scope:bismarck_hs_kng_prince }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.2.a
+		custom_tooltip = bismarck_hs_kng.2.a.tt
+		change_gold_effect = { scale = -0.75 }
+		situation:bismarck_three_kings = { change_variable = { name = bismarck_hs_kng_act_one_months add = 36 } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.2.b
+		add_prestige = prestige_mild_bonus
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.2.c
+		add_legitimacy = legitimacy_mild_penalty
+		random_list = {
+			25 = {
+				custom_tooltip = bismarck_hs_kng_prince_dies_tt
+				hidden_effect = {
+					kill_character_silently = scope:bismarck_hs_kng_prince
+					situation:bismarck_three_kings = { bismarck_hs_kng_close_act_one = yes }
+				}
+			}
+			75 = {
+				custom_tooltip = bismarck_hs_kng_prince_lives_tt
+				add_prestige = prestige_mild_penalty
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A backer is offered money by the realm.
+bismarck_hs_kng.5 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.5.title
+	desc = bismarck_hs_kng.5.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_kng.5.a
+		custom_tooltip = bismarck_hs_kng.5.a.tt
+		scope:bismarck_hs_kng_morocco = {
+			transfer_yearly_gold = {
+				value = 0.2
+				target = root
+			}
+			trigger_event_non_silently = bismarck_hs_kng.6
+		}
+		if = {
+			limit = { has_variable = bismarck_hs_kng_backing }
+			remove_variable = bismarck_hs_kng_backing
+		}
+		set_variable = { name = bismarck_hs_kng_bought_off value = yes years = 5 }
+		add_opinion = { target = scope:bismarck_hs_kng_morocco modifier = bismarck_hs_kng_bought }
+		ai_chance = {
+			factor = 55
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.5.b
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_hs_kng_morocco = {
+			add_opinion = { target = root modifier = bismarck_hs_kng_refused_money }
+			trigger_event_non_silently = bismarck_hs_kng.9
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+}
+
+# The realm hears that the backer took the money.
+bismarck_hs_kng.6 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.6.title
+	desc = bismarck_hs_kng.6.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_kng.6.a
+	}
+}
+
+# The realm is warned: war may come in six months.
+bismarck_hs_kng.7 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.7.title
+	desc = bismarck_hs_kng.7.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_kng.7.a
+		custom_tooltip = bismarck_hs_kng.7.a.tt
+	}
+}
+
+# The backer gains the casus belli after six months.
+bismarck_hs_kng.8 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.8.title
+	desc = bismarck_hs_kng.8.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_three_kings
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_realm
+			has_variable = bismarck_hs_kng_pretender
+		}
+		has_variable = bismarck_hs_kng_backing
+		NOT = { has_variable = bismarck_hs_kng_bought_off }
+		NOT = { is_at_war_with = situation:bismarck_three_kings.var:bismarck_hs_kng_realm }
+	}
+
+	option = {
+		name = bismarck_hs_kng.8.a
+		add_casus_belli = {
+			target = situation:bismarck_three_kings.var:bismarck_hs_kng_realm
+			type = casus_belli:bismarck_hs_kng_claimant_war
+			years = 3
+		}
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.8.b
+		add_prestige = prestige_mild_penalty
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# The realm hears that the backer refused the money.
+bismarck_hs_kng.9 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.9.title
+	desc = bismarck_hs_kng.9.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_kng.9.a
+	}
+}
+
+# Full backing: the claimant marches.
+bismarck_hs_kng.10 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.10.title
+	desc = bismarck_hs_kng.10.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	trigger = {
+		bismarck_hs_kng_is_realm = yes
+		scope:bismarck_hs_kng_prince ?= { is_alive = yes }
+	}
+
+	option = {
+		name = bismarck_hs_kng.10.a
+		custom_tooltip = bismarck_hs_kng.10.a.tt
+		bismarck_hs_kng_pay_backer = { share = 0.25 }
+		add_legitimacy = legitimacy_mild_penalty
+		hidden_effect = { situation:bismarck_three_kings = { bismarck_hs_kng_close_act_one = yes } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.10.b
+		random_list = {
+			50 = {
+				modifier = {
+					add = 25
+					stability >= 25
+				}
+				modifier = {
+					add = -20
+					stability < 0
+				}
+				custom_tooltip = bismarck_hs_kng_crushed_tt
+				add_prestige = prestige_severe_bonus
+				hidden_effect = {
+					kill_character_silently = scope:bismarck_hs_kng_prince
+					situation:bismarck_three_kings = { bismarck_hs_kng_close_act_one = yes }
+					scope:bismarck_hs_kng_backer = { trigger_event_non_silently = bismarck_hs_kng.11 }
+				}
+			}
+			50 = {
+				custom_tooltip = bismarck_hs_kng_beaten_tt
+				add_stability = stability_severe_penalty
+				add_legitimacy = legitimacy_severe_penalty
+				bismarck_hs_kng_pay_backer = { share = 0.4 }
+				hidden_effect = { situation:bismarck_three_kings = { bismarck_hs_kng_close_act_one = yes } }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.10.c
+		trigger = {
+			is_ai = yes
+		}
+		custom_tooltip = bismarck_hs_kng.10.c.tt
+		hidden_effect = {
+			set_new_ruler = scope:bismarck_hs_kng_prince
+			situation:bismarck_three_kings = { bismarck_hs_kng_close_act_one = yes }
+		}
+		bismarck_hs_kng_pay_backer = { share = 0.15 }
+		scope:bismarck_hs_kng_backer = { add_prestige = prestige_severe_bonus }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# The backer hears that the claimant was killed.
+bismarck_hs_kng.11 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.11.title
+	desc = bismarck_hs_kng.11.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = sad
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_kng.11.a
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+# The realm lost the war for the claimant.
+bismarck_hs_kng.12 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.12.title
+	desc = bismarck_hs_kng.12.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	trigger = {
+		bismarck_hs_kng_is_realm = yes
+		scope:bismarck_hs_kng_prince ?= { is_alive = yes }
+	}
+
+	option = {
+		name = bismarck_hs_kng.12.a
+		custom_tooltip = bismarck_hs_kng.12.a.tt
+		bismarck_hs_kng_pay_backer = { share = 0.4 }
+		add_legitimacy = legitimacy_severe_penalty
+		hidden_effect = { situation:bismarck_three_kings = { bismarck_hs_kng_close_act_one = yes } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.12.b
+		custom_tooltip = bismarck_hs_kng.12.b.tt
+		hidden_effect = {
+			set_new_ruler = scope:bismarck_hs_kng_prince
+			situation:bismarck_three_kings = { bismarck_hs_kng_close_act_one = yes }
+		}
+		bismarck_hs_kng_pay_backer = { share = 0.15 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# The claimant accepts the pardon.
+bismarck_hs_kng.13 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.13.title
+	desc = bismarck_hs_kng.13.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		bismarck_hs_kng_is_realm = yes
+	}
+
+	option = {
+		name = bismarck_hs_kng.13.a
+		custom_tooltip = bismarck_hs_kng.13.a.tt
+		add_stability = stability_weak_bonus
+		add_legitimacy = legitimacy_weak_penalty
+		hidden_effect = { situation:bismarck_three_kings = { bismarck_hs_kng_close_act_one = yes } }
+	}
+}
+
+# The claimant refuses the pardon.
+bismarck_hs_kng.14 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.14.title
+	desc = bismarck_hs_kng.14.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		bismarck_hs_kng_is_realm = yes
+	}
+
+	option = {
+		name = bismarck_hs_kng.14.a
+	}
+}
+
+# The claimant gives up after twelve years.
+bismarck_hs_kng.15 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.15.title
+	desc = bismarck_hs_kng.15.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = sad
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_kng.15.a
+		add_legitimacy = legitimacy_weak_bonus
+	}
+}
+
+# A king was taken in battle in the Maghreb.
+bismarck_hs_kng.30 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.30.title
+	desc = bismarck_hs_kng.30.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = sad
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_kng_king
+		ruler ?= scope:bismarck_hs_kng_king
+	}
+
+	immediate = {
+		hidden_effect = {
+			scope:bismarck_hs_kng_victor = { trigger_event_non_silently = bismarck_hs_kng.32 }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.30.a
+		if = {
+			limit = {
+				scope:bismarck_hs_kng_victor = { has_variable = bismarck_hs_kng_trap }
+			}
+			transfer_yearly_gold = {
+				value = 0.6
+				target = scope:bismarck_hs_kng_victor
+			}
+		}
+		else = {
+			transfer_yearly_gold = {
+				value = 0.3
+				target = scope:bismarck_hs_kng_victor
+			}
+		}
+		add_prestige = prestige_mild_penalty
+		add_opinion = { target = scope:bismarck_hs_kng_victor modifier = bismarck_hs_kng_freed_king }
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.30.b
+		custom_tooltip = bismarck_hs_kng.30.b.tt
+		add_stability = stability_mild_penalty
+		add_legitimacy = legitimacy_severe_penalty
+		kill_character = scope:bismarck_hs_kng_king
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# A king fell in battle in the Maghreb. Never sent to Portugal.
+bismarck_hs_kng.31 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.31.title
+	desc = bismarck_hs_kng.31.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = sad
+		10 = exterior
+	}
+
+	trigger = {
+		exists = scope:bismarck_hs_kng_king
+		ruler ?= scope:bismarck_hs_kng_king
+	}
+
+	immediate = {
+		hidden_effect = {
+			scope:bismarck_hs_kng_victor = { trigger_event_non_silently = bismarck_hs_kng.33 }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.31.a
+		custom_tooltip = bismarck_hs_kng.31.a.tt
+		add_stability = stability_mild_penalty
+		kill_character = scope:bismarck_hs_kng_king
+	}
+}
+
+# The winner holds a king.
+bismarck_hs_kng.32 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.32.title
+	desc = bismarck_hs_kng.32.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_kng.32.a
+		add_prestige = prestige_severe_bonus
+	}
+}
+
+# The winner killed a king.
+bismarck_hs_kng.33 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.33.title
+	desc = bismarck_hs_kng.33.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_kng.33.a
+		add_prestige = prestige_severe_bonus
+	}
+}
+
+# A crown without a sure heir is warned, at most once in ten years.
+bismarck_hs_kng.40 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.40.title
+	desc = bismarck_hs_kng.40.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_kng.40.a
+		custom_tooltip = bismarck_hs_kng.40.a.tt
+	}
+}
+
+# The country whose throne is empty.
+bismarck_hs_kng.41 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.41.title
+	desc = bismarck_hs_kng.41.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	option = {
+		name = bismarck_hs_kng.41.a
+		custom_tooltip = bismarck_hs_kng.41.a.tt
+	}
+}
+
+# The claimant to the empty throne.
+bismarck_hs_kng.42 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.42.title
+	desc = bismarck_hs_kng.42.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	option = {
+		name = bismarck_hs_kng.42.a
+		custom_tooltip = bismarck_hs_kng.42.a.tt
+	}
+}
+
+# Every other court hears of the empty throne.
+bismarck_hs_kng.43 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.43.title
+	desc = bismarck_hs_kng.43.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	option = {
+		name = bismarck_hs_kng.43.a
+		custom_tooltip = bismarck_hs_kng.43.a.tt
+	}
+}
+
+# A court is asked for money by the crown.
+bismarck_hs_kng.44 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.44.title
+	desc = bismarck_hs_kng.44.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_crown
+			has_variable = bismarck_hs_kng_vote_months
+			NOT = { has_variable = bismarck_hs_kng_result }
+		}
+	}
+
+	immediate = {
+		situation:bismarck_three_kings.var:bismarck_hs_kng_claimant = { save_scope_as = bismarck_hs_kng_foreign_king }
+	}
+
+	option = {
+		name = bismarck_hs_kng.44.a
+		custom_tooltip = bismarck_hs_kng.44.a.tt
+		transfer_yearly_gold = {
+			value = 0.08
+			target = scope:bismarck_hs_kng_throne
+		}
+		bismarck_hs_kng_change_estates = { amount = -5 }
+		scope:bismarck_hs_kng_throne = { add_opinion = { target = root modifier = bismarck_hs_kng_sent_help } }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				gold < monthly_income_trade_and_tax
+			}
+			modifier = {
+				factor = 3
+				is_rival_of = scope:bismarck_hs_kng_foreign_king
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.44.b
+		scope:bismarck_hs_kng_throne = { add_opinion = { target = root modifier = bismarck_hs_kng_sent_nothing } }
+		ai_chance = {
+			factor = 70
+		}
+	}
+}
+
+# The crown is warned: war may come in six months.
+bismarck_hs_kng.45 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.45.title
+	desc = bismarck_hs_kng.45.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_kng.45.a
+		custom_tooltip = bismarck_hs_kng.45.a.tt
+		add_opinion = { target = scope:bismarck_hs_kng_foreign_king modifier = bismarck_hs_kng_claims_crown }
+	}
+}
+
+# The claimant gains the casus belli after six months.
+bismarck_hs_kng.46 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.46.title
+	desc = bismarck_hs_kng.46.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_three_kings
+		bismarck_hs_kng_is_claimant = yes
+		situation:bismarck_three_kings = { NOT = { has_variable = bismarck_hs_kng_result } }
+		NOT = { is_at_war_with = scope:bismarck_hs_kng_throne }
+	}
+
+	option = {
+		name = bismarck_hs_kng.46.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_kng_throne
+			type = casus_belli:bismarck_hs_kng_crown_war
+			years = 3
+		}
+		ai_chance = {
+			factor = 95
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.46.b
+		add_prestige = prestige_mild_penalty
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# The vote of the estates.
+bismarck_hs_kng.50 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.50.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					situation:bismarck_three_kings.var:bismarck_hs_kng_estates >= 65
+				}
+				desc = bismarck_hs_kng.50.desc.for
+			}
+			triggered_desc = {
+				trigger = {
+					situation:bismarck_three_kings.var:bismarck_hs_kng_estates <= 35
+				}
+				desc = bismarck_hs_kng.50.desc.against
+			}
+			triggered_desc = {
+				desc = bismarck_hs_kng.50.desc
+			}
+		}
+	}
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	trigger = {
+		bismarck_hs_kng_is_crown = yes
+		situation:bismarck_three_kings = { NOT = { has_variable = bismarck_hs_kng_result } }
+	}
+
+	option = {
+		name = bismarck_hs_kng.50.a
+		custom_tooltip = bismarck_hs_kng.50.a.tt
+		bismarck_hs_kng_accept_foreign_king = yes
+		add_stability = stability_mild_bonus
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 6
+				situation:bismarck_three_kings.var:bismarck_hs_kng_estates >= 65
+			}
+			modifier = {
+				factor = 0.2
+				situation:bismarck_three_kings.var:bismarck_hs_kng_estates <= 35
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.50.b
+		custom_tooltip = bismarck_hs_kng.50.b.tt
+		if = {
+			limit = { situation:bismarck_three_kings.var:bismarck_hs_kng_estates >= 65 }
+			add_stability = stability_extreme_penalty
+			add_legitimacy = legitimacy_severe_penalty
+		}
+		else_if = {
+			limit = { situation:bismarck_three_kings.var:bismarck_hs_kng_estates > 35 }
+			add_stability = stability_mild_penalty
+			add_legitimacy = legitimacy_mild_penalty
+		}
+		else = {
+			add_legitimacy = legitimacy_weak_bonus
+		}
+		hidden_effect = {
+			situation:bismarck_three_kings.var:bismarck_hs_kng_claimant = {
+				if = {
+					limit = { NOT = { has_variable = bismarck_hs_kng_notice_given } }
+					bismarck_hs_kng_give_notice = yes
+				}
+				trigger_event_non_silently = bismarck_hs_kng.52
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0.3
+				situation:bismarck_three_kings.var:bismarck_hs_kng_estates >= 65
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.50.c
+		trigger = {
+			scope:bismarck_hs_kng_bastard ?= { is_alive = yes }
+		}
+		custom_tooltip = bismarck_hs_kng.50.c.tt
+		if = {
+			limit = { situation:bismarck_three_kings.var:bismarck_hs_kng_estates >= 65 }
+			add_stability = stability_extreme_penalty
+			add_legitimacy = legitimacy_extreme_penalty
+		}
+		else = {
+			add_legitimacy = legitimacy_mild_penalty
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
+		}
+		hidden_effect = { set_new_ruler = scope:bismarck_hs_kng_bastard }
+		hidden_effect = {
+			situation:bismarck_three_kings.var:bismarck_hs_kng_claimant = {
+				if = {
+					limit = { NOT = { has_variable = bismarck_hs_kng_notice_given } }
+					bismarck_hs_kng_give_notice = yes
+				}
+				trigger_event_non_silently = bismarck_hs_kng.52
+			}
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 0.3
+				situation:bismarck_three_kings.var:bismarck_hs_kng_estates >= 65
+			}
+			modifier = {
+				factor = 2
+				situation:bismarck_three_kings = { has_variable = bismarck_hs_kng_shelter }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.50.d
+		custom_tooltip = bismarck_hs_kng.50.d.tt
+		scope:bismarck_hs_kng_foreign_king = { trigger_event_non_silently = bismarck_hs_kng.53 }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# The claimant hears that the estates chose another.
+bismarck_hs_kng.52 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.52.title
+	desc = bismarck_hs_kng.52.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_kng.52.a
+		custom_tooltip = bismarck_hs_kng.52.a.tt
+	}
+}
+
+# The claimant is offered money for the claim.
+bismarck_hs_kng.53 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.53.title
+	desc = bismarck_hs_kng.53.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		bismarck_hs_kng_is_claimant = yes
+		situation:bismarck_three_kings = { NOT = { has_variable = bismarck_hs_kng_result } }
+	}
+
+	option = {
+		name = bismarck_hs_kng.53.a
+		custom_tooltip = bismarck_hs_kng.53.a.tt
+		scope:bismarck_hs_kng_throne = {
+			transfer_yearly_gold = {
+				value = 0.5
+				target = root
+			}
+			if = {
+				limit = {
+					has_ports = yes
+					can_add_relation = {
+						first = scope:bismarck_hs_kng_throne
+						second = root
+						type = relation_type:fleet_basing_rights
+					}
+				}
+				create_relation = {
+					first = scope:bismarck_hs_kng_throne
+					second = root
+					type = relation_type:fleet_basing_rights
+					years = 20
+				}
+			}
+		}
+		hidden_effect = {
+			situation:bismarck_three_kings = { bismarck_hs_kng_settle = { result = 3 } }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.53.b
+		custom_tooltip = bismarck_hs_kng.53.b.tt
+		scope:bismarck_hs_kng_throne = { trigger_event_non_silently = bismarck_hs_kng.54 }
+		bismarck_hs_kng_give_notice = yes
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# The crown hears that the money was refused.
+bismarck_hs_kng.54 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.54.title
+	desc = bismarck_hs_kng.54.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_kng.54.a
+		add_legitimacy = legitimacy_weak_penalty
+	}
+}
+
+# The crown lost the war for the throne. The player chooses how to pay.
+bismarck_hs_kng.55 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.55.title
+	desc = bismarck_hs_kng.55.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	trigger = {
+		bismarck_hs_kng_is_crown = yes
+		situation:bismarck_three_kings = { NOT = { has_variable = bismarck_hs_kng_result } }
+	}
+
+	option = {
+		name = bismarck_hs_kng.55.a
+		custom_tooltip = bismarck_hs_kng.55.a.tt
+		bismarck_hs_kng_accept_foreign_king = yes
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.55.b
+		custom_tooltip = bismarck_hs_kng.55.b.tt
+		transfer_yearly_gold = {
+			value = 1
+			target = scope:bismarck_hs_kng_foreign_king
+		}
+		add_stability = stability_severe_penalty
+		add_prestige = prestige_severe_penalty
+		hidden_effect = {
+			situation:bismarck_three_kings = { bismarck_hs_kng_settle = { result = 3 } }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# The crown won the war for the throne.
+bismarck_hs_kng.56 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.56.title
+	desc = bismarck_hs_kng.56.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_kng.56.a
+		add_prestige = prestige_severe_bonus
+		add_legitimacy = legitimacy_mild_bonus
+	}
+}
+
+# The junior partner, 10 or 20 years later: ask for the crown back.
+bismarck_hs_kng.70 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.70.title
+	desc = bismarck_hs_kng.70.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	trigger = {
+		exists = union
+		has_variable = bismarck_hs_kng_foreign_king_is
+		country_exists = var:bismarck_hs_kng_foreign_king_is
+		in_union_with = var:bismarck_hs_kng_foreign_king_is
+		is_junior_partner = yes
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hs_kng_throne
+		var:bismarck_hs_kng_foreign_king_is = { save_scope_as = bismarck_hs_kng_foreign_king }
+	}
+
+	option = {
+		name = bismarck_hs_kng.70.a
+		custom_tooltip = bismarck_hs_kng.70.a.tt
+		scope:bismarck_hs_kng_foreign_king = { trigger_event_non_silently = bismarck_hs_kng.71 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.70.b
+		custom_tooltip = bismarck_hs_kng.70.b.tt
+		trigger_event_non_silently = { id = bismarck_hs_kng.70 years = 10 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.70.c
+		custom_tooltip = bismarck_hs_kng.70.c.tt
+		add_stability = stability_mild_bonus
+		remove_variable = bismarck_hs_kng_foreign_king_is
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# The senior partner is asked to give the crown back.
+bismarck_hs_kng.71 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.71.title
+	desc = bismarck_hs_kng.71.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		scope:bismarck_hs_kng_throne = {
+			exists = union
+			has_variable = bismarck_hs_kng_foreign_king_is
+			country_exists = var:bismarck_hs_kng_foreign_king_is
+			in_union_with = var:bismarck_hs_kng_foreign_king_is
+			is_junior_partner = yes
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.71.a
+		scope:bismarck_hs_kng_throne = {
+			break_union = { target = scope:bismarck_hs_kng_foreign_king }
+			add_opinion = { target = root modifier = bismarck_hs_kng_let_us_go }
+		}
+		add_truce_with = {
+			target = scope:bismarck_hs_kng_throne
+			years = 10
+			mutual = yes
+		}
+		add_stability = stability_mild_bonus
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.71.b
+		custom_tooltip = bismarck_hs_kng.71.b.tt
+		scope:bismarck_hs_kng_throne = {
+			add_opinion = { target = root modifier = bismarck_hs_kng_kept_crown }
+			trigger_event_non_silently = { id = bismarck_hs_kng.72 days = 185 }
+			bismarck_hs_announce_war = { from = scope:bismarck_hs_kng_throne to = root }
+		}
+		ai_chance = {
+			factor = 75
+		}
+	}
+}
+
+# The junior partner may fight for its independence.
+bismarck_hs_kng.72 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.72.title
+	desc = bismarck_hs_kng.72.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	trigger = {
+		exists = union
+		has_variable = bismarck_hs_kng_foreign_king_is
+		country_exists = var:bismarck_hs_kng_foreign_king_is
+		in_union_with = var:bismarck_hs_kng_foreign_king_is
+		is_junior_partner = yes
+	}
+
+	option = {
+		name = bismarck_hs_kng.72.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_kng_foreign_king
+			type = casus_belli:cb_union_independence
+			years = 5
+		}
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = bismarck_hs_kng.72.b
+		custom_tooltip = bismarck_hs_kng.72.b.tt
+		trigger_event_non_silently = { id = bismarck_hs_kng.70 years = 10 }
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Ending: the foreign king.
+bismarck_hs_kng.90 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.90.title
+	desc = bismarck_hs_kng.90.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	trigger = {
+		exists = scope:bismarck_hs_kng_throne
+	}
+
+	option = {
+		name = bismarck_hs_kng.90.a
+	}
+}
+
+# Ending: a king of their own.
+bismarck_hs_kng.91 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.91.title
+	desc = bismarck_hs_kng.91.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	option = {
+		name = bismarck_hs_kng.91.a
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# Ending: bought peace.
+bismarck_hs_kng.92 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.92.title
+	desc = bismarck_hs_kng.92.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	option = {
+		name = bismarck_hs_kng.92.a
+		add_stability = stability_weak_bonus
+	}
+}
+
+# Ending: nothing left to settle.
+bismarck_hs_kng.93 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_kng.93.title
+	desc = bismarck_hs_kng.93.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_three_kings.dds"
+
+	option = {
+		name = bismarck_hs_kng.93.a
+	}
+}

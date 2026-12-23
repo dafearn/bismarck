@@ -1,0 +1,101 @@
+﻿# Message types for the actions. See docs/AGENT_SITUATION_THREE_KINGS.
+
+PERFORM_bismarck_hs_kng_fund_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_kng_promise_army_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_kng_buy_off_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_kng_lure_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_kng_pardon_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_kng_court_estates_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_kng_muster_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_kng_rally_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_kng_ask_patrons_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}
+
+PERFORM_bismarck_hs_kng_shelter_ACTION = {
+	log = yes
+	onmap = no
+	popup = no
+	idle = no
+	option = yes
+	pausepopup = no
+	message_category = geopolitics
+}

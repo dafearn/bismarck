@@ -1,0 +1,608 @@
+﻿# Actions of the situation. See docs/AGENT_SITUATION_THREE_KINGS.
+
+# Act one: more backing.
+bismarck_hs_kng_fund = {
+	type = situation
+	show_message = no
+	potential = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_realm
+			has_variable = bismarck_hs_kng_pretender
+		}
+		scope:actor = { bismarck_hs_kng_is_backer = yes }
+	}
+	allow = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_not_bought_tt
+			scope:actor = { NOT = { has_variable = bismarck_hs_kng_bought_off } }
+		}
+	}
+	price = price:bismarck_hs_kng_fund_price
+	cooldown = {
+		type = bismarck_hs_kng_fund
+		years = 1
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_kings = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_fund_tt
+			scope:actor = { bismarck_hs_kng_change_backing = { amount = 25 } }
+			situation:bismarck_three_kings.var:bismarck_hs_kng_realm = {
+				add_opinion = { target = scope:actor modifier = bismarck_hs_kng_backed_claimant }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 5
+		if = {
+			limit = { scope:actor = { gold < monthly_income_trade_and_tax } }
+			add = -100
+		}
+		if = {
+			limit = { scope:actor = { is_rival_of = situation:bismarck_three_kings.var:bismarck_hs_kng_realm } }
+			add = 20
+		}
+		if = {
+			limit = { scope:actor = { has_variable = bismarck_hs_kng_backing } }
+			add = 5
+		}
+	}
+}
+
+# Act one: war with six months of warning.
+bismarck_hs_kng_promise_army = {
+	type = situation
+	show_message = no
+	potential = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_realm
+			has_variable = bismarck_hs_kng_pretender
+		}
+		scope:actor = {
+			bismarck_hs_kng_is_backer = yes
+			has_variable = bismarck_hs_kng_backing
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_not_bought_tt
+			scope:actor = { NOT = { has_variable = bismarck_hs_kng_bought_off } }
+		}
+		scope:actor = {
+			at_war = no
+			var:bismarck_hs_kng_backing >= 40
+			NOT = { has_variable = bismarck_hs_kng_army_promised }
+			NOT = { has_truce_with = situation:bismarck_three_kings.var:bismarck_hs_kng_realm }
+		}
+	}
+	price = price:bismarck_hs_kng_army_price
+	cooldown = {
+		type = bismarck_hs_kng_promise_army
+		years = 5
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_kings = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_promise_army_tt
+			scope:actor = {
+				bismarck_hs_kng_change_backing = { amount = 20 }
+				set_variable = { name = bismarck_hs_kng_army_promised value = yes years = 4 }
+				save_scope_as = bismarck_hs_kng_backer
+				trigger_event_non_silently = { id = bismarck_hs_kng.8 days = 185 }
+				bismarck_hs_announce_war = { from = scope:actor to = situation:bismarck_three_kings.var:bismarck_hs_kng_realm }
+			}
+			situation:bismarck_three_kings.var:bismarck_hs_kng_realm = {
+				save_scope_as = bismarck_hs_kng_morocco
+				trigger_event_non_silently = bismarck_hs_kng.7
+				add_opinion = { target = scope:actor modifier = bismarck_hs_kng_backed_claimant }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = -10
+		if = {
+			limit = { scope:actor = { gold < monthly_income_trade_and_tax } }
+			add = -100
+		}
+		if = {
+			limit = { scope:actor = { relative_strength = { target = situation:bismarck_three_kings.var:bismarck_hs_kng_realm value > 1.5 } } }
+			add = 20
+		}
+	}
+}
+
+# Act one: money instead of war.
+bismarck_hs_kng_buy_off = {
+	type = situation
+	show_message = no
+	potential = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_realm
+			has_variable = bismarck_hs_kng_pretender
+		}
+		scope:actor = { bismarck_hs_kng_is_realm = yes }
+	}
+	allow = {
+		scope:actor = { gold > 0 }
+	}
+	cooldown = {
+		type = bismarck_hs_kng_buy_off
+		years = 1
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_kings = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		interaction_source_list = {
+			situation:bismarck_three_kings = {
+				every_in_list = {
+					variable = bismarck_hs_kng_courts
+					add_to_list = source
+				}
+			}
+		}
+		target_flag = target_country
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_kng_no_target"
+		column = { data = name }
+		visible = {
+			has_variable = bismarck_hs_kng_backing
+			var:bismarck_hs_kng_backing > 0
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_buy_off_tt
+			scope:actor = { save_scope_as = bismarck_hs_kng_morocco }
+			scope:target_country = {
+				save_scope_as = bismarck_hs_kng_backer
+				trigger_event_non_silently = bismarck_hs_kng.5
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 10
+		if = {
+			limit = { scope:actor = { gold < monthly_income_trade_and_tax } }
+			add = -100
+		}
+		if = {
+			limit = { scope:target_country = { var:bismarck_hs_kng_backing >= 50 } }
+			add = 30
+		}
+	}
+}
+
+# Act one: bait for a king who leads his own army.
+bismarck_hs_kng_lure = {
+	type = situation
+	show_message = no
+	potential = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_realm
+			has_variable = bismarck_hs_kng_pretender
+		}
+		scope:actor = { bismarck_hs_kng_is_realm = yes }
+	}
+	allow = {
+		scope:actor = {
+			NOT = { has_variable = bismarck_hs_kng_trap }
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_kng_lure
+		years = 5
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_kings = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_lure_tt
+			scope:actor = {
+				set_variable = { name = bismarck_hs_kng_trap value = yes years = 3 }
+				add_prestige = prestige_weak_penalty
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = -5
+		if = {
+			limit = { scope:actor = { at_war = yes } }
+			add = 40
+		}
+	}
+}
+
+# Act one: ends it without war if he accepts.
+bismarck_hs_kng_pardon = {
+	type = situation
+	show_message = no
+	potential = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_realm
+			has_variable = bismarck_hs_kng_pretender
+		}
+		scope:actor = { bismarck_hs_kng_is_realm = yes }
+	}
+	price = price:bismarck_hs_kng_pardon_price
+	cooldown = {
+		type = bismarck_hs_kng_pardon
+		years = 3
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_kings = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_pardon_tt
+			scope:actor = {
+				save_scope_as = bismarck_hs_kng_morocco
+				random_list = {
+					40 = {
+						modifier = {
+							add = -25
+							situation:bismarck_three_kings.var:bismarck_hs_kng_top_backing >= 50
+						}
+						trigger_event_non_silently = { id = bismarck_hs_kng.13 days = 30 }
+					}
+					60 = {
+						trigger_event_non_silently = { id = bismarck_hs_kng.14 days = 30 }
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 5
+		if = {
+			limit = { scope:actor = { gold < monthly_income_trade_and_tax } }
+			add = -100
+		}
+	}
+}
+
+# Act two, the claimant: buy votes.
+bismarck_hs_kng_court_estates = {
+	type = situation
+	show_message = no
+	potential = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_crown
+			has_variable = bismarck_hs_kng_vote_months
+			NOT = { has_variable = bismarck_hs_kng_result }
+		}
+		scope:actor = { bismarck_hs_kng_is_claimant = yes }
+	}
+	price = price:bismarck_hs_kng_court_price
+	cooldown = {
+		type = bismarck_hs_kng_court_estates
+		months = 4
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_kings = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_court_estates_tt
+			bismarck_hs_kng_change_estates = { amount = 10 }
+		}
+	}
+
+	ai_will_do = {
+		add = 20
+		if = {
+			limit = { scope:actor = { gold < monthly_income_trade_and_tax } }
+			add = -100
+		}
+	}
+}
+
+# Act two, the claimant: war with six months of warning.
+bismarck_hs_kng_muster = {
+	type = situation
+	show_message = no
+	potential = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_crown
+			NOT = { has_variable = bismarck_hs_kng_result }
+		}
+		scope:actor = { bismarck_hs_kng_is_claimant = yes }
+	}
+	allow = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_no_notice_tt
+			scope:actor = { NOT = { has_variable = bismarck_hs_kng_notice_given } }
+		}
+		scope:actor = { at_war = no }
+	}
+	price = price:bismarck_hs_kng_muster_price
+	cooldown = {
+		type = bismarck_hs_kng_muster
+		years = 2
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_kings = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_muster_tt
+			bismarck_hs_kng_change_estates = { amount = 5 }
+			scope:actor = { bismarck_hs_kng_give_notice = yes }
+		}
+	}
+
+	ai_will_do = {
+		add = 5
+		if = {
+			limit = { scope:actor = { relative_strength = { target = situation:bismarck_three_kings.var:bismarck_hs_kng_crown value > 1.5 } } }
+			add = 10
+		}
+	}
+}
+
+# Act two, the crown: win votes back.
+bismarck_hs_kng_rally = {
+	type = situation
+	show_message = no
+	potential = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_crown
+			has_variable = bismarck_hs_kng_vote_months
+			NOT = { has_variable = bismarck_hs_kng_result }
+		}
+		scope:actor = { bismarck_hs_kng_is_crown = yes }
+	}
+	price = price:bismarck_hs_kng_rally_price
+	cooldown = {
+		type = bismarck_hs_kng_rally
+		months = 4
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_kings = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_rally_tt
+			bismarck_hs_kng_change_estates = { amount = -10 }
+		}
+	}
+
+	ai_will_do = {
+		add = 10
+		if = {
+			limit = { scope:actor = { gold < monthly_income_trade_and_tax } }
+			add = -100
+		}
+	}
+}
+
+# Act two, the crown: money from abroad.
+bismarck_hs_kng_ask_patrons = {
+	type = situation
+	show_message = no
+	potential = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_crown
+			has_variable = bismarck_hs_kng_vote_months
+			NOT = { has_variable = bismarck_hs_kng_result }
+		}
+		scope:actor = { bismarck_hs_kng_is_crown = yes }
+	}
+	cooldown = {
+		type = bismarck_hs_kng_ask_patrons
+		years = 2
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_kings = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_ask_patrons_tt
+			scope:actor = { save_scope_as = bismarck_hs_kng_throne }
+			situation:bismarck_three_kings = {
+				every_in_list = {
+					variable = bismarck_hs_kng_courts
+					limit = { bismarck_hs_kng_is_patron = yes }
+					trigger_event_non_silently = bismarck_hs_kng.44
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 10
+	}
+}
+
+# Act two, a third court: the Azores.
+bismarck_hs_kng_shelter = {
+	type = situation
+	show_message = no
+	potential = {
+		situation:bismarck_three_kings = {
+			has_variable = bismarck_hs_kng_crown
+			NOT = { has_variable = bismarck_hs_kng_result }
+		}
+		scope:actor = { bismarck_hs_kng_is_patron = yes }
+		situation:bismarck_three_kings = { NOT = { has_variable = bismarck_hs_kng_shelter } }
+	}
+	allow = {
+		scope:actor = { navy_size >= 5 }
+	}
+	price = price:bismarck_hs_kng_shelter_price
+	cooldown = {
+		type = bismarck_hs_kng_shelter
+		years = 5
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_kings = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_kng_shelter_tt
+			situation:bismarck_three_kings = {
+				set_variable = { name = bismarck_hs_kng_shelter value = scope:actor }
+				var:bismarck_hs_kng_claimant = {
+					save_scope_as = bismarck_hs_kng_foreign_king
+					add_opinion = { target = scope:actor modifier = bismarck_hs_kng_sheltered_rival }
+				}
+			}
+			bismarck_hs_kng_change_estates = { amount = -10 }
+			scope:actor = { add_prestige = prestige_mild_bonus }
+		}
+	}
+
+	ai_will_do = {
+		add = 5
+		if = {
+			limit = { scope:actor = { gold < monthly_income_trade_and_tax } }
+			add = -100
+		}
+		if = {
+			limit = { scope:actor = { is_rival_of = situation:bismarck_three_kings.var:bismarck_hs_kng_claimant } }
+			add = 30
+		}
+	}
+}

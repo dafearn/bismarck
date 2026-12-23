@@ -1,0 +1,601 @@
+﻿# Situation actions of bismarck_after_vienna. They appear in its panel by themselves.
+
+# A member calls for peace once the empire is pressed hard enough.
+bismarck_hs_vie_call_congress = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_vie_is_member = yes
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			text = bismarck_hs_vie_one_year_tt
+			situation:bismarck_after_vienna = { years_since_situation_start >= 1 }
+		}
+		custom_tooltip = {
+			text = bismarck_hs_vie_pressure_sixty_tt
+			situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure >= 60
+		}
+	}
+	price = price:bismarck_hs_vie_diplomacy_price
+
+	cooldown = {
+		type = bismarck_hs_vie_call_congress
+		years = 1
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_after_vienna = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = bismarck_hs_vie_call_congress_tt
+		hidden_effect = {
+			scope:actor = { save_scope_as = bismarck_hs_vie_caller }
+			situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan = { trigger_event_non_silently = bismarck_hs_vie.20 }
+		}
+	}
+
+	ai_will_do = {
+		value = -5
+		if = {
+			limit = { situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure >= 80 }
+			add = 15
+		}
+		if = {
+			limit = { scope:actor = { war_exhaustion >= 8 } }
+			add = 10
+		}
+	}
+}
+
+# The empire asks for peace at any time after the first year.
+bismarck_hs_vie_ask_for_terms = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_vie_is_sultan = yes
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			text = bismarck_hs_vie_one_year_tt
+			situation:bismarck_after_vienna = { years_since_situation_start >= 1 }
+		}
+		any_country = { bismarck_hs_vie_is_member = yes }
+	}
+	price = price:bismarck_hs_vie_diplomacy_price
+
+	cooldown = {
+		type = bismarck_hs_vie_ask_for_terms
+		years = 2
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_after_vienna = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = bismarck_hs_vie_ask_for_terms_tt
+		hidden_effect = {
+			ordered_country = {
+				limit = { bismarck_hs_vie_is_member = yes }
+				order_by = var:bismarck_hs_vie_ledger
+				max = 1
+				check_range_bounds = no
+				save_scope_as = bismarck_hs_vie_first_ally
+			}
+			scope:bismarck_hs_vie_first_ally ?= { trigger_event_non_silently = bismarck_hs_vie.21 }
+		}
+	}
+
+	ai_will_do = {
+		value = -10
+		if = {
+			limit = { situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure >= 50 }
+			add = 7
+		}
+		if = {
+			limit = { situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure >= 70 }
+			add = 10
+		}
+	}
+}
+
+# Gold instead of blood.
+bismarck_hs_vie_fund_ally = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_vie_is_member = yes
+		}
+	}
+	allow = {
+		scope:actor = { gold >= bismarck_hs_vie_half_year }
+	}
+
+	cooldown = {
+		type = bismarck_hs_vie_fund_ally
+		years = 2
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_after_vienna = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target_country
+		name = "choose_a_country"
+		none_available_msg_key = "no_suitable_countries"
+		column = {
+			data = name
+		}
+		visible = {
+			bismarck_hs_vie_is_member = yes
+			bismarck_hs_vie_is_fighting = yes
+			NOT = { this = scope:actor }
+		}
+	}
+
+	effect = {
+		scope:target_country = {
+			add_gold = scope:actor.bismarck_hs_vie_half_year
+			add_opinion = { target = scope:actor modifier = bismarck_hs_vie_paid_the_league }
+		}
+		scope:actor = {
+			add_gold = { value = bismarck_hs_vie_half_year multiply = -1 }
+			custom_tooltip = bismarck_hs_vie_fund_ally_tt
+			hidden_effect = { bismarck_hs_vie_write_down = { AMOUNT = 6 } }
+		}
+	}
+
+	ai_will_do = {
+		value = -5
+		if = {
+			limit = { scope:actor = { bismarck_hs_vie_is_fighting = no gold >= { value = bismarck_hs_vie_half_year multiply = 3 } } }
+			add = 10
+		}
+	}
+}
+
+# A fighting member calls in one whose six months of notice are over.
+bismarck_hs_vie_call_ally = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_vie_is_member = yes
+			bismarck_hs_vie_is_fighting = yes
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_vie_call_ally
+		years = 1
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_after_vienna = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target_country
+		name = "choose_a_country"
+		none_available_msg_key = "no_suitable_countries"
+		column = {
+			data = name
+		}
+		visible = {
+			bismarck_hs_vie_is_member = yes
+			bismarck_hs_vie_is_fighting = no
+			NOT = { this = scope:actor }
+			NOT = { is_at_war_with = scope:actor }
+		}
+		enabled = {
+			custom_tooltip = {
+				text = bismarck_hs_vie_ready_tt
+				has_variable = bismarck_hs_vie_ready
+			}
+			NOT = { has_truce_with = situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan }
+			custom_tooltip = {
+				text = bismarck_hs_vie_not_called_tt
+				NOT = { has_variable = bismarck_hs_vie_called }
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = bismarck_hs_vie_call_ally_tt
+		hidden_effect = {
+			scope:actor = { save_scope_as = bismarck_hs_vie_comrade_calling }
+			scope:target_country = {
+				set_variable = { name = bismarck_hs_vie_called value = 1 years = 3 }
+				trigger_event_non_silently = bismarck_hs_vie.12
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 5
+	}
+}
+
+# Leaving while others fight breaks the oath.
+bismarck_hs_vie_leave_league = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_vie_is_member = yes
+		}
+	}
+
+	cooldown = {
+		type = bismarck_hs_vie_leave_league
+		years = 1
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_after_vienna = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { bismarck_hs_vie_others_fighting = yes }
+				if = {
+					limit = { bismarck_hs_vie_is_fighting = yes }
+					leave_all_wars_with = situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan
+				}
+				bismarck_hs_vie_break_oath = yes
+			}
+			else = {
+				custom_tooltip = bismarck_hs_vie_leave_quietly_tt
+				hidden_effect = { bismarck_hs_vie_forget_oath = yes }
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = -20
+	}
+}
+
+# Both sides court Transylvania, Georgia and their like.
+bismarck_hs_vie_court_borderland = {
+	type = situation
+	potential = {
+		scope:actor = {
+			OR = {
+				bismarck_hs_vie_is_member = yes
+				bismarck_hs_vie_is_sultan = yes
+			}
+		}
+	}
+	price = price:bismarck_hs_vie_diplomacy_price
+
+	cooldown = {
+		type = bismarck_hs_vie_court_borderland
+		years = 3
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_after_vienna = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target_country
+		name = "bismarck_hs_vie_choose_borderland"
+		none_available_msg_key = "no_suitable_countries"
+		column = {
+			data = name
+		}
+		visible = {
+			bismarck_hs_vie_is_borderland = yes
+			NOT = { this = scope:actor }
+			NOT = { is_at_war_with = scope:actor }
+		}
+		enabled = {
+			custom_tooltip = {
+				text = bismarck_hs_vie_not_courted_tt
+				NOT = { has_variable = bismarck_hs_vie_courted }
+			}
+			custom_tooltip = {
+				text = bismarck_hs_vie_not_ours_yet_tt
+				trigger_if = {
+					limit = { has_variable = bismarck_hs_vie_court }
+					trigger_if = {
+						limit = { scope:actor = { bismarck_hs_vie_is_sultan = yes } }
+						var:bismarck_hs_vie_court = 1
+					}
+					trigger_else = { var:bismarck_hs_vie_court = 2 }
+				}
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = bismarck_hs_vie_court_borderland_tt
+		hidden_effect = {
+			scope:actor = { save_scope_as = bismarck_hs_vie_suitor }
+			scope:target_country = {
+				set_variable = { name = bismarck_hs_vie_courted value = 1 years = 3 }
+				if = {
+					limit = { scope:actor = { bismarck_hs_vie_is_sultan = yes } }
+					trigger_event_non_silently = bismarck_hs_vie.61
+				}
+				else = { trigger_event_non_silently = bismarck_hs_vie.60 }
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 3
+	}
+}
+
+# A separate peace for gold. Nobody else gets a message until it is signed.
+bismarck_hs_vie_buy_out = {
+	type = situation
+	show_message = no
+	show_message_to_target = no
+	potential = {
+		scope:actor = {
+			bismarck_hs_vie_is_sultan = yes
+		}
+	}
+	price = price:bismarck_hs_vie_diplomacy_price
+
+	cooldown = {
+		type = bismarck_hs_vie_buy_out
+		years = 3
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_after_vienna = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target_country
+		name = "choose_a_country"
+		none_available_msg_key = "no_suitable_countries"
+		column = {
+			data = name
+		}
+		visible = {
+			bismarck_hs_vie_is_member = yes
+			bismarck_hs_vie_is_fighting = yes
+		}
+		enabled = {
+			custom_tooltip = {
+				text = bismarck_hs_vie_afford_tt
+				scope:actor = { gold >= prev.bismarck_hs_vie_year }
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = bismarck_hs_vie_buy_out_tt
+		hidden_effect = {
+			scope:actor = { save_scope_as = bismarck_hs_vie_buyer }
+			scope:target_country = {
+				save_scope_as = bismarck_hs_vie_bought_one
+				trigger_event_non_silently = bismarck_hs_vie.40
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = -2
+		if = {
+			limit = { situation:bismarck_after_vienna.var:bismarck_hs_vie_pressure >= 40 }
+			add = 5
+		}
+	}
+}
+
+# France, historically.
+bismarck_hs_vie_friend_on_the_rhine = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_vie_is_sultan = yes
+		}
+	}
+	allow = {
+		scope:actor = { gold >= bismarck_hs_vie_half_year }
+	}
+	price = price:bismarck_hs_vie_diplomacy_price
+
+	cooldown = {
+		type = bismarck_hs_vie_friend_on_the_rhine
+		years = 5
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_after_vienna = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target_country
+		name = "choose_a_country"
+		none_available_msg_key = "no_suitable_countries"
+		column = {
+			data = name
+		}
+		visible = {
+			bismarck_hs_vie_friend_on_the_rhine = yes
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+
+	effect = {
+		custom_tooltip = bismarck_hs_vie_friend_on_the_rhine_tt
+		hidden_effect = {
+			scope:actor = { save_scope_as = bismarck_hs_vie_buyer }
+			scope:target_country = { trigger_event_non_silently = bismarck_hs_vie.45 }
+		}
+	}
+
+	ai_will_do = {
+		value = 3
+	}
+}
+
+# Time, bought at home.
+bismarck_hs_vie_reform = {
+	type = situation
+	potential = {
+		scope:actor = {
+			bismarck_hs_vie_is_sultan = yes
+		}
+	}
+	price = price:bismarck_hs_vie_reform_price
+
+	cooldown = {
+		type = bismarck_hs_vie_reform
+		years = 4
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = {
+			data = name
+		}
+		visible = {
+			situation:bismarck_after_vienna = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = { trigger_event_non_silently = bismarck_hs_vie.50 }
+	}
+
+	ai_will_do = {
+		value = 5
+	}
+}

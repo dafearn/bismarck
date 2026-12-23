@@ -1,0 +1,58 @@
+﻿situation_panel = {
+	blockoverride "situation_subheader_content" {}
+
+	blockoverride "situation_panel_outcome_hint" {
+		action_tooltip = {
+			title = "OPEN_HINT"
+			on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_bismarck_crown_of_naples')]"
+		}
+	}
+
+	blockoverride "situation_panel_main_content" {
+		bismarck_hs_note = {
+			blockoverride "note_title" { text = "bismarck_hs_nap_panel_title" }
+			blockoverride "note_text" { text = "bismarck_hs_nap_panel_text" }
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			datacontext = "[GetCountry('NAP')]"
+			bismarck_hs_track = {
+				blockoverride "track_name" { text = "bismarck_hs_nap_panel_naples" }
+				blockoverride "track_number" { text = "[Country.MakeScope.GetVariable('bismarck_hs_nap_barons').GetValue|0]" }
+				blockoverride "track_value" { value = "[FixedPointToFloat(Country.MakeScope.GetVariable('bismarck_hs_nap_barons').GetValue)]" }
+				blockoverride "track_note" { text = "bismarck_hs_nap_panel_naples_note" }
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			datamodel = "[GetGlobalList('bismarck_hs_nap_claimants')]"
+			item = {
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					datacontext = "[Scope.GetCountry]"
+					bismarck_hs_track = {
+						blockoverride "track_name" { text = "bismarck_hs_nap_panel_claimant" }
+						blockoverride "track_number" { text = "[Country.MakeScope.GetVariable('bismarck_hs_nap_barons').GetValue|0]" }
+						blockoverride "track_value" { value = "[FixedPointToFloat(Country.MakeScope.GetVariable('bismarck_hs_nap_barons').GetValue)]" }
+						blockoverride "track_note" { text = "bismarck_hs_nap_panel_claimant_note" }
+					}
+				}
+			}
+		}
+
+		bismarck_hs_track = {
+			blockoverride "track_name" { text = "bismarck_hs_nap_panel_loose" }
+			blockoverride "track_number" { text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nap_loose').GetValue|0]" }
+			blockoverride "track_value" { value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nap_loose').GetValue)]" }
+			blockoverride "track_note" { text = "bismarck_hs_nap_panel_loose_note" }
+		}
+
+		bismarck_hs_country = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nap_candidate').IsSet]"
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nap_candidate').GetCountry]"
+			blockoverride "country_role" { text = "bismarck_hs_nap_panel_candidate" }
+		}
+	}
+}

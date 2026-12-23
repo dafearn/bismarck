@@ -1,0 +1,985 @@
+﻿# The Queen of Cities See docs/AGENT_SITUATION_QUEEN_OF_CITIES.md.
+
+namespace = bismarck_hs_qoc
+
+bismarck_hs_qoc.1 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.1.title
+	desc = bismarck_hs_qoc.1.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+	historical_info = bismarck_hs_qoc.1.historical_info
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.1.a
+		custom_tooltip = bismarck_hs_qoc_intro_tt
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.10 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.10.title
+	desc = bismarck_hs_qoc.10.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+	historical_info = bismarck_hs_qoc.10.historical_info
+
+	trigger = {
+		bismarck_hs_qoc_is_emperor = yes
+		exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_sultan
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.10.a
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.10.b
+		historical_option = yes
+		bismarck_hs_qoc_pay = yes
+		bismarck_hs_qoc_shift_ring = { value = -4 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+}
+
+bismarck_hs_qoc.11 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.11.title
+	desc = bismarck_hs_qoc.11.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	trigger = {
+		bismarck_hs_qoc_is_emperor = yes
+		exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_sultan
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.11.a
+		historical_option = yes
+		bismarck_hs_qoc_send = {
+			amount = bismarck_hs_qoc_sum_small
+			to = scope:bismarck_hs_sultan
+		}
+		bismarck_hs_qoc_shift_ring = { value = -10 }
+		add_prestige = prestige_weak_penalty
+		scope:bismarck_hs_sultan = {
+			add_opinion = { target = root modifier = bismarck_hs_qoc_paid_tribute }
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.11.b
+		trigger = {
+			at_war = no
+			scope:bismarck_hs_sultan = { at_war = no }
+		}
+		make_subject_of = { target = scope:bismarck_hs_sultan type = subject_type:tributary }
+		custom_tooltip = bismarck_hs_qoc_tributary_tt
+		ai_chance = {
+			factor = 0
+			modifier = { add = 1 situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_ring >= 80 }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.11.c
+		bismarck_hs_qoc_shift_ring = { value = 6 }
+		add_prestige = prestige_mild_bonus
+		scope:bismarck_hs_sultan = {
+			add_opinion = { target = root modifier = bismarck_hs_qoc_refused_tribute }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.12 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.12.title
+	desc = bismarck_hs_qoc.12.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.12.a
+		custom_tooltip = bismarck_hs_qoc_siege_warning_tt
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.13 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.13.title
+	desc = bismarck_hs_qoc.13.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	trigger = {
+		bismarck_hs_qoc_is_sultan = yes
+		bismarck_hs_qoc_first_phase = yes
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.13.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_emperor
+			type = casus_belli:cb_annex
+			years = 5
+		}
+		ai_chance = {
+			factor = 4
+			modifier = { factor = 0.2 at_war = yes }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.13.b
+		scope:bismarck_hs_emperor = {
+			bismarck_hs_qoc_send = {
+				amount = bismarck_hs_qoc_sum_large
+				to = scope:bismarck_hs_sultan
+			}
+		}
+		bismarck_hs_qoc_shift_ring = { value = -25 }
+		add_prestige = prestige_mild_penalty
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.14 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.14.title
+	desc = bismarck_hs_qoc.14.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+	historical_info = bismarck_hs_qoc.14.historical_info
+
+	trigger = {
+		bismarck_hs_qoc_is_sultan = yes
+		exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.14.a
+		add_stability = stability_weak_penalty
+		bismarck_hs_qoc_pay = yes
+		remove_country_modifier = bismarck_hs_qoc_pretender
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.14.b
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.20 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.20.title
+	desc = bismarck_hs_qoc.20.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+	historical_info = bismarck_hs_qoc.20.historical_info
+
+	trigger = {
+		bismarck_hs_qoc_first_phase = yes
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.20.a
+		trigger = {
+			max_sailors > 0
+			any_owned_location = { is_coastal = yes }
+		}
+		bismarck_hs_qoc_make_pledge = { what = flag:ships }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.20.b
+		bismarck_hs_qoc_make_pledge = { what = flag:men }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.20.c
+		bismarck_hs_qoc_make_pledge = { what = flag:gold }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.20.d
+		historical_option = yes
+		bismarck_hs_qoc_pay = yes
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0.3
+				situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_union >= 50
+			}
+		}
+	}
+}
+
+bismarck_hs_qoc.21 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.21.title
+	desc = bismarck_hs_qoc.21.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.21.a
+		add_stability = stability_weak_bonus
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.22 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.22.title
+	desc = bismarck_hs_qoc.22.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	trigger = {
+		exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.22.a
+		add_prestige = prestige_severe_penalty
+		add_country_modifier = {
+			modifier = bismarck_hs_qoc_broken_word
+			years = 5
+			mode = add_and_extend
+		}
+		bismarck_hs_qoc_shift_ring = { value = 5 }
+		scope:bismarck_hs_emperor = {
+			add_opinion = { target = root modifier = bismarck_hs_qoc_broke_word }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.30 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.30.title
+	desc = bismarck_hs_qoc.30.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+	historical_info = bismarck_hs_qoc.30.historical_info
+
+	trigger = {
+		exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.30.a
+		historical_option = yes
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_severe_bonus
+		}
+		bismarck_hs_qoc_add_claim = { value = 15 }
+		add_opinion = { target = scope:bismarck_hs_emperor modifier = bismarck_hs_qoc_schism }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.30.b
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_mild_penalty
+		}
+		scope:bismarck_hs_emperor = {
+			add_opinion = { target = root modifier = bismarck_hs_qoc_pledged }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.40 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.40.title
+	desc = bismarck_hs_qoc.40.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+	historical_info = bismarck_hs_qoc.40.historical_info
+
+	trigger = {
+		exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_sultan
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.40.a
+		trigger = {
+			NOT = { has_truce_with = scope:bismarck_hs_sultan }
+		}
+		custom_tooltip = bismarck_hs_qoc_east_warning_tt
+		trigger_event_silently = { id = bismarck_hs_qoc.44 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_sultan }
+		bismarck_hs_qoc_shift_ring = { value = -10 }
+		scope:bismarck_hs_envoy = {
+			add_opinion = { target = root modifier = bismarck_hs_qoc_rides_east }
+			trigger_event_non_silently = { id = bismarck_hs_qoc.41 days = 30 }
+		}
+		scope:bismarck_hs_sultan = {
+			add_opinion = { target = root modifier = bismarck_hs_qoc_helped_enemy }
+			trigger_event_non_silently = { id = bismarck_hs_qoc.43 days = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 is_rival_of = scope:bismarck_hs_sultan }
+			modifier = { factor = 0.2 at_war = yes }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.40.b
+		scope:bismarck_hs_envoy = {
+			trigger_event_non_silently = { id = bismarck_hs_qoc.42 days = 30 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.41 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.41.title
+	desc = bismarck_hs_qoc.41.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.41.a
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.42 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.42.title
+	desc = bismarck_hs_qoc.42.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.42.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.43 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.43.title
+	desc = bismarck_hs_qoc.43.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.43.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.44 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.44.title
+	desc = bismarck_hs_qoc.44.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	trigger = {
+		is_subject = no
+		exists = scope:bismarck_hs_sultan
+	}
+
+	option = {
+		name = bismarck_hs_qoc.44.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_sultan
+			type = casus_belli:cb_border_war
+			years = 5
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.45 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.45.title
+	desc = bismarck_hs_qoc.45.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.45.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.46 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.46.title
+	desc = bismarck_hs_qoc.46.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	trigger = {
+		is_subject = no
+		exists = scope:bismarck_hs_sultan
+	}
+
+	option = {
+		name = bismarck_hs_qoc.46.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_sultan
+			type = casus_belli:cb_border_war
+			years = 10
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.50 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.50.title
+	desc = bismarck_hs_qoc.50.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.50.a
+		custom_tooltip = bismarck_hs_qoc_second_phase_tt
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.51 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.51.title
+	desc = bismarck_hs_qoc.51.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.51.a
+		historical_option = yes
+		add_country_modifier = { modifier = bismarck_hs_qoc_conqueror years = 25 }
+		add_prestige = prestige_extreme_bonus
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.51.b
+		bismarck_hs_qoc_pay = yes
+		add_prestige = prestige_severe_bonus
+		location:constantinople = {
+			remove_location_modifier = bismarck_hs_qoc_ringed
+			remove_location_modifier = bismarck_hs_qoc_castle
+			remove_location_modifier = bismarck_hs_qoc_gunfounder
+		}
+		add_stability = stability_mild_bonus
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.52 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.52.title
+	desc = bismarck_hs_qoc.52.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.52.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.53 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.53.title
+	desc = bismarck_hs_qoc.53.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	trigger = {
+		exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_sultan
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.53.a
+		every_country = {
+			limit = { has_variable = bismarck_hs_qoc_kept }
+			save_scope_as = bismarck_hs_friend
+			location:constantinople.market ?= {
+				add_merchant_power = {
+					country = scope:bismarck_hs_friend
+					key = bismarck_hs_qoc_quarter
+					months = 240
+					power = merchant_power_severe_bonus
+				}
+			}
+		}
+		add_country_modifier = { modifier = bismarck_hs_qoc_relief years = 20 }
+		custom_tooltip = bismarck_hs_qoc_thrace_warning_tt
+		scope:bismarck_hs_sultan = {
+			trigger_event_non_silently = { id = bismarck_hs_qoc.45 days = 5 }
+		}
+		trigger_event_silently = { id = bismarck_hs_qoc.46 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_sultan }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.53.b
+		add_country_modifier = { modifier = bismarck_hs_qoc_relief years = 20 }
+		custom_tooltip = bismarck_hs_qoc_thrace_warning_tt
+		scope:bismarck_hs_sultan = {
+			trigger_event_non_silently = { id = bismarck_hs_qoc.45 days = 5 }
+		}
+		trigger_event_silently = { id = bismarck_hs_qoc.46 days = 185 }
+		bismarck_hs_announce_war = { from = root to = scope:bismarck_hs_sultan }
+		every_country = {
+			limit = { has_variable = bismarck_hs_qoc_kept }
+			add_opinion = { target = root modifier = bismarck_hs_qoc_broke_word }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.54 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.54.title
+	desc = bismarck_hs_qoc.54.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.54.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.55 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.55.title
+	desc = bismarck_hs_qoc.55.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.55.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.56 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.56.title
+	desc = bismarck_hs_qoc.56.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+	historical_info = bismarck_hs_qoc.56.historical_info
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.56.a
+		add_country_modifier = { modifier = bismarck_hs_qoc_third_rome years = 30 }
+		add_prestige = prestige_extreme_bonus
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.57 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.57.title
+	desc = bismarck_hs_qoc.57.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.57.a
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.58 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.58.title
+	desc = bismarck_hs_qoc.58.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.58.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.60 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.60.title
+	desc = bismarck_hs_qoc.60.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+
+	trigger = {
+		bismarck_hs_qoc_is_emperor = yes
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.60.a
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_weak_penalty
+		}
+		add_estate_satisfaction = {
+			type = estate_type:peasants_estate
+			value = estate_satisfaction_mild_bonus
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.60.b
+		bismarck_hs_qoc_pay = yes
+		bismarck_hs_qoc_shift_ring = { value = -4 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.60.c
+		add_stability = stability_weak_penalty
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.61 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.61.title
+	desc = bismarck_hs_qoc.61.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+	historical_info = bismarck_hs_qoc.61.historical_info
+	fire_only_once = yes
+
+	trigger = {
+		bismarck_hs_qoc_is_emperor = yes
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.61.a
+		bismarck_hs_qoc_shift_union = { value = -8 }
+		add_estate_satisfaction = {
+			type = estate_type:clergy_estate
+			value = estate_satisfaction_mild_bonus
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.61.b
+		bismarck_hs_qoc_shift_union = { value = 8 }
+		add_estate_satisfaction = {
+			type = estate_type:nobles_estate
+			value = estate_satisfaction_weak_penalty
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.62 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.62.title
+	desc = bismarck_hs_qoc.62.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+	historical_info = bismarck_hs_qoc.62.historical_info
+	fire_only_once = yes
+
+	trigger = {
+		bismarck_hs_qoc_is_sultan = yes
+		exists = situation:bismarck_queen_of_cities.var:bismarck_hs_qoc_emperor
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.62.a
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.62.b
+		historical_option = yes
+		bismarck_hs_qoc_shift_ring = { value = 5 }
+		every_country = {
+			limit = { bismarck_hs_qoc_is_west = yes }
+			add_opinion = { target = root modifier = bismarck_hs_qoc_helped_enemy }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+bismarck_hs_qoc.63 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_qoc.63.title
+	desc = bismarck_hs_qoc.63.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_queen_of_cities.dds"
+	fire_only_once = yes
+
+	trigger = {
+		bismarck_hs_qoc_is_emperor = yes
+	}
+
+	immediate = {
+		bismarck_hs_qoc_save_scopes = yes
+	}
+
+	option = {
+		name = bismarck_hs_qoc.63.a
+		add_gold = { value = bismarck_hs_qoc_sum_large multiply = -1 }
+		bismarck_hs_qoc_shift_ring = { value = -10 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = bismarck_hs_qoc.63.b
+		historical_option = yes
+		bismarck_hs_qoc_shift_ring = { value = 5 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}

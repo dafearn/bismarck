@@ -1,0 +1,15 @@
+﻿# The Emperor's Vote. See docs/AGENT_SITUATION_EMPERORS_VOTE.md.
+
+yearly_country_pulse = { on_actions = { bismarck_hs_vot_remember_emperor } }
+
+# The throne is already empty when the situation starts, so note once a year who holds it.
+bismarck_hs_vot_remember_emperor = {
+	trigger = {
+		current_date >= 1490.1.1
+		current_date < 1560.1.1
+		is_emperor = yes
+	}
+	effect = {
+		set_global_variable = { name = bismarck_hs_vot_last_emperor value = root }
+	}
+}

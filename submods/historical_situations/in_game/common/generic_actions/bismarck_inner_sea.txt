@@ -1,0 +1,396 @@
+﻿# Actions of the situation. See docs/AGENT_SITUATION_INNER_SEA.
+
+# A one-time push at the three stations of a basin.
+bismarck_hs_sea_patrol = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = { bismarck_hs_sea_is_power = yes }
+	}
+	allow = {
+		scope:actor = { navy_size >= 5 }
+	}
+	price = price:bismarck_hs_sea_patrol_price
+	cooldown = {
+		type = bismarck_hs_sea_patrol
+		years = 2
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_inner_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = area
+		interaction_source_list = {
+			area:western_mediterranean_sea_area = { add_to_list = source }
+			area:central_mediterranean_sea_area = { add_to_list = source }
+			area:adriatic_sea_area = { add_to_list = source }
+			area:levantine_sea_area = { add_to_list = source }
+		}
+		target_flag = target_area
+		name = "bismarck_hs_sea_choose_basin"
+		column = { data = name }
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_sea_patrol_tt
+			scope:actor = {
+				if = {
+					limit = { scope:target_area = area:western_mediterranean_sea_area }
+					bismarck_hs_sea_patrol_west = yes
+				}
+				else_if = {
+					limit = { scope:target_area = area:central_mediterranean_sea_area }
+					bismarck_hs_sea_patrol_center = yes
+				}
+				else_if = {
+					limit = { scope:target_area = area:adriatic_sea_area }
+					bismarck_hs_sea_patrol_adriatic = yes
+				}
+				else_if = {
+					limit = { scope:target_area = area:levantine_sea_area }
+					bismarck_hs_sea_patrol_levant = yes
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 5
+		if = {
+			limit = { scope:actor = { at_war = yes } }
+			add = 10
+		}
+		if = {
+			limit = { scope:actor = { gold < monthly_income_trade_and_tax } }
+			add = -100
+		}
+	}
+}
+
+# Any power that does not lead a side.
+bismarck_hs_sea_sell_harbors = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = {
+			bismarck_hs_sea_is_power = yes
+			bismarck_hs_sea_is_leader = no
+		}
+	}
+	allow = {
+		scope:actor = {
+			custom_tooltip = {
+				text = bismarck_hs_sea_harbors_free_tt
+				NOT = { has_variable = bismarck_hs_sea_tenant }
+				NOT = { has_variable = bismarck_hs_sea_closed }
+			}
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_sea_sell_harbors
+		years = 2
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_inner_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		interaction_source_list = {
+			situation:bismarck_inner_sea = {
+				every_in_list = {
+					variable = bismarck_hs_sea_powers
+					add_to_list = source
+				}
+			}
+		}
+		target_flag = target_country
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_sea_no_target"
+		column = { data = name }
+		column = { data = expected_navy_size }
+		visible = {
+			this != scope:actor
+			bismarck_hs_sea_is_leader = yes
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_sea_sell_harbors_tt
+			scope:actor = { save_scope_as = bismarck_hs_sea_landlord }
+			scope:target_country = {
+				save_scope_as = bismarck_hs_sea_buyer
+				trigger_event_non_silently = bismarck_hs_sea.30
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = -10
+		if = {
+			limit = { scope:actor = { bismarck_hs_sea_has_port_in_center = yes } }
+			add = 10
+		}
+		if = {
+			limit = { scope:actor = { gold < monthly_income_trade_and_tax } }
+			add = 15
+		}
+		if = {
+			limit = { scope:actor = { is_rival_of = scope:target_country } }
+			add = -100
+		}
+		if = {
+			limit = { scope:actor = { bismarck_hs_sea_is_opponent_of = { country = scope:target_country } } }
+			add = -10
+		}
+	}
+}
+
+# The leader of a side, or the Pope for the Cross. Takes the place of the Holy League of vanilla.
+bismarck_hs_sea_call_league = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = {
+			OR = {
+				bismarck_hs_sea_is_leader = yes
+				AND = {
+					tag = PAP
+					bismarck_hs_sea_is_cross = yes
+					bismarck_hs_sea_is_power = yes
+				}
+			}
+		}
+	}
+	allow = {
+		scope:actor = {
+			custom_tooltip = {
+				text = bismarck_hs_sea_no_pledges_tt
+				situation:bismarck_inner_sea = { NOT = { has_variable = bismarck_hs_sea_pledges } }
+			}
+		}
+	}
+	price = price:bismarck_hs_sea_league_price
+	cooldown = {
+		type = bismarck_hs_sea_call_league
+		years = 10
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_inner_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_sea_call_league_tt
+			scope:actor = {
+				save_scope_as = bismarck_hs_sea_caller
+				trigger_event_silently = { id = bismarck_hs_sea.41 days = 60 }
+			}
+			situation:bismarck_inner_sea = {
+				set_variable = { name = bismarck_hs_sea_pledges value = 1 days = 120 }
+				every_in_list = {
+					variable = bismarck_hs_sea_powers
+					limit = {
+						this != scope:actor
+						NOT = { bismarck_hs_sea_is_opponent_of = { country = scope:actor } }
+					}
+					trigger_event_non_silently = bismarck_hs_sea.40
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 5
+		if = {
+			limit = { scope:actor = { gold < monthly_income_trade_and_tax } }
+			add = -100
+		}
+	}
+}
+
+# Six months of warning before the casus belli.
+bismarck_hs_sea_challenge = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = { bismarck_hs_sea_is_power = yes }
+	}
+	allow = {
+		scope:actor = { at_war = no }
+	}
+	price = price:bismarck_hs_sea_challenge_price
+	cooldown = {
+		type = bismarck_hs_sea_challenge
+		years = 10
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_inner_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		interaction_source_list = {
+			situation:bismarck_inner_sea = {
+				every_in_list = {
+					variable = bismarck_hs_sea_powers
+					add_to_list = source
+				}
+			}
+		}
+		target_flag = target_country
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_sea_no_target"
+		column = { data = name }
+		column = { data = expected_navy_size }
+		visible = {
+			bismarck_hs_sea_is_admiral = yes
+			bismarck_hs_sea_is_opponent_of = { country = scope:actor }
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_sea_challenge_tt
+			scope:actor = {
+				save_scope_as = bismarck_hs_sea_challenger
+				trigger_event_non_silently = { id = bismarck_hs_sea.51 days = 185 }
+				bismarck_hs_announce_war = { from = scope:actor to = scope:target_country }
+			}
+			scope:target_country = {
+				save_scope_as = bismarck_hs_sea_challenged_admiral
+				trigger_event_non_silently = bismarck_hs_sea.50
+				add_opinion = { target = scope:actor modifier = bismarck_hs_sea_challenged }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = -15
+		if = {
+			limit = { scope:actor = { is_rival_of = scope:target_country } }
+			add = 20
+		}
+		if = {
+			limit = { scope:actor = { relative_strength = { target = scope:target_country value < 1 } } }
+			add = -50
+		}
+	}
+}
+
+# The peaceful ending.
+bismarck_hs_sea_propose_line = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = { bismarck_hs_sea_is_leader = yes }
+	}
+	allow = {
+		custom_tooltip = {
+			text = bismarck_hs_sea_line_ready_tt
+			situation:bismarck_inner_sea = {
+				years_since_situation_start >= 10
+				has_variable = bismarck_hs_sea_cross_leader
+				has_variable = bismarck_hs_sea_crescent_leader
+			}
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_sea_propose_line
+		years = 3
+	}
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_inner_sea = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = bismarck_hs_sea_propose_line_tt
+			scope:actor = { save_scope_as = bismarck_hs_sea_proposer }
+			if = {
+				limit = { scope:actor = { bismarck_hs_sea_is_cross = yes } }
+				situation:bismarck_inner_sea.var:bismarck_hs_sea_crescent_leader ?= { trigger_event_non_silently = bismarck_hs_sea.60 }
+			}
+			else = {
+				situation:bismarck_inner_sea.var:bismarck_hs_sea_cross_leader ?= { trigger_event_non_silently = bismarck_hs_sea.60 }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = -20
+		if = {
+			limit = { scope:actor = { war_exhaustion >= 5 } }
+			add = 30
+		}
+		if = {
+			limit = { situation:bismarck_inner_sea = { years_since_situation_start >= 30 } }
+			add = 25
+		}
+	}
+}

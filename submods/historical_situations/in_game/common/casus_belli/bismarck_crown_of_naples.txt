@@ -1,0 +1,6 @@
+﻿# Given by event bismarck_hs_nap.21, six months after the other side was warned.
+bismarck_hs_nap_cb = {
+	create_visible = { always = no }
+	create_enabled = { always = no }
+	war_goal_type = bismarck_hs_nap_war_goal
+}

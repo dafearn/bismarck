@@ -1,0 +1,216 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+# Country scope: its nobles think $by$ better of the country $rated$ (0 to 100).
+bismarck_hs_dan_change_rating = {
+	custom_tooltip = {
+		text = bismarck_hs_dan_change_rating_tt
+		hidden_effect = {
+			$rated$ = { save_temporary_scope_as = bismarck_hs_dan_rated }
+			if = {
+				limit = { scope:bismarck_hs_dan_rated = { tag = BOH } }
+				if = {
+					limit = { NOT = { has_variable = bismarck_hs_dan_rating_boh } }
+					set_variable = { name = bismarck_hs_dan_rating_boh value = 30 }
+				}
+				change_variable = { name = bismarck_hs_dan_rating_boh add = $by$ }
+				clamp_variable = { name = bismarck_hs_dan_rating_boh min = 0 max = 100 }
+			}
+			else_if = {
+				limit = { scope:bismarck_hs_dan_rated = { tag = HUN } }
+				if = {
+					limit = { NOT = { has_variable = bismarck_hs_dan_rating_hun } }
+					set_variable = { name = bismarck_hs_dan_rating_hun value = 30 }
+				}
+				change_variable = { name = bismarck_hs_dan_rating_hun add = $by$ }
+				clamp_variable = { name = bismarck_hs_dan_rating_hun min = 0 max = 100 }
+			}
+			else_if = {
+				limit = { scope:bismarck_hs_dan_rated = { tag = HAB } }
+				if = {
+					limit = { NOT = { has_variable = bismarck_hs_dan_rating_hab } }
+					set_variable = { name = bismarck_hs_dan_rating_hab value = 30 }
+				}
+				change_variable = { name = bismarck_hs_dan_rating_hab add = $by$ }
+				clamp_variable = { name = bismarck_hs_dan_rating_hab min = 0 max = 100 }
+			}
+		}
+	}
+}
+
+# Country scope: set the first opinion of the court $tag$.
+bismarck_hs_dan_first_rating = {
+	if = {
+		limit = {
+			exists = c:$tag$
+			NOT = { tag = $tag$ }
+		}
+		set_variable = { name = bismarck_hs_dan_rating_$key$ value = 30 }
+		if = {
+			limit = { has_royal_marriage_with = c:$tag$ }
+			change_variable = { name = bismarck_hs_dan_rating_$key$ add = 10 }
+		}
+		if = {
+			limit = { is_allied_with = { target = c:$tag$ } }
+			change_variable = { name = bismarck_hs_dan_rating_$key$ add = 10 }
+		}
+	}
+}
+
+# Country scope, monthly: marriages, alliances and a shared war with a Muslim power raise the
+# court $tag$ with these nobles; war and rivalry lower it. Everything fades slowly toward 30.
+bismarck_hs_dan_monthly_rating = {
+	if = {
+		limit = {
+			exists = c:$tag$
+			NOT = { tag = $tag$ }
+			has_variable = bismarck_hs_dan_rating_$key$
+		}
+		change_variable = {
+			name = bismarck_hs_dan_rating_$key$
+			add = {
+				value = 30
+				subtract = var:bismarck_hs_dan_rating_$key$
+				multiply = 0.005
+				if = {
+					limit = { has_royal_marriage_with = c:$tag$ }
+					add = 0.25
+				}
+				if = {
+					limit = { is_allied_with = { target = c:$tag$ } }
+					add = 0.2
+				}
+				if = {
+					limit = {
+						any_country_at_war_with = {
+							religion.group = religion_group:muslim
+							is_at_war_with = c:$tag$
+						}
+					}
+					add = 1
+				}
+				if = {
+					limit = { is_at_war_with = c:$tag$ }
+					subtract = 2
+				}
+				if = {
+					limit = { is_rival_of = c:$tag$ }
+					subtract = 0.3
+				}
+			}
+		}
+		clamp_variable = { name = bismarck_hs_dan_rating_$key$ min = 0 max = 100 }
+	}
+}
+
+# Situation scope, monthly: count the months in which $first$ and $second$ share a house.
+bismarck_hs_dan_count_house = {
+	if = {
+		limit = {
+			c:$first$ ?= { is_subject = no }
+			c:$second$ ?= { is_subject = no }
+			c:$first$ = { bismarck_hs_dan_one_house_with = { other = c:$second$ } }
+		}
+		if = {
+			limit = { NOT = { has_variable = bismarck_hs_dan_house_$name$ } }
+			set_variable = { name = bismarck_hs_dan_house_$name$ value = 0 }
+		}
+		change_variable = { name = bismarck_hs_dan_house_$name$ add = 1 }
+		if = {
+			limit = { var:bismarck_hs_dan_house_$name$ >= 240 }
+			set_variable = { name = bismarck_hs_dan_house_first value = c:$first$ }
+			set_variable = { name = bismarck_hs_dan_house_second value = c:$second$ }
+		}
+	}
+	else_if = {
+		limit = { has_variable = bismarck_hs_dan_house_$name$ }
+		remove_variable = bismarck_hs_dan_house_$name$
+	}
+}
+
+# Country scope: save another crown as scope:bismarck_hs_dan_other.
+bismarck_hs_dan_pick_other = {
+	random_country = {
+		limit = {
+			bismarck_hs_dan_participant = yes
+			this != root
+		}
+		save_scope_as = bismarck_hs_dan_other
+	}
+}
+
+# Country scope: put one border province in the hands of $holder$, to be bought back at a
+# price fixed today. Does nothing if no border land can be pledged.
+bismarck_hs_dan_pledge_province = {
+	custom_tooltip = {
+		text = bismarck_hs_dan_pledge_province_tt
+		hidden_effect = {
+			save_scope_as = bismarck_hs_dan_pledger
+			$holder$ = { save_scope_as = bismarck_hs_dan_holder }
+			random_owned_location = {
+				limit = { bismarck_hs_dan_can_be_pledged_to = { holder = scope:bismarck_hs_dan_holder } }
+				province_definition = { save_scope_as = bismarck_hs_dan_pledged_province }
+			}
+			if = {
+				limit = { exists = scope:bismarck_hs_dan_pledged_province }
+				scope:bismarck_hs_dan_pledged_province = {
+					every_location_in_province_definition = {
+						limit = {
+							owner ?= scope:bismarck_hs_dan_pledger
+							is_capital = no
+						}
+						set_variable = { name = bismarck_hs_dan_pledged_by value = scope:bismarck_hs_dan_pledger }
+						change_location_owner = scope:bismarck_hs_dan_holder
+					}
+				}
+				if = {
+					limit = { scope:bismarck_hs_dan_holder = { tag = BOH } }
+					if = {
+						limit = { NOT = { has_variable = bismarck_hs_dan_ransom_boh } }
+						set_variable = { name = bismarck_hs_dan_ransom_boh value = 0 }
+					}
+					change_variable = { name = bismarck_hs_dan_ransom_boh add = bismarck_hs_dan_ransom }
+				}
+				else_if = {
+					limit = { scope:bismarck_hs_dan_holder = { tag = HUN } }
+					if = {
+						limit = { NOT = { has_variable = bismarck_hs_dan_ransom_hun } }
+						set_variable = { name = bismarck_hs_dan_ransom_hun value = 0 }
+					}
+					change_variable = { name = bismarck_hs_dan_ransom_hun add = bismarck_hs_dan_ransom }
+				}
+				else_if = {
+					limit = { scope:bismarck_hs_dan_holder = { tag = HAB } }
+					if = {
+						limit = { NOT = { has_variable = bismarck_hs_dan_ransom_hab } }
+						set_variable = { name = bismarck_hs_dan_ransom_hab value = 0 }
+					}
+					change_variable = { name = bismarck_hs_dan_ransom_hab add = bismarck_hs_dan_ransom }
+				}
+				clear_saved_scope = bismarck_hs_dan_pledged_province
+			}
+		}
+	}
+}
+
+# Country scope: the ruler has died. The best-rated of the other courts may press its claim.
+bismarck_hs_dan_open_succession = {
+	save_scope_as = bismarck_hs_dan_crown
+	ordered_country = {
+		limit = {
+			bismarck_hs_dan_participant = yes
+			this != root
+			NOT = { is_at_war_with = root }
+			NOT = { in_union_with = root }
+			bismarck_hs_dan_rating_at_crown >= 50
+		}
+		order_by = bismarck_hs_dan_rating_at_crown
+		max = 1
+		check_range_bounds = no
+		save_scope_as = bismarck_hs_dan_claimant
+	}
+	if = {
+		limit = { exists = scope:bismarck_hs_dan_claimant }
+		set_variable = { name = bismarck_hs_dan_succession_settled years = 15 }
+		scope:bismarck_hs_dan_claimant = { trigger_event_non_silently = { id = bismarck_hs_dan.10 days = 10 } }
+	}
+}

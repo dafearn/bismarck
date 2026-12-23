@@ -1,0 +1,600 @@
+﻿# Whose Sea Is It? See docs/AGENT_SITUATION_WHOSE_SEA.md.
+
+# Situation scope: measure the trade and give every trading state its share, in percent.
+bismarck_hs_mar_measure = {
+	set_variable = { name = bismarck_hs_mar_total value = bismarck_hs_mar_total_now }
+	every_country = {
+		limit = {
+			OR = {
+				bismarck_hs_mar_in_play = yes
+				bismarck_hs_mar_is_trader = yes
+			}
+		}
+		set_variable = {
+			name = bismarck_hs_mar_share
+			value = {
+				value = bismarck_hs_mar_income
+				multiply = 100
+				divide = situation:bismarck_whose_sea.var:bismarck_hs_mar_total
+			}
+		}
+	}
+	set_variable = { name = bismarck_hs_mar_openness value = bismarck_hs_mar_openness_now }
+}
+
+# Country scope: keep the modifier that fits our policy and the state of the seas.
+bismarck_hs_mar_refresh_modifier = {
+	if = {
+		limit = {
+			has_country_modifier = bismarck_hs_mar_open_busy
+			NAND = {
+				bismarck_hs_mar_is_open = yes
+				situation:bismarck_whose_sea.var:bismarck_hs_mar_openness >= 50
+			}
+		}
+		remove_country_modifier = bismarck_hs_mar_open_busy
+	}
+	if = {
+		limit = {
+			has_country_modifier = bismarck_hs_mar_open_alone
+			NAND = {
+				bismarck_hs_mar_is_open = yes
+				situation:bismarck_whose_sea.var:bismarck_hs_mar_openness < 50
+			}
+		}
+		remove_country_modifier = bismarck_hs_mar_open_alone
+	}
+	if = {
+		limit = {
+			has_country_modifier = bismarck_hs_mar_closed
+			bismarck_hs_mar_is_closed = no
+		}
+		remove_country_modifier = bismarck_hs_mar_closed
+	}
+	if = {
+		limit = {
+			bismarck_hs_mar_is_open = yes
+			situation:bismarck_whose_sea.var:bismarck_hs_mar_openness >= 50
+			NOT = { has_country_modifier = bismarck_hs_mar_open_busy }
+		}
+		add_country_modifier = { modifier = bismarck_hs_mar_open_busy years = -1 mode = add }
+	}
+	else_if = {
+		limit = {
+			bismarck_hs_mar_is_open = yes
+			situation:bismarck_whose_sea.var:bismarck_hs_mar_openness < 50
+			NOT = { has_country_modifier = bismarck_hs_mar_open_alone }
+		}
+		add_country_modifier = { modifier = bismarck_hs_mar_open_alone years = -1 mode = add }
+	}
+	else_if = {
+		limit = {
+			bismarck_hs_mar_is_closed = yes
+			NOT = { has_country_modifier = bismarck_hs_mar_closed }
+		}
+		add_country_modifier = { modifier = bismarck_hs_mar_closed years = -1 mode = add }
+	}
+}
+
+# Country scope: open our ports, and lift every ban this situation put in place.
+bismarck_hs_mar_open_the_sea = {
+	custom_tooltip = bismarck_hs_mar_open_the_sea_tt
+	hidden_effect = {
+		set_variable = { name = bismarck_hs_mar_policy value = 1 }
+		bismarck_hs_mar_lift_bans = yes
+		clear_variable_list = bismarck_hs_mar_saluted_by
+		bismarck_hs_mar_refresh_modifier = yes
+	}
+}
+
+# Country scope: close our seas and send every other trading state the bill, a salute.
+bismarck_hs_mar_close_the_sea = {
+	custom_tooltip = bismarck_hs_mar_close_the_sea_tt
+	hidden_effect = {
+		set_variable = { name = bismarck_hs_mar_policy value = 2 }
+		bismarck_hs_mar_refresh_modifier = yes
+		save_scope_as = bismarck_hs_mar_closer
+		every_country = {
+			limit = {
+				NOT = { this = scope:bismarck_hs_mar_closer }
+				bismarck_hs_mar_is_trader = yes
+				OR = {
+					is_ai = no
+					bismarck_hs_mar_in_play = yes
+				}
+				NOT = { is_at_war_with = scope:bismarck_hs_mar_closer }
+				NOT = { is_allied_with = { target = scope:bismarck_hs_mar_closer } }
+			}
+			trigger_event_non_silently = { id = bismarck_hs_mar.10 days = 10 }
+		}
+	}
+}
+
+# Country scope: bar WHO from our ports. Remember it, so that only our own bans are lifted later.
+bismarck_hs_mar_bar = {
+	save_scope_as = bismarck_hs_mar_barring
+	$WHO$ = { save_scope_as = bismarck_hs_mar_barred_one }
+	if = {
+		limit = {
+			NOT = { is_embargoing = scope:bismarck_hs_mar_barred_one }
+			NOT = { is_allied_with = { target = scope:bismarck_hs_mar_barred_one } }
+			NOT = { is_subject_of = scope:bismarck_hs_mar_barred_one }
+			scope:bismarck_hs_mar_barred_one = { is_subject = no }
+		}
+		create_relation = {
+			type = relation_type:embargo_nation
+			first = scope:bismarck_hs_mar_barring
+			second = scope:bismarck_hs_mar_barred_one
+		}
+		hidden_effect = {
+			add_to_variable_list = { name = bismarck_hs_mar_barred target = scope:bismarck_hs_mar_barred_one }
+		}
+	}
+}
+
+# Country scope.
+bismarck_hs_mar_lift_bans = {
+	save_scope_as = bismarck_hs_mar_barring
+	every_country = {
+		limit = {
+			scope:bismarck_hs_mar_barring = {
+				is_target_in_variable_list = { name = bismarck_hs_mar_barred target = prev }
+				is_embargoing = prev
+			}
+		}
+		remove_relation = {
+			type = relation_type:embargo_nation
+			first = scope:bismarck_hs_mar_barring
+			second = this
+		}
+	}
+	clear_variable_list = bismarck_hs_mar_barred
+}
+
+# Country scope: stop backing anyone in the open.
+bismarck_hs_mar_leave_side = {
+	if = {
+		limit = { has_variable = bismarck_hs_mar_side }
+		save_scope_as = bismarck_hs_mar_backer
+		var:bismarck_hs_mar_side ?= {
+			save_scope_as = bismarck_hs_mar_old_patron
+			if = {
+				limit = { receiving_scripted_relation = { type = relation_type:fleet_basing_rights target = scope:bismarck_hs_mar_backer } }
+				remove_relation = {
+					type = relation_type:fleet_basing_rights
+					first = scope:bismarck_hs_mar_backer
+					second = this
+				}
+			}
+			if = {
+				limit = { giving_scripted_relation = { type = relation_type:tariff_exemption target = scope:bismarck_hs_mar_backer } }
+				remove_relation = {
+					type = relation_type:tariff_exemption
+					first = this
+					second = scope:bismarck_hs_mar_backer
+				}
+			}
+		}
+		hidden_effect = { remove_variable = bismarck_hs_mar_side }
+	}
+}
+
+# Country scope: our ports and naval stores for PATRON, its markets free of tariffs for us.
+bismarck_hs_mar_take_side = {
+	bismarck_hs_mar_leave_side = yes
+	save_scope_as = bismarck_hs_mar_backer
+	$PATRON$ = { save_scope_as = bismarck_hs_mar_patron }
+	hidden_effect = {
+		set_variable = { name = bismarck_hs_mar_side value = scope:bismarck_hs_mar_patron }
+	}
+	if = {
+		limit = { NOT = { is_at_war_with = scope:bismarck_hs_mar_patron } }
+		create_relation = {
+			type = relation_type:fleet_basing_rights
+			first = scope:bismarck_hs_mar_backer
+			second = scope:bismarck_hs_mar_patron
+		}
+		if = {
+			limit = { scope:bismarck_hs_mar_patron = { has_markets = yes } }
+			create_relation = {
+				type = relation_type:tariff_exemption
+				first = scope:bismarck_hs_mar_patron
+				second = scope:bismarck_hs_mar_backer
+			}
+		}
+	}
+	custom_tooltip = bismarck_hs_mar_take_side_tt
+}
+
+# Country scope: hold a grievance against AGAINST and give six months' notice of it. After that
+# bismarck_hs_mar.41 gives the casus belli, unless the matter is settled first.
+bismarck_hs_mar_give_notice = {
+	custom_tooltip = bismarck_hs_mar_give_notice_tt
+	hidden_effect = {
+		save_scope_as = bismarck_hs_mar_claimant
+		$AGAINST$ = { save_scope_as = bismarck_hs_mar_accused }
+		add_to_variable_list = {
+			name = bismarck_hs_mar_grievances
+			target = scope:bismarck_hs_mar_accused
+			years = 2
+		}
+		# Between players this is also the announcement that the server rules ask for.
+		if = {
+			limit = {
+				is_ai = no
+				scope:bismarck_hs_mar_accused = { is_ai = no }
+				NOT = { is_target_in_variable_list = { name = bismarck_war_intents target = scope:bismarck_hs_mar_accused } }
+			}
+			save_scope_as = bismarck_war_intent_actor
+			scope:bismarck_hs_mar_accused = { save_scope_as = bismarck_war_intent_target }
+			add_to_variable_list = { name = bismarck_war_intents target = scope:bismarck_hs_mar_accused months = 30 }
+			add_to_variable_list = { name = bismarck_war_notice target = scope:bismarck_hs_mar_accused months = 6 }
+			every_country = {
+				limit = { is_ai = no }
+				trigger_event_non_silently = { id = bismarck_war_intent.1 }
+			}
+		}
+		scope:bismarck_hs_mar_accused = {
+			trigger_event_non_silently = { id = bismarck_hs_mar.40 days = 5 }
+		}
+		trigger_event_non_silently = { id = bismarck_hs_mar.41 days = 185 }
+	}
+}
+
+# Claimant's scope: the matter with AGAINST is settled.
+bismarck_hs_mar_drop_notice = {
+	if = {
+		limit = { is_target_in_variable_list = { name = bismarck_hs_mar_grievances target = $AGAINST$ } }
+		remove_list_variable = { name = bismarck_hs_mar_grievances target = $AGAINST$ }
+	}
+	bismarck_clear_war_intent = { TARGET = $AGAINST$ }
+}
+
+# Situation scope: move command of the sea by AMOUNT toward the first rival.
+bismarck_hs_mar_shift = {
+	change_variable = { name = bismarck_hs_mar_balance add = $AMOUNT$ }
+	clamp_variable = { name = bismarck_hs_mar_balance min = 0 max = 100 }
+}
+
+# Country scope: move command of the sea by AMOUNT toward us, if we are a rival for it.
+bismarck_hs_mar_gain_command = {
+	if = {
+		limit = { situation:bismarck_whose_sea.var:bismarck_hs_mar_first ?= this }
+		situation:bismarck_whose_sea = { bismarck_hs_mar_shift = { AMOUNT = $AMOUNT$ } }
+	}
+	else_if = {
+		limit = { situation:bismarck_whose_sea.var:bismarck_hs_mar_second ?= this }
+		situation:bismarck_whose_sea = {
+			change_variable = { name = bismarck_hs_mar_balance subtract = $AMOUNT$ }
+			clamp_variable = { name = bismarck_hs_mar_balance min = 0 max = 100 }
+		}
+	}
+}
+
+# Situation scope: pick two countries, at least one of them a player, for a quarrel at sea.
+# SALUTED = no leaves out countries that have already saluted the first of the two.
+bismarck_hs_mar_pick_salute_pair = {
+	random_country = {
+		limit = {
+			bismarck_hs_mar_is_closed = yes
+			is_subject = no
+			NOT = { has_variable = bismarck_hs_mar_quarrel_cooldown }
+		}
+		weight = {
+			base = 1
+			modifier = { factor = 5 is_ai = no }
+		}
+		save_scope_as = bismarck_hs_mar_a
+	}
+	bismarck_hs_mar_pick_other = { SALUTED = no }
+}
+bismarck_hs_mar_pick_search_pair = {
+	random_country = {
+		limit = {
+			bismarck_hs_mar_in_play = yes
+			navy_size >= 5
+			NOT = { has_variable = bismarck_hs_mar_quarrel_cooldown }
+		}
+		weight = {
+			base = 1
+			modifier = { factor = 5 is_ai = no }
+			modifier = { factor = 2 at_war = yes }
+		}
+		save_scope_as = bismarck_hs_mar_a
+	}
+	bismarck_hs_mar_pick_other = { SALUTED = yes }
+}
+bismarck_hs_mar_pick_other = {
+	random_country = {
+		limit = {
+			exists = scope:bismarck_hs_mar_a
+			bismarck_hs_mar_in_play = yes
+			NOT = { this = scope:bismarck_hs_mar_a }
+			NOT = { is_at_war_with = scope:bismarck_hs_mar_a }
+			NOT = { is_allied_with = { target = scope:bismarck_hs_mar_a } }
+			NOT = { has_variable = bismarck_hs_mar_quarrel_cooldown }
+			OR = {
+				always = $SALUTED$
+				NOT = { bismarck_hs_mar_has_saluted = { TO = scope:bismarck_hs_mar_a } }
+			}
+			OR = {
+				is_ai = no
+				scope:bismarck_hs_mar_a = { is_ai = no }
+			}
+		}
+		weight = {
+			base = 1
+			modifier = { factor = 5 is_ai = no }
+			modifier = { factor = 3 bismarck_hs_mar_is_rival = yes }
+		}
+		save_scope_as = bismarck_hs_mar_b
+	}
+}
+bismarck_hs_mar_rest_the_pair = {
+	scope:bismarck_hs_mar_a = { set_variable = { name = bismarck_hs_mar_quarrel_cooldown years = 2 } }
+	scope:bismarck_hs_mar_b = { set_variable = { name = bismarck_hs_mar_quarrel_cooldown years = 2 } }
+}
+
+# Situation scope: about one quarrel every two and a half years.
+bismarck_hs_mar_roll_flash_point = {
+	random_list = {
+		960 = {}
+		14 = {
+			trigger = { any_country = { bismarck_hs_mar_is_closed = yes } }
+			bismarck_hs_mar_pick_salute_pair = yes
+			if = {
+				limit = { exists = scope:bismarck_hs_mar_a exists = scope:bismarck_hs_mar_b }
+				bismarck_hs_mar_rest_the_pair = yes
+				scope:bismarck_hs_mar_a = { trigger_event_non_silently = bismarck_hs_mar.30 }
+			}
+		}
+		13 = {
+			bismarck_hs_mar_pick_search_pair = yes
+			if = {
+				limit = { exists = scope:bismarck_hs_mar_a exists = scope:bismarck_hs_mar_b }
+				bismarck_hs_mar_rest_the_pair = yes
+				scope:bismarck_hs_mar_b = { trigger_event_non_silently = bismarck_hs_mar.33 }
+			}
+		}
+		13 = {
+			bismarck_hs_mar_pick_search_pair = yes
+			if = {
+				limit = { exists = scope:bismarck_hs_mar_a exists = scope:bismarck_hs_mar_b }
+				scope:bismarck_hs_mar_b = {
+					random_owned_location = {
+						limit = {
+							NOT = { continent = continent:europe }
+							is_coastal = yes
+							is_capital = no
+							location_rank = location_rank:rural_settlement
+							within_naval_range_of = scope:bismarck_hs_mar_a
+						}
+						save_scope_as = bismarck_hs_mar_colony
+					}
+				}
+				if = {
+					limit = { exists = scope:bismarck_hs_mar_colony }
+					bismarck_hs_mar_rest_the_pair = yes
+					scope:bismarck_hs_mar_a = { trigger_event_non_silently = bismarck_hs_mar.36 }
+				}
+			}
+		}
+	}
+}
+
+# Situation scope: secret bargains leak. About a fifth of them come out each year.
+bismarck_hs_mar_leak_secrets = {
+	random_country = {
+		limit = { has_variable = bismarck_hs_mar_secret }
+		save_scope_as = bismarck_hs_mar_traitor
+		random = {
+			chance = 2
+			bismarck_hs_mar_tell_the_other_rival = yes
+		}
+	}
+}
+
+# Traitor's scope, saved as bismarck_hs_mar_traitor: the rival who did not pay learns of it.
+bismarck_hs_mar_tell_the_other_rival = {
+	save_scope_as = bismarck_hs_mar_traitor
+	var:bismarck_hs_mar_secret ?= { save_scope_as = bismarck_hs_mar_briber }
+	situation:bismarck_whose_sea = {
+		if = {
+			limit = { var:bismarck_hs_mar_first ?= scope:bismarck_hs_mar_briber }
+			var:bismarck_hs_mar_second ?= { trigger_event_non_silently = bismarck_hs_mar.23 }
+		}
+		else = {
+			var:bismarck_hs_mar_first ?= { trigger_event_non_silently = bismarck_hs_mar.23 }
+		}
+	}
+}
+
+# Situation scope: everything that happens each month.
+bismarck_hs_mar_monthly = {
+	bismarck_hs_mar_measure = yes
+	# Backers who fight their patron, lose their freedom or see it fall are backers no longer.
+	every_country = {
+		limit = {
+			has_variable = bismarck_hs_mar_side
+			OR = {
+				is_subject = yes
+				NOT = { exists = var:bismarck_hs_mar_side }
+				is_at_war_with = var:bismarck_hs_mar_side
+			}
+		}
+		bismarck_hs_mar_leave_side = yes
+	}
+	# Subjects are not asked. Ships and flags follow the overlord.
+	every_country = {
+		limit = {
+			has_variable = bismarck_hs_mar_policy
+			is_subject = yes
+		}
+		bismarck_hs_mar_retire = yes
+	}
+	every_country = {
+		limit = { has_variable = bismarck_hs_mar_policy }
+		bismarck_hs_mar_refresh_modifier = yes
+	}
+	bismarck_hs_mar_shift = { AMOUNT = bismarck_hs_mar_drift }
+	every_country = {
+		limit = { bismarck_hs_mar_is_rival = yes }
+		bismarck_hs_mar_refresh_stores = yes
+	}
+	bismarck_hs_mar_leak_secrets = yes
+	bismarck_hs_mar_roll_flash_point = yes
+	# Newcomers to the trade are asked where they stand.
+	random_country = {
+		limit = {
+			NOT = { has_variable = bismarck_hs_mar_policy }
+			NOT = { has_variable = bismarck_hs_mar_asked }
+			bismarck_hs_mar_is_trader = yes
+			has_variable = bismarck_hs_mar_share
+			var:bismarck_hs_mar_share >= 4
+		}
+		set_variable = { name = bismarck_hs_mar_asked years = 5 }
+		trigger_event_non_silently = bismarck_hs_mar.2
+	}
+}
+
+# A rival's scope: masts, tar and hemp from at least one backer.
+bismarck_hs_mar_refresh_stores = {
+	save_scope_as = bismarck_hs_mar_supplied
+	if = {
+		limit = {
+			any_country = { bismarck_hs_mar_backs = { PATRON = scope:bismarck_hs_mar_supplied } }
+			NOT = { has_country_modifier = bismarck_hs_mar_naval_stores }
+		}
+		add_country_modifier = { modifier = bismarck_hs_mar_naval_stores years = -1 mode = add }
+	}
+	else_if = {
+		limit = {
+			has_country_modifier = bismarck_hs_mar_naval_stores
+			NOT = { any_country = { bismarck_hs_mar_backs = { PATRON = scope:bismarck_hs_mar_supplied } } }
+		}
+		remove_country_modifier = bismarck_hs_mar_naval_stores
+	}
+}
+
+# Country scope: forget everything the situation gave us or asked of us.
+bismarck_hs_mar_retire = {
+	bismarck_hs_mar_leave_side = yes
+	bismarck_hs_mar_lift_bans = yes
+	remove_variable = bismarck_hs_mar_policy
+	remove_variable = bismarck_hs_mar_share
+	remove_variable = bismarck_hs_mar_secret
+	remove_variable = bismarck_hs_mar_asked
+	remove_variable = bismarck_hs_mar_quarrel_cooldown
+	clear_variable_list = bismarck_hs_mar_saluted_by
+	bismarck_hs_mar_refresh_modifier = yes
+	if = {
+		limit = { has_country_modifier = bismarck_hs_mar_naval_stores }
+		remove_country_modifier = bismarck_hs_mar_naval_stores
+	}
+}
+
+# Country scope: free entry to OTHER's markets, and it to ours, for 20 years.
+bismarck_hs_mar_free_trade_with = {
+	save_scope_as = bismarck_hs_mar_free_a
+	$OTHER$ = { save_scope_as = bismarck_hs_mar_free_b }
+	if = {
+		limit = {
+			NOT = { this = scope:bismarck_hs_mar_free_b }
+			NOT = { is_at_war_with = scope:bismarck_hs_mar_free_b }
+		}
+		if = {
+			limit = {
+				has_markets = yes
+				NOT = { giving_scripted_relation = { type = relation_type:tariff_exemption target = scope:bismarck_hs_mar_free_b } }
+			}
+			create_relation = {
+				type = relation_type:tariff_exemption
+				first = scope:bismarck_hs_mar_free_a
+				second = scope:bismarck_hs_mar_free_b
+				years = 20
+			}
+		}
+		if = {
+			limit = {
+				scope:bismarck_hs_mar_free_b = {
+					has_markets = yes
+					NOT = { giving_scripted_relation = { type = relation_type:tariff_exemption target = scope:bismarck_hs_mar_free_a } }
+				}
+			}
+			create_relation = {
+				type = relation_type:tariff_exemption
+				first = scope:bismarck_hs_mar_free_b
+				second = scope:bismarck_hs_mar_free_a
+				years = 20
+			}
+		}
+	}
+}
+
+# Situation scope: the treaty. Both rivals and every open-sea state are free of tariffs in the
+# rivals' markets, and they in its, for 20 years, and the rivals keep the peace for 10.
+bismarck_hs_mar_sign_treaty_terms = {
+	var:bismarck_hs_mar_first = { save_scope_as = bismarck_hs_mar_one }
+	var:bismarck_hs_mar_second = { save_scope_as = bismarck_hs_mar_two }
+	# The old arrangements end first, so that they do not clash with the new ones.
+	every_country = {
+		limit = { has_variable = bismarck_hs_mar_side }
+		bismarck_hs_mar_leave_side = yes
+	}
+	every_country = {
+		limit = { has_variable = bismarck_hs_mar_policy }
+		bismarck_hs_mar_lift_bans = yes
+	}
+	every_country = {
+		limit = { bismarck_hs_mar_is_open = yes is_subject = no }
+		save_scope_as = bismarck_hs_mar_signatory
+		bismarck_hs_mar_free_trade_with = { OTHER = scope:bismarck_hs_mar_one }
+		scope:bismarck_hs_mar_signatory = {
+			bismarck_hs_mar_free_trade_with = { OTHER = scope:bismarck_hs_mar_two }
+		}
+	}
+	scope:bismarck_hs_mar_one = {
+		add_truce_with = { target = scope:bismarck_hs_mar_two years = 10 mutual = yes }
+	}
+}
+
+# Situation scope: the winner's rights over the loser, for 20 years.
+bismarck_hs_mar_command_terms = {
+	if = {
+		limit = { var:bismarck_hs_mar_balance >= 50 }
+		var:bismarck_hs_mar_first = { save_scope_as = bismarck_hs_mar_winner }
+		var:bismarck_hs_mar_second = { save_scope_as = bismarck_hs_mar_loser }
+	}
+	else = {
+		var:bismarck_hs_mar_second = { save_scope_as = bismarck_hs_mar_winner }
+		var:bismarck_hs_mar_first = { save_scope_as = bismarck_hs_mar_loser }
+	}
+	every_country = {
+		limit = { has_variable = bismarck_hs_mar_side }
+		bismarck_hs_mar_leave_side = yes
+	}
+	scope:bismarck_hs_mar_loser = { bismarck_hs_mar_lift_bans = yes }
+	if = {
+		limit = { scope:bismarck_hs_mar_loser = { NOT = { is_at_war_with = scope:bismarck_hs_mar_winner } } }
+		create_relation = {
+			type = relation_type:fleet_basing_rights
+			first = scope:bismarck_hs_mar_loser
+			second = scope:bismarck_hs_mar_winner
+			years = 20
+		}
+		if = {
+			limit = { scope:bismarck_hs_mar_loser = { has_markets = yes } }
+			create_relation = {
+				type = relation_type:tariff_exemption
+				first = scope:bismarck_hs_mar_loser
+				second = scope:bismarck_hs_mar_winner
+				years = 20
+			}
+		}
+	}
+	scope:bismarck_hs_mar_winner = {
+		add_prestige = prestige_extreme_bonus
+		add_country_modifier = { modifier = bismarck_hs_mar_command_of_the_sea years = 20 mode = add_and_extend }
+	}
+	scope:bismarck_hs_mar_loser = { add_prestige = prestige_mild_penalty }
+}

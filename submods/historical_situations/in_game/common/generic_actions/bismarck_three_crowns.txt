@@ -1,0 +1,275 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+bismarck_hs_dan_pensions = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = { bismarck_hs_dan_participant = yes }
+	}
+	allow = {
+		scope:actor = {
+			gold >= bismarck_hs_dan_purse
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_dan_pensions
+		years = 2
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_crowns = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_dan_no_courts"
+		interaction_source_list = {
+			c:BOH ?= { add_to_list = source }
+			c:HUN ?= { add_to_list = source }
+			c:HAB ?= { add_to_list = source }
+		}
+		column = { data = name }
+		visible = {
+			bismarck_hs_dan_participant = yes
+			this != scope:actor
+		}
+		enabled = {
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			save_scope_value_as = { name = bismarck_hs_dan_sum value = scope:actor.bismarck_hs_dan_purse }
+			scope:actor = { add_gold = { value = scope:bismarck_hs_dan_sum multiply = -1 } }
+			scope:target = { bismarck_hs_dan_change_rating = { rated = scope:actor by = 12 } }
+			scope:actor = { save_scope_as = bismarck_hs_dan_payer }
+			scope:target = { trigger_event_non_silently = { id = bismarck_hs_dan.2 days = 3 } }
+		}
+	}
+	ai_will_do = {
+		if = {
+			limit = { scope:actor = { gold >= { value = bismarck_hs_dan_purse multiply = 3 } } }
+			value = 60
+		}
+		else = {
+			value = -100
+		}
+	}
+}
+
+bismarck_hs_dan_turkish_aid = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = { bismarck_hs_dan_participant = yes }
+	}
+	allow = {
+		scope:actor = {
+			gold >= bismarck_hs_dan_purse
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_dan_turkish_aid
+		years = 3
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_crowns = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_dan_no_courts"
+		interaction_source_list = {
+			c:BOH ?= { add_to_list = source }
+			c:HUN ?= { add_to_list = source }
+			c:HAB ?= { add_to_list = source }
+		}
+		column = { data = name }
+		visible = {
+			bismarck_hs_dan_participant = yes
+			this != scope:actor
+		}
+		enabled = {
+			NOT = { is_at_war_with = scope:actor }
+			any_country_at_war_with = { religion.group = religion_group:muslim }
+		}
+	}
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			save_scope_value_as = { name = bismarck_hs_dan_sum value = scope:actor.bismarck_hs_dan_purse }
+			scope:actor = { add_gold = { value = scope:bismarck_hs_dan_sum multiply = -1 } }
+			scope:target = { add_gold = scope:bismarck_hs_dan_sum }
+			scope:target = { bismarck_hs_dan_change_rating = { rated = scope:actor by = 20 } }
+			scope:target = { add_opinion = { target = scope:actor modifier = bismarck_hs_dan_sent_help } }
+			scope:actor = { save_scope_as = bismarck_hs_dan_payer }
+			scope:target = { trigger_event_non_silently = { id = bismarck_hs_dan.3 days = 3 } }
+		}
+	}
+	ai_will_do = {
+		if = {
+			limit = { scope:actor = { gold >= { value = bismarck_hs_dan_purse multiply = 3 } } }
+			value = 80
+		}
+		else = {
+			value = -100
+		}
+	}
+}
+
+bismarck_hs_dan_own_nobles = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = { bismarck_hs_dan_participant = yes }
+	}
+	allow = {
+		scope:actor = {
+			gold >= bismarck_hs_dan_purse
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_dan_own_nobles
+		years = 3
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_crowns = this
+			situation_is_active = yes
+		}
+	}
+	effect = {
+		save_scope_value_as = { name = bismarck_hs_dan_sum value = scope:actor.bismarck_hs_dan_purse }
+		scope:actor = { add_gold = { value = scope:bismarck_hs_dan_sum multiply = -1 } }
+		scope:actor = {
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+			custom_tooltip = {
+				text = bismarck_hs_dan_own_nobles_tt
+				hidden_effect = {
+					if = {
+						limit = { has_variable = bismarck_hs_dan_rating_boh }
+						change_variable = { name = bismarck_hs_dan_rating_boh add = -10 }
+						clamp_variable = { name = bismarck_hs_dan_rating_boh min = 0 max = 100 }
+					}
+					if = {
+						limit = { has_variable = bismarck_hs_dan_rating_hun }
+						change_variable = { name = bismarck_hs_dan_rating_hun add = -10 }
+						clamp_variable = { name = bismarck_hs_dan_rating_hun min = 0 max = 100 }
+					}
+					if = {
+						limit = { has_variable = bismarck_hs_dan_rating_hab }
+						change_variable = { name = bismarck_hs_dan_rating_hab add = -10 }
+						clamp_variable = { name = bismarck_hs_dan_rating_hab min = 0 max = 100 }
+					}
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		if = {
+			limit = { scope:actor = { gold >= { value = bismarck_hs_dan_purse multiply = 3 } } }
+			value = 30
+		}
+		else = {
+			value = -100
+		}
+	}
+}
+
+bismarck_hs_dan_propose_pact = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = { bismarck_hs_dan_participant = yes }
+	}
+	allow = {
+		scope:actor = {
+			at_war = no
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_dan_propose_pact
+		years = 5
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_three_crowns = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_dan_no_courts"
+		interaction_source_list = {
+			c:BOH ?= { add_to_list = source }
+			c:HUN ?= { add_to_list = source }
+			c:HAB ?= { add_to_list = source }
+		}
+		column = { data = name }
+		visible = {
+			bismarck_hs_dan_participant = yes
+			this != scope:actor
+		}
+		enabled = {
+			NOT = { is_at_war_with = scope:actor }
+			NOT = { has_variable = bismarck_hs_dan_refused_pact }
+		}
+	}
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:actor = { save_scope_as = bismarck_hs_dan_proposer }
+			scope:target = { trigger_event_non_silently = { id = bismarck_hs_dan.5 days = 3 } }
+		}
+	}
+	ai_will_do = {
+		if = {
+			limit = {
+				exists = scope:target
+				scope:actor = { opinion = { target = scope:target value >= 100 } }
+			}
+			value = 20
+		}
+		else = {
+			value = -100
+		}
+	}
+}

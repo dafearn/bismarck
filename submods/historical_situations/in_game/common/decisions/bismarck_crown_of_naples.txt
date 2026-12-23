@@ -1,0 +1,62 @@
+﻿# The Crown of Naples: ways out of what it leaves behind.
+bismarck_hs_nap_stop_tribute = {
+	decision_category = country_specific_decisions
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	potential = { has_variable = bismarck_hs_nap_tribute_to }
+	allow = {
+		at_war = no
+	}
+	option = {
+		name = bismarck_hs_nap_stop_tribute.a
+		effect = {
+			remove_country_modifier = bismarck_hs_nap_tribute_paid
+			custom_tooltip = bismarck_hs_nap_stop_tribute_tt
+			hidden_effect = {
+				save_scope_as = bismarck_hs_nap_payer
+				var:bismarck_hs_nap_tribute_to ?= {
+					remove_country_modifier = bismarck_hs_nap_tribute_received
+					trigger_event_non_silently = { id = bismarck_hs_nap.80 }
+				}
+				remove_variable = bismarck_hs_nap_tribute_to
+			}
+		}
+	}
+	ai_will_do = {
+		value = -1
+	}
+}
+
+bismarck_hs_nap_leave_union = {
+	decision_category = country_specific_decisions
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	potential = {
+		tag = NAP
+		has_variable = bismarck_hs_nap_union_with
+		exists = var:bismarck_hs_nap_union_with
+		in_union_with = var:bismarck_hs_nap_union_with
+	}
+	allow = {
+		at_war = no
+	}
+	option = {
+		name = bismarck_hs_nap_leave_union.a
+		effect = {
+			add_prestige = prestige_mild_penalty
+			add_stability = stability_weak_penalty
+			break_union = { target = var:bismarck_hs_nap_union_with }
+			var:bismarck_hs_nap_union_with = {
+				add_truce_with = { target = root years = 5 mutual = yes }
+			}
+			hidden_effect = { remove_variable = bismarck_hs_nap_union_with }
+		}
+	}
+	ai_will_do = {
+		value = -1
+	}
+}

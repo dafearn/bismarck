@@ -1,0 +1,46 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+bismarck_hs_nov_shift_moscow_tt = {
+	global = bismarck_hs_nov_shift_moscow_tt
+	global_past = bismarck_hs_nov_shift_moscow_tt
+	global_neg = bismarck_hs_nov_shift_moscow_tt
+	first = bismarck_hs_nov_shift_moscow_tt
+	first_past = bismarck_hs_nov_shift_moscow_tt
+	first_neg = bismarck_hs_nov_shift_moscow_tt
+	third = bismarck_hs_nov_shift_moscow_tt
+	third_past = bismarck_hs_nov_shift_moscow_tt
+	third_neg = bismarck_hs_nov_shift_moscow_tt
+	global_past_neg = bismarck_hs_nov_shift_moscow_tt
+	first_past_neg = bismarck_hs_nov_shift_moscow_tt
+	third_past_neg = bismarck_hs_nov_shift_moscow_tt
+}
+
+bismarck_hs_nov_shift_lithuania_party_tt = {
+	global = bismarck_hs_nov_shift_lithuania_party_tt
+	global_past = bismarck_hs_nov_shift_lithuania_party_tt
+	global_neg = bismarck_hs_nov_shift_lithuania_party_tt
+	first = bismarck_hs_nov_shift_lithuania_party_tt
+	first_past = bismarck_hs_nov_shift_lithuania_party_tt
+	first_neg = bismarck_hs_nov_shift_lithuania_party_tt
+	third = bismarck_hs_nov_shift_lithuania_party_tt
+	third_past = bismarck_hs_nov_shift_lithuania_party_tt
+	third_neg = bismarck_hs_nov_shift_lithuania_party_tt
+	global_past_neg = bismarck_hs_nov_shift_lithuania_party_tt
+	first_past_neg = bismarck_hs_nov_shift_lithuania_party_tt
+	third_past_neg = bismarck_hs_nov_shift_lithuania_party_tt
+}
+
+bismarck_hs_nov_shift_free_tt = {
+	global = bismarck_hs_nov_shift_free_tt
+	global_past = bismarck_hs_nov_shift_free_tt
+	global_neg = bismarck_hs_nov_shift_free_tt
+	first = bismarck_hs_nov_shift_free_tt
+	first_past = bismarck_hs_nov_shift_free_tt
+	first_neg = bismarck_hs_nov_shift_free_tt
+	third = bismarck_hs_nov_shift_free_tt
+	third_past = bismarck_hs_nov_shift_free_tt
+	third_neg = bismarck_hs_nov_shift_free_tt
+	global_past_neg = bismarck_hs_nov_shift_free_tt
+	first_past_neg = bismarck_hs_nov_shift_free_tt
+	third_past_neg = bismarck_hs_nov_shift_free_tt
+}

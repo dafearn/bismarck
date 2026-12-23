@@ -1,0 +1,1074 @@
+﻿namespace = bismarck_hs_sea
+
+# Events of the Inner Sea. See docs/AGENT_SITUATION_INNER_SEA.
+
+# Every power on the sea, when the situation starts.
+bismarck_hs_sea.1 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.1.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_or_had_tag = MAM
+				}
+				desc = bismarck_hs_sea.1.desc.mamluk
+			}
+			triggered_desc = {
+				trigger = {
+					bismarck_hs_sea_is_leader = yes
+					bismarck_hs_sea_is_crescent = yes
+				}
+				desc = bismarck_hs_sea.1.desc.crescent
+			}
+			triggered_desc = {
+				trigger = {
+					bismarck_hs_sea_is_leader = yes
+					bismarck_hs_sea_is_cross = yes
+				}
+				desc = bismarck_hs_sea.1.desc.cross
+			}
+			triggered_desc = {
+				trigger = {
+					bismarck_hs_sea_has_port_in_center = yes
+				}
+				desc = bismarck_hs_sea.1.desc.center
+			}
+			triggered_desc = {
+				desc = bismarck_hs_sea.1.desc
+			}
+		}
+	}
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_inner_sea.dds"
+
+	option = {
+		name = bismarck_hs_sea.1.a
+		custom_tooltip = bismarck_hs_sea.1.a.tt
+	}
+}
+
+# The strongest ruler of the Maghreb chooses a friend.
+bismarck_hs_sea.2 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.2.title
+	desc = bismarck_hs_sea.2.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hs_sea_maghreb_ruler
+	}
+
+	option = {
+		name = bismarck_hs_sea.2.a
+		trigger = {
+			exists = scope:bismarck_hs_sea_crescent
+		}
+		custom_tooltip = bismarck_hs_sea.2.a.tt
+		scope:bismarck_hs_sea_crescent = { trigger_event_non_silently = bismarck_hs_sea.3 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.2.b
+		trigger = {
+			exists = scope:bismarck_hs_sea_cross
+		}
+		custom_tooltip = bismarck_hs_sea.2.b.tt
+		scope:bismarck_hs_sea_cross = { trigger_event_non_silently = bismarck_hs_sea.3 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.2.c
+		custom_tooltip = bismarck_hs_sea.2.c.tt
+		add_prestige = prestige_mild_bonus
+		set_variable = { name = bismarck_hs_sea_closed value = yes years = 5 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# The chosen patron decides whether to pay for it.
+bismarck_hs_sea.3 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.3.title
+	desc = bismarck_hs_sea.3.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hs_sea_patron
+	}
+
+	option = {
+		name = bismarck_hs_sea.3.a
+		custom_tooltip = bismarck_hs_sea.3.a.tt
+		transfer_yearly_gold = {
+			value = 0.15
+			target = scope:bismarck_hs_sea_maghreb_ruler
+		}
+		scope:bismarck_hs_sea_maghreb_ruler = {
+			add_opinion = { target = root modifier = bismarck_hs_sea_helped }
+			if = {
+				limit = { scope:bismarck_hs_sea_patron = { bismarck_hs_sea_is_cross = yes } }
+				set_variable = { name = bismarck_hs_sea_lean value = 1 years = 10 }
+			}
+			else = {
+				set_variable = { name = bismarck_hs_sea_lean value = 2 years = 10 }
+			}
+			trigger_event_non_silently = bismarck_hs_sea.4
+		}
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 0
+				is_rival_of = scope:bismarck_hs_sea_maghreb_ruler
+			}
+			modifier = {
+				factor = 0
+				gold < monthly_income_trade_and_tax
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.3.b
+		scope:bismarck_hs_sea_maghreb_ruler = { trigger_event_non_silently = bismarck_hs_sea.5 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# The Maghreb ruler hears yes.
+bismarck_hs_sea.4 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.4.title
+	desc = bismarck_hs_sea.4.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_sea.4.a
+	}
+}
+
+# The Maghreb ruler hears no.
+bismarck_hs_sea.5 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.5.title
+	desc = bismarck_hs_sea.5.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_sea.5.a
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+# A basin changes hands. Sent to every power.
+bismarck_hs_sea.10 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.10.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:bismarck_hs_sea_news_basin = 1
+				}
+				desc = bismarck_hs_sea.10.desc.west
+			}
+			triggered_desc = {
+				trigger = {
+					scope:bismarck_hs_sea_news_basin = 2
+				}
+				desc = bismarck_hs_sea.10.desc.center
+			}
+			triggered_desc = {
+				trigger = {
+					scope:bismarck_hs_sea_news_basin = 3
+				}
+				desc = bismarck_hs_sea.10.desc.adriatic
+			}
+			triggered_desc = {
+				desc = bismarck_hs_sea.10.desc
+			}
+		}
+	}
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_inner_sea.dds"
+
+	option = {
+		name = bismarck_hs_sea.10.a
+		trigger = {
+			scope:bismarck_hs_sea_admiral = { NOT = { bismarck_hs_sea_is_opponent_of = { country = root } } }
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.10.b
+		trigger = {
+			scope:bismarck_hs_sea_admiral = { bismarck_hs_sea_is_opponent_of = { country = root } }
+		}
+		custom_tooltip = bismarck_hs_sea.10.b.tt
+	}
+}
+
+# A raided country, at most once in ten years.
+bismarck_hs_sea.12 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.12.title
+	desc = bismarck_hs_sea.12.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_sea.12.a
+		transfer_yearly_gold = {
+			value = 0.03
+			target = scope:bismarck_hs_sea_admiral
+		}
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.12.b
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.12.c
+		change_gold_effect = { scale = -0.5 }
+		scope:bismarck_hs_sea_port = {
+			if = {
+				limit = { has_location_modifier = bismarck_hs_sea_raided }
+				remove_location_modifier = bismarck_hs_sea_raided
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# The owner of Alexandria, every six years.
+bismarck_hs_sea.15 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.15.title
+	desc = bismarck_hs_sea.15.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	immediate = {
+		situation:bismarck_inner_sea.var:bismarck_hs_sea_levant_admiral ?= { save_scope_as = bismarck_hs_sea_admiral }
+	}
+
+	option = {
+		name = bismarck_hs_sea.15.a
+		custom_tooltip = bismarck_hs_sea.15.a.tt
+		if = {
+			limit = { situation:bismarck_inner_sea.var:bismarck_hs_sea_levant_admiral ?= root }
+			change_gold_effect = { scale = 2 }
+			add_navy_tradition = navy_tradition_weak_bonus
+		}
+		else = {
+			random_list = {
+				50 = { change_gold_effect = { scale = 1.5 } }
+				50 = {
+					change_gold_effect = { scale = -0.5 }
+					add_prestige = prestige_weak_penalty
+				}
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.15.b
+		trigger = {
+			exists = scope:bismarck_hs_sea_admiral
+			scope:bismarck_hs_sea_admiral != root
+		}
+		change_gold_effect = { scale = 1 }
+		scope:bismarck_hs_sea_admiral = { change_gold_effect = { scale = 0.5 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.15.c
+		trigger = {
+			country_exists = c:VEN
+			NOT = { is_at_war_with = c:VEN }
+			this != c:VEN
+		}
+		custom_tooltip = bismarck_hs_sea.15.c.tt
+		change_gold_effect = { scale = 0.75 }
+		c:VEN = {
+			add_opinion = { target = root modifier = bismarck_hs_sea_spice_deal }
+		}
+		bismarck_hs_sea_swing_basin = { basin = levant swing = 5 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# France, once: a winter harbor for the enemy of our enemies.
+bismarck_hs_sea.16 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.16.title
+	desc = bismarck_hs_sea.16.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		situation:bismarck_inner_sea = { has_variable = bismarck_hs_sea_crescent_leader }
+	}
+
+	immediate = {
+		situation:bismarck_inner_sea.var:bismarck_hs_sea_crescent_leader ?= { save_scope_as = bismarck_hs_sea_crescent }
+	}
+
+	option = {
+		name = bismarck_hs_sea.16.a
+		custom_tooltip = bismarck_hs_sea.16.a.tt
+		hidden_effect = { save_scope_as = bismarck_hs_sea_landlord }
+		scope:bismarck_hs_sea_crescent = {
+			save_scope_as = bismarck_hs_sea_buyer
+			trigger_event_non_silently = bismarck_hs_sea.30
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				situation:bismarck_inner_sea.var:bismarck_hs_sea_cross_leader ?= { is_rival_of = root }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.16.b
+		add_prestige = prestige_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		ai_chance = {
+			factor = 60
+		}
+	}
+}
+
+# The winner of a great sea battle.
+bismarck_hs_sea.20 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.20.title
+	desc = bismarck_hs_sea.20.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_inner_sea.dds"
+
+	option = {
+		name = bismarck_hs_sea.20.a
+		custom_tooltip = bismarck_hs_sea.20.a.tt
+		add_prestige = prestige_severe_bonus
+		add_navy_tradition = navy_tradition_mild_bonus
+	}
+}
+
+# The leader of the beaten side, a month later.
+bismarck_hs_sea.21 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.21.title
+	desc = bismarck_hs_sea.21.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_inner_sea
+		bismarck_hs_sea_is_leader = yes
+		scope:bismarck_hs_sea_winning_leader = { bismarck_hs_sea_is_leader = yes }
+	}
+
+	option = {
+		name = bismarck_hs_sea.21.a
+		custom_tooltip = bismarck_hs_sea.21.a.tt
+		scope:bismarck_hs_sea_winning_leader = { trigger_event_non_silently = bismarck_hs_sea.22 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				war_exhaustion >= 5
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.21.b
+		add_prestige = prestige_weak_bonus
+		add_war_exhaustion = war_exhaustion_weak_penalty
+		ai_chance = {
+			factor = 65
+		}
+	}
+}
+
+# The leader of the winning side hears the plea.
+bismarck_hs_sea.22 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.22.title
+	desc = bismarck_hs_sea.22.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = happy
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_inner_sea
+		bismarck_hs_sea_is_leader = yes
+		scope:bismarck_hs_sea_losing_leader = { bismarck_hs_sea_is_leader = yes }
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hs_sea_refuser
+	}
+
+	option = {
+		name = bismarck_hs_sea.22.a
+		custom_tooltip = bismarck_hs_sea.22.a.tt
+		scope:bismarck_hs_sea_losing_leader = {
+			transfer_yearly_gold = {
+				value = 0.25
+				target = root
+			}
+		}
+		hidden_effect = {
+			bismarck_hs_sea_leaders_make_peace = yes
+			situation:bismarck_inner_sea = { set_variable = bismarck_hs_sea_truce_after_battle }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.22.b
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_hs_sea_losing_leader = { trigger_event_non_silently = bismarck_hs_sea.61 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# A leader is offered a lease.
+bismarck_hs_sea.30 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.30.title
+	desc = bismarck_hs_sea.30.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hs_sea_buyer
+	}
+
+	option = {
+		name = bismarck_hs_sea.30.a
+		custom_tooltip = bismarck_hs_sea.30.a.tt
+		transfer_yearly_gold = {
+			value = 0.25
+			target = scope:bismarck_hs_sea_landlord
+		}
+		add_opinion = { target = scope:bismarck_hs_sea_landlord modifier = bismarck_hs_sea_harbor_rent }
+		scope:bismarck_hs_sea_landlord = {
+			bismarck_hs_sea_lease_harbors = { tenant = scope:bismarck_hs_sea_buyer }
+			trigger_event_non_silently = bismarck_hs_sea.31
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0
+				gold < monthly_income_trade_and_tax
+			}
+			modifier = {
+				factor = 0
+				is_rival_of = scope:bismarck_hs_sea_landlord
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.30.b
+		scope:bismarck_hs_sea_landlord = {
+			add_opinion = { target = root modifier = bismarck_hs_sea_harbor_refused }
+			trigger_event_non_silently = bismarck_hs_sea.32
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# The landlord hears yes. The scandal, if any, starts here.
+bismarck_hs_sea.31 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.31.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:bismarck_hs_sea_buyer = { bismarck_hs_sea_is_opponent_of = { country = root } }
+				}
+				desc = bismarck_hs_sea.31.desc.scandal
+			}
+			triggered_desc = {
+				desc = bismarck_hs_sea.31.desc
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_sea.31.a
+		custom_tooltip = bismarck_hs_sea.31.a.tt
+		if = {
+			limit = { scope:bismarck_hs_sea_buyer = { bismarck_hs_sea_is_opponent_of = { country = root } } }
+			add_prestige = prestige_mild_penalty
+			add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
+			hidden_effect = {
+				situation:bismarck_inner_sea = {
+					every_in_list = {
+						variable = bismarck_hs_sea_powers
+						limit = {
+							this != scope:bismarck_hs_sea_landlord
+							NOT = { bismarck_hs_sea_is_opponent_of = { country = scope:bismarck_hs_sea_landlord } }
+						}
+						add_opinion = { target = scope:bismarck_hs_sea_landlord modifier = bismarck_hs_sea_scandal }
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = { scope:bismarck_hs_sea_buyer = { bismarck_hs_sea_is_cross = yes } }
+				situation:bismarck_inner_sea.var:bismarck_hs_sea_crescent_leader ?= { trigger_event_non_silently = bismarck_hs_sea.33 }
+			}
+			else = {
+				situation:bismarck_inner_sea.var:bismarck_hs_sea_cross_leader ?= { trigger_event_non_silently = bismarck_hs_sea.33 }
+			}
+		}
+	}
+}
+
+# The landlord hears no.
+bismarck_hs_sea.32 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.32.title
+	desc = bismarck_hs_sea.32.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_sea.32.a
+	}
+}
+
+# The rival leader may buy the harbors shut.
+bismarck_hs_sea.33 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.33.title
+	desc = bismarck_hs_sea.33.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	trigger = {
+		this != scope:bismarck_hs_sea_landlord
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hs_sea_outbidder
+	}
+
+	option = {
+		name = bismarck_hs_sea.33.a
+		custom_tooltip = bismarck_hs_sea.33.a.tt
+		scope:bismarck_hs_sea_landlord = { trigger_event_non_silently = bismarck_hs_sea.34 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				gold < monthly_income_trade_and_tax
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.33.b
+		ai_chance = {
+			factor = 60
+		}
+	}
+}
+
+# The landlord may break the lease.
+bismarck_hs_sea.34 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.34.title
+	desc = bismarck_hs_sea.34.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_sea.34.a
+		custom_tooltip = bismarck_hs_sea.34.a.tt
+		scope:bismarck_hs_sea_outbidder = {
+			transfer_yearly_gold = {
+				value = 0.25
+				target = root
+			}
+		}
+		hidden_effect = { bismarck_hs_sea_end_lease = yes }
+		set_variable = { name = bismarck_hs_sea_closed value = yes years = 5 }
+		add_prestige = prestige_mild_penalty
+		scope:bismarck_hs_sea_buyer = {
+			add_opinion = { target = root modifier = bismarck_hs_sea_closed_to_us }
+			trigger_event_non_silently = bismarck_hs_sea.35
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.34.b
+		add_prestige = prestige_mild_bonus
+		ai_chance = {
+			factor = 60
+		}
+	}
+}
+
+# The tenant is thrown out.
+bismarck_hs_sea.35 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.35.title
+	desc = bismarck_hs_sea.35.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_sea.35.a
+	}
+}
+
+# A power is asked to pledge galleys.
+bismarck_hs_sea.40 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.40.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					bismarck_hs_sea_is_cross = yes
+				}
+				desc = bismarck_hs_sea.40.desc.cross
+			}
+			triggered_desc = {
+				desc = bismarck_hs_sea.40.desc
+			}
+		}
+	}
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_inner_sea.dds"
+
+	option = {
+		name = bismarck_hs_sea.40.a
+		change_gold_effect = { scale = -0.75 }
+		add_prestige = prestige_weak_bonus
+		scope:bismarck_hs_sea_caller = { add_opinion = { target = root modifier = bismarck_hs_sea_pledge_kept } }
+		hidden_effect = {
+			set_variable = { name = bismarck_hs_sea_pledged value = yes years = 5 }
+			if = {
+				limit = { situation:bismarck_inner_sea = { has_variable = bismarck_hs_sea_pledges } }
+				situation:bismarck_inner_sea = { change_variable = { name = bismarck_hs_sea_pledges add = 1 } }
+			}
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.2
+				is_rival_of = scope:bismarck_hs_sea_caller
+			}
+			modifier = {
+				factor = 0.2
+				gold < monthly_income_trade_and_tax
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.40.b
+		add_prestige = prestige_weak_penalty
+		scope:bismarck_hs_sea_caller = { add_opinion = { target = root modifier = bismarck_hs_sea_pledge_refused } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# The caller counts the pledges after sixty days.
+bismarck_hs_sea.41 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.41.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					situation:bismarck_inner_sea = {
+						has_variable = bismarck_hs_sea_pledges
+						var:bismarck_hs_sea_pledges >= 3
+					}
+				}
+				desc = bismarck_hs_sea.41.desc.formed
+			}
+			triggered_desc = {
+				desc = bismarck_hs_sea.41.desc
+			}
+		}
+	}
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_inner_sea
+	}
+
+	option = {
+		name = bismarck_hs_sea.41.a
+		trigger = {
+			situation:bismarck_inner_sea = {
+				has_variable = bismarck_hs_sea_pledges
+				var:bismarck_hs_sea_pledges >= 3
+			}
+		}
+		custom_tooltip = bismarck_hs_sea.41.a.tt
+		if = {
+			limit = { bismarck_hs_sea_is_cross = yes }
+			situation:bismarck_inner_sea = { set_variable = { name = bismarck_hs_sea_cross_league value = yes years = 5 } }
+		}
+		else = {
+			situation:bismarck_inner_sea = { set_variable = { name = bismarck_hs_sea_crescent_league value = yes years = 5 } }
+		}
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = bismarck_hs_sea.41.b
+		trigger = {
+			situation:bismarck_inner_sea = {
+				NOT = {
+					AND = {
+						has_variable = bismarck_hs_sea_pledges
+						var:bismarck_hs_sea_pledges >= 3
+					}
+				}
+			}
+		}
+		add_prestige = prestige_weak_penalty
+	}
+
+	after = {
+		hidden_effect = {
+			situation:bismarck_inner_sea = {
+				if = {
+					limit = { has_variable = bismarck_hs_sea_pledges }
+					remove_variable = bismarck_hs_sea_pledges
+				}
+			}
+		}
+	}
+}
+
+# An admiral is challenged. Six months of warning.
+bismarck_hs_sea.50 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.50.title
+	desc = bismarck_hs_sea.50.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = exterior
+	}
+
+	option = {
+		name = bismarck_hs_sea.50.a
+		custom_tooltip = bismarck_hs_sea.50.a.tt
+	}
+}
+
+# The challenge matures after six months.
+bismarck_hs_sea.51 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.51.title
+	desc = bismarck_hs_sea.51.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = armed
+		10 = interior
+	}
+
+	trigger = {
+		country_exists = scope:bismarck_hs_sea_challenged_admiral
+		NOT = { is_at_war_with = scope:bismarck_hs_sea_challenged_admiral }
+		is_situation_active = situation:bismarck_inner_sea
+	}
+
+	option = {
+		name = bismarck_hs_sea.51.a
+		add_casus_belli = {
+			target = scope:bismarck_hs_sea_challenged_admiral
+			type = casus_belli:cb_maritime_dominance
+			years = 3
+		}
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.51.b
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# The rival leader is offered a line.
+bismarck_hs_sea.60 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.60.title
+	desc = bismarck_hs_sea.60.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	trigger = {
+		is_situation_active = situation:bismarck_inner_sea
+		bismarck_hs_sea_is_leader = yes
+	}
+
+	immediate = {
+		save_scope_as = bismarck_hs_sea_refuser
+	}
+
+	option = {
+		name = bismarck_hs_sea.60.a
+		custom_tooltip = bismarck_hs_sea.60.a.tt
+		hidden_effect = {
+			bismarck_hs_sea_leaders_make_peace = yes
+			situation:bismarck_inner_sea = { set_variable = bismarck_hs_sea_line_agreed }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				war_exhaustion >= 5
+			}
+			modifier = {
+				factor = 2
+				situation:bismarck_inner_sea = { years_since_situation_start >= 30 }
+			}
+		}
+	}
+
+	option = {
+		name = bismarck_hs_sea.60.b
+		scope:bismarck_hs_sea_proposer = { trigger_event_non_silently = bismarck_hs_sea.61 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+}
+
+# A leader hears that there will be no peace.
+bismarck_hs_sea.61 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.61.title
+	desc = bismarck_hs_sea.61.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = interior
+	}
+
+	option = {
+		name = bismarck_hs_sea.61.a
+	}
+}
+
+# One side has won. Sent to every power.
+bismarck_hs_sea.90 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.90.title
+	desc = bismarck_hs_sea.90.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_inner_sea.dds"
+
+	trigger = {
+		exists = scope:bismarck_hs_sea_victor
+	}
+
+	option = {
+		name = bismarck_hs_sea.90.a
+		trigger = {
+			scope:bismarck_hs_sea_victor = { NOT = { bismarck_hs_sea_is_opponent_of = { country = root } } }
+		}
+		custom_tooltip = bismarck_hs_sea.90.a.tt
+	}
+
+	option = {
+		name = bismarck_hs_sea.90.b
+		trigger = {
+			scope:bismarck_hs_sea_victor = { bismarck_hs_sea_is_opponent_of = { country = root } }
+		}
+		custom_tooltip = bismarck_hs_sea.90.b.tt
+	}
+}
+
+# A great battle led to a truce.
+bismarck_hs_sea.91 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.91.title
+	desc = bismarck_hs_sea.91.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_inner_sea.dds"
+
+	option = {
+		name = bismarck_hs_sea.91.a
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# The leaders agreed on a line.
+bismarck_hs_sea.92 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.92.title
+	desc = bismarck_hs_sea.92.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_inner_sea.dds"
+
+	option = {
+		name = bismarck_hs_sea.92.a
+		add_stability = stability_weak_bonus
+	}
+}
+
+# The struggle fades without a victor.
+bismarck_hs_sea.93 = {
+	type = country_event
+	category = situation_event
+	title = bismarck_hs_sea.93.title
+	desc = bismarck_hs_sea.93.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/situation/bismarck_inner_sea.dds"
+
+	option = {
+		name = bismarck_hs_sea.93.a
+		add_war_exhaustion = war_exhaustion_weak_bonus
+	}
+}

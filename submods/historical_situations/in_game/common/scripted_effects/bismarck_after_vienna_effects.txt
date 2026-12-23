@@ -1,0 +1,309 @@
+﻿# After Vienna. See docs/AGENT_SITUATION_AFTER_VIENNA.md.
+
+
+# Claimant's scope, with scope:bismarck_hs_vie_claimant and _accused saved: between players, six
+# months' notice is also the announcement that the server rules ask for.
+bismarck_hs_vie_announce = {
+	if = {
+		limit = {
+			is_ai = no
+			scope:bismarck_hs_vie_accused = { is_ai = no }
+			NOT = { is_target_in_variable_list = { name = bismarck_war_intents target = scope:bismarck_hs_vie_accused } }
+		}
+		save_scope_as = bismarck_war_intent_actor
+		scope:bismarck_hs_vie_accused = { save_scope_as = bismarck_war_intent_target }
+		add_to_variable_list = { name = bismarck_war_intents target = scope:bismarck_hs_vie_accused months = 30 }
+		add_to_variable_list = { name = bismarck_war_notice target = scope:bismarck_hs_vie_accused months = 6 }
+		every_country = {
+			limit = { is_ai = no }
+			trigger_event_non_silently = { id = bismarck_war_intent.1 }
+		}
+	}
+}
+
+# Country scope: swear the oath and mark the land of FRONT. The casus belli follows in six months.
+bismarck_hs_vie_swear = {
+	custom_tooltip = bismarck_hs_vie_swear_tt
+	hidden_effect = {
+		set_variable = { name = bismarck_hs_vie_front value = $FRONT$ }
+		set_variable = { name = bismarck_hs_vie_ledger value = 5 }
+		set_variable = { name = bismarck_hs_vie_share value = 0 }
+		set_variable = { name = bismarck_hs_vie_award value = 0 }
+		save_scope_as = bismarck_hs_vie_claimant
+		situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan ?= {
+			save_scope_as = bismarck_hs_vie_accused
+			trigger_event_non_silently = { id = bismarck_hs_vie.3 days = 3 }
+		}
+		bismarck_hs_vie_announce = yes
+		trigger_event_non_silently = { id = bismarck_hs_vie.4 days = 185 }
+	}
+}
+
+# Country scope: hold a grievance against AGAINST and give six months of notice. bismarck_hs_vie.47 then
+# gives the casus belli.
+bismarck_hs_vie_give_notice = {
+	custom_tooltip = bismarck_hs_vie_give_notice_tt
+	hidden_effect = {
+		save_scope_as = bismarck_hs_vie_claimant
+		$AGAINST$ = { save_scope_as = bismarck_hs_vie_accused }
+		bismarck_hs_vie_announce = yes
+		add_to_variable_list = {
+			name = bismarck_hs_vie_grievances
+			target = scope:bismarck_hs_vie_accused
+			years = 2
+		}
+		scope:bismarck_hs_vie_accused = {
+			trigger_event_non_silently = { id = bismarck_hs_vie.46 days = 3 }
+		}
+		trigger_event_non_silently = { id = bismarck_hs_vie.47 days = 185 }
+	}
+}
+
+# Situation scope: AMOUNT more pressure on the sultan.
+bismarck_hs_vie_press = {
+	change_variable = { name = bismarck_hs_vie_pressure add = $AMOUNT$ }
+	clamp_variable = { name = bismarck_hs_vie_pressure min = 0 max = 100 }
+}
+
+# Member's scope: AMOUNT in the ledger.
+bismarck_hs_vie_write_down = {
+	if = {
+		limit = { bismarck_hs_vie_is_member = yes }
+		change_variable = { name = bismarck_hs_vie_ledger add = $AMOUNT$ }
+		clamp_variable = { name = bismarck_hs_vie_ledger min = 0 max = 1000 }
+	}
+}
+
+# Country scope: out of the League, with nothing said.
+bismarck_hs_vie_forget_oath = {
+	remove_variable = bismarck_hs_vie_front
+	remove_variable = bismarck_hs_vie_ledger
+	remove_variable = bismarck_hs_vie_share
+	remove_variable = bismarck_hs_vie_award
+	remove_variable = bismarck_hs_vie_fought
+	remove_variable = bismarck_hs_vie_ready
+	remove_variable = bismarck_hs_vie_called
+}
+
+# Country scope: out of the League before the peace, and everyone knows it. Gains are kept.
+bismarck_hs_vie_break_oath = {
+	save_scope_as = bismarck_hs_vie_breaker
+	custom_tooltip = bismarck_hs_vie_break_oath_tt
+	hidden_effect = { bismarck_hs_vie_forget_oath = yes }
+	add_country_modifier = { modifier = bismarck_hs_vie_oath_breaker years = 10 mode = add_and_extend }
+	every_country = {
+		limit = { bismarck_hs_vie_is_member = yes }
+		add_opinion = { target = scope:bismarck_hs_vie_breaker modifier = bismarck_hs_vie_broke_oath }
+		trigger_event_non_silently = bismarck_hs_vie.32
+	}
+}
+
+# Member's scope: join the war of a member who is already fighting the sultan.
+bismarck_hs_vie_march = {
+	save_scope_as = bismarck_hs_vie_marcher
+	random_country = {
+		limit = {
+			bismarck_hs_vie_is_member = yes
+			bismarck_hs_vie_is_fighting = yes
+			NOT = { this = scope:bismarck_hs_vie_marcher }
+			NOT = { is_at_war_with = scope:bismarck_hs_vie_marcher }
+		}
+		save_scope_as = bismarck_hs_vie_comrade
+		random_current_war = {
+			limit = {
+				is_in_war = situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan
+			}
+			save_scope_as = bismarck_hs_vie_war
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:bismarck_hs_vie_comrade
+			exists = scope:bismarck_hs_vie_war
+		}
+		join_war_with = {
+			war = scope:bismarck_hs_vie_war
+			target = scope:bismarck_hs_vie_comrade
+			call_in_subjects = yes
+		}
+	}
+}
+
+# Situation scope: everything that happens each month.
+bismarck_hs_vie_monthly = {
+	# Members who lost their freedom or changed faith have no seat.
+	every_country = {
+		limit = {
+			has_variable = bismarck_hs_vie_front
+			OR = {
+				is_subject = yes
+				NOT = { religion.group = religion_group:christian }
+				is_allied_with = { target = situation:bismarck_after_vienna.var:bismarck_hs_vie_sultan }
+			}
+		}
+		bismarck_hs_vie_forget_oath = yes
+	}
+	# The ledger, and the oath.
+	every_country = {
+		limit = { bismarck_hs_vie_is_member = yes }
+		if = {
+			limit = { bismarck_hs_vie_is_fighting = yes }
+			set_variable = { name = bismarck_hs_vie_fought value = 1 }
+			bismarck_hs_vie_write_down = { AMOUNT = 0.5 }
+		}
+		else_if = {
+			limit = { has_variable = bismarck_hs_vie_fought }
+			remove_variable = bismarck_hs_vie_fought
+			if = {
+				limit = { bismarck_hs_vie_others_fighting = yes }
+				trigger_event_non_silently = bismarck_hs_vie.30
+			}
+		}
+	}
+	# A League that does not fight loses its hold on the empire.
+	if = {
+		limit = {
+			NOT = {
+				any_country = {
+					bismarck_hs_vie_is_member = yes
+					bismarck_hs_vie_is_fighting = yes
+				}
+			}
+		}
+		bismarck_hs_vie_press = { AMOUNT = -0.5 }
+	}
+	bismarck_hs_vie_count = yes
+	# Latecomers.
+	random_country = {
+		limit = {
+			NOT = { has_variable = bismarck_hs_vie_front }
+			NOT = { has_variable = bismarck_hs_vie_asked }
+			NOT = { has_country_modifier = bismarck_hs_vie_oath_breaker }
+			NOT = { has_variable = bismarck_hs_vie_rhine }
+			bismarck_hs_vie_eligible = yes
+		}
+		set_variable = { name = bismarck_hs_vie_asked value = 1 years = 10 }
+		trigger_event_non_silently = bismarck_hs_vie.2
+	}
+}
+
+# Situation scope: what a congress would give each member today, for the panel and for the congress.
+bismarck_hs_vie_count = {
+	remove_variable = bismarck_hs_vie_front_1
+	if = {
+		limit = {
+			any_country = {
+				has_variable = bismarck_hs_vie_front
+				var:bismarck_hs_vie_front = 1
+			}
+		}
+		set_variable = { name = bismarck_hs_vie_front_1 value = 1 }
+	}
+	remove_variable = bismarck_hs_vie_front_2
+	if = {
+		limit = {
+			any_country = {
+				has_variable = bismarck_hs_vie_front
+				var:bismarck_hs_vie_front = 2
+			}
+		}
+		set_variable = { name = bismarck_hs_vie_front_2 value = 1 }
+	}
+	remove_variable = bismarck_hs_vie_front_3
+	if = {
+		limit = {
+			any_country = {
+				has_variable = bismarck_hs_vie_front
+				var:bismarck_hs_vie_front = 3
+			}
+		}
+		set_variable = { name = bismarck_hs_vie_front_3 value = 1 }
+	}
+	remove_variable = bismarck_hs_vie_front_4
+	if = {
+		limit = {
+			any_country = {
+				has_variable = bismarck_hs_vie_front
+				var:bismarck_hs_vie_front = 4
+			}
+		}
+		set_variable = { name = bismarck_hs_vie_front_4 value = 1 }
+	}
+	set_variable = { name = bismarck_hs_vie_table value = bismarck_hs_vie_table_now }
+	every_country = {
+		limit = { bismarck_hs_vie_is_member = yes }
+		set_variable = { name = bismarck_hs_vie_share value = bismarck_hs_vie_share_now }
+		set_variable = { name = bismarck_hs_vie_award value = bismarck_hs_vie_award_now }
+	}
+}
+
+# Situation scope: the peace. First the land is marked while the armies still stand on it, then every
+# member makes peace, then the marked land changes hands.
+bismarck_hs_vie_congress_terms = {
+	var:bismarck_hs_vie_sultan = { save_scope_as = bismarck_hs_vie_empire }
+	bismarck_hs_vie_count = yes
+	ordered_country = {
+		limit = {
+			bismarck_hs_vie_is_member = yes
+			var:bismarck_hs_vie_award >= 1
+		}
+		order_by = var:bismarck_hs_vie_ledger
+		max = 20
+		check_range_bounds = no
+		save_scope_as = bismarck_hs_vie_heir
+		scope:bismarck_hs_vie_empire = {
+			ordered_owned_location = {
+				limit = {
+					is_capital = no
+					bismarck_hs_vie_marked_by = { MEMBER = scope:bismarck_hs_vie_heir }
+					NOT = { has_variable = bismarck_hs_vie_heir }
+				}
+				order_by = bismarck_hs_vie_award_order
+				max = scope:bismarck_hs_vie_heir.var:bismarck_hs_vie_award
+				check_range_bounds = no
+				set_variable = { name = bismarck_hs_vie_heir value = scope:bismarck_hs_vie_heir }
+			}
+		}
+	}
+	every_country = {
+		limit = { bismarck_hs_vie_is_member = yes }
+		if = {
+			limit = { is_at_war_with = scope:bismarck_hs_vie_empire }
+			leave_all_wars_with = scope:bismarck_hs_vie_empire
+		}
+		add_truce_with = { target = scope:bismarck_hs_vie_empire years = 10 mutual = yes }
+		add_prestige = prestige_severe_bonus
+	}
+	scope:bismarck_hs_vie_empire = {
+		every_owned_location = {
+			limit = { has_variable = bismarck_hs_vie_heir }
+			save_scope_as = bismarck_hs_vie_land
+			var:bismarck_hs_vie_heir ?= {
+				save_scope_as = bismarck_hs_vie_new_owner
+			}
+			remove_variable = bismarck_hs_vie_heir
+			change_location_owner = scope:bismarck_hs_vie_new_owner
+		}
+		# Borderlands that chose the League go free. Those that chose the sultan keep their autonomy.
+		every_subject = {
+			limit = {
+				has_variable = bismarck_hs_vie_court
+				var:bismarck_hs_vie_court = 1
+			}
+			save_scope_as = bismarck_hs_vie_freed
+			scope:bismarck_hs_vie_empire = { cancel_subject = scope:bismarck_hs_vie_freed }
+			add_truce_with = { target = scope:bismarck_hs_vie_empire years = 10 mutual = yes }
+		}
+		add_country_modifier = { modifier = bismarck_hs_vie_years_of_peace years = 10 mode = add_and_extend }
+	}
+}
+
+# Country scope: forget everything the situation asked of us.
+bismarck_hs_vie_retire = {
+	bismarck_hs_vie_forget_oath = yes
+	remove_variable = bismarck_hs_vie_asked
+	remove_variable = bismarck_hs_vie_shaken
+	remove_variable = bismarck_hs_vie_court
+	remove_variable = bismarck_hs_vie_courted
+	remove_variable = bismarck_hs_vie_rhine
+}

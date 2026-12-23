@@ -1,0 +1,69 @@
+﻿# Panel of Three Kings and an Empty Throne. See docs/AGENT_SITUATION_THREE_KINGS.
+
+situation_panel = {
+	blockoverride "situation_subheader_content" {}
+
+	blockoverride "situation_panel_outcome_hint" {
+		action_tooltip = {
+			title = "OPEN_HINT"
+			on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_bismarck_three_kings')]"
+		}
+	}
+
+	blockoverride "situation_panel_main_content" {
+		bismarck_hs_note = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_realm').IsSet]"
+			blockoverride "note_title" { text = "bismarck_hs_kng_act_one" }
+			blockoverride "note_text" { text = "bismarck_hs_kng_act_one_text" }
+		}
+		bismarck_hs_country = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_realm').IsSet]"
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_realm').GetCountry]"
+			blockoverride "country_role" { text = "bismarck_hs_kng_role_realm" }
+		}
+		bismarck_hs_country = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_top_backer').IsSet]"
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_top_backer').GetCountry]"
+			blockoverride "country_role" { text = "bismarck_hs_kng_role_top_backer" }
+		}
+		bismarck_hs_track = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_top_backing').IsSet]"
+			blockoverride "track_name" { text = "bismarck_hs_kng_backing_name" }
+			blockoverride "track_number" { text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_top_backing').GetValue|0]" }
+			blockoverride "track_value" { value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_top_backing').GetValue)]" }
+			blockoverride "track_note" { text = "bismarck_hs_kng_backing_note" }
+		}
+		bismarck_hs_note = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_crown').IsSet]"
+			blockoverride "note_title" { text = "bismarck_hs_kng_act_two" }
+			blockoverride "note_text" { text = "bismarck_hs_kng_act_two_text" }
+		}
+		bismarck_hs_country = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_crown').IsSet]"
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_crown').GetCountry]"
+			blockoverride "country_role" { text = "bismarck_hs_kng_role_crown" }
+		}
+		bismarck_hs_country = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_claimant').IsSet]"
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_claimant').GetCountry]"
+			blockoverride "country_role" { text = "bismarck_hs_kng_role_claimant" }
+		}
+		bismarck_hs_country = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_shelter').IsSet]"
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_shelter').GetCountry]"
+			blockoverride "country_role" { text = "bismarck_hs_kng_role_shelter" }
+		}
+		bismarck_hs_track = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_estates').IsSet]"
+			blockoverride "track_name" { text = "bismarck_hs_kng_estates_name" }
+			blockoverride "track_number" { text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_estates').GetValue|0]" }
+			blockoverride "track_value" { value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_estates').GetValue)]" }
+			blockoverride "track_note" { text = "bismarck_hs_kng_estates_note" }
+		}
+		bismarck_hs_note = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_kng_vote_months').IsSet]"
+			blockoverride "note_title" { text = "bismarck_hs_kng_vote_title" }
+			blockoverride "note_text" { text = "bismarck_hs_kng_vote_text" }
+		}
+	}
+}

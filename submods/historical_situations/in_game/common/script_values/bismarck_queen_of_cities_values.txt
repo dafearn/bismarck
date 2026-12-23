@@ -1,0 +1,19 @@
+﻿# The Queen of Cities See docs/AGENT_SITUATION_QUEEN_OF_CITIES.md.
+
+bismarck_hs_qoc_sum_small = {
+	value = monthly_income_total
+	multiply = 2
+	min = 10
+	max = 300
+}
+
+bismarck_hs_qoc_sum_large = {
+	value = monthly_income_total
+	multiply = 6
+	min = 30
+	max = 900
+}
+
+bismarck_hs_qoc_men = { value = monthly_manpower multiply = 12 min = 0.5 }
+
+bismarck_hs_qoc_crews = { value = monthly_sailors multiply = 12 min = 0.5 }

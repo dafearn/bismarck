@@ -1,0 +1,286 @@
+﻿# The Inner Sea. See docs/AGENT_SITUATION_INNER_SEA.
+
+bismarck_inner_sea = {
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	hint_tag = hint_bismarck_inner_sea
+
+	can_start = {
+		current_date >= 1510.1.1
+		current_date < 1580.1.1
+		bismarck_hs_may_start = { key = bismarck_inner_sea }
+		# A fleet of each faith has a harbor in the middle of the sea.
+		any_country = {
+			religion.group = religion_group:muslim
+			is_subject = no
+			navy_size >= 10
+			bismarck_hs_sea_has_port_in_center = yes
+		}
+		any_country = {
+			religion.group = religion_group:christian
+			is_subject = no
+			navy_size >= 10
+			bismarck_hs_sea_has_port_in_center = yes
+		}
+		bismarck_hs_enough_players = { participant = bismarck_hs_sea_participant }
+	}
+
+	outcome = {
+		name = "bismarck_inner_sea_cross_dominion"
+		desc = "bismarck_inner_sea_cross_dominion_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_inner_sea_cross_dominion_tt
+				has_variable = bismarck_hs_sea_cross_months
+				var:bismarck_hs_sea_cross_months >= 120
+			}
+		}
+		immediate = {
+			bismarck_hs_sea_reward_dominion = { side = cross }
+			bismarck_hs_sea_tell_powers = { event = bismarck_hs_sea.90 }
+		}
+	}
+	outcome = {
+		name = "bismarck_inner_sea_crescent_dominion"
+		desc = "bismarck_inner_sea_crescent_dominion_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_inner_sea_crescent_dominion_tt
+				has_variable = bismarck_hs_sea_crescent_months
+				var:bismarck_hs_sea_crescent_months >= 120
+			}
+		}
+		immediate = {
+			bismarck_hs_sea_reward_dominion = { side = crescent }
+			bismarck_hs_sea_tell_powers = { event = bismarck_hs_sea.90 }
+		}
+	}
+	outcome = {
+		name = "bismarck_inner_sea_battle_truce"
+		desc = "bismarck_inner_sea_battle_truce_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_inner_sea_battle_truce_tt
+				has_variable = bismarck_hs_sea_truce_after_battle
+			}
+		}
+		immediate = {
+			bismarck_hs_sea_tell_powers = { event = bismarck_hs_sea.91 }
+		}
+	}
+	outcome = {
+		name = "bismarck_inner_sea_line_drawn"
+		desc = "bismarck_inner_sea_line_drawn_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_inner_sea_line_drawn_tt
+				has_variable = bismarck_hs_sea_line_agreed
+			}
+		}
+		immediate = {
+			bismarck_hs_sea_tell_powers = { event = bismarck_hs_sea.92 }
+		}
+	}
+	outcome = {
+		name = "bismarck_inner_sea_exhaustion"
+		desc = "bismarck_inner_sea_exhaustion_desc"
+		trigger = {
+			custom_tooltip = {
+				text = bismarck_inner_sea_exhaustion_tt
+				OR = {
+					years_since_situation_start >= 60
+					NOT = { has_variable = bismarck_hs_sea_cross_leader }
+					NOT = { has_variable = bismarck_hs_sea_crescent_leader }
+				}
+			}
+		}
+		immediate = {
+			bismarck_hs_sea_tell_powers = { event = bismarck_hs_sea.93 }
+		}
+	}
+	visible = {
+		OR = {
+			bismarck_hs_sea_is_power = yes
+			has_presence_in = region:italy_region
+			has_presence_in = region:balkan_region
+			has_presence_in = region:maghreb_region
+			has_presence_in = region:egypt_region
+		}
+	}
+
+	on_start = {
+		bismarck_hs_mark_started = { key = bismarck_inner_sea }
+		set_variable = { name = bismarck_hs_sea_west value = 50 }
+		set_variable = { name = bismarck_hs_sea_west_held value = 0 }
+		set_variable = { name = bismarck_hs_sea_center value = 50 }
+		set_variable = { name = bismarck_hs_sea_center_held value = 0 }
+		set_variable = { name = bismarck_hs_sea_adriatic value = 50 }
+		set_variable = { name = bismarck_hs_sea_adriatic_held value = 0 }
+		set_variable = { name = bismarck_hs_sea_levant value = 50 }
+		set_variable = { name = bismarck_hs_sea_levant_held value = 0 }
+		set_variable = { name = bismarck_hs_sea_cross_months value = 0 }
+		set_variable = { name = bismarck_hs_sea_crescent_months value = 0 }
+		set_variable = { name = bismarck_hs_sea_month value = 0 }
+		bismarck_hs_sea_list_powers = yes
+		bismarck_hs_sea_choose_leaders = yes
+		if = {
+			limit = { has_variable = bismarck_hs_sea_cross_leader }
+			var:bismarck_hs_sea_cross_leader = { save_scope_as = bismarck_hs_sea_cross }
+		}
+		if = {
+			limit = { has_variable = bismarck_hs_sea_crescent_leader }
+			var:bismarck_hs_sea_crescent_leader = { save_scope_as = bismarck_hs_sea_crescent }
+		}
+		bismarck_hs_sea_tell_powers = { event = bismarck_hs_sea.1 }
+		# The strongest ruler of the Maghreb who does not lead the Crescent has to choose a friend.
+		ordered_in_list = {
+			variable = bismarck_hs_sea_powers
+			limit = {
+				religion.group = religion_group:muslim
+				capital ?= { region = region:maghreb_region }
+				is_subject = no
+				bismarck_hs_sea_is_leader = no
+			}
+			order_by = bismarck_hs_sea_leader_score
+			max = 1
+			check_range_bounds = no
+			trigger_event_non_silently = { id = bismarck_hs_sea.2 days = 60 }
+		}
+	}
+
+	on_monthly = {
+		change_variable = { name = bismarck_hs_sea_month add = 1 }
+		set_variable = { name = bismarck_hs_sea_cross_basins value = 0 }
+		set_variable = { name = bismarck_hs_sea_crescent_basins value = 0 }
+		every_in_list = {
+			variable = bismarck_hs_sea_powers
+			limit = {
+				has_variable = bismarck_hs_sea_tenant
+				NOT = { country_exists = var:bismarck_hs_sea_tenant }
+			}
+			remove_variable = bismarck_hs_sea_tenant
+		}
+		bismarck_hs_sea_update_basin = { basin = west index = 1 }
+		bismarck_hs_sea_update_basin = { basin = center index = 2 }
+		bismarck_hs_sea_update_basin = { basin = adriatic index = 3 }
+		bismarck_hs_sea_update_basin = { basin = levant index = 4 }
+		if = {
+			limit = { var:bismarck_hs_sea_cross_basins >= 3 }
+			change_variable = { name = bismarck_hs_sea_cross_months add = 1 }
+		}
+		else = {
+			set_variable = { name = bismarck_hs_sea_cross_months value = 0 }
+		}
+		if = {
+			limit = { var:bismarck_hs_sea_crescent_basins >= 3 }
+			change_variable = { name = bismarck_hs_sea_crescent_months add = 1 }
+		}
+		else = {
+			set_variable = { name = bismarck_hs_sea_crescent_months value = 0 }
+		}
+		if = {
+			limit = { var:bismarck_hs_sea_month >= 12 }
+			set_variable = { name = bismarck_hs_sea_month value = 0 }
+			bismarck_hs_sea_list_powers = yes
+			bismarck_hs_sea_choose_leaders = yes
+			bismarck_hs_sea_raid_basin = { basin = west }
+			bismarck_hs_sea_raid_basin = { basin = center }
+			bismarck_hs_sea_raid_basin = { basin = adriatic }
+			bismarck_hs_sea_raid_basin = { basin = levant }
+			# The spice convoy sails from Alexandria.
+			location:alexandria.owner ?= {
+				if = {
+					limit = {
+						bismarck_hs_sea_is_power = yes
+						NOT = { has_variable = bismarck_hs_sea_convoy_told }
+					}
+					set_variable = { name = bismarck_hs_sea_convoy_told value = yes years = 6 }
+					trigger_event_non_silently = bismarck_hs_sea.15
+				}
+			}
+			# France is asked for a winter harbor once.
+			c:FRA ?= {
+				if = {
+					limit = {
+						bismarck_hs_sea_is_power = yes
+						bismarck_hs_sea_is_cross = yes
+						is_subject = no
+						bismarck_hs_sea_is_leader = no
+						NOT = { has_variable = bismarck_hs_sea_winter_told }
+						NOT = { has_variable = bismarck_hs_sea_tenant }
+						situation:bismarck_inner_sea = { has_variable = bismarck_hs_sea_crescent_leader }
+					}
+					set_variable = { name = bismarck_hs_sea_winter_told value = yes }
+					trigger_event_non_silently = bismarck_hs_sea.16
+				}
+			}
+		}
+	}
+
+	on_ended = {
+		bismarck_hs_sea_clean_up = yes
+	}
+
+	tooltip = {
+		if = {
+			limit = {
+				is_land = no
+				has_variable = bismarck_hs_sea_holder
+			}
+			custom_tooltip = bismarck_hs_sea_map_station
+		}
+		else_if = {
+			limit = {
+				owner ?= { bismarck_hs_sea_harbors_serve_cross = yes }
+			}
+			custom_tooltip = bismarck_hs_sea_map_cross
+		}
+		else_if = {
+			limit = {
+				owner ?= { bismarck_hs_sea_harbors_serve_crescent = yes }
+			}
+			custom_tooltip = bismarck_hs_sea_map_crescent
+		}
+	}
+
+	map_color = {
+		if = {
+			limit = {
+				is_land = no
+				has_variable = bismarck_hs_sea_holder
+			}
+			value = var:bismarck_hs_sea_holder.country_color
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					bismarck_hs_sea_is_power = yes
+					bismarck_hs_sea_harbors_serve_cross = yes
+				}
+			}
+			value = blue
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					bismarck_hs_sea_is_power = yes
+					bismarck_hs_sea_harbors_serve_crescent = yes
+				}
+			}
+			value = green
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+
+	legend_key = {
+		desc = "bismarck_hs_sea_map_cross"
+		color = blue
+		require_color_on_map = yes
+	}
+	legend_key = {
+		desc = "bismarck_hs_sea_map_crescent"
+		color = green
+		require_color_on_map = yes
+	}
+}

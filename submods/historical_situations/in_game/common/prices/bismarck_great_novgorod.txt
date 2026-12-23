@@ -1,0 +1,13 @@
+﻿# Who Speaks for Great Novgorod? See docs/AGENT_SITUATION_GREAT_NOVGOROD.md.
+
+bismarck_hs_nov_court_price = { religious_influence = 15 }
+
+bismarck_hs_nov_streets_price = { scaled_gold = 0.4 max_scale = 300 }
+
+bismarck_hs_nov_charter_price = { scaled_gold = 0.5 max_scale = 400 }
+
+bismarck_hs_nov_silver_price = { scaled_gold = 0.75 max_scale = 500 }
+
+bismarck_hs_nov_assembly_price = { scaled_gold = 0.5 max_scale = 300 }
+
+bismarck_hs_nov_blockade_price = { prestige = 5 }

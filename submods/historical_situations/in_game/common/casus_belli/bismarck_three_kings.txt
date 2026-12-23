@@ -1,0 +1,25 @@
+﻿# Given only by events of Three Kings and an Empty Throne, after six months of warning. See docs/AGENT_SITUATION_THREE_KINGS.
+
+bismarck_hs_kng_claimant_war = {
+	years = 3
+	create_visible = {
+		always = no
+	}
+	create_enabled = {
+		always = no
+	}
+
+	war_goal_type = bismarck_hs_kng_throne
+}
+
+bismarck_hs_kng_crown_war = {
+	years = 3
+	create_visible = {
+		always = no
+	}
+	create_enabled = {
+		always = no
+	}
+
+	war_goal_type = bismarck_hs_kng_throne
+}

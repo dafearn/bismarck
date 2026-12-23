@@ -1,0 +1,140 @@
+﻿# The Inner Sea. See docs/AGENT_SITUATION_INNER_SEA.
+
+# Sides: 1 is the Cross (Christian), 2 is the Crescent (Muslim). A subject follows its top
+# overlord. A country that took foreign help keeps bismarck_hs_sea_lean until it runs out.
+
+# Country scope: owns a port on the Mediterranean and can choose a side.
+bismarck_hs_sea_participant = {
+	is_rebel_country = no
+	has_ports = yes
+	OR = {
+		religion.group = religion_group:christian
+		religion.group = religion_group:muslim
+	}
+	save_temporary_scope_as = bismarck_hs_sea_candidate
+	OR = {
+		area:alboran_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:western_mediterranean_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:tyrrhenian_sea = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:ionian_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:central_mediterranean_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:adriatic_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:aegean_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:levantine_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+	}
+}
+
+bismarck_hs_sea_is_cross = {
+	top_overlord_or_this = {
+		trigger_if = {
+			limit = { has_variable = bismarck_hs_sea_lean }
+			var:bismarck_hs_sea_lean = 1
+		}
+		trigger_else = { religion.group = religion_group:christian }
+	}
+}
+
+bismarck_hs_sea_is_crescent = {
+	top_overlord_or_this = {
+		trigger_if = {
+			limit = { has_variable = bismarck_hs_sea_lean }
+			var:bismarck_hs_sea_lean = 2
+		}
+		trigger_else = { religion.group = religion_group:muslim }
+	}
+}
+
+# Country scope: whom do its harbors serve? A leased harbor serves the tenant's side and a
+# closed one serves nobody.
+bismarck_hs_sea_harbors_serve_cross = {
+	NOT = { has_variable = bismarck_hs_sea_closed }
+	trigger_if = {
+		limit = { has_variable = bismarck_hs_sea_tenant }
+		var:bismarck_hs_sea_tenant = { bismarck_hs_sea_is_cross = yes }
+	}
+	trigger_else = { bismarck_hs_sea_is_cross = yes }
+}
+
+bismarck_hs_sea_harbors_serve_crescent = {
+	NOT = { has_variable = bismarck_hs_sea_closed }
+	trigger_if = {
+		limit = { has_variable = bismarck_hs_sea_tenant }
+		var:bismarck_hs_sea_tenant = { bismarck_hs_sea_is_crescent = yes }
+	}
+	trigger_else = { bismarck_hs_sea_is_crescent = yes }
+}
+
+# Country scope.
+bismarck_hs_sea_is_opponent_of = {
+	OR = {
+		AND = {
+			bismarck_hs_sea_is_cross = yes
+			$country$ = { bismarck_hs_sea_is_crescent = yes }
+		}
+		AND = {
+			bismarck_hs_sea_is_crescent = yes
+			$country$ = { bismarck_hs_sea_is_cross = yes }
+		}
+	}
+}
+
+bismarck_hs_sea_is_power = {
+	save_temporary_scope_as = bismarck_hs_sea_candidate
+	situation:bismarck_inner_sea = {
+		has_variable_list = bismarck_hs_sea_powers
+		is_target_in_variable_list = {
+			name = bismarck_hs_sea_powers
+			target = scope:bismarck_hs_sea_candidate
+		}
+	}
+}
+
+bismarck_hs_sea_is_leader = {
+	OR = {
+		situation:bismarck_inner_sea.var:bismarck_hs_sea_cross_leader ?= this
+		situation:bismarck_inner_sea.var:bismarck_hs_sea_crescent_leader ?= this
+	}
+}
+
+# Country scope: holds a basin.
+bismarck_hs_sea_is_admiral = {
+	OR = {
+		situation:bismarck_inner_sea.var:bismarck_hs_sea_west_admiral ?= this
+		situation:bismarck_inner_sea.var:bismarck_hs_sea_center_admiral ?= this
+		situation:bismarck_inner_sea.var:bismarck_hs_sea_adriatic_admiral ?= this
+		situation:bismarck_inner_sea.var:bismarck_hs_sea_levant_admiral ?= this
+	}
+}
+
+# Country scope: does it own a port on this basin?
+bismarck_hs_sea_has_port_in_west = {
+	save_temporary_scope_as = bismarck_hs_sea_candidate
+	OR = {
+		area:alboran_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:western_mediterranean_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+	}
+}
+
+bismarck_hs_sea_has_port_in_center = {
+	save_temporary_scope_as = bismarck_hs_sea_candidate
+	OR = {
+		area:tyrrhenian_sea = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:ionian_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:central_mediterranean_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+	}
+}
+
+bismarck_hs_sea_has_port_in_adriatic = {
+	save_temporary_scope_as = bismarck_hs_sea_candidate
+	OR = {
+		area:adriatic_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+	}
+}
+
+bismarck_hs_sea_has_port_in_levant = {
+	save_temporary_scope_as = bismarck_hs_sea_candidate
+	OR = {
+		area:aegean_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+		area:levantine_sea_area = { any_adjacent_ports_to_area = { owner ?= scope:bismarck_hs_sea_candidate } }
+	}
+}

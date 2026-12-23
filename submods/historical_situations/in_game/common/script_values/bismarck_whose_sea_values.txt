@@ -1,0 +1,92 @@
+﻿# Whose Sea Is It? See docs/AGENT_SITUATION_WHOSE_SEA.md.
+
+# Country scope.
+bismarck_hs_mar_income = {
+	value = monthly_trade_income
+	min = 0
+}
+
+# Any scope: what all the trading states of northern and Atlantic Europe earn together.
+bismarck_hs_mar_total_now = {
+	value = 0
+	every_country = {
+		limit = { bismarck_hs_mar_is_trader = yes }
+		add = bismarck_hs_mar_income
+	}
+	min = 1
+}
+
+# Order for picking the two rivals: players first, then trade.
+bismarck_hs_mar_rival_order = {
+	value = bismarck_hs_mar_income
+	if = {
+		limit = { is_ai = no }
+		add = 100000
+	}
+}
+
+# Country scope: half a year of income, for apologies and lost cargoes.
+bismarck_hs_mar_damages = {
+	value = monthly_income_total
+	multiply = 6
+	min = 10
+	max = 3000
+}
+
+# Country scope: a year of the bribed country's income.
+bismarck_hs_mar_bribe = {
+	value = monthly_income_total
+	multiply = 12
+	min = 25
+	max = 5000
+}
+
+# Situation scope: the part of this trade, in percent, that sails under open flags.
+bismarck_hs_mar_openness_now = {
+	value = 0
+	every_country = {
+		limit = { bismarck_hs_mar_is_open = yes }
+		add = var:bismarck_hs_mar_share
+	}
+	multiply = 100
+	divide = {
+		value = 0
+		every_country = {
+			limit = { bismarck_hs_mar_in_play = yes }
+			add = var:bismarck_hs_mar_share
+		}
+		min = 1
+	}
+	min = 0
+	max = 100
+}
+
+# Situation scope: how far command of the sea moves in a month. Positive favors the first rival.
+bismarck_hs_mar_drift = {
+	value = 0
+	add = {
+		value = var:bismarck_hs_mar_first.var:bismarck_hs_mar_share
+		subtract = var:bismarck_hs_mar_second.var:bismarck_hs_mar_share
+		multiply = 0.012
+	}
+	add = {
+		value = var:bismarck_hs_mar_first.navy_size
+		subtract = var:bismarck_hs_mar_second.navy_size
+		divide = {
+			value = var:bismarck_hs_mar_first.navy_size
+			add = var:bismarck_hs_mar_second.navy_size
+			min = 1
+		}
+		multiply = 0.3
+	}
+	every_country = {
+		limit = { bismarck_hs_mar_backs = { PATRON = situation:bismarck_whose_sea.var:bismarck_hs_mar_first } }
+		add = 0.05
+	}
+	every_country = {
+		limit = { bismarck_hs_mar_backs = { PATRON = situation:bismarck_whose_sea.var:bismarck_hs_mar_second } }
+		subtract = 0.05
+	}
+	min = -1
+	max = 1
+}

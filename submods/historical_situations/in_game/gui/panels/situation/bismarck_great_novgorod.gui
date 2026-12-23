@@ -1,0 +1,98 @@
+﻿situation_panel = {
+	blockoverride "situation_panel_image" {
+		using = two_countries_header_template
+
+		blockoverride "FirstCountryContext" {
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_republic').GetCountry]"
+		}
+		blockoverride "SecondCountryContext" {
+			datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_muscovy').GetCountry]"
+		}
+	}
+
+	blockoverride "situation_subheader_content" {}
+
+	blockoverride "situation_panel_outcome_hint" {
+		action_tooltip = {
+			title = "OPEN_HINT"
+			on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_bismarck_great_novgorod')]"
+		}
+	}
+
+	blockoverride "situation_panel_main_content" {
+		bismarck_hs_track = {
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_muscovy').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "bismarck_hs_nov_moscow_track"
+			}
+			blockoverride "track_number" {
+				text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_moscow').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_moscow').GetValue)]"
+			}
+			blockoverride "track_note" {
+				text = "bismarck_hs_nov_moscow_track_note"
+			}
+		}
+		bismarck_hs_track = {
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_lithuania').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "bismarck_hs_nov_lithuania_party_track"
+			}
+			blockoverride "track_number" {
+				text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_lithuania_party').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_lithuania_party').GetValue)]"
+			}
+			blockoverride "track_note" {
+				text = "bismarck_hs_nov_lithuania_party_track_note"
+			}
+		}
+		bismarck_hs_track = {
+			blockoverride "track_flag" {
+				country_flag_small = {
+					datacontext = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_republic').GetCountry]"
+				}
+			}
+			blockoverride "track_name" {
+				text = "bismarck_hs_nov_free_track"
+			}
+			blockoverride "track_number" {
+				text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_free').GetValue|0]"
+			}
+			blockoverride "track_value" {
+				value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_free').GetValue)]"
+			}
+			blockoverride "track_note" {
+				text = "bismarck_hs_nov_free_track_note"
+			}
+		}
+		bismarck_hs_note = {
+			visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('bismarck_hs_nov_sweden').IsSet]"
+			blockoverride "note_title" {
+				text = "bismarck_hs_nov_silver_title"
+			}
+			blockoverride "note_text" {
+				text = "bismarck_hs_nov_silver_text"
+			}
+		}
+		bismarck_hs_note = {
+			blockoverride "note_title" {
+				text = "bismarck_hs_nov_now_title"
+			}
+			blockoverride "note_text" {
+				text = "bismarck_hs_nov_now_text"
+			}
+		}
+	}
+}

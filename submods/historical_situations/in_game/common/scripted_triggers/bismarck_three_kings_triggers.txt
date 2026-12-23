@@ -1,0 +1,120 @@
+﻿# Three Kings and an Empty Throne. See docs/AGENT_SITUATION_THREE_KINGS.
+
+# Country scope: the courts that can take a hand in Morocco or in the empty throne.
+bismarck_hs_kng_participant = {
+	is_rebel_country = no
+	OR = {
+		has_or_had_tag = MOR
+		has_or_had_tag = FEZ
+		has_or_had_tag = POR
+		has_or_had_tag = CAS
+		has_or_had_tag = SPA
+		has_or_had_tag = TUR
+		has_or_had_tag = ENG
+		has_or_had_tag = GBR
+		has_or_had_tag = FRA
+		has_or_had_tag = HOL
+		has_or_had_tag = NED
+		bismarck_hs_kng_is_realm_candidate = yes
+	}
+}
+
+# Country scope: the kingdom of act one, a Muslim monarchy seated in Morocco.
+bismarck_hs_kng_is_realm_candidate = {
+	is_subject = no
+	is_rebel_country = no
+	government_type = government_type:monarchy
+	religion.group = religion_group:muslim
+	has_ruler = yes
+	capital ?= {
+		OR = {
+			area = area:morocco_area
+			area = area:sus_area
+		}
+	}
+}
+
+# Country scope: a crown whose empty throne would start act two.
+bismarck_hs_kng_is_crown_candidate = {
+	is_subject = no
+	government_type = government_type:monarchy
+	has_ruler = yes
+	NOT = { exists = union }
+	OR = {
+		has_or_had_tag = POR
+		has_or_had_tag = CAS
+		has_or_had_tag = SPA
+		bismarck_hs_kng_is_realm_candidate = yes
+	}
+}
+
+# Country scope: no close relative stands ready to follow the king, or only an old man does.
+bismarck_hs_kng_has_weak_succession = {
+	OR = {
+		has_heir = no
+		heir ?= { age_in_years >= 55 }
+		AND = {
+			has_heir = yes
+			exists = ruler
+			heir = {
+				NOT = { is_close_relative = prev.ruler }
+			}
+		}
+	}
+}
+
+bismarck_hs_kng_is_court = {
+	save_temporary_scope_as = bismarck_hs_kng_candidate
+	situation:bismarck_three_kings = {
+		has_variable_list = bismarck_hs_kng_courts
+		is_target_in_variable_list = {
+			name = bismarck_hs_kng_courts
+			target = scope:bismarck_hs_kng_candidate
+		}
+	}
+}
+
+bismarck_hs_kng_is_realm = { situation:bismarck_three_kings.var:bismarck_hs_kng_realm ?= this }
+bismarck_hs_kng_is_crown = { situation:bismarck_three_kings.var:bismarck_hs_kng_crown ?= this }
+bismarck_hs_kng_is_claimant = { situation:bismarck_three_kings.var:bismarck_hs_kng_claimant ?= this }
+
+# Country scope: can back a claimant in act one.
+bismarck_hs_kng_is_backer = {
+	is_subject = no
+	bismarck_hs_kng_is_court = yes
+	bismarck_hs_kng_is_realm = no
+	OR = {
+		has_or_had_tag = POR
+		has_or_had_tag = CAS
+		has_or_had_tag = SPA
+		has_or_had_tag = TUR
+	}
+}
+
+# Country scope: can shelter the rival king or pay for the crown's defense in act two.
+bismarck_hs_kng_is_patron = {
+	is_subject = no
+	bismarck_hs_kng_is_court = yes
+	bismarck_hs_kng_is_crown = no
+	bismarck_hs_kng_is_claimant = no
+}
+
+# Country scope: may claim the empty throne of $crown$.
+bismarck_hs_kng_can_claim_crown = {
+	this != $crown$
+	is_subject = no
+	government_type = government_type:monarchy
+	religion.group = $crown$.religion.group
+	bismarck_hs_kng_is_court = yes
+	is_junior_partner = no
+	NOT = { in_union_with = $crown$ }
+	OR = {
+		has_or_had_tag = TUR
+		capital ?= {
+			OR = {
+				region = region:iberia_region
+				region = region:maghreb_region
+			}
+		}
+	}
+}

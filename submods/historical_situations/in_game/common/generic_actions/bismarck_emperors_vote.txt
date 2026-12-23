@@ -1,0 +1,537 @@
+﻿# The Emperor's Vote. See docs/AGENT_SITUATION_EMPERORS_VOTE.md.
+
+bismarck_hs_vot_stand = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = {
+			bismarck_hs_vot_may_stand = yes
+			bismarck_hs_vot_is_candidate = no
+		}
+	}
+	allow = {
+		situation:bismarck_emperors_vote = { custom_tooltip = {
+				text = bismarck_hs_vot_still_open_tt
+				var:bismarck_hs_vot_month < 6
+			} }
+		scope:actor = {
+			custom_tooltip = {
+				text = bismarck_hs_vot_free_place_tt
+				situation:bismarck_emperors_vote = {
+					OR = {
+						NOT = { has_variable = bismarck_hs_vot_seat_1 }
+						NOT = { has_variable = bismarck_hs_vot_seat_2 }
+						NOT = { has_variable = bismarck_hs_vot_seat_3 }
+						NOT = { has_variable = bismarck_hs_vot_seat_4 }
+						NOT = { has_variable = bismarck_hs_vot_seat_5 }
+						NOT = { has_variable = bismarck_hs_vot_seat_6 }
+					}
+				}
+			}
+		}
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 2
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_emperors_vote = this
+			situation_is_active = yes
+		}
+	}
+	effect = {
+		custom_tooltip = bismarck_hs_vot_stand_tt
+		scope:actor = { bismarck_hs_vot_enter_race = yes }
+	}
+	ai_will_do = {
+		value = -100
+	}
+}
+
+bismarck_hs_vot_purse = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = {
+			bismarck_hs_vot_is_candidate = yes
+		}
+	}
+	allow = {
+		situation:bismarck_emperors_vote = { custom_tooltip = {
+				text = bismarck_hs_vot_still_open_tt
+				var:bismarck_hs_vot_month < 6
+			} }
+		scope:actor = {
+			gold >= bismarck_hs_vot_purse
+		}
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 2
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_emperors_vote = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_vot_no_electors"
+		interaction_source_list = {
+			international_organization:hre = {
+				every_international_organization_elector = { add_to_list = source }
+			}
+		}
+		column = { data = name }
+		visible = {
+			bismarck_hs_vot_is_voter = yes
+			this != scope:actor
+		}
+		enabled = {
+			bismarck_hs_vot_is_candidate = no
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			custom_tooltip = bismarck_hs_vot_offer_tt
+			save_scope_value_as = { name = bismarck_hs_vot_kind value = 1 }
+			save_scope_value_as = { name = bismarck_hs_vot_sum value = scope:actor.bismarck_hs_vot_purse }
+			scope:actor = { bismarck_hs_vot_make_offer = { elector = scope:target } }
+		}
+	}
+	ai_will_do = {
+		if = {
+			limit = { scope:actor = { gold >= { value = bismarck_hs_vot_purse multiply = 1.5 } } }
+			value = 60
+		}
+		else = {
+			value = -100
+		}
+		if = {
+			limit = {
+				exists = scope:target
+				scope:target = { NOT = { is_target_in_variable_list = { name = bismarck_hs_vot_promised target = scope:actor } } }
+			}
+			add = 20
+		}
+	}
+}
+
+bismarck_hs_vot_chest = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = {
+			bismarck_hs_vot_is_candidate = yes
+		}
+	}
+	allow = {
+		situation:bismarck_emperors_vote = { custom_tooltip = {
+				text = bismarck_hs_vot_still_open_tt
+				var:bismarck_hs_vot_month < 6
+			} }
+		scope:actor = {
+			gold >= bismarck_hs_vot_chest
+		}
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 2
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_emperors_vote = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_vot_no_electors"
+		interaction_source_list = {
+			international_organization:hre = {
+				every_international_organization_elector = { add_to_list = source }
+			}
+		}
+		column = { data = name }
+		visible = {
+			bismarck_hs_vot_is_voter = yes
+			this != scope:actor
+		}
+		enabled = {
+			bismarck_hs_vot_is_candidate = no
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			custom_tooltip = bismarck_hs_vot_offer_tt
+			save_scope_value_as = { name = bismarck_hs_vot_kind value = 1 }
+			save_scope_value_as = { name = bismarck_hs_vot_sum value = scope:actor.bismarck_hs_vot_chest }
+			scope:actor = { bismarck_hs_vot_make_offer = { elector = scope:target } }
+		}
+	}
+	ai_will_do = {
+		if = {
+			limit = { scope:actor = { gold >= { value = bismarck_hs_vot_chest multiply = 1.5 } } }
+			value = 50
+		}
+		else = {
+			value = -100
+		}
+		if = {
+			limit = {
+				exists = scope:target
+				scope:target = { NOT = { is_target_in_variable_list = { name = bismarck_hs_vot_promised target = scope:actor } } }
+			}
+			add = 20
+		}
+	}
+}
+
+bismarck_hs_vot_charter = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = {
+			bismarck_hs_vot_is_candidate = yes
+		}
+	}
+	allow = {
+		situation:bismarck_emperors_vote = { custom_tooltip = {
+				text = bismarck_hs_vot_still_open_tt
+				var:bismarck_hs_vot_month < 6
+			} }
+		scope:actor = {
+			has_ruler = yes
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_vot_charter
+		months = 1
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 2
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_emperors_vote = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_vot_no_electors"
+		interaction_source_list = {
+			international_organization:hre = {
+				every_international_organization_elector = { add_to_list = source }
+			}
+		}
+		column = { data = name }
+		visible = {
+			bismarck_hs_vot_is_voter = yes
+			this != scope:actor
+		}
+		enabled = {
+			bismarck_hs_vot_is_candidate = no
+			NOT = { is_at_war_with = scope:actor }
+			custom_tooltip = {
+				text = bismarck_hs_vot_no_charter_yet_tt
+				save_temporary_scope_as = bismarck_hs_vot_asked
+				scope:actor = {
+					NOT = { is_target_in_variable_list = { name = bismarck_hs_vot_charters target = scope:bismarck_hs_vot_asked } }
+				}
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			custom_tooltip = bismarck_hs_vot_offer_tt
+			save_scope_value_as = { name = bismarck_hs_vot_kind value = 2 }
+			save_scope_value_as = { name = bismarck_hs_vot_sum value = 0 }
+			scope:actor = { bismarck_hs_vot_make_offer = { elector = scope:target } }
+		}
+	}
+	ai_will_do = {
+		value = 40
+		if = {
+			limit = {
+				exists = scope:target
+				scope:target = { NOT = { is_target_in_variable_list = { name = bismarck_hs_vot_promised target = scope:actor } } }
+			}
+			add = 20
+		}
+	}
+}
+
+bismarck_hs_vot_dowry = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = {
+			bismarck_hs_vot_is_candidate = yes
+		}
+	}
+	allow = {
+		situation:bismarck_emperors_vote = { custom_tooltip = {
+				text = bismarck_hs_vot_still_open_tt
+				var:bismarck_hs_vot_month < 6
+			} }
+		scope:actor = {
+			gold >= bismarck_hs_vot_purse
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_vot_dowry
+		months = 2
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 2
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_emperors_vote = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_vot_no_electors"
+		interaction_source_list = {
+			international_organization:hre = {
+				every_international_organization_elector = { add_to_list = source }
+			}
+		}
+		column = { data = name }
+		visible = {
+			bismarck_hs_vot_is_voter = yes
+			this != scope:actor
+		}
+		enabled = {
+			bismarck_hs_vot_is_candidate = no
+			NOT = { is_at_war_with = scope:actor }
+			government_type = government_type:monarchy
+			has_ruler = yes
+			custom_tooltip = {
+				text = bismarck_hs_vot_no_dowry_yet_tt
+				NOT = {
+					has_opinion = {
+						target = scope:actor
+						modifier = bismarck_hs_vot_betrothed
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			custom_tooltip = bismarck_hs_vot_offer_tt
+			save_scope_value_as = { name = bismarck_hs_vot_kind value = 3 }
+			save_scope_value_as = { name = bismarck_hs_vot_sum value = scope:actor.bismarck_hs_vot_purse }
+			scope:actor = { bismarck_hs_vot_make_offer = { elector = scope:target } }
+		}
+	}
+	ai_will_do = {
+		if = {
+			limit = { scope:actor = { gold >= { value = bismarck_hs_vot_purse multiply = 1.5 } } }
+			value = 45
+		}
+		else = {
+			value = -100
+		}
+		if = {
+			limit = {
+				exists = scope:target
+				scope:target = { NOT = { is_target_in_variable_list = { name = bismarck_hs_vot_promised target = scope:actor } } }
+			}
+			add = 20
+		}
+	}
+}
+
+bismarck_hs_vot_borrow = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = {
+			bismarck_hs_vot_is_candidate = yes
+		}
+	}
+	allow = {
+		situation:bismarck_emperors_vote = { custom_tooltip = {
+				text = bismarck_hs_vot_still_open_tt
+				var:bismarck_hs_vot_month < 6
+			} }
+		scope:actor = {
+			custom_tooltip = {
+				text = bismarck_hs_vot_debt_limit_tt
+				OR = {
+					NOT = { has_variable = bismarck_hs_vot_loans_taken }
+					var:bismarck_hs_vot_loans_taken < 3
+				}
+			}
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_vot_borrow
+		months = 1
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 2
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_emperors_vote = this
+			situation_is_active = yes
+		}
+	}
+	effect = {
+		custom_tooltip = bismarck_hs_vot_borrow_tt
+		scope:actor = {
+			save_scope_value_as = { name = bismarck_hs_vot_loan value = bismarck_hs_vot_bank_loan }
+			add_gold = scope:bismarck_hs_vot_loan
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = bismarck_hs_vot_debt } }
+					set_variable = { name = bismarck_hs_vot_debt value = 0 }
+					set_variable = { name = bismarck_hs_vot_loans_taken value = 0 }
+					trigger_event_non_silently = { id = bismarck_hs_vot.20 days = 1825 }
+				}
+				change_variable = {
+					name = bismarck_hs_vot_debt
+					add = {
+						value = scope:bismarck_hs_vot_loan
+						multiply = 1.4
+						round = yes
+					}
+				}
+				change_variable = { name = bismarck_hs_vot_loans_taken add = 1 }
+			}
+		}
+	}
+	ai_will_do = {
+		if = {
+			limit = {
+				scope:actor = {
+					gold < bismarck_hs_vot_purse
+					NOT = { has_variable = bismarck_hs_vot_debt }
+				}
+			}
+			value = 50
+		}
+		else = {
+			value = -100
+		}
+	}
+}
+
+bismarck_hs_vot_sell_withdrawal = {
+	type = situation
+	show_message = no
+	potential = {
+		scope:actor = {
+			bismarck_hs_vot_is_candidate = yes
+		}
+	}
+	allow = {
+		situation:bismarck_emperors_vote = { custom_tooltip = {
+				text = bismarck_hs_vot_still_open_tt
+				var:bismarck_hs_vot_month < 6
+			} }
+		scope:actor = {
+			has_ruler = yes
+		}
+	}
+	cooldown = {
+		type = bismarck_hs_vot_sell_withdrawal
+		months = 2
+	}
+	automation_tick = never
+	ai_tick = monthly
+	ai_tick_frequency = 2
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:bismarck_emperors_vote = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "bismarck_hs_vot_no_rivals"
+		interaction_source_list = {
+			every_in_global_list = {
+				variable = bismarck_hs_vot_candidates
+				add_to_list = source
+			}
+		}
+		column = { data = name }
+		visible = {
+			bismarck_hs_vot_is_candidate = yes
+			this != scope:actor
+		}
+		enabled = {
+			NOT = { is_at_war_with = scope:actor }
+		}
+	}
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			custom_tooltip = bismarck_hs_vot_sell_tt
+			scope:actor = { save_scope_as = bismarck_hs_vot_seller }
+			scope:target = { trigger_event_non_silently = { id = bismarck_hs_vot.6 days = 2 } }
+		}
+	}
+	ai_will_do = {
+		if = {
+			limit = {
+				situation:bismarck_emperors_vote = { var:bismarck_hs_vot_month >= 4 }
+				scope:actor = { var:bismarck_hs_vot_votes < 1 }
+			}
+			value = 60
+		}
+		else = {
+			value = -100
+		}
+	}
+}

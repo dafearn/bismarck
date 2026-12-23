@@ -1,0 +1,12 @@
+﻿# The Inner Sea. See docs/AGENT_SITUATION_INNER_SEA.
+
+# Country scope: who should lead a side. A player counts three times.
+bismarck_hs_sea_leader_score = {
+	value = navy_size
+	add = num_of_ports
+	add = 1
+	if = {
+		limit = { is_ai = no }
+		multiply = 3
+	}
+}

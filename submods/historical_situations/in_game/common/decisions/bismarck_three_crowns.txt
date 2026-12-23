@@ -1,0 +1,142 @@
+﻿# Three Crowns on the Danube. See docs/AGENT_SITUATION_THREE_CROWNS.md.
+
+bismarck_hs_dan_redeem_boh = {
+	decision_category = country_specific_decisions
+	potential = {
+		has_variable = bismarck_hs_dan_ransom_boh
+		c:BOH ?= {
+			this != root
+			any_owned_location = {
+				has_variable = bismarck_hs_dan_pledged_by
+				var:bismarck_hs_dan_pledged_by = root
+			}
+		}
+	}
+	allow = {
+		gold >= var:bismarck_hs_dan_ransom_boh
+		NOT = { is_at_war_with = c:BOH }
+	}
+	ai_will_do = { value = 100 }
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan_redeem_boh.a
+		ai_chance = { value = 100 }
+		effect = {
+			save_scope_as = bismarck_hs_dan_pledger
+			add_gold = { value = var:bismarck_hs_dan_ransom_boh multiply = -1 }
+			c:BOH = {
+				add_gold = root.var:bismarck_hs_dan_ransom_boh
+				every_owned_location = {
+					limit = {
+						has_variable = bismarck_hs_dan_pledged_by
+						var:bismarck_hs_dan_pledged_by = root
+					}
+					remove_variable = bismarck_hs_dan_pledged_by
+					change_location_owner = root
+				}
+				trigger_event_non_silently = { id = bismarck_hs_dan.16 }
+			}
+			remove_variable = bismarck_hs_dan_ransom_boh
+		}
+	}
+}
+
+bismarck_hs_dan_redeem_hun = {
+	decision_category = country_specific_decisions
+	potential = {
+		has_variable = bismarck_hs_dan_ransom_hun
+		c:HUN ?= {
+			this != root
+			any_owned_location = {
+				has_variable = bismarck_hs_dan_pledged_by
+				var:bismarck_hs_dan_pledged_by = root
+			}
+		}
+	}
+	allow = {
+		gold >= var:bismarck_hs_dan_ransom_hun
+		NOT = { is_at_war_with = c:HUN }
+	}
+	ai_will_do = { value = 100 }
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan_redeem_hun.a
+		ai_chance = { value = 100 }
+		effect = {
+			save_scope_as = bismarck_hs_dan_pledger
+			add_gold = { value = var:bismarck_hs_dan_ransom_hun multiply = -1 }
+			c:HUN = {
+				add_gold = root.var:bismarck_hs_dan_ransom_hun
+				every_owned_location = {
+					limit = {
+						has_variable = bismarck_hs_dan_pledged_by
+						var:bismarck_hs_dan_pledged_by = root
+					}
+					remove_variable = bismarck_hs_dan_pledged_by
+					change_location_owner = root
+				}
+				trigger_event_non_silently = { id = bismarck_hs_dan.16 }
+			}
+			remove_variable = bismarck_hs_dan_ransom_hun
+		}
+	}
+}
+
+bismarck_hs_dan_redeem_hab = {
+	decision_category = country_specific_decisions
+	potential = {
+		has_variable = bismarck_hs_dan_ransom_hab
+		c:HAB ?= {
+			this != root
+			any_owned_location = {
+				has_variable = bismarck_hs_dan_pledged_by
+				var:bismarck_hs_dan_pledged_by = root
+			}
+		}
+	}
+	allow = {
+		gold >= var:bismarck_hs_dan_ransom_hab
+		NOT = { is_at_war_with = c:HAB }
+	}
+	ai_will_do = { value = 100 }
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+	}
+	option = {
+		name = bismarck_hs_dan_redeem_hab.a
+		ai_chance = { value = 100 }
+		effect = {
+			save_scope_as = bismarck_hs_dan_pledger
+			add_gold = { value = var:bismarck_hs_dan_ransom_hab multiply = -1 }
+			c:HAB = {
+				add_gold = root.var:bismarck_hs_dan_ransom_hab
+				every_owned_location = {
+					limit = {
+						has_variable = bismarck_hs_dan_pledged_by
+						var:bismarck_hs_dan_pledged_by = root
+					}
+					remove_variable = bismarck_hs_dan_pledged_by
+					change_location_owner = root
+				}
+				trigger_event_non_silently = { id = bismarck_hs_dan.16 }
+			}
+			remove_variable = bismarck_hs_dan_ransom_hab
+		}
+	}
+}
