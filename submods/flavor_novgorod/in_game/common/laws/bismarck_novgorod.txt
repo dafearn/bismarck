@@ -10,9 +10,9 @@ bismarck_nov_assembly_law = {
 
 	bismarck_nov_assembly_shout = {
 		country_modifier = {
-			peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+			peasants_estate_target_satisfaction = tiny_permanent_target_satisfaction
 			global_peasants_estate_power = 0.05
-			global_crown_estate_power = -0.03
+			global_crown_estate_power = -0.05
 			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
 			monthly_towards_free_subjects = societal_value_monthly_move
 		}
@@ -22,9 +22,9 @@ bismarck_nov_assembly_law = {
 
 	bismarck_nov_assembly_belts = {
 		country_modifier = {
-			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			nobles_estate_target_satisfaction = tiny_permanent_target_satisfaction
 			global_nobles_estate_power = 0.05
-			global_crown_estate_power = -0.03
+			global_crown_estate_power = -0.05
 			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
 			monthly_towards_aristocracy = societal_value_monthly_move
 		}
@@ -34,9 +34,9 @@ bismarck_nov_assembly_law = {
 
 	bismarck_nov_assembly_streets = {
 		country_modifier = {
-			burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+			burghers_estate_target_satisfaction = tiny_permanent_target_satisfaction
 			global_burghers_estate_power = 0.05
-			global_crown_estate_power = -0.03
+			global_crown_estate_power = -0.05
 			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
 			monthly_towards_plutocracy = societal_value_monthly_move
 		}
@@ -56,7 +56,7 @@ bismarck_nov_north_law = {
 	bismarck_nov_north_boyars = {
 		country_modifier = {
 			nobles_estate_target_satisfaction = tiny_permanent_target_satisfaction
-			global_fur_output_modifier = 0.1
+			global_fur_output_modifier = 0.05
 			peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
 		}
 		estate_preferences = { nobles_estate }
@@ -65,7 +65,7 @@ bismarck_nov_north_law = {
 
 	bismarck_nov_north_monks = {
 		country_modifier = {
-			global_salt_output_modifier = 0.1
+			global_salt_output_modifier = 0.05
 			clergy_estate_target_satisfaction = tiny_permanent_target_satisfaction
 			burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
 		}
@@ -76,7 +76,7 @@ bismarck_nov_north_law = {
 	bismarck_nov_north_free = {
 		country_modifier = {
 			peasants_estate_target_satisfaction = tiny_permanent_target_satisfaction
-			global_sailors_modifier = 0.05
+			global_sailors_modifier = 0.02
 			nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
 		}
 		estate_preferences = { peasants_estate burghers_estate }

@@ -63,12 +63,12 @@ All keys begin with `bismarck_nov_`.
 
 | Path | Vanilla | With the pack |
 |---|---|---|
-| Novgorod, republic | 88 | 96 |
-| Novgorod, monarchy | 80 | 87 |
-| Forms Russia, republic | 94 | 102 |
-| Forms Russia, monarchy | 88 | 95 |
+| Novgorod, republic | 88 | 89 |
+| Novgorod, monarchy | 80 | 82 |
+| Forms Russia, republic | 94 | 96 |
+| Forms Russia, monarchy | 88 | 90 |
 
-**A republican Novgorod is above the band, and was above it before the pack.** The pack adds 7 to 8 points. More than half of that is one-time event rewards spread over five centuries. Most rewards were cut by a step for this reason, and almost all lasting effects have a cost. Bringing the republic into the band would mean weakening vanilla content, such as Ivan's Hundred or the expanded posadnik reform. That has not been done.
+**The pack adds 1 to 2 points.** The republic was at 88 before the pack, above the band, and ends just below vanilla France (89.4 against 89.6, which is closer than this estimate can really tell). The monarchy is inside the band. The first version added 7 to 8 points and put the republic at 96, so one-time rewards were cut by a step or more, temporary bonuses last about 40 percent as long, most research and government power gains were removed, and the laws and privileges carry almost no net gain. Bringing the republic into the band would mean weakening vanilla content, such as Ivan's Hundred or the expanded posadnik reform. That has not been done. Forming Russia stays above France, as it is in vanilla.
 
 ## Events
 

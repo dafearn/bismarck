@@ -32,26 +32,24 @@ bismarck_novgorod.101 = { # Paradise, Seen From a Boat
 		name = bismarck_novgorod.101.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_prestige = prestige_mild_bonus
-		add_country_modifier = { modifier = bismarck_nov_paradise_letter years = 20 mode = add_and_extend }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_country_modifier = { modifier = bismarck_nov_paradise_letter years = 5 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.101.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
-		add_navy_tradition = navy_tradition_severe_bonus
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		add_country_modifier = { modifier = bismarck_nov_blue_mountain years = 20 mode = add_and_extend }
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_country_modifier = { modifier = bismarck_nov_blue_mountain years = 5 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.101.c
 		ai_chance = { base = 25 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
-		add_government_power = government_power_mild_bonus
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 	}
 }
@@ -92,9 +90,9 @@ bismarck_novgorod.105 = { # The Archbishop Is Sent For
 		name = bismarck_novgorod.105.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_extreme_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_stability = stability_mild_penalty
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_kalikas_grave years = 40 mode = add_and_extend } }
 	}
@@ -104,7 +102,7 @@ bismarck_novgorod.105 = { # The Archbishop Is Sent For
 		ai_chance = { base = 30 }
 		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_weak_bonus
 		add_opinion = { target = scope:bismarck_pskov modifier = bismarck_nov_opinion_stayed_home }
 	}
 
@@ -150,18 +148,16 @@ bismarck_novgorod.111 = { # Three Hundred Against One Bridge
 		name = bismarck_novgorod.111.a
 		historical_option = yes
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 	}
 
 	option = {
 		name = bismarck_novgorod.111.b
 		ai_chance = { base = 35 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
-		add_government_power = government_power_mild_bonus
 		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_move_to_right }
 	}
 
@@ -170,7 +166,6 @@ bismarck_novgorod.111 = { # Three Hundred Against One Bridge
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -3 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
-		add_government_power = government_power_mild_bonus
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_broken_bridge years = 5 mode = add_and_extend } }
 	}
 }
@@ -214,13 +209,13 @@ bismarck_novgorod.115 = { # Wax, With Peas
 		change_gold_effect = { scale = -2 }
 		add_opinion_mutual_effect = { target = scope:bismarck_lubeck modifier = bismarck_nov_opinion_sealed_wax }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
-		add_country_modifier = { modifier = bismarck_nov_sealed_wax_mark years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_sealed_wax_mark years = 10 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.115.b
 		ai_chance = { base = 35 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_lubeck = { trigger_event_non_silently = { id = bismarck_novgorod.116 days = 20 } }
 		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
 	}
@@ -228,7 +223,7 @@ bismarck_novgorod.115 = { # Wax, With Peas
 	option = {
 		name = bismarck_novgorod.115.c
 		ai_chance = { base = 25 }
-		change_gold_effect = { scale = 4 }
+		change_gold_effect = { scale = 2 }
 		add_government_power = government_power_mild_penalty
 		add_opinion_mutual_effect = { target = scope:bismarck_lubeck modifier = bismarck_nov_opinion_unopened }
 	}
@@ -312,8 +307,7 @@ bismarck_novgorod.121 = { # Two Thousand Men and Seventy Boats
 		name = bismarck_novgorod.121.a
 		historical_option = yes
 		ai_chance = { base = 35 }
-		change_gold_effect = { scale = 7 }
-		add_army_tradition = army_tradition_mild_bonus
+		change_gold_effect = { scale = 4 }
 		scope:bismarck_kostroma = { trigger_event_non_silently = { id = bismarck_novgorod.122 days = 20 } }
 		trigger_event_silently = { id = bismarck_novgorod.123 days = { 200 400 } }
 	}
@@ -322,7 +316,6 @@ bismarck_novgorod.121 = { # Two Thousand Men and Seventy Boats
 		name = bismarck_novgorod.121.b
 		ai_chance = { base = 35 }
 		change_gold_effect = { scale = -4 }
-		add_government_power = government_power_mild_bonus
 		scope:bismarck_kostroma = { add_opinion = { target = root modifier = bismarck_nov_opinion_returned_silver } }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -330,8 +323,7 @@ bismarck_novgorod.121 = { # Two Thousand Men and Seventy Boats
 	option = {
 		name = bismarck_novgorod.121.c
 		ai_chance = { base = 30 }
-		change_gold_effect = { scale = 5 }
-		add_army_tradition = army_tradition_mild_bonus
+		change_gold_effect = { scale = 3 }
 		scope:bismarck_kostroma = { add_opinion = { target = root modifier = bismarck_nov_opinion_kostroma_sacked } }
 		scope:bismarck_kostroma = { add_casus_belli = { target = root type = casus_belli:cb_raiding_retaliation years = 10 } }
 		unlock_estate_privilege_effect = { type = bismarck_nov_river_companies }
@@ -404,24 +396,23 @@ bismarck_novgorod.123 = { # Received With Great Honor
 		name = bismarck_novgorod.123.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.123.b
 		ai_chance = { base = 30 }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 	}
 
 	option = {
 		name = bismarck_novgorod.123.c
 		ai_chance = { base = 25 }
-		add_navy_tradition = navy_tradition_mild_bonus
+		add_navy_tradition = navy_tradition_weak_bonus
 		change_gold_effect = { scale = -3 }
-		add_country_modifier = { modifier = bismarck_nov_volga_charts years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_volga_charts years = 10 mode = add_and_extend }
 	}
 }
 
@@ -462,8 +453,8 @@ bismarck_novgorod.125 = { # The Month of Judgment
 		name = bismarck_novgorod.125.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		add_religious_influence_if_valid = { VALUE = religious_influence_severe_penalty }
 		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_nov_opinion_month_of_judgment }
 		scope:bismarck_moscow = { trigger_event_non_silently = { id = bismarck_novgorod.126 days = 20 } }
@@ -473,7 +464,6 @@ bismarck_novgorod.125 = { # The Month of Judgment
 		name = bismarck_novgorod.125.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -6 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_paid_month } }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -483,7 +473,7 @@ bismarck_novgorod.125 = { # The Month of Judgment
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -4 }
 		add_diplomats = diplomats_severe_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_over_our_head } }
 	}
 }
@@ -569,7 +559,6 @@ bismarck_novgorod.131 = { # A Bishop With an Axe
 		ai_chance = { base = 35 }
 		add_manpower = { value = root.monthly_manpower multiply = -2 }
 		change_gold_effect = { scale = -2 }
-		add_army_tradition = army_tradition_mild_bonus
 		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_perm_raid } }
 		trigger_event_silently = { id = bismarck_novgorod.132 days = { 180 400 } }
@@ -579,20 +568,17 @@ bismarck_novgorod.131 = { # A Bishop With an Axe
 		name = bismarck_novgorod.131.b
 		ai_chance = { base = 35 }
 		change_gold_effect = { scale = -4 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
 		add_opinion_mutual_effect = { target = scope:bismarck_moscow modifier = bismarck_nov_opinion_bell_for_perm }
-		add_country_modifier = { modifier = bismarck_nov_squirrel_tax years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_squirrel_tax years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.131.c
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_nov_karelian_letters years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_karelian_letters years = 15 mode = add_and_extend }
 	}
 }
 
@@ -616,15 +602,13 @@ bismarck_novgorod.132 = { # The Bishop Comes to Visit
 		historical_option = yes
 		ai_chance = { base = 50 }
 		change_gold_effect = { scale = -3 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_stability = stability_mild_bonus
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.132.b
 		ai_chance = { base = 30 }
-		add_research_progress = research_progress_weak_bonus
 		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
 		add_opinion = { target = scope:bismarck_moscow modifier = bismarck_nov_opinion_kept_stephen }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_kept_stephen2 } }
@@ -633,8 +617,8 @@ bismarck_novgorod.132 = { # The Bishop Comes to Visit
 	option = {
 		name = bismarck_novgorod.132.c
 		ai_chance = { base = 20 }
-		change_gold_effect = { scale = 4 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 	}
 }
@@ -676,17 +660,16 @@ bismarck_novgorod.135 = { # The Last Will of King Magnus
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -2 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_novgorod.136 days = 20 } }
-		add_country_modifier = { modifier = bismarck_nov_magnus_warning years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_magnus_warning years = 10 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.135.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		if = {
 			limit = { owns = location:novgorod }
 			location:novgorod = {
@@ -702,9 +685,8 @@ bismarck_novgorod.135 = { # The Last Will of King Magnus
 	option = {
 		name = bismarck_novgorod.135.c
 		ai_chance = { base = 25 }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
-		add_research_progress = research_progress_weak_bonus
 	}
 }
 
@@ -783,25 +765,24 @@ bismarck_novgorod.141 = { # The Man Who Was Thrown Off the Bridge
 		name = bismarck_novgorod.141.a
 		historical_option = yes
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
+		add_stability = stability_weak_bonus
 	}
 
 	option = {
 		name = bismarck_novgorod.141.b
 		ai_chance = { base = 35 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
 	}
 
 	option = {
 		name = bismarck_novgorod.141.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_fishermans_house years = 30 mode = add_and_extend } }
 	}
@@ -839,9 +820,8 @@ bismarck_novgorod.145 = { # The Knight Who Took Notes
 		historical_option = yes
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -3 }
-		add_prestige = prestige_mild_bonus
 		add_diplomats = diplomats_mild_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
@@ -855,8 +835,8 @@ bismarck_novgorod.145 = { # The Knight Who Took Notes
 	option = {
 		name = bismarck_novgorod.145.c
 		ai_chance = { base = 30 }
-		change_gold_effect = { scale = 4 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
 	}
 }
@@ -898,7 +878,6 @@ bismarck_novgorod.151 = { # The Murmans Are Back
 		name = bismarck_novgorod.151.a
 		historical_option = yes
 		ai_chance = { base = 40 }
-		add_navy_tradition = navy_tradition_mild_bonus
 		add_manpower = { value = root.monthly_manpower multiply = -1 }
 		scope:bismarck_norway = { add_opinion = { target = root modifier = bismarck_nov_opinion_for_last_time } }
 		scope:bismarck_norway = { trigger_event_non_silently = { id = bismarck_novgorod.152 days = 40 } }
@@ -918,7 +897,7 @@ bismarck_novgorod.151 = { # The Murmans Are Back
 		name = bismarck_novgorod.151.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -6 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		location:arkhangelsk = { add_location_modifier = { modifier = bismarck_nov_stone_church years = 40 mode = add_and_extend } }
 	}
 
@@ -1041,8 +1020,7 @@ bismarck_novgorod.161 = { # A Palace Made by Germans
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -6 }
-		add_prestige = prestige_mild_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_faceted_chamber years = 60 mode = add_and_extend } }
 	}
 
@@ -1050,18 +1028,15 @@ bismarck_novgorod.161 = { # A Palace Made by Germans
 		name = bismarck_novgorod.161.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -5 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.161.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
-		add_government_power = government_power_mild_bonus
 		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
 	}
 }
@@ -1097,28 +1072,26 @@ bismarck_novgorod.165 = { # What Was Inside the Silver
 		name = bismarck_novgorod.165.a
 		historical_option = yes
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_government_power = government_power_severe_penalty
-		change_gold_effect = { scale = 5 }
+		change_gold_effect = { scale = 3 }
 	}
 
 	option = {
 		name = bismarck_novgorod.165.b
 		ai_chance = { base = 35 }
 		change_gold_effect = { scale = -5 }
-		add_government_power = government_power_mild_bonus
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_inflation = inflation_mild_penalty
-		add_country_modifier = { modifier = bismarck_nov_round_coins years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_round_coins years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.165.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
-		add_government_power = government_power_mild_bonus
 	}
 }
 
@@ -1149,9 +1122,8 @@ bismarck_novgorod.171 = { # The Seven Thousandth Year
 		name = bismarck_novgorod.171.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		add_research_progress = research_progress_weak_bonus
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		trigger_event_silently = { id = bismarck_novgorod.172 days = { 400 500 } }
 	}
 
@@ -1159,8 +1131,8 @@ bismarck_novgorod.171 = { # The Seven Thousandth Year
 		name = bismarck_novgorod.171.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
 		trigger_event_silently = { id = bismarck_novgorod.172 days = { 400 500 } }
 	}
@@ -1168,9 +1140,9 @@ bismarck_novgorod.171 = { # The Seven Thousandth Year
 	option = {
 		name = bismarck_novgorod.171.c
 		ai_chance = { base = 25 }
-		change_gold_effect = { scale = 8 }
+		change_gold_effect = { scale = 5 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		trigger_event_silently = { id = bismarck_novgorod.172 days = { 400 500 } }
 	}
 }
@@ -1193,16 +1165,16 @@ bismarck_novgorod.172 = { # The Morning After
 		name = bismarck_novgorod.172.a
 		historical_option = yes
 		ai_chance = { base = 50 }
-		add_stability = stability_severe_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.172.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
 		if = {
 			limit = { owns = location:novgorod }
 			location:novgorod = { add_location_modifier = { modifier = bismarck_nov_church_of_the_morning years = 40 mode = add_and_extend } }
@@ -1212,7 +1184,7 @@ bismarck_novgorod.172 = { # The Morning After
 	option = {
 		name = bismarck_novgorod.172.c
 		ai_chance = { base = 20 }
-		change_gold_effect = { scale = 5 }
+		change_gold_effect = { scale = 3 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 	}
@@ -1250,10 +1222,9 @@ bismarck_novgorod.175 = { # The Whole Bible
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -4 }
-		add_research_progress = research_progress_weak_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		culture = { add_cultural_influence = cultural_influence_severe_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
 		location:novgorod = {
 			create_art = {
 				key = bismarck_nov_gennady_bible
@@ -1267,16 +1238,15 @@ bismarck_novgorod.175 = { # The Whole Bible
 		name = bismarck_novgorod.175.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -5 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_country_modifier = { modifier = bismarck_nov_waiting_for_athos years = 30 mode = add_and_extend }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_country_modifier = { modifier = bismarck_nov_waiting_for_athos years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.175.c
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -2 }
-		add_research_progress = research_progress_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 	}
@@ -1318,7 +1288,6 @@ bismarck_novgorod.178 = { # A Printer From Lübeck
 		name = bismarck_novgorod.178.a
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -6 }
-		add_research_progress = research_progress_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		add_opinion_mutual_effect = { target = scope:bismarck_lubeck modifier = bismarck_nov_opinion_ghotan }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_ghotans_press years = 40 mode = add_and_extend } }
@@ -1330,15 +1299,14 @@ bismarck_novgorod.178 = { # A Printer From Lübeck
 		historical_option = yes
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -2 }
-		add_research_progress = research_progress_weak_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.178.c
 		ai_chance = { base = 35 }
-		change_gold_effect = { scale = 4 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_lubeck = { add_opinion = { target = root modifier = bismarck_nov_opinion_drowned_printer } }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
 	}
@@ -1381,8 +1349,7 @@ bismarck_novgorod.181 = { # Forty-Nine Germans and One Kettle
 		name = bismarck_novgorod.181.a
 		historical_option = yes
 		ai_chance = { base = 35 }
-		change_gold_effect = { scale = 9 }
-		add_government_power = government_power_mild_bonus
+		change_gold_effect = { scale = 5 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
 		scope:bismarck_reval = { add_opinion = { target = root modifier = bismarck_nov_opinion_locked_forty_nine } }
 		scope:bismarck_reval = { trigger_event_non_silently = { id = bismarck_novgorod.182 days = 20 } }
@@ -1392,14 +1359,14 @@ bismarck_novgorod.181 = { # Forty-Nine Germans and One Kettle
 		name = bismarck_novgorod.181.b
 		ai_chance = { base = 40 }
 		add_diplomats = diplomats_severe_bonus
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 		scope:bismarck_reval = { trigger_event_non_silently = { id = bismarck_novgorod.183 days = 20 } }
 	}
 
 	option = {
 		name = bismarck_novgorod.181.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_diplomats = diplomats_severe_penalty
 		add_opinion_mutual_effect = { target = scope:bismarck_reval modifier = bismarck_nov_opinion_kettle }
 		add_casus_belli = { target = scope:bismarck_reval type = casus_belli:cb_insulted_us years = 10 }
@@ -1529,25 +1496,22 @@ bismarck_novgorod.191 = { # The White Cowl
 		historical_option = yes
 		ai_chance = { base = 40 }
 		add_diplomats = diplomats_severe_bonus
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_third_rome } }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.191.b
 		ai_chance = { base = 35 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
-		add_prestige = prestige_mild_bonus
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_rome_on_volkhov } }
 		unlock_government_reform_effect = { type = bismarck_nov_house_of_sophia }
-		add_country_modifier = { modifier = bismarck_nov_rome_on_the_volkhov years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_rome_on_the_volkhov years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.191.c
 		ai_chance = { base = 25 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 	}
@@ -1585,8 +1549,7 @@ bismarck_novgorod.195 = { # The Sexton on the Roof
 		historical_option = yes
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -2 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_daily_processions years = 10 mode = add_and_extend } }
 	}
 
@@ -1595,14 +1558,13 @@ bismarck_novgorod.195 = { # The Sexton on the Roof
 		ai_chance = { base = 35 }
 		change_gold_effect = { scale = -6 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
-		add_government_power = government_power_mild_bonus
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_broad_street years = 50 mode = add_and_extend } }
 	}
 
 	option = {
 		name = bismarck_novgorod.195.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 	}
@@ -1640,7 +1602,7 @@ bismarck_novgorod.201 = { # Will the Volkhov Learn to Grind?
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -5 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		custom_tooltip = bismarck_novgorod.201.a.tt
 		hidden_effect = {
 			random_list = {
@@ -1654,7 +1616,7 @@ bismarck_novgorod.201 = { # Will the Volkhov Learn to Grind?
 		name = bismarck_novgorod.201.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -3 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		if = {
 			limit = { owns = location:staraya_russa }
 			location:staraya_russa = { add_location_modifier = { modifier = bismarck_nov_small_mills years = 40 mode = add_and_extend } }
@@ -1664,8 +1626,7 @@ bismarck_novgorod.201 = { # Will the Volkhov Learn to Grind?
 	option = {
 		name = bismarck_novgorod.201.c
 		ai_chance = { base = 25 }
-		add_government_power = government_power_mild_bonus
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
 	}
 }
@@ -1687,9 +1648,8 @@ bismarck_novgorod.202 = { # It Grinds
 	option = {
 		name = bismarck_novgorod.202.a
 		ai_chance = { base = 60 }
-		add_research_progress = research_progress_severe_bonus
-		add_prestige = prestige_severe_bonus
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_weak_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		if = {
 			limit = { owns = location:novgorod }
 			location:novgorod = { add_location_modifier = { modifier = bismarck_nov_volkhov_mill years = 60 mode = add_and_extend } }
@@ -1699,7 +1659,7 @@ bismarck_novgorod.202 = { # It Grinds
 	option = {
 		name = bismarck_novgorod.202.b
 		ai_chance = { base = 40 }
-		change_gold_effect = { scale = 8 }
+		change_gold_effect = { scale = 5 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 		if = {
 			limit = { owns = location:novgorod }
@@ -1727,22 +1687,21 @@ bismarck_novgorod.203 = { # The Volkhov Is Too Old to Learn
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = 1 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		add_army_tradition = army_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.203.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -3 }
-		add_research_progress = research_progress_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
+		add_research_progress = research_progress_weak_bonus
 	}
 
 	option = {
 		name = bismarck_novgorod.203.c
 		ai_chance = { base = 25 }
-		add_government_power = government_power_mild_bonus
+		add_government_power = government_power_weak_bonus
 		add_research_progress = research_progress_weak_bonus
 	}
 }
@@ -1774,27 +1733,24 @@ bismarck_novgorod.205 = { # How to Run a House
 		name = bismarck_novgorod.205.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		change_gold_effect = { scale = 3 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_nov_domostroi years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_domostroi years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.205.b
 		ai_chance = { base = 30 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.205.c
 		ai_chance = { base = 25 }
-		add_government_power = government_power_mild_bonus
-		change_gold_effect = { scale = 4 }
+		change_gold_effect = { scale = 2 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 	}
 }
@@ -1836,8 +1792,8 @@ bismarck_novgorod.211 = { # An Englishman in the Wrong Sea
 		name = bismarck_novgorod.211.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		change_gold_effect = { scale = 6 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_novgorod.212 days = 40 } }
 		location:nyonoksa = { add_location_modifier = { modifier = bismarck_nov_english_anchorage years = 30 mode = add_and_extend } }
 	}
@@ -1846,7 +1802,6 @@ bismarck_novgorod.211 = { # An Englishman in the Wrong Sea
 		name = bismarck_novgorod.211.b
 		ai_chance = { base = 30 }
 		add_diplomats = diplomats_severe_bonus
-		add_prestige = prestige_mild_bonus
 		change_gold_effect = { scale = -2 }
 		scope:bismarck_london = { trigger_event_non_silently = { id = bismarck_novgorod.212 days = 40 } }
 	}
@@ -1854,7 +1809,7 @@ bismarck_novgorod.211 = { # An Englishman in the Wrong Sea
 	option = {
 		name = bismarck_novgorod.211.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
 		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
 		scope:bismarck_london = { add_opinion = { target = root modifier = bismarck_nov_opinion_buoys } }
@@ -1930,18 +1885,18 @@ bismarck_novgorod.213 = { # Free of All Custom
 		name = bismarck_novgorod.213.a
 		historical_option = yes
 		ai_chance = { base = 35 }
-		change_gold_effect = { scale = 5 }
+		change_gold_effect = { scale = 3 }
 		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_nov_opinion_white_sea_house }
 		unlock_estate_privilege_effect = { type = bismarck_nov_english_quay }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		location:kholmogory = { add_location_modifier = { modifier = bismarck_nov_english_house years = 50 mode = add_and_extend } }
 	}
 
 	option = {
 		name = bismarck_novgorod.213.b
 		ai_chance = { base = 35 }
-		change_gold_effect = { scale = 7 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 4 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_london = { add_opinion = { target = root modifier = bismarck_nov_opinion_half_custom } }
 	}
 
@@ -1949,7 +1904,7 @@ bismarck_novgorod.213 = { # Free of All Custom
 		name = bismarck_novgorod.213.c
 		ai_chance = { base = 30 }
 		add_diplomats = diplomats_severe_bonus
-		change_gold_effect = { scale = 4 }
+		change_gold_effect = { scale = 2 }
 		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
 		scope:bismarck_london = { add_opinion = { target = root modifier = bismarck_nov_opinion_better_lions } }
 	}
@@ -1991,10 +1946,10 @@ bismarck_novgorod.215 = { # The Fleming Who Knew Too Much
 		name = bismarck_novgorod.215.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		change_gold_effect = { scale = 5 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_opinion_mutual_effect = { target = scope:bismarck_antwerp modifier = bismarck_nov_opinion_brunel }
-		add_country_modifier = { modifier = bismarck_nov_brunels_road years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_brunels_road years = 10 mode = add_and_extend }
 	}
 
 	option = {
@@ -2008,7 +1963,6 @@ bismarck_novgorod.215 = { # The Fleming Who Knew Too Much
 	option = {
 		name = bismarck_novgorod.215.c
 		ai_chance = { base = 25 }
-		add_government_power = government_power_mild_bonus
 		scope:bismarck_antwerp = { add_opinion = { target = root modifier = bismarck_nov_opinion_kept_brunel } }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -2041,9 +1995,9 @@ bismarck_novgorod.221 = { # The Salt Boilers' War
 		name = bismarck_novgorod.221.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		change_gold_effect = { scale = 3 }
+		change_gold_effect = { scale = 2 }
 		unlock_estate_privilege_effect = { type = bismarck_nov_salt_boilers }
 		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
 	}
@@ -2051,17 +2005,15 @@ bismarck_novgorod.221 = { # The Salt Boilers' War
 	option = {
 		name = bismarck_novgorod.221.b
 		ai_chance = { base = 30 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
-		add_army_tradition = army_tradition_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 	}
 
 	option = {
 		name = bismarck_novgorod.221.c
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -8 }
-		add_government_power = government_power_mild_bonus
-		add_country_modifier = { modifier = bismarck_nov_state_salt years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_state_salt years = 15 mode = add_and_extend }
 	}
 }
 
@@ -2106,8 +2058,7 @@ bismarck_novgorod.225 = { # A Letter Behind the Icon
 	option = {
 		name = bismarck_novgorod.225.a
 		ai_chance = { base = 45 }
-		add_government_power = government_power_mild_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		change_gold_effect = { scale = -2 }
 	}
 
@@ -2123,7 +2074,7 @@ bismarck_novgorod.225 = { # A Letter Behind the Icon
 		ai_chance = { base = 25 }
 		add_opinion_mutual_effect = { target = scope:bismarck_krakow modifier = bismarck_nov_opinion_letter_behind_icon }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_letter_found } }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_stability = stability_mild_penalty
 	}
 }
@@ -2204,28 +2155,27 @@ bismarck_novgorod.231 = { # All the Bears in Novgorod
 		name = bismarck_novgorod.231.a
 		historical_option = yes
 		ai_chance = { base = 40 }
-		change_gold_effect = { scale = 3 }
+		change_gold_effect = { scale = 2 }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_merry_people } }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
 	}
 
 	option = {
 		name = bismarck_novgorod.231.b
 		ai_chance = { base = 35 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_moscow = { add_opinion = { target = root modifier = bismarck_nov_opinion_bears_are_citizens } }
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.231.c
 		ai_chance = { base = 25 }
 		add_government_power = government_power_mild_penalty
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 
@@ -2265,8 +2215,7 @@ bismarck_novgorod.235 = { # The Monk on the Frozen Coast
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -3 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_norway = { add_opinion = { target = root modifier = bismarck_nov_opinion_monk_on_the_coast } }
 		set_variable = { name = bismarck_nov_pechenga value = yes }
 	}
@@ -2282,9 +2231,9 @@ bismarck_novgorod.235 = { # The Monk on the Frozen Coast
 	option = {
 		name = bismarck_novgorod.235.c
 		ai_chance = { base = 25 }
-		change_gold_effect = { scale = 4 }
+		change_gold_effect = { scale = 2 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 
@@ -2326,15 +2275,13 @@ bismarck_novgorod.236 = { # Christmas at Pechenga
 		historical_option = yes
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -4 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_christmas_raid }
 	}
 
 	option = {
 		name = bismarck_novgorod.236.b
 		ai_chance = { base = 30 }
-		add_army_tradition = army_tradition_mild_bonus
 		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_christmas_raid }
 		add_casus_belli = { target = scope:bismarck_sweden type = casus_belli:cb_raiding_retaliation years = 15 }
 		add_manpower = { value = root.monthly_manpower multiply = -1 }
@@ -2426,26 +2373,23 @@ bismarck_novgorod.241 = { # Two Open Boats
 		historical_option = yes
 		ai_chance = { base = 50 }
 		change_gold_effect = { scale = -1 }
-		add_prestige = prestige_mild_bonus
 		scope:bismarck_amsterdam = { add_opinion = { target = root modifier = bismarck_nov_opinion_rye_bread } }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.241.b
 		ai_chance = { base = 25 }
-		add_research_progress = research_progress_weak_bonus
 		scope:bismarck_amsterdam = { add_opinion = { target = root modifier = bismarck_nov_opinion_took_charts } }
-		add_country_modifier = { modifier = bismarck_nov_barents_charts years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_barents_charts years = 10 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.241.c
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -4 }
-		add_navy_tradition = navy_tradition_mild_bonus
 		scope:bismarck_amsterdam = { add_opinion = { target = root modifier = bismarck_nov_opinion_moved_in } }
-		add_country_modifier = { modifier = bismarck_nov_walrus_coast years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_walrus_coast years = 15 mode = add_and_extend }
 	}
 }
 
@@ -2485,26 +2429,24 @@ bismarck_novgorod.245 = { # The Road Behind the Ice
 		name = bismarck_novgorod.245.a
 		historical_option = yes
 		ai_chance = { base = 30 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_nov_closed_ice_road years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_closed_ice_road years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.245.b
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_navy_tradition = navy_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_london = { add_opinion = { target = root modifier = bismarck_nov_opinion_tavern_lies } }
-		add_country_modifier = { modifier = bismarck_nov_road_behind_the_ice years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_road_behind_the_ice years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.245.c
 		ai_chance = { base = 30 }
-		change_gold_effect = { scale = 10 }
+		change_gold_effect = { scale = 6 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
 		add_opinion_mutual_effect = { target = scope:bismarck_london modifier = bismarck_nov_opinion_ice_chart }
 		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
@@ -2551,7 +2493,7 @@ bismarck_novgorod.251 = { # A Prince, on Conditions
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -2 }
 		add_diplomats = diplomats_severe_bonus
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_novgorod.252 days = 30 } }
 	}
 
@@ -2559,7 +2501,6 @@ bismarck_novgorod.251 = { # A Prince, on Conditions
 		name = bismarck_novgorod.251.b
 		ai_chance = { base = 35 }
 		change_gold_effect = { scale = -7 }
-		add_army_tradition = army_tradition_mild_bonus
 		add_manpower = { value = root.monthly_manpower multiply = 2 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -2567,7 +2508,7 @@ bismarck_novgorod.251 = { # A Prince, on Conditions
 	option = {
 		name = bismarck_novgorod.251.c
 		ai_chance = { base = 25 }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 		add_prestige = prestige_mild_penalty
 		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_right }
 	}
@@ -2639,26 +2580,26 @@ bismarck_novgorod.253 = { # He Has Read the Contract
 	option = {
 		name = bismarck_novgorod.253.a
 		ai_chance = { base = 45 }
-		add_stability = stability_severe_bonus
-		add_army_tradition = army_tradition_severe_bonus
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_weak_bonus
+		add_army_tradition = army_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_contract_kept }
-		add_country_modifier = { modifier = bismarck_nov_prince_by_contract years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_prince_by_contract years = 10 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.253.b
 		ai_chance = { base = 30 }
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_weak_bonus
 		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_nov_opinion_general_outside } }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.253.c
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -7 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_diplomats = diplomats_mild_bonus
 	}
 }
@@ -2684,15 +2625,15 @@ bismarck_novgorod.254 = { # No Prince This Year
 	option = {
 		name = bismarck_novgorod.254.a
 		ai_chance = { base = 50 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_stability = stability_weak_bonus
 	}
 
 	option = {
 		name = bismarck_novgorod.254.b
 		ai_chance = { base = 50 }
-		add_government_power = government_power_mild_bonus
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_government_power = government_power_weak_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 
@@ -2732,10 +2673,9 @@ bismarck_novgorod.255 = { # An Icon for a Treaty
 		name = bismarck_novgorod.255.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		add_opinion_mutual_effect = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_stolbovo }
-		add_stability = stability_mild_bonus
 	}
 
 	option = {
@@ -2748,10 +2688,9 @@ bismarck_novgorod.255 = { # An Icon for a Treaty
 	option = {
 		name = bismarck_novgorod.255.c
 		ai_chance = { base = 25 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_severe_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
 		add_opinion = { target = scope:bismarck_sweden modifier = bismarck_nov_opinion_turned_around }
 		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_nov_opinion_icon_overnight } }
-		add_army_tradition = army_tradition_mild_bonus
 	}
 }
 
@@ -2793,7 +2732,6 @@ bismarck_novgorod.261 = { # Bread for Stockholm
 		historical_option = yes
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -2 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
 		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_nov_opinion_rye_paid } }
 		create_rebel = {
@@ -2812,8 +2750,8 @@ bismarck_novgorod.261 = { # Bread for Stockholm
 	option = {
 		name = bismarck_novgorod.261.b
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_sweden = { trigger_event_non_silently = { id = bismarck_novgorod.263 days = 25 } }
 		trigger_event_silently = { id = bismarck_novgorod.262 days = { 10 25 } }
 	}
@@ -2822,7 +2760,7 @@ bismarck_novgorod.261 = { # Bread for Stockholm
 		name = bismarck_novgorod.261.c
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -7 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_sweden = { add_opinion = { target = root modifier = bismarck_nov_opinion_rye_paid } }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_open_granary years = 10 mode = add_and_extend } }
 	}
@@ -2862,9 +2800,8 @@ bismarck_novgorod.262 = { # The Metropolitan Goes Out to Them
 		name = bismarck_novgorod.262.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_nikon = { move_country = root }
 	}
 
@@ -2872,18 +2809,17 @@ bismarck_novgorod.262 = { # The Metropolitan Goes Out to Them
 		name = bismarck_novgorod.262.b
 		ai_chance = { base = 30 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		hidden_effect = { kill_character_silently = scope:bismarck_nikon }
 	}
 
 	option = {
 		name = bismarck_novgorod.262.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_nov_elected_elders years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_elected_elders years = 5 mode = add_and_extend }
 		hidden_effect = { kill_character_silently = scope:bismarck_nikon }
 	}
 }
@@ -2961,29 +2897,27 @@ bismarck_novgorod.265 = { # Two Fingers or Three
 		historical_option = yes
 		ai_chance = { base = 35 }
 		change_gold_effect = { scale = -4 }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
-		add_government_power = government_power_mild_bonus
 		set_variable = { name = bismarck_nov_new_books value = yes }
-		add_country_modifier = { modifier = bismarck_nov_corrected_books years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_corrected_books years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.265.b
 		ai_chance = { base = 35 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
-		add_country_modifier = { modifier = bismarck_nov_old_books years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_old_books years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.265.c
 		ai_chance = { base = 30 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
 	}
 }
@@ -3035,7 +2969,7 @@ bismarck_novgorod.268 = { # The Island Says No
 	option = {
 		name = bismarck_novgorod.268.b
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		add_government_power = government_power_severe_penalty
 		location:solovetsky = { add_location_modifier = { modifier = bismarck_nov_island_of_old_books years = 60 mode = add_and_extend } }
 	}
@@ -3045,7 +2979,7 @@ bismarck_novgorod.268 = { # The Island Says No
 		ai_chance = { base = 25 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
-		change_gold_effect = { scale = 2 }
+		change_gold_effect = { scale = 1 }
 		add_religious_influence_if_valid = { VALUE = religious_influence_mild_penalty }
 	}
 }
@@ -3068,7 +3002,6 @@ bismarck_novgorod.269 = { # A Window Badly Bricked Up
 		name = bismarck_novgorod.269.a
 		historical_option = yes
 		ai_chance = { base = 40 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
 		if = {
@@ -3080,15 +3013,14 @@ bismarck_novgorod.269 = { # A Window Badly Bricked Up
 	option = {
 		name = bismarck_novgorod.269.b
 		ai_chance = { base = 35 }
-		add_stability = stability_mild_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
+		add_religious_influence_if_valid = { VALUE = religious_influence_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.269.c
 		ai_chance = { base = 25 }
-		add_research_progress = research_progress_weak_bonus
 		change_gold_effect = { scale = -2 }
 		if = {
 			limit = { owns = location:novgorod }
@@ -3120,8 +3052,7 @@ bismarck_novgorod.270 = { # Eight Winters
 	option = {
 		name = bismarck_novgorod.270.a
 		ai_chance = { base = 50 }
-		add_stability = stability_mild_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		add_prestige = prestige_mild_penalty
 		if = {
 			limit = { owns = location:solovetsky }
@@ -3135,7 +3066,7 @@ bismarck_novgorod.270 = { # Eight Winters
 		add_government_power = government_power_mild_penalty
 		add_army_tradition = army_tradition_mild_penalty
 		add_manpower = { value = root.monthly_manpower multiply = 1 }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 
@@ -3170,8 +3101,8 @@ bismarck_novgorod.271 = { # The Brothers on the Vyg
 		name = bismarck_novgorod.271.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		change_gold_effect = { scale = 5 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		unlock_estate_privilege_effect = { type = bismarck_nov_vyg_community }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
@@ -3180,19 +3111,17 @@ bismarck_novgorod.271 = { # The Brothers on the Vyg
 	option = {
 		name = bismarck_novgorod.271.b
 		ai_chance = { base = 30 }
-		add_research_progress = research_progress_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		unlock_estate_privilege_effect = { type = bismarck_nov_vyg_community }
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.271.c
 		ai_chance = { base = 25 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		create_rebel = {
 			category = estate
 			estate = peasants_estate
@@ -3237,25 +3166,22 @@ bismarck_novgorod.275 = { # A Report From the Edge of the World
 		name = bismarck_novgorod.275.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		change_gold_effect = { scale = 4 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_government_power = government_power_mild_bonus
+		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.275.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -3 }
-		add_research_progress = research_progress_weak_bonus
-		add_prestige = prestige_mild_bonus
-		add_country_modifier = { modifier = bismarck_nov_dezhnevs_cape years = 30 mode = add_and_extend }
+		add_prestige = prestige_weak_bonus
+		add_country_modifier = { modifier = bismarck_nov_dezhnevs_cape years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.275.c
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -6 }
-		add_navy_tradition = navy_tradition_mild_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
 	}
@@ -3297,8 +3223,7 @@ bismarck_novgorod.281 = { # Bells or Cannon
 		name = bismarck_novgorod.281.a
 		historical_option = yes
 		ai_chance = { base = 40 }
-		change_gold_effect = { scale = 5 }
-		add_army_tradition = army_tradition_mild_bonus
+		change_gold_effect = { scale = 3 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_severe_penalty }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_winter_earthworks years = 30 mode = add_and_extend } }
 		add_manpower = { value = root.monthly_manpower multiply = 1 }
@@ -3307,8 +3232,7 @@ bismarck_novgorod.281 = { # Bells or Cannon
 	option = {
 		name = bismarck_novgorod.281.b
 		ai_chance = { base = 30 }
-		add_army_tradition = army_tradition_mild_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
 	}
 
@@ -3353,9 +3277,7 @@ bismarck_novgorod.285 = { # A Basket at the Gate
 		historical_option = yes
 		ai_chance = { base = 50 }
 		change_gold_effect = { scale = -4 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_religious_influence_if_valid = { VALUE = religious_influence_mild_bonus }
-		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_jobs_house years = 60 mode = add_and_extend } }
 	}
 
@@ -3363,15 +3285,15 @@ bismarck_novgorod.285 = { # A Basket at the Gate
 		name = bismarck_novgorod.285.b
 		ai_chance = { base = 25 }
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
-		add_navy_tradition = navy_tradition_mild_bonus
-		add_country_modifier = { modifier = bismarck_nov_jobs_boys years = 40 mode = add_and_extend }
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_nov_jobs_boys years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.285.c
 		ai_chance = { base = 25 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
 	}
 }
@@ -3408,8 +3330,7 @@ bismarck_novgorod.287 = { # Two Greeks, Slightly Used
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -5 }
-		add_research_progress = research_progress_weak_bonus
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_likhud_school years = 50 mode = add_and_extend } }
 	}
 
@@ -3417,7 +3338,6 @@ bismarck_novgorod.287 = { # Two Greeks, Slightly Used
 		name = bismarck_novgorod.287.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -7 }
-		add_research_progress = research_progress_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_likhud_school2 years = 50 mode = add_and_extend } }
@@ -3426,7 +3346,7 @@ bismarck_novgorod.287 = { # Two Greeks, Slightly Used
 	option = {
 		name = bismarck_novgorod.287.c
 		ai_chance = { base = 25 }
-		add_navy_tradition = navy_tradition_mild_bonus
+		add_navy_tradition = navy_tradition_weak_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 	}
 }
@@ -3464,7 +3384,7 @@ bismarck_novgorod.291 = { # A Harbor on the Neva
 		change_gold_effect = { scale = -14 }
 		add_manpower = { value = root.monthly_manpower multiply = -3 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
-		add_prestige = prestige_severe_bonus
+		add_prestige = prestige_weak_bonus
 		location:neva = { change_development = development_severe_bonus }
 		location:neva = { add_location_modifier = { modifier = bismarck_nov_city_on_piles years = 80 mode = add_and_extend } }
 		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
@@ -3474,7 +3394,7 @@ bismarck_novgorod.291 = { # A Harbor on the Neva
 		name = bismarck_novgorod.291.b
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -6 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		location:neva = { change_development = development_mild_bonus }
 		location:neva = { add_location_modifier = { modifier = bismarck_nov_plain_quay years = 60 mode = add_and_extend } }
 	}
@@ -3483,8 +3403,8 @@ bismarck_novgorod.291 = { # A Harbor on the Neva
 		name = bismarck_novgorod.291.c
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		if = {
 			limit = { owns = location:novgorod }
 			location:novgorod = { add_location_modifier = { modifier = bismarck_nov_towpath years = 60 mode = add_and_extend } }
@@ -3524,17 +3444,15 @@ bismarck_novgorod.295 = { # The Canal That Had No Water
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -3 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		add_research_progress = research_progress_weak_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		location:vyshny_volochyok = { add_location_modifier = { modifier = bismarck_nov_serdyukovs_lake years = 80 mode = add_and_extend } }
-		add_country_modifier = { modifier = bismarck_nov_two_seas years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_two_seas years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.295.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -7 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 		location:vyshny_volochyok = { add_location_modifier = { modifier = bismarck_nov_dutch_locks years = 40 mode = add_and_extend } }
 	}
@@ -3542,8 +3460,8 @@ bismarck_novgorod.295 = { # The Canal That Had No Water
 	option = {
 		name = bismarck_novgorod.295.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		change_gold_effect = { scale = 2 }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		change_gold_effect = { scale = 1 }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
 	}
 }
@@ -3580,10 +3498,7 @@ bismarck_novgorod.301 = { # Twenty-Two Domes and One Axe
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -2 }
-		add_prestige = prestige_severe_bonus
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		culture = { add_cultural_influence = cultural_influence_severe_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		location:kizhi = { add_location_modifier = { modifier = bismarck_nov_kizhi_domes years = 80 mode = add_and_extend } }
 	}
 
@@ -3591,14 +3506,13 @@ bismarck_novgorod.301 = { # Twenty-Two Domes and One Axe
 		name = bismarck_novgorod.301.b
 		ai_chance = { base = 30 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
-		add_army_tradition = army_tradition_mild_bonus
-		add_government_power = government_power_mild_bonus
+		add_army_tradition = army_tradition_weak_bonus
 	}
 
 	option = {
 		name = bismarck_novgorod.301.c
 		ai_chance = { base = 25 }
-		change_gold_effect = { scale = 5 }
+		change_gold_effect = { scale = 3 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
 	}
 }
@@ -3647,8 +3561,7 @@ bismarck_novgorod.305 = { # The Fisherman's Son Has Left
 		name = bismarck_novgorod.305.a
 		historical_option = yes
 		ai_chance = { base = 45 }
-		add_research_progress = research_progress_weak_bonus
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_lomonosov = { move_country = root }
 		trigger_event_silently = { id = bismarck_novgorod.306 days = { 900 1500 } }
 	}
@@ -3658,7 +3571,7 @@ bismarck_novgorod.305 = { # The Fisherman's Son Has Left
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
 		scope:bismarck_lomonosov = { move_country = root }
 		trigger_event_silently = { id = bismarck_novgorod.306 days = { 900 1500 } }
@@ -3667,8 +3580,7 @@ bismarck_novgorod.305 = { # The Fisherman's Son Has Left
 	option = {
 		name = bismarck_novgorod.305.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		change_gold_effect = { scale = 1 }
 		hidden_effect = { kill_character_silently = scope:bismarck_lomonosov }
 	}
@@ -3694,7 +3606,6 @@ bismarck_novgorod.306 = { # He Has Proposals
 		historical_option = yes
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -7 }
-		add_research_progress = research_progress_severe_bonus
 		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_penalty }
 		if = {
 			limit = { owns = location:novgorod }
@@ -3706,9 +3617,7 @@ bismarck_novgorod.306 = { # He Has Proposals
 		name = bismarck_novgorod.306.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -4 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		if = {
 			limit = { owns = location:novgorod }
 			location:novgorod = {
@@ -3725,8 +3634,8 @@ bismarck_novgorod.306 = { # He Has Proposals
 		name = bismarck_novgorod.306.c
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -6 }
-		add_navy_tradition = navy_tradition_mild_bonus
-		add_country_modifier = { modifier = bismarck_nov_lomonosovs_ice years = 30 mode = add_and_extend }
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_nov_lomonosovs_ice years = 15 mode = add_and_extend }
 	}
 }
 
@@ -3767,9 +3676,7 @@ bismarck_novgorod.311 = { # Six Winters
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -2 }
-		add_prestige = prestige_mild_bonus
-		add_research_progress = research_progress_weak_bonus
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_amsterdam = { add_opinion = { target = root modifier = bismarck_nov_opinion_six_winters } }
 		if = {
 			limit = { owns = location:novgorod }
@@ -3787,14 +3694,14 @@ bismarck_novgorod.311 = { # Six Winters
 		name = bismarck_novgorod.311.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -5 }
-		add_navy_tradition = navy_tradition_mild_bonus
-		add_country_modifier = { modifier = bismarck_nov_huts_on_the_ice years = 40 mode = add_and_extend }
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_nov_huts_on_the_ice years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.311.c
 		ai_chance = { base = 25 }
-		change_gold_effect = { scale = 4 }
+		change_gold_effect = { scale = 2 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
 	}
 }
@@ -3831,26 +3738,25 @@ bismarck_novgorod.315 = { # The Apple of the Earth
 		historical_option = yes
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -3 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_nov_fifty_seven_sacks years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_fifty_seven_sacks years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.315.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -6 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		add_government_power = government_power_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_sievers_streets years = 60 mode = add_and_extend } }
 	}
 
 	option = {
 		name = bismarck_novgorod.315.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_government_power = government_power_mild_penalty
-		add_country_modifier = { modifier = bismarck_nov_stolen_potatoes years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_stolen_potatoes years = 15 mode = add_and_extend }
 	}
 }
 
@@ -3885,9 +3791,8 @@ bismarck_novgorod.318 = { # Marble From Tivdiya
 		name = bismarck_novgorod.318.a
 		historical_option = yes
 		ai_chance = { base = 30 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		add_stability = stability_mild_penalty
 		create_rebel = {
 			category = estate
@@ -3904,7 +3809,7 @@ bismarck_novgorod.318 = { # Marble From Tivdiya
 	option = {
 		name = bismarck_novgorod.318.b
 		ai_chance = { base = 45 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		change_gold_effect = { scale = -2 }
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
@@ -3914,7 +3819,7 @@ bismarck_novgorod.318 = { # Marble From Tivdiya
 		name = bismarck_novgorod.318.c
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -7 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		location:kizhi = { add_location_modifier = { modifier = bismarck_nov_paid_marble years = 50 mode = add_and_extend } }
 	}
 }
@@ -3950,17 +3855,15 @@ bismarck_novgorod.321 = { # Vadim Refuses to Kneel
 		name = bismarck_novgorod.321.a
 		historical_option = yes
 		ai_chance = { base = 35 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_severe_penalty }
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
 	}
 
 	option = {
 		name = bismarck_novgorod.321.b
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
 		location:novgorod = {
@@ -3976,9 +3879,8 @@ bismarck_novgorod.321 = { # Vadim Refuses to Kneel
 		name = bismarck_novgorod.321.c
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -2 }
-		add_stability = stability_mild_bonus
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 	}
 }
@@ -4010,8 +3912,7 @@ bismarck_novgorod.325 = { # The Traveler Has Stopped at Novgorod
 		name = bismarck_novgorod.325.a
 		historical_option = yes
 		ai_chance = { base = 30 }
-		add_government_power = government_power_mild_bonus
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_left }
 	}
@@ -4019,17 +3920,15 @@ bismarck_novgorod.325 = { # The Traveler Has Stopped at Novgorod
 	option = {
 		name = bismarck_novgorod.325.b
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_extreme_penalty }
-		add_research_progress = research_progress_weak_bonus
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_nov_the_journey years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_the_journey years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.325.c
 		ai_chance = { base = 30 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		change_gold_effect = { scale = -2 }
 		add_research_progress = research_progress_weak_bonus
@@ -4086,7 +3985,6 @@ bismarck_novgorod.331 = { # An Old Man Rings the Bells
 		historical_option = yes
 		ai_chance = { base = 40 }
 		add_manpower = { value = root.monthly_manpower multiply = -2 }
-		add_prestige = prestige_mild_bonus
 		scope:bismarck_vienna = { trigger_event_non_silently = { id = bismarck_novgorod.332 days = 25 } }
 		trigger_event_silently = { id = bismarck_novgorod.333 days = { 250 400 } }
 		hidden_effect = { kill_character_silently = scope:bismarck_suvorov }
@@ -4095,18 +3993,17 @@ bismarck_novgorod.331 = { # An Old Man Rings the Bells
 	option = {
 		name = bismarck_novgorod.331.b
 		ai_chance = { base = 35 }
-		add_army_tradition = army_tradition_severe_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		scope:bismarck_suvorov = { move_country = root }
-		add_country_modifier = { modifier = bismarck_nov_no_wigs years = 30 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_no_wigs years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.331.c
 		ai_chance = { base = 25 }
-		add_stability = stability_mild_bonus
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_mild_bonus }
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:clergy_estate value = estate_satisfaction_weak_bonus }
 		hidden_effect = { kill_character_silently = scope:bismarck_suvorov }
 	}
 }
@@ -4171,24 +4068,23 @@ bismarck_novgorod.333 = { # Over the Alps in the Snow
 		name = bismarck_novgorod.333.a
 		historical_option = yes
 		ai_chance = { base = 50 }
-		add_prestige = prestige_extreme_bonus
-		add_army_tradition = army_tradition_severe_bonus
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_severe_bonus
+		add_army_tradition = army_tradition_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_manpower = { value = root.monthly_manpower multiply = 1 }
 	}
 
 	option = {
 		name = bismarck_novgorod.333.b
 		ai_chance = { base = 30 }
-		add_research_progress = research_progress_weak_bonus
-		add_army_tradition = army_tradition_severe_bonus
-		add_country_modifier = { modifier = bismarck_nov_science_of_victory years = 30 mode = add_and_extend }
+		add_army_tradition = army_tradition_weak_bonus
+		add_country_modifier = { modifier = bismarck_nov_science_of_victory years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.333.c
 		ai_chance = { base = 20 }
-		change_gold_effect = { scale = 5 }
+		change_gold_effect = { scale = 3 }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_diplomats = diplomats_mild_bonus
 	}
@@ -4232,15 +4128,15 @@ bismarck_novgorod.335 = { # A Town in California
 		historical_option = yes
 		ai_chance = { base = 40 }
 		change_gold_effect = { scale = -4 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		scope:bismarck_mexico = { add_opinion = { target = root modifier = bismarck_nov_opinion_wooden_leg } }
-		add_country_modifier = { modifier = bismarck_nov_fort_ross years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_fort_ross years = 10 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.335.b
 		ai_chance = { base = 30 }
-		change_gold_effect = { scale = 7 }
+		change_gold_effect = { scale = 4 }
 		scope:bismarck_mexico = { trigger_event_non_silently = { id = bismarck_novgorod.336 days = 60 } }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -4248,8 +4144,8 @@ bismarck_novgorod.335 = { # A Town in California
 	option = {
 		name = bismarck_novgorod.335.c
 		ai_chance = { base = 30 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_prestige = prestige_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_prestige = prestige_weak_bonus
 		location:totma = { add_location_modifier = { modifier = bismarck_nov_kuskovs_house years = 40 mode = add_and_extend } }
 	}
 }
@@ -4325,11 +4221,11 @@ bismarck_novgorod.341 = { # Pink Houses in a Row
 		name = bismarck_novgorod.341.a
 		historical_option = yes
 		ai_chance = { base = 40 }
-		change_gold_effect = { scale = 4 }
+		change_gold_effect = { scale = 2 }
 		add_manpower = { value = root.monthly_manpower multiply = 3 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
 		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_right }
-		add_country_modifier = { modifier = bismarck_nov_pink_houses years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_pink_houses years = 5 mode = add_and_extend }
 		trigger_event_silently = { id = bismarck_novgorod.342 days = { 1500 3500 } }
 	}
 
@@ -4337,14 +4233,13 @@ bismarck_novgorod.341 = { # Pink Houses in a Row
 		name = bismarck_novgorod.341.b
 		ai_chance = { base = 35 }
 		change_gold_effect = { scale = -3 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_army_tradition = army_tradition_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.341.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = serfdom_vs_free_subjects value = societal_value_move_to_right }
 	}
@@ -4368,7 +4263,6 @@ bismarck_novgorod.342 = { # They Are Poisoning the Wells
 		name = bismarck_novgorod.342.a
 		historical_option = yes
 		ai_chance = { base = 35 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_penalty }
 		add_manpower = { value = root.monthly_manpower multiply = -1 }
 		create_rebel = {
@@ -4386,17 +4280,16 @@ bismarck_novgorod.342 = { # They Are Poisoning the Wells
 	option = {
 		name = bismarck_novgorod.342.b
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_army_tradition = army_tradition_severe_penalty
-		add_stability = stability_mild_bonus
 	}
 
 	option = {
 		name = bismarck_novgorod.342.c
 		ai_chance = { base = 25 }
-		add_prestige = prestige_mild_bonus
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_prestige = prestige_weak_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		change_gold_effect = { scale = -2 }
 	}
 }
@@ -4427,9 +4320,8 @@ bismarck_novgorod.345 = { # A Constitution With a Veche
 	option = {
 		name = bismarck_novgorod.345.a
 		ai_chance = { base = 35 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
-		add_government_power = government_power_mild_bonus
 		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_right }
 		unlock_government_reform_effect = { type = bismarck_nov_written_veche }
 	}
@@ -4438,7 +4330,6 @@ bismarck_novgorod.345 = { # A Constitution With a Veche
 		name = bismarck_novgorod.345.b
 		historical_option = yes
 		ai_chance = { base = 35 }
-		add_government_power = government_power_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = absolutism_vs_liberalism value = societal_value_move_to_left }
@@ -4447,8 +4338,7 @@ bismarck_novgorod.345 = { # A Constitution With a Veche
 	option = {
 		name = bismarck_novgorod.345.c
 		ai_chance = { base = 30 }
-		add_research_progress = research_progress_weak_bonus
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		change_gold_effect = { scale = -2 }
 	}
 }
@@ -4484,10 +4374,9 @@ bismarck_novgorod.351 = { # Letters in the Mud
 		name = bismarck_novgorod.351.a
 		ai_chance = { base = 45 }
 		change_gold_effect = { scale = -4 }
-		add_research_progress = research_progress_severe_bonus
-		add_prestige = prestige_severe_bonus
-		culture = { add_cultural_influence = cultural_influence_severe_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_severe_bonus }
+		add_prestige = prestige_weak_bonus
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
 		location:novgorod = { add_location_modifier = { modifier = bismarck_nov_letters_in_the_mud years = 80 mode = add_and_extend } }
 		location:novgorod = {
 			create_art = {
@@ -4502,17 +4391,16 @@ bismarck_novgorod.351 = { # Letters in the Mud
 		name = bismarck_novgorod.351.b
 		ai_chance = { base = 30 }
 		change_gold_effect = { scale = -2 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
-		add_research_progress = research_progress_mild_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 	}
 
 	option = {
 		name = bismarck_novgorod.351.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		culture = { add_cultural_influence = cultural_influence_mild_bonus }
-		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
-		add_stability = stability_mild_bonus
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		culture = { add_cultural_influence = cultural_influence_weak_bonus }
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
+		add_stability = stability_weak_bonus
 	}
 }
 
@@ -4547,9 +4435,8 @@ bismarck_novgorod.361 = { # A City Is Not a Country
 	option = {
 		name = bismarck_novgorod.361.a
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_penalty }
-		add_government_power = government_power_mild_bonus
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
 		unlock_government_reform_effect = { type = bismarck_nov_five_fifths }
 		trigger_event_silently = { id = bismarck_novgorod.362 days = { 500 900 } }
@@ -4558,9 +4445,9 @@ bismarck_novgorod.361 = { # A City Is Not a Country
 	option = {
 		name = bismarck_novgorod.361.b
 		ai_chance = { base = 35 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		add_country_modifier = { modifier = bismarck_nov_elders_at_home years = 40 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_country_modifier = { modifier = bismarck_nov_elders_at_home years = 15 mode = add_and_extend }
 	}
 
 	option = {
@@ -4568,7 +4455,7 @@ bismarck_novgorod.361 = { # A City Is Not a Country
 		ai_chance = { base = 25 }
 		change_gold_effect = { scale = -3 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
 	}
 }
@@ -4590,25 +4477,24 @@ bismarck_novgorod.362 = { # Three Hundred Men Who Have Never Met
 	option = {
 		name = bismarck_novgorod.362.a
 		ai_chance = { base = 40 }
-		add_government_power = government_power_severe_bonus
+		add_government_power = government_power_weak_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
-		change_gold_effect = { scale = 5 }
-		add_country_modifier = { modifier = bismarck_nov_open_rolls years = 30 mode = add_and_extend }
+		change_gold_effect = { scale = 3 }
+		add_country_modifier = { modifier = bismarck_nov_open_rolls years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.362.b
 		ai_chance = { base = 35 }
 		change_gold_effect = { scale = -6 }
-		add_stability = stability_mild_bonus
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
-		add_country_modifier = { modifier = bismarck_nov_road_of_fifths years = 40 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		add_country_modifier = { modifier = bismarck_nov_road_of_fifths years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.362.c
 		ai_chance = { base = 25 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
 		add_diplomats = diplomats_mild_bonus
@@ -4647,24 +4533,22 @@ bismarck_novgorod.365 = { # How Loud Is a Majority?
 		name = bismarck_novgorod.365.a
 		ai_chance = { base = 35 }
 		change_gold_effect = { scale = -2 }
-		add_government_power = government_power_mild_bonus
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
-		add_country_modifier = { modifier = bismarck_nov_little_balls years = 40 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_little_balls years = 15 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.365.b
 		ai_chance = { base = 40 }
-		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_left }
-		add_stability = stability_mild_bonus
+		add_stability = stability_weak_bonus
 	}
 
 	option = {
 		name = bismarck_novgorod.365.c
 		ai_chance = { base = 25 }
-		add_army_tradition = army_tradition_mild_bonus
 		add_manpower = { value = root.monthly_manpower multiply = 1 }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -4708,16 +4592,15 @@ bismarck_novgorod.368 = { # The Last German at Saint Peter's
 		change_gold_effect = { scale = -2 }
 		add_diplomats = diplomats_mild_bonus
 		add_opinion_mutual_effect = { target = scope:bismarck_lubeck modifier = bismarck_nov_opinion_open_gate }
-		add_prestige = prestige_mild_bonus
-		add_country_modifier = { modifier = bismarck_nov_peterhof_open years = 25 mode = add_and_extend }
+		add_country_modifier = { modifier = bismarck_nov_peterhof_open years = 10 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.368.b
 		historical_option = yes
 		ai_chance = { base = 35 }
-		change_gold_effect = { scale = 5 }
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		change_gold_effect = { scale = 3 }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
 	}
 
@@ -4725,7 +4608,7 @@ bismarck_novgorod.368 = { # The Last German at Saint Peter's
 		name = bismarck_novgorod.368.c
 		ai_chance = { base = 25 }
 		add_research_progress = research_progress_weak_bonus
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 	}
 }
 
@@ -4791,15 +4674,13 @@ bismarck_novgorod.402 = { # A Cousin
 	option = {
 		name = bismarck_novgorod.402.a
 		ai_chance = { base = 50 }
-		add_army_tradition = army_tradition_mild_bonus
-		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
-		add_country_modifier = { modifier = bismarck_nov_cousin_prince years = 10 mode = add_and_extend }
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_weak_bonus }
+		add_country_modifier = { modifier = bismarck_nov_cousin_prince years = 5 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.402.b
 		ai_chance = { base = 50 }
-		add_army_tradition = army_tradition_mild_bonus
 		add_manpower = { value = root.monthly_manpower multiply = 1 }
 		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
 	}
@@ -4822,15 +4703,14 @@ bismarck_novgorod.403 = { # Better Than We Deserve
 	option = {
 		name = bismarck_novgorod.403.a
 		ai_chance = { base = 50 }
-		add_army_tradition = army_tradition_extreme_bonus
-		add_stability = stability_mild_bonus
-		add_country_modifier = { modifier = bismarck_nov_best_man_prince years = 10 mode = add_and_extend }
+		add_army_tradition = army_tradition_severe_bonus
+		add_stability = stability_weak_bonus
+		add_country_modifier = { modifier = bismarck_nov_best_man_prince years = 5 mode = add_and_extend }
 	}
 
 	option = {
 		name = bismarck_novgorod.403.b
 		ai_chance = { base = 50 }
-		add_army_tradition = army_tradition_mild_bonus
 		change_gold_effect = { scale = -4 }
 		if = {
 			limit = { owns = location:novgorod }
@@ -4856,15 +4736,14 @@ bismarck_novgorod.404 = { # Nobody Has Applied
 	option = {
 		name = bismarck_novgorod.404.a
 		ai_chance = { base = 60 }
-		add_army_tradition = army_tradition_mild_bonus
-		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_weak_bonus }
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 	}
 
 	option = {
 		name = bismarck_novgorod.404.b
 		ai_chance = { base = 40 }
-		change_gold_effect = { scale = 3 }
-		add_stability = stability_mild_bonus
+		change_gold_effect = { scale = 2 }
+		add_stability = stability_weak_bonus
 	}
 }
