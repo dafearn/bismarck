@@ -1,0 +1,22 @@
+﻿{
+	"name": "Bismarck: Historical Situations",
+	"id": "bismarck_historical_situations",
+	"version": "3.1.1",
+	"supported_game_version": "1.4.*",
+	"short_description": "Ten historical situations in which players bargain, scheme and fight over the same prize. Each one can be switched off in the game rules.",
+	"tags": [
+		"Diplomacy",
+		"Events",
+		"Gameplay"
+	],
+	"relationships": [
+		{
+			"rel_type": "dependency",
+			"id": "bismarck",
+			"display_name": "Bismarck multiplayer tweaks",
+			"resource_type": "mod",
+			"version": "*"
+		}
+	],
+	"game_custom_data": {}
+}

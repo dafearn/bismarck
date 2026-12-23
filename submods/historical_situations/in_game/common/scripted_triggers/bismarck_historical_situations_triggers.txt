@@ -1,0 +1,37 @@
+﻿# Shared by every situation in this pack.
+
+# Any scope. $key$ is the situation's key. First line of every can_start: the rule is on
+# and the situation has not run before (set by bismarck_hs_mark_started).
+bismarck_hs_may_start = {
+	custom_tooltip = {
+		text = bismarck_hs_rule_enabled_tt
+		has_game_rule = $key$_on
+	}
+	custom_tooltip = {
+		text = bismarck_hs_never_before_tt
+		NOT = { has_global_variable = $key$_started }
+	}
+}
+
+# Any scope. $participant$ is a scripted trigger in country scope that is true for every
+# country with a role in the situation. True when at least two of them are players, or
+# one with the single-player rule.
+bismarck_hs_enough_players = {
+	custom_tooltip = {
+		text = bismarck_hs_enough_players_tt
+		OR = {
+			any_country = {
+				count >= 2
+				is_ai = no
+				$participant$ = yes
+			}
+			AND = {
+				has_game_rule = bismarck_hs_players_one
+				any_country = {
+					is_ai = no
+					$participant$ = yes
+				}
+			}
+		}
+	}
+}

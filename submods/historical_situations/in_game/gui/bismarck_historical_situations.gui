@@ -1,0 +1,108 @@
+﻿# Cards for the panels of this pack's situations. Fill in the blocks marked below.
+types BismarckHistoricalSituations
+{
+	# A named track from 0 to 100 with a bar, its value and a line of explanation.
+	type bismarck_hs_track = vbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 12 8 }
+		spacing = 4
+		using = bg_scroll_card_header
+		blockoverride "card_header_pattern" {}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 6
+
+			block "track_flag" {}
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				default_format = "#yellow_titles"
+				block "track_name" {
+					raw_text = ""
+				}
+			}
+			text_single = {
+				align = right|nobaseline
+				default_format = "#high"
+				block "track_number" {
+					raw_text = ""
+				}
+			}
+		}
+
+		progressbar = {
+			layoutpolicy_horizontal = expanding
+			size = { -1 14 }
+			using = morale_progressbar_bar
+			block "track_bar_texture" {}
+			min = 0
+			max = 100
+			block "track_value" {
+				value = 0
+			}
+		}
+
+		text_multi = {
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			maximumsize = { 480 -1 }
+			align = left|nobaseline
+			default_format = "#subtle_name"
+			block "track_note" {
+				visible = no
+			}
+		}
+	}
+
+	# A heading and a paragraph, for the current phase, terms or deadline.
+	type bismarck_hs_note = vbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 12 8 }
+		spacing = 4
+		using = bg_scroll_card_header
+		blockoverride "card_header_pattern" {}
+
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			align = left|nobaseline
+			default_format = "#yellow_titles"
+			block "note_title" {
+				raw_text = ""
+			}
+		}
+		text_multi = {
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			maximumsize = { 480 -1 }
+			align = left|nobaseline
+			block "note_text" {
+				raw_text = ""
+			}
+		}
+	}
+
+	# A flag, a role and the country that holds it. Set datacontext to the country.
+	type bismarck_hs_country = hbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 12 4 }
+		spacing = 8
+
+		country_flag_small = {}
+
+		text_single = {
+			align = left|nobaseline
+			default_format = "#high"
+			text = "[Country.GetName]"
+		}
+		expand = {}
+		text_single = {
+			align = right|nobaseline
+			default_format = "#subtle_name"
+			block "country_role" {
+				raw_text = ""
+			}
+		}
+	}
+}

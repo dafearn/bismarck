@@ -1,0 +1,6 @@
+﻿# Shared by every situation in this pack.
+
+# Any scope. First line of every on_start, so that the situation cannot run twice.
+bismarck_hs_mark_started = {
+	set_global_variable = $key$_started
+}
